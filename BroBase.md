@@ -66,6 +66,7 @@
   - [Properties](#special-abilities-properties)
     - [SpecialAmmo](#special-abilities-properties-specialammo)
   - [Fields](#special-abilities-fields)
+    - [pockettedSpecialAmmo](#special-abilities-fields-pockettedspecialammo)
     - [usingPockettedSpecialType](#special-abilities-fields-usingpockettedspecialtype)
 - [Position & Physics](#position--physics)
   - [Methods](#position--physics-methods)
@@ -202,6 +203,7 @@
     - [StartTeleportFlexing](#helper--utility-methods-startteleportflexing)
     - [TryCreateFlexEffect](#helper--utility-methods-trycreateflexeffect)
   - [Fields](#helper--utility-fields)
+    - [bros](#helper--utility-fields-bros)
     - [jetPackActive](#helper--utility-fields-jetpackactive)
     - [jetPackAvailable](#helper--utility-fields-jetpackavailable)
     - [jetPackFlameCounter](#helper--utility-fields-jetpackflamecounter)
@@ -780,6 +782,16 @@ Gets or sets the special ammo count with support for pocketed special ammo. When
 
 <a id="special-abilities-fields"></a>
 ### Fields
+
+<a id="special-abilities-fields-pockettedspecialammo"></a>
+#### pockettedSpecialAmmo
+
+Stack of special ammunition types collected from crates but not yet used. Functions
+ as LIFO (last-in-first-out) where newest ammo is used first. When non-empty,
+ overrides standard special ammo and displays custom HUD icons. Consumed via
+ ReducePockettedSpecialAmmo when special is triggered.
+
+---
 
 <a id="special-abilities-fields-usingpockettedspecialtype"></a>
 #### usingPockettedSpecialType
@@ -1658,8 +1670,7 @@ Gets whether new voice lines should be bypassed for this bro. Combines a static
  class-wide bypass flag with an instance-specific bypass flag.
 
 **Returns:**
-- True if voices should be bypassed globally or for this specific bro; otherwise,
- false.
+- True if voices should be bypassed globally or for this specific bro; otherwise, false.
 
 ---
 
@@ -1951,6 +1962,16 @@ Creates visual effects for flex powers when not already active. Spawns golden li
 
 <a id="helper--utility-fields"></a>
 ### Fields
+
+<a id="helper--utility-fields-bros"></a>
+#### bros
+
+Static registry of all active BroBase instances in the game. Automatically managed
+ through Awake/OnDestroy lifecycle. Used by Map.GetNearestHero and other systems for
+ hero detection, targeting, and proximity checks. Essential for multiplayer hero
+ tracking and AI target acquisition.
+
+---
 
 <a id="helper--utility-fields-jetpackactive"></a>
 #### jetPackActive

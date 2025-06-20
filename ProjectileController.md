@@ -100,10 +100,8 @@ Spawns a grenade locally without network synchronization. Sets up the grenade wi
 - **firedBy** (`MonoBehaviour`): The MonoBehaviour that threw this grenade.
 - **x** (`float`): The X position to spawn the grenade.
 - **y** (`float`): The Y position to spawn the grenade.
-- **radius** (`float`): The explosion radius of the grenade (passed to SetupGrenade but
- actual usage depends on grenade type).
-- **force** (`float`): The explosion force of the grenade (passed to SetupGrenade but
- actual usage depends on grenade type).
+- **radius** (`float`): The explosion radius of the grenade (passed to SetupGrenade but actual usage depends on grenade type).
+- **force** (`float`): The explosion force of the grenade (passed to SetupGrenade but actual usage depends on grenade type).
 - **xI** (`float`): The initial X velocity of the grenade.
 - **yI** (`float`): The initial Y velocity of the grenade.
 - **playerNum** (`int`): The player number who owns this grenade.
@@ -131,8 +129,7 @@ Spawns a grenade across the network for multiplayer synchronization. Creates the
 - **xI** (`float`): The initial X velocity of the grenade.
 - **yI** (`float`): The initial Y velocity of the grenade.
 - **playerNum** (`int`): The player number who owns this grenade.
-- **lifeM** (`float`): Life multiplier for the grenade. Values less than 1 reduce the
- grenade's fuse time.
+- **lifeM** (`float`): Life multiplier for the grenade. Values less than 1 reduce the grenade's fuse time.
 
 **Returns:**
 - The spawned Grenade instance.
@@ -192,8 +189,7 @@ Spawns a projectile locally without network synchronization. This is the simples
 
 **Parameters:**
 - **projectilePrefab** (`Projectile`): The projectile prefab to instantiate.
-- **FiredBy** (`MonoBehaviour`): The MonoBehaviour that fired this projectile (usually the
- character or weapon).
+- **FiredBy** (`MonoBehaviour`): The MonoBehaviour that fired this projectile (usually the character or weapon).
 - **x** (`float`): The X position to spawn the projectile.
 - **y** (`float`): The Y position to spawn the projectile.
 - **xI** (`float`): The initial X velocity of the projectile.
@@ -266,13 +262,10 @@ Spawns a projectile across the network for multiplayer synchronization. Creates 
 - **y** (`float`): The Y position to spawn the projectile.
 - **xI** (`float`): The initial X velocity of the projectile.
 - **yI** (`float`): The initial Y velocity of the projectile.
-- **synced** (`bool`): Whether to enable continuous network synchronization for this
- projectile.
+- **synced** (`bool`): Whether to enable continuous network synchronization for this projectile.
 - **playerNum** (`int`): The player number who owns this projectile.
-- **AddTemporaryPlayerTarget** (`bool`): Whether to add this projectile as a temporary
- target for the specified player.
-- **executeImmediately** (`bool`): Whether to execute the network commands immediately or
- queue them.
+- **AddTemporaryPlayerTarget** (`bool`): Whether to add this projectile as a temporary target for the specified player.
+- **executeImmediately** (`bool`): Whether to execute the network commands immediately or queue them.
 - **_zOffset** (`float`): The Z-axis offset for the projectile spawn position.
 
 **Returns:**
@@ -290,8 +283,7 @@ Spawns a warlock portal across the network with a delay. Only creates the portal
 **Parameters:**
 - **portalPrefab** (`WarlockPortal`): The warlock portal prefab to instantiate.
 - **seenPlayerNum** (`int`): The player number associated with this portal.
-- **spawnPos** (`Vector2`): The position to spawn the portal. Portal is not created if this
- is Vector2.zero.
+- **spawnPos** (`Vector2`): The position to spawn the portal. Portal is not created if this is Vector2.zero.
 - **delay** (`float`): Delay in seconds before the portal activates.
 
 ---
@@ -312,12 +304,9 @@ Checks if a position is within any registered return zone. If found, updates the
 **Parameters:**
 - **x** (`float`): The X position to check.
 - **y** (`float`): The Y position to check.
-- **playerNum** (`out int`): The current player number of the projectile. Updated to the
- zone's player number if a zone is found.
-- **returnZone** (`out ProjectileReturnZone`): Output parameter that receives the ProjectileReturnZone if one
- is found at the position.
-- **zoneFiredBy** (`out MonoBehaviour`): Output parameter that receives the MonoBehaviour that created
- the return zone.
+- **playerNum** (`out int`): The current player number of the projectile. Updated to the zone's player number if a zone is found.
+- **returnZone** (`out ProjectileReturnZone`): Output parameter that receives the ProjectileReturnZone if one is found at the position.
+- **zoneFiredBy** (`out MonoBehaviour`): Output parameter that receives the MonoBehaviour that created the return zone.
 
 **Returns:**
 - True if a return zone was found at the position, false otherwise.

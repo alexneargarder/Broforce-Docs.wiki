@@ -387,8 +387,7 @@ Reflects the projectile off barriers with complex angle calculations and damage
  achievement for deflection kills. Returns false if canReflect is disabled.
 
 **Parameters:**
-- **raycastHit** (`RaycastHit`): Raycast hit information containing impact point and surface
- normal
+- **raycastHit** (`RaycastHit`): Raycast hit information containing impact point and surface normal
 
 **Returns:**
 - True if projectile was successfully reflected, false if reflection is disabled
@@ -512,8 +511,7 @@ Extends the projectile's remaining lifetime by a multiplier. Increases both curr
  before expiring.
 
 **Parameters:**
-- **m** (`float`): Multiplier to apply to the projectile's life (e.g., 2.0 doubles
- remaining life)
+- **m** (`float`): Multiplier to apply to the projectile's life (e.g., 2.0 doubles remaining life)
 
 ---
 
@@ -837,8 +835,7 @@ Primary initialization method that launches the projectile. Sets position, veloc
 - **xI** (`float`): Initial X velocity
 - **yI** (`float`): Initial Y velocity
 - **_zOffset** (`float`): Z-axis offset for rendering depth
-- **playerNum** (`int`): Player number who fired the projectile (0-3 for players, -1 for
- enemies)
+- **playerNum** (`int`): Player number who fired the projectile (0-3 for players, -1 for enemies)
 - **FiredBy** (`MonoBehaviour`): Reference to the unit that fired this projectile
 
 ---

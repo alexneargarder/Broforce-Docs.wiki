@@ -812,8 +812,7 @@ Creates arterial blood spurting effects with directional spray. Randomly selects
 - **color** (`BloodColor`): The blood color type for the effect
 - **x** (`float`): The x-coordinate in world space
 - **y** (`float`): The y-coordinate in world space
-- **direction** (`int`): Direction of spray: negative = left, positive = right, 0 =
- upward
+- **direction** (`int`): Direction of spray: negative = left, positive = right, 0 = upward
 
 ---
 
@@ -2315,8 +2314,7 @@ Creates standard gray smoke plume particles with full control. Automatically sel
 - **xI** (`float`): The initial x-velocity component
 - **yI** (`float`): The initial y-velocity component
 - **lifeM** (`float`): Life duration multiplier for the particle
-- **sizeM** (`float`): Size multiplier (less than 2 uses small plumes, 2+ uses large
- plumes)
+- **sizeM** (`float`): Size multiplier (less than 2 uses small plumes, 2+ uses large plumes)
 
 ---
 
@@ -2703,8 +2701,7 @@ Creates shader-based particle explosions of specified size. Supports various
  effects.
 
 **Parameters:**
-- **size** (`ExplosionSize`): The explosion size enum (Tiny, Small, Medium, Large, Massive,
- LargeNoWhite)
+- **size** (`ExplosionSize`): The explosion size enum (Tiny, Small, Medium, Large, Massive, LargeNoWhite)
 - **position** (`Vector3`): The world position for the explosion center
 - **delay** (`float`): The delay in seconds before particles start emitting
 
@@ -2841,8 +2838,7 @@ Creates stunning star effects that attach to and follow a unit. Uses PuffTwoLaye
 - **count** (`float`): The number of star effects to create
 - **xI** (`float`): The initial x-velocity component
 - **yI** (`float`): The initial y-velocity component
-- **unitTransform** (`Transform`): The transform to parent the stars to (usually the stunned
- unit)
+- **unitTransform** (`Transform`): The transform to parent the stars to (usually the stunned unit)
 
 ---
 
@@ -3168,8 +3164,7 @@ Creates a mixed spark shower with both shower and floating particles. The
 - **xI** (`float`): The initial x-velocity added to all sparks
 - **yI** (`float`): The initial y-velocity added to all sparks
 - **redM** (`float`): The red color multiplier (0=yellow, 1=red)
-- **particlesFloatM** (`float`): The ratio of floating particles (0=all shower, 1=all
- float)
+- **particlesFloatM** (`float`): The ratio of floating particles (0=all shower, 1=all float)
 
 ---
 
@@ -3403,8 +3398,7 @@ Spawns an explosion effect at the specified 2D position using the ExplosionSpawn
 **Parameters:**
 - **position** (`Vector2`): The 2D position where the explosion should occur.
 - **size** (`float`): The size or intensity of the explosion effect.
-- **spawnExtras** (`bool`): Whether to spawn additional explosion effects like debris or
- secondary explosions.
+- **spawnExtras** (`bool`): Whether to spawn additional explosion effects like debris or secondary explosions.
 
 ---
 
@@ -3417,8 +3411,7 @@ Spawns an explosion effect at the specified 3D position using the ExplosionSpawn
 **Parameters:**
 - **position** (`Vector3`): The 3D position where the explosion should occur.
 - **size** (`float`): The size or intensity of the explosion effect.
-- **spawnExtras** (`bool`): Whether to spawn additional explosion effects like debris or
- secondary explosions.
+- **spawnExtras** (`bool`): Whether to spawn additional explosion effects like debris or secondary explosions.
 
 ---
 
@@ -3431,12 +3424,9 @@ Spawns an explosion effect at the specified 2D position and returns information
 **Parameters:**
 - **position** (`Vector2`): The 2D position where the explosion should occur.
 - **size** (`float`): The size or intensity of the explosion effect.
-- **spawnExtras** (`bool`): Whether to spawn additional explosion effects like debris or
- secondary explosions.
-- **positions** (`out Vector3[]`): Output array containing the positions of all explosion
- components created.
-- **sizes** (`out Single[]`): Output array containing the sizes of all explosion components
- created.
+- **spawnExtras** (`bool`): Whether to spawn additional explosion effects like debris or secondary explosions.
+- **positions** (`out Vector3[]`): Output array containing the positions of all explosion components created.
+- **sizes** (`out Single[]`): Output array containing the sizes of all explosion components created.
 
 ---
 
@@ -3449,12 +3439,9 @@ Spawns an explosion effect at the specified 3D position and returns information
 **Parameters:**
 - **position** (`Vector3`): The 3D position where the explosion should occur.
 - **size** (`float`): The size or intensity of the explosion effect.
-- **spawnExtras** (`bool`): Whether to spawn additional explosion effects like debris or
- secondary explosions.
-- **positions** (`out Vector3[]`): Output array containing the positions of all explosion
- components created.
-- **sizes** (`out Single[]`): Output array containing the sizes of all explosion components
- created.
+- **spawnExtras** (`bool`): Whether to spawn additional explosion effects like debris or secondary explosions.
+- **positions** (`out Vector3[]`): Output array containing the positions of all explosion components created.
+- **sizes** (`out Single[]`): Output array containing the sizes of all explosion components created.
 
 ---
 
@@ -4504,8 +4491,7 @@ Creates a local dash poof effect visible only on the current client. Used intern
 **Parameters:**
 - **x** (`float`): The x-coordinate where the dash effect appears
 - **y** (`float`): The y-coordinate where the dash effect appears
-- **direction** (`int`): The facing direction (-1 for left, 1 for right) that determines
- effect orientation
+- **direction** (`int`): The facing direction (-1 for left, 1 for right) that determines effect orientation
 
 ---
 
@@ -4520,8 +4506,7 @@ Creates a dash poof effect synchronized across all network clients. This network
 **Parameters:**
 - **x** (`float`): The x-coordinate where the dash effect appears
 - **y** (`float`): The y-coordinate where the dash effect appears
-- **direction** (`int`): The facing direction (-1 for left, 1 for right) that determines
- effect orientation
+- **direction** (`int`): The facing direction (-1 for left, 1 for right) that determines effect orientation
 
 ---
 
@@ -4904,8 +4889,7 @@ Creates a Puff effect with blood color tinting and scale variations. Supports
 - **y** (`float`): The y-coordinate in world space
 - **z** (`float`): The z-coordinate in world space
 - **delay** (`float`): The delay before the puff starts (converted to xScale if not 0)
-- **velocity** (`Vector3`): The initial velocity (y component used as yScale if delay is not
- 0)
+- **velocity** (`Vector3`): The initial velocity (y component used as yScale if delay is not 0)
 - **bloodColor** (`BloodColor`): The blood color for tinting the effect
 
 **Returns:**
@@ -4999,8 +4983,7 @@ Creates an air flex effect that follows the specified transform. This visual eff
  indicates air/wind-based status from muscle temple power-ups.
 
 **Parameters:**
-- **followTransform** (`Transform`): The transform that the flex effect should follow and be
- parented to.
+- **followTransform** (`Transform`): The transform that the flex effect should follow and be parented to.
 
 **Returns:**
 - The created MuscleTempleFlexEffect instance attached to the transform.
@@ -5014,8 +4997,7 @@ Creates a golden flex effect that follows the specified transform. This visual
  effect indicates golden/powered-up status from muscle temple power-ups.
 
 **Parameters:**
-- **followTransform** (`Transform`): The transform that the flex effect should follow and be
- parented to.
+- **followTransform** (`Transform`): The transform that the flex effect should follow and be parented to.
 
 **Returns:**
 - The created MuscleTempleFlexEffect instance attached to the transform.
@@ -5029,8 +5011,7 @@ Creates an invulnerability flex effect that follows the specified transform. Thi
  visual effect indicates invulnerability status from muscle temple power-ups.
 
 **Parameters:**
-- **followTransform** (`Transform`): The transform that the flex effect should follow and be
- parented to.
+- **followTransform** (`Transform`): The transform that the flex effect should follow and be parented to.
 
 **Returns:**
 - The created MuscleTempleFlexEffect instance attached to the transform.
@@ -5099,8 +5080,7 @@ Creates a sparkle puff effect that moves outward from the spawn position with ra
 
 **Parameters:**
 - **position** (`Vector3`): The position where the sparkle puff originates.
-- **speed** (`float`): The speed at which the sparkle particles move outward in random
- directions.
+- **speed** (`float`): The speed at which the sparkle particles move outward in random directions.
 
 ---
 
@@ -5300,8 +5280,7 @@ Creates blood trail particle effects with full control. Uses identical logic to
 - **xI** (`float`): The initial x-velocity component
 - **yI** (`float`): The initial y-velocity component
 - **lifeM** (`float`): Life duration multiplier for the particle
-- **sizeM** (`float`): Size multiplier (less than 2 uses small variants, 2+ uses large
- variants)
+- **sizeM** (`float`): Size multiplier (less than 2 uses small variants, 2+ uses large variants)
 
 ---
 
@@ -5361,8 +5340,7 @@ Creates a colored visual indicator above a unit to identify the player. The
  position.
 
 **Parameters:**
-- **unit** (`Unit`): The unit to attach the hero indicator to. The indicator will be
- parented to this unit's transform.
+- **unit** (`Unit`): The unit to attach the hero indicator to. The indicator will be parented to this unit's transform.
 
 ---
 
@@ -5505,8 +5483,7 @@ Creates slime trail particle effects with full control. Automatically selects
 - **xI** (`float`): The initial x-velocity component
 - **yI** (`float`): The initial y-velocity component
 - **lifeM** (`float`): Life duration multiplier for the particle
-- **sizeM** (`float`): Size multiplier (less than 2 uses small variants, 2+ uses large
- variants)
+- **sizeM** (`float`): Size multiplier (less than 2 uses small variants, 2+ uses large variants)
 
 ---
 
@@ -5873,10 +5850,8 @@ Creates a slime cover on nearby terrain surfaces within a specified radius. Cast
 - **damage** (`int`): The damage value or intensity of the slime cover to apply.
 - **x** (`float`): The X coordinate of the center position for slime coverage.
 - **y** (`float`): The Y coordinate of the center position for slime coverage.
-- **radius** (`float`): The radius from the center point to check for surfaces to cover
- with slime.
-- **onlyDownward** (`bool`): If true, only applies slime to surfaces below the center Y
- position. Default is false.
+- **radius** (`float`): The radius from the center point to check for surfaces to cover with slime.
+- **onlyDownward** (`bool`): If true, only applies slime to surfaces below the center Y position. Default is false.
 
 ---
 
@@ -6536,8 +6511,7 @@ Creates a freeze damage visual effect that can optionally attach to a parent
 **Parameters:**
 - **x** (`float`): The x-coordinate of the freeze effect
 - **y** (`float`): The y-coordinate of the freeze effect
-- **parentTransform** (`Transform`): Optional transform to parent the effect to (null for world
- space)
+- **parentTransform** (`Transform`): Optional transform to parent the effect to (null for world space)
 
 ---
 

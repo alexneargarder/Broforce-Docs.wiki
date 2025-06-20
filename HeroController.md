@@ -313,9 +313,26 @@
     - [characterReference](#inner-class-herodefinition-fields-characterreference)
     - [name](#inner-class-herodefinition-fields-name)
 - [Inner Class HeroSetupKeyPair](#inner-class-herosetupkeypair)
+  - [Methods](#inner-class-herosetupkeypair-methods)
+    - [GetPlayerNums](#inner-class-herosetupkeypair-methods-getplayernums)
   - [Fields](#inner-class-herosetupkeypair-fields)
+    - [_playersToDrop](#inner-class-herosetupkeypair-fields-playerstodrop)
     - [data](#inner-class-herosetupkeypair-fields-data)
+    - [deathmatchSpawnQueue](#inner-class-herosetupkeypair-fields-deathmatchspawnqueue)
     - [enumName](#inner-class-herosetupkeypair-fields-enumname)
+    - [heroAlreadyChosenTypes](#inner-class-herosetupkeypair-fields-heroalreadychosentypes)
+    - [heroList](#inner-class-herosetupkeypair-fields-herolist)
+    - [playerDeathOrder](#inner-class-herosetupkeypair-fields-playerdeathorder)
+- [Rescue System Section](#rescue-system-section)
+  - [Fields](#rescue-system-section-fields)
+    - [hiddenExplosives](#rescue-system-section-fields-hiddenexplosives)
+    - [rescueBros](#rescue-system-section-fields-rescuebros)
+- [Camera System Section](#camera-system-section)
+  - [Methods](#camera-system-section-methods)
+    - [ConvertHeroArrayToIntArray](#camera-system-section-methods-convertheroarraytointarray)
+    - [ConvertIntArrayToHeroArray](#camera-system-section-methods-convertintarraytoheroarray)
+  - [Fields](#camera-system-section-fields)
+    - [extraFollowPositions](#camera-system-section-fields-extrafollowpositions)
 
 <a id="unity-lifecycle--setup"></a>
 ## Unity Lifecycle & Setup
@@ -846,8 +863,7 @@ Detects if any controller is pressing the join game button (fire key). Excludes
  controllerNum reference with the pressing controller's ID.
 
 **Parameters:**
-- **controllerNum** (`out int`): Output parameter that receives the controller number
- pressing fire.
+- **controllerNum** (`out int`): Output parameter that receives the controller number pressing fire.
 
 **Returns:**
 - True if a valid controller pressed the join button; otherwise, false.
@@ -1107,8 +1123,7 @@ Checks if a controller ID is already registered to a specific network player ID.
 - **pid** (`PID`): The player network ID to check against.
 
 **Returns:**
-- True if this controller-PID combination is already registered; otherwise,
- false.
+- True if this controller-PID combination is already registered; otherwise, false.
 
 ---
 
@@ -1275,8 +1290,7 @@ Client-side method to request a hero type assignment from the master/host. Sends
 
 **Parameters:**
 - **PlayerNum** (`int`): The player number requesting a hero.
-- **ignoreYetToBeSeenHeroes** (`bool`): Whether to ignore heroes the player hasn't
- unlocked yet.
+- **ignoreYetToBeSeenHeroes** (`bool`): Whether to ignore heroes the player hasn't unlocked yet.
 
 ---
 
@@ -2060,8 +2074,7 @@ Finds the nearest player within range and updates the current nearest reference.
 - **y** (`float`): Y coordinate to search from.
 - **xRange** (`float`): Maximum horizontal distance to search.
 - **yRange** (`float`): Maximum vertical distance to search.
-- **currentNearest** (`out int`): Reference to current nearest player, updated if closer
- found.
+- **currentNearest** (`out int`): Reference to current nearest player, updated if closer found.
 
 **Returns:**
 - True if a closer player was found; otherwise, false.
@@ -2426,8 +2439,7 @@ Checks if any player is in the given direction and returns the nearest one. Find
 - **x** (`float`): X coordinate to check from.
 - **y** (`float`): Y coordinate to check from.
 - **xDirection** (`int`): Direction to check (-1 for left, 1 for right).
-- **seenPlayerNum** (`out int`): Output parameter for the nearest player's number in that
- direction.
+- **seenPlayerNum** (`out int`): Output parameter for the nearest player's number in that direction.
 
 **Returns:**
 - True if a player is found in the direction; otherwise, false.
@@ -3030,8 +3042,7 @@ Checks if any player is near an activated checkpoint and returns the checkpoint
 
 **Parameters:**
 - **pos** (`out Vector2`): Reference parameter that receives the checkpoint position if found.
-- **spawnViaAirdrop** (`out bool`): Reference parameter that indicates if spawn should be via
- airdrop.
+- **spawnViaAirdrop** (`out bool`): Reference parameter that indicates if spawn should be via airdrop.
 
 **Returns:**
 - True if a player is near an activated checkpoint; otherwise, false.
@@ -3801,8 +3812,35 @@ Display name of the hero in the HeroDefinition data structure. Used for UI displ
 <a id="inner-class-herosetupkeypair"></a>
 ## Inner Class HeroSetupKeyPair
 
+<a id="inner-class-herosetupkeypair-methods"></a>
+### Methods
+
+<a id="inner-class-herosetupkeypair-methods-getplayernums"></a>
+#### GetPlayerNums
+
+Gets all player numbers associated with a specific player ID. Iterates through all 4
+ possible player slots and returns a list of player numbers where the PID matches.
+ Used for finding which player slots belong to a specific connected player.
+
+**Parameters:**
+- **playerID** (`PID`): The player ID to search for.
+
+**Returns:**
+- List of player numbers (0-3) that match the given player ID.
+
+---
+
 <a id="inner-class-herosetupkeypair-fields"></a>
 ### Fields
+
+<a id="inner-class-herosetupkeypair-fields-playerstodrop"></a>
+#### _playersToDrop
+
+Static list of player numbers flagged to be dropped from the game. Players are added
+ to this list via FlagPlayerToDrop and are actually dropped during the next Update
+ cycle. This deferred dropping prevents issues with immediate disconnection.
+
+---
 
 <a id="inner-class-herosetupkeypair-fields-data"></a>
 #### data
@@ -3813,10 +3851,122 @@ The HeroDefinition data in the key-value pair structure. Contains the actual her
 
 ---
 
+<a id="inner-class-herosetupkeypair-fields-deathmatchspawnqueue"></a>
+#### deathmatchSpawnQueue
+
+Queue of player numbers waiting to spawn in deathmatch mode. When multiple players
+ need to respawn and spawning is limited (e.g., helicopter capacity), this queue
+ tracks the order. The host manages the queue and syncs it to other players via the
+ SyncRespawnQueue RPC.
+
+---
+
 <a id="inner-class-herosetupkeypair-fields-enumname"></a>
 #### enumName
 
 The HeroType enum value in the key-value pair structure. Maps the enum to its
  corresponding HeroDefinition data for serialization and configuration management.
+
+---
+
+<a id="inner-class-herosetupkeypair-fields-heroalreadychosentypes"></a>
+#### heroAlreadyChosenTypes
+
+Static list tracking which hero types have already been selected during the current
+ game session. Used to prevent duplicate hero selection when spawning new characters,
+ ensuring variety. The list is trimmed when it grows too large relative to active
+ players.
+
+---
+
+<a id="inner-class-herosetupkeypair-fields-herolist"></a>
+#### heroList
+
+Serializable list of hero setup data using the HeroSetupKeyPair inner class. This
+ list is populated during OnBeforeSerialize from the internal _heroData dictionary
+ and restored during OnAfterDeserialize. Used for Unity's serialization system to
+ persist hero configuration data.
+
+---
+
+<a id="inner-class-herosetupkeypair-fields-playerdeathorder"></a>
+#### playerDeathOrder
+
+Tracks the order in which players died during the current game session. Used by the
+ rescue system to determine which player should be revived when a rescue bro is
+ collected. Earlier deaths get priority for revival. Synced across network.
+
+---
+
+<a id="rescue-system-section"></a>
+## Rescue System Section
+
+<a id="rescue-system-section-fields"></a>
+### Fields
+
+<a id="rescue-system-section-fields-hiddenexplosives"></a>
+#### hiddenExplosives
+
+Static list of all registered hidden explosives in the game. Hidden explosives
+ register via RegisterHiddenExplosives and are removed via RemoveHiddenExplosives.
+ List is cleared on Awake and OnDestroy. Used for managing special explosive objects.
+
+---
+
+<a id="rescue-system-section-fields-rescuebros"></a>
+#### rescueBros
+
+List of all active rescue bros in the current level. Rescue bros register themselves
+ on Start and are removed when freed or destroyed. Used for proximity checks when
+ players attempt to rescue bros and for finding the nearest rescue bro to players.
+
+---
+
+<a id="camera-system-section"></a>
+## Camera System Section
+
+<a id="camera-system-section-methods"></a>
+### Methods
+
+<a id="camera-system-section-methods-convertheroarraytointarray"></a>
+#### ConvertHeroArrayToIntArray
+
+Converts an array of HeroType enums to an array of integers for serialization. Uses
+ Array.ConvertAll with a lambda to cast each HeroType to its integer value. Used when
+ hero type data needs to be transmitted or stored as integers.
+
+**Parameters:**
+- **heroArray** (`HeroType[]`): The array of HeroType enums to convert.
+
+**Returns:**
+- Array of integers representing the hero types.
+
+---
+
+<a id="camera-system-section-methods-convertintarraytoheroarray"></a>
+#### ConvertIntArrayToHeroArray
+
+Converts an array of integers back to an array of HeroType enums after
+ deserialization. Uses Array.ConvertAll with a lambda to cast each integer to
+ HeroType. Reverse operation of ConvertHeroArrayToIntArray for restoring hero type
+ data.
+
+**Parameters:**
+- **intArray** (`Int32[]`): The array of integers to convert.
+
+**Returns:**
+- Array of HeroType enums restored from the integers.
+
+---
+
+<a id="camera-system-section-fields"></a>
+### Fields
+
+<a id="camera-system-section-fields-extrafollowpositions"></a>
+#### extraFollowPositions
+
+Static list of additional transform positions for the camera to follow beyond player
+ characters. Objects can register via TryFollow and unregister via StopFollowing.
+ Camera system checks these positions when determining view bounds and focus area.
 
 ---

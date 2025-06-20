@@ -272,8 +272,7 @@ Handles the unit's death, hiding attachments and setting the action state to Dea
 **Parameters:**
 - **xI** (`float`): The horizontal force applied at death.
 - **yI** (`float`): The vertical force applied at death.
-- **damage** (`DamageObject`): The damage object containing information about what killed the
- unit.
+- **damage** (`DamageObject`): The damage object containing information about what killed the unit.
 
 ---
 
@@ -740,8 +739,7 @@ Forces the unit to face a specific direction by flipping its transform scale.
  zero does nothing.
 
 **Parameters:**
-- **direction** (`int`): The direction to face (-1 for left, 1 for right, 0 for no
- change).
+- **direction** (`int`): The direction to face (-1 for left, 1 for right, 0 for no change).
 
 ---
 
@@ -1650,8 +1648,7 @@ Attempts to revive this unit from death or incapacitation. Base implementation
 
 **Parameters:**
 - **playerNum** (`int`): The player number who will control the revived unit.
-- **isUnderPlayerControl** (`bool`): Whether the revived unit will be under player
- control.
+- **isUnderPlayerControl** (`bool`): Whether the revived unit will be under player control.
 - **reviveSource** (`TestVanDammeAnim`): The unit performing the revival.
 
 **Returns:**
@@ -1667,8 +1664,7 @@ Remote procedure call for synchronizing unit revival across the network. Calls t
 
 **Parameters:**
 - **playerNum** (`int`): The player number who will control the revived unit.
-- **isUnderPlayerControl** (`bool`): Whether the revived unit will be under player
- control.
+- **isUnderPlayerControl** (`bool`): Whether the revived unit will be under player control.
 - **reviveSource** (`TestVanDammeAnim`): The unit performing the revival.
 
 ---
