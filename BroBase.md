@@ -217,7 +217,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `protected override void Awake()`
 
 Initializes the BroBase instance, marking it as a hero character and adding it to
  the static bros list. Sets up essential hero-specific functionality before other
@@ -226,7 +226,7 @@ Initializes the BroBase instance, marking it as a hero character and adding it t
 ---
 
 <a id="unity-lifecycle--setup-methods-ondestroy"></a>
-#### OnDestroy
+#### `protected override void OnDestroy()`
 
 Cleans up the BroBase instance by removing it from the static bros list before
  destruction. Ensures proper cleanup of static references to prevent memory leaks.
@@ -234,7 +234,7 @@ Cleans up the BroBase instance by removing it from the static bros list before
 ---
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected override void Start()`
 
 Completes BroBase initialization after all objects are created. Sets up network
  syncing and jetpack state.
@@ -242,7 +242,7 @@ Completes BroBase initialization after all objects are created. Sets up network
 ---
 
 <a id="unity-lifecycle--setup-methods-update"></a>
-#### Update
+#### `protected override void Update()`
 
 Processes BroBase-specific updates each frame including flex invulnerability,
  network synchronization, performance enhancement effects, cardio/dashing mechanics,
@@ -258,7 +258,7 @@ Processes BroBase-specific updates each frame including flex invulnerability,
 ### Methods
 
 <a id="combat--damage-methods-animatecustommelee"></a>
-#### AnimateCustomMelee
+#### `protected virtual void AnimateCustomMelee()`
 
 Handles animation for custom melee types. Default implementation delegates to knife
  melee animation, serving as override point for unique attack animations in derived
@@ -267,7 +267,7 @@ Handles animation for custom melee types. Default implementation delegates to kn
 ---
 
 <a id="combat--damage-methods-animateknifemelee"></a>
-#### AnimateKnifeMelee
+#### `protected virtual void AnimateKnifeMelee()`
 
 Animates knife attacks with context-specific sprite sequences. Uses row 1 (frames
  25-31) for standing attacks and row 6 (frames 17-23) for jumping/dashing variants.
@@ -276,7 +276,7 @@ Animates knife attacks with context-specific sprite sequences. Uses row 1 (frame
 ---
 
 <a id="combat--damage-methods-animatemelee"></a>
-#### AnimateMelee
+#### `protected override void AnimateMelee()`
 
 Routes melee animation to type-specific methods. Directs knife attacks to knife
  animation, punches to punch animation, and all other types to custom melee
@@ -285,7 +285,7 @@ Routes melee animation to type-specific methods. Directs knife attacks to knife
 ---
 
 <a id="combat--damage-methods-animatemeleecommon"></a>
-#### AnimateMeleeCommon
+#### `protected void AnimateMeleeCommon()`
 
 Provides shared animation logic for melee attacks. Handles sprite resets, frame
  timing (40 FPS), melee follow-up loops, and high-five interrupts for throwing nearby
@@ -294,7 +294,7 @@ Provides shared animation logic for melee attacks. Handles sprite resets, frame
 ---
 
 <a id="combat--damage-methods-animatepunch"></a>
-#### AnimatePunch
+#### `protected virtual void AnimatePunch()`
 
 Animates punch attacks using sprite frames 25-33. Triggers punch attacks on frame 3,
  with extended attack window for jetpack punches (frames 4-5). Includes impact
@@ -303,7 +303,7 @@ Animates punch attacks using sprite frames 25-33. Triggers punch attacks on fram
 ---
 
 <a id="combat--damage-methods-cancelmelee"></a>
-#### CancelMelee
+#### `protected override void CancelMelee()`
 
 Cancels ongoing melee attacks and resets related state. Clears the chosen melee
  target, restores normal fall speed, and resets direction change cancellation flag.
@@ -312,67 +312,67 @@ Cancels ongoing melee attacks and resets related state. Clears the chosen melee
 ---
 
 <a id="combat--damage-methods-canstartmeleefollowup"></a>
-#### CanStartMeleeFollowUp
+#### `protected virtual bool CanStartMeleeFollowUp()`
 
 Determines if a follow-up melee attack can begin during current animation. Returns
  true after frame 7, enabling combo chains and continuous melee sequences.
 
 **Returns:**
-- True if current animation frame is greater than 7; otherwise, false.
+- `bool`: True if current animation frame is greater than 7; otherwise, false.
 
 ---
 
 <a id="combat--damage-methods-canstartnewmelee"></a>
-#### CanStartNewMelee
+#### `protected virtual bool CanStartNewMelee()`
 
 Checks if a new melee attack can interrupt the current action. Allows new attacks
  when not meleeing or after frame 3 of current melee, enabling responsive combat and
  combo potential.
 
 **Returns:**
-- True if not meleeing or frame is greater than 3; otherwise, false.
+- `bool`: True if not meleeing or frame is greater than 3; otherwise, false.
 
 ---
 
 <a id="combat--damage-methods-canstartnewpunch"></a>
-#### CanStartNewPunch
+#### `protected virtual bool CanStartNewPunch()`
 
 Validates timing for new punch attacks with slightly stricter requirements than
  general melee. Allows punches when not meleeing or after frame 4, providing balanced
  combo timing.
 
 **Returns:**
-- True if not meleeing or frame is greater than 4; otherwise, false.
+- `bool`: True if not meleeing or frame is greater than 4; otherwise, false.
 
 ---
 
 <a id="combat--damage-methods-kickdoors"></a>
-#### KickDoors
+#### `protected void KickDoors(float range)`
 
 Kicks doors and destructible objects within specified range. Performs raycast
  detection, excludes parachutes, sends open command with direction, and applies 500
  horizontal crush force to break barriers.
 
 **Parameters:**
-- **range** (`float`): Maximum distance to check for kickable objects.
+- **float range**: Maximum distance to check for kickable objects.
 
 ---
 
 <a id="combat--damage-methods-performknifemeleeattack"></a>
-#### PerformKnifeMeleeAttack
+#### `protected virtual void PerformKnifeMeleeAttack(bool shouldTryHitTerrain, bool playMissSound)`
 
 Executes knife slash attacks with 14x24 unit hit box. Deals knife damage type, kicks
  doors within 24 units, applies 200 horizontal and 500 vertical knockback force.
  Creates appropriate hit effects and sounds.
 
 **Parameters:**
-- **shouldTryHitTerrain** (`bool`): Whether to attempt terrain damage if no unit is hit.
-- **playMissSound** (`bool`): Whether to play miss sound if attack fails to connect.
+- **bool shouldTryHitTerrain**: Whether to attempt terrain damage if no unit is hit.
+- **bool playMissSound**: Whether to play miss sound if attack fails to connect.
 
 ---
 
 <a id="combat--damage-methods-performoverriddenmelee"></a>
-#### PerformOverriddenMelee
+#### `protected virtual void PerformOverriddenMelee()`
 
 Virtual hook for derived classes to implement custom melee attacks. Empty base
  implementation allows subclasses to define unique melee behaviors without modifying
@@ -381,7 +381,7 @@ Virtual hook for derived classes to implement custom melee attacks. Empty base
 ---
 
 <a id="combat--damage-methods-performpunchattack"></a>
-#### PerformPunchAttack
+#### `protected virtual void PerformPunchAttack(bool shouldTryHitTerrain, bool playMissSound)`
 
 Executes punch attacks with standard or jetpack-enhanced variants. Standard punches
  deal 4 damage with 250 knockback force, while jetpack punches deal 10 damage with
@@ -389,13 +389,13 @@ Executes punch attacks with standard or jetpack-enhanced variants. Standard punc
  upward momentum for jetpack variant.
 
 **Parameters:**
-- **shouldTryHitTerrain** (`bool`): Whether to attempt terrain damage if no unit is hit.
-- **playMissSound** (`bool`): Whether to play miss sound if attack fails to connect.
+- **bool shouldTryHitTerrain**: Whether to attempt terrain damage if no unit is hit.
+- **bool playMissSound**: Whether to play miss sound if attack fails to connect.
 
 ---
 
 <a id="combat--damage-methods-performsmashattack"></a>
-#### PerformSmashAttack
+#### `protected virtual void PerformSmashAttack()`
 
 Performs crushing smash attacks with 8 unit range. Deals 10 crush damage with
  minimal horizontal knockback (20 force) but moderate vertical force (50). Uses
@@ -404,7 +404,7 @@ Performs crushing smash attacks with 8 unit range. Deals 10 crush damage with
 ---
 
 <a id="combat--damage-methods-resetmeleevalues"></a>
-#### ResetMeleeValues
+#### `protected virtual void ResetMeleeValues()`
 
 Resets melee state flags to prepare for new attacks. Clears miss sound, attack
  performed, and hit flags. Virtual method allowing subclasses to reset additional
@@ -413,7 +413,7 @@ Resets melee state flags to prepare for new attacks. Clears miss sound, attack
 ---
 
 <a id="combat--damage-methods-runcustommeleemovement"></a>
-#### RunCustomMeleeMovement
+#### `protected virtual void RunCustomMeleeMovement()`
 
 Controls movement during custom melee attacks. Default implementation uses knife
  melee movement pattern, providing override point for specialized movement behaviors.
@@ -421,7 +421,7 @@ Controls movement during custom melee attacks. Default implementation uses knife
 ---
 
 <a id="combat--damage-methods-runjetpackpunchmovement"></a>
-#### RunJetPackPunchMovement
+#### `protected virtual void RunJetPackPunchMovement()`
 
 Manages special movement for jetpack-powered punches. Creates horizontal jetpack
  flames and applies 200 unit thrust force during frames 2-4, followed by rapid
@@ -430,7 +430,7 @@ Manages special movement for jetpack-powered punches. Creates horizontal jetpack
 ---
 
 <a id="combat--damage-methods-runmelee"></a>
-#### RunMelee
+#### `protected override void RunMelee()`
 
 Manages movement during melee attacks based on type. Routes knife attacks to knife
  movement, punches to punch movement, jetpack punches to special jetpack movement,
@@ -439,7 +439,7 @@ Manages movement during melee attacks based on type. Routes knife attacks to kni
 ---
 
 <a id="combat--damage-methods-runpunchmovement"></a>
-#### RunPunchMovement
+#### `protected virtual void RunPunchMovement()`
 
 Controls movement during punch attacks. Applies gravity for aerial punches, enables
  dash movement toward targets on frames 2-4 (up to 1.7x speed), and stops movement
@@ -448,7 +448,7 @@ Controls movement during punch attacks. Applies gravity for aerial punches, enab
 ---
 
 <a id="combat--damage-methods-startcustommelee"></a>
-#### StartCustomMelee
+#### `protected virtual void StartCustomMelee()`
 
 Initiates custom melee attacks with combo support. Validates attack timing, enables
  dashing melee mode when grounded, applies movement velocity, and handles melee
@@ -457,7 +457,7 @@ Initiates custom melee attacks with combo support. Validates attack timing, enab
 ---
 
 <a id="combat--damage-methods-startknifemelee"></a>
-#### StartKnifeMelee
+#### `protected virtual void StartKnifeMelee()`
 
 Initiates knife melee attacks with timing validation. Resets interaction timers,
  deactivates weapons, handles combo chains through melee follow-up system, and
@@ -466,7 +466,7 @@ Initiates knife melee attacks with timing validation. Resets interaction timers,
 ---
 
 <a id="combat--damage-methods-startmelee"></a>
-#### StartMelee
+#### `protected override void StartMelee()`
 
 Initializes melee attacks with type-specific routing. Detects special conditions
  like standing on animals (forces knife melee) and routes to appropriate start
@@ -475,7 +475,7 @@ Initializes melee attacks with type-specific routing. Detects special conditions
 ---
 
 <a id="combat--damage-methods-startmeleecommon"></a>
-#### StartMeleeCommon
+#### `protected virtual void StartMeleeCommon()`
 
 Common initialization for all melee attack types. Validates melee can start, resets
  state flags, deactivates weapons, records starting position, and triggers initial
@@ -484,7 +484,7 @@ Common initialization for all melee attack types. Validates melee can start, res
 ---
 
 <a id="combat--damage-methods-startpunch"></a>
-#### StartPunch
+#### `protected virtual void StartPunch()`
 
 Initializes punch attacks with combo support. Validates punch can start, handles
  melee follow-up for combo chains, and delegates to common melee initialization.
@@ -493,18 +493,18 @@ Initializes punch attacks with combo support. Validates punch can start, handles
 ---
 
 <a id="combat--damage-methods-trymeleeterrain"></a>
-#### TryMeleeTerrain
+#### `protected virtual bool TryMeleeTerrain(int offset = 0, int meleeDamage = 2)`
 
 Attempts to damage terrain or destructible objects with melee attacks. Performs
  raycast detection in melee range, deals configurable damage, and creates appropriate
  hit effects. Special handling for cage objects using full health as damage.
 
 **Parameters:**
-- **offset** (`int`): Horizontal offset for the terrain check.
-- **meleeDamage** (`int`): Amount of damage to deal to terrain (default 2).
+- **int offset**: Horizontal offset for the terrain check.
+- **int meleeDamage**: Amount of damage to deal to terrain (default 2).
 
 **Returns:**
-- True if terrain was hit and damaged; otherwise, false.
+- `bool`: True if terrain was hit and damaged; otherwise, false.
 
 ---
 
@@ -512,7 +512,7 @@ Attempts to damage terrain or destructible objects with melee attacks. Performs
 ### Fields
 
 <a id="combat--damage-fields-currentmeleetype"></a>
-#### currentMeleeType
+#### `protected BroBase.MeleeType currentMeleeType`
 
 Active melee type being performed. Can differ from default when context changes
  (animal attacks force knife). Controls animation and damage calculations. Dynamic
@@ -521,7 +521,7 @@ Active melee type being performed. Can differ from default when context changes
 ---
 
 <a id="combat--damage-fields-disembowelmentviscera"></a>
-#### disembowelmentViscera
+#### `public SpriteSM disembowelmentViscera`
 
 Sprite template for gore effects during disembowel attacks. Instantiated and
  positioned at enemy location when disembowel melee succeeds. Creates visceral
@@ -530,7 +530,7 @@ Sprite template for gore effects during disembowel attacks. Instantiated and
 ---
 
 <a id="combat--damage-fields-hasjumpedforkick"></a>
-#### hasJumpedForKick
+#### `protected bool hasJumpedForKick`
 
 Tracks if automatic jump has occurred during kick animation. Prevents multiple jumps
  per kick. At frame 2, adds 150 upward velocity if false and grounded. Ensures
@@ -539,7 +539,7 @@ Tracks if automatic jump has occurred during kick animation. Prevents multiple j
 ---
 
 <a id="combat--damage-fields-lerptomeleetargetpos"></a>
-#### lerpToMeleeTargetPos
+#### `protected float lerpToMeleeTargetPos`
 
 Interpolation value for smooth melee movement toward target. Reset at melee start.
  Enables fluid combat positioning. Animation smoothing parameter.
@@ -547,7 +547,7 @@ Interpolation value for smooth melee movement toward target. Reset at melee star
 ---
 
 <a id="combat--damage-fields-meleestartpos"></a>
-#### meleeStartPos
+#### `protected Vector3 meleeStartPos = Vector3.zero`
 
 Starting position vector when melee attack initiated. Captured in StartCustomMelee.
  Used for return positioning and movement calculations. Combat positioning anchor.
@@ -555,7 +555,7 @@ Starting position vector when melee attack initiated. Captured in StartCustomMel
 ---
 
 <a id="combat--damage-fields-meleetype"></a>
-#### meleeType
+#### `public BroBase.MeleeType meleeType`
 
 Default melee attack type for this bro character. Source value for currentMeleeType.
  Defines base combat style (knife, punch, etc). Character-specific combat identifier.
@@ -563,7 +563,7 @@ Default melee attack type for this bro character. Source value for currentMeleeT
 ---
 
 <a id="combat--damage-fields-performedmeleeattack"></a>
-#### performedMeleeAttack
+#### `protected bool performedMeleeAttack`
 
 Tracks if damage has been dealt in current melee attack. Reset in ResetMeleeValues.
  Prevents multiple damage applications per swing. Hit validation flag.
@@ -571,7 +571,7 @@ Tracks if damage has been dealt in current melee attack. Reset in ResetMeleeValu
 ---
 
 <a id="combat--damage-fields-splitkick"></a>
-#### splitkick
+#### `protected bool splitkick`
 
 Flag for split kick attack hitting both directions simultaneously. Set when
  horizontal velocity is low during kick initiation. Enables martial arts characters
@@ -586,7 +586,7 @@ Flag for split kick attack hitting both directions simultaneously. Set when
 ### Methods
 
 <a id="special-abilities-methods-animatepockettedspecial"></a>
-#### AnimatePockettedSpecial
+#### `protected override void AnimatePockettedSpecial()`
 
 Animates pocketed special abilities with type-specific handling. Airstrike,
  MechDrop, and AlienPheromones use custom animation (row 5, frames 17-24) with
@@ -595,54 +595,54 @@ Animates pocketed special abilities with type-specific handling. Airstrike,
 ---
 
 <a id="special-abilities-methods-getpockettedammotype"></a>
-#### GetPockettedAmmoType
+#### `protected PockettedSpecialAmmoType GetPockettedAmmoType()`
 
 Retrieves the current pocketed ammunition type to use. Returns the top item from the
  stack or None if inventory is empty, determining which special ability executes on
  use.
 
 **Returns:**
-- The next pocketed ammo type to use, or None if empty.
+- `PockettedSpecialAmmoType`: The next pocketed ammo type to use, or None if empty.
 
 ---
 
 <a id="special-abilities-methods-getsprintvalue"></a>
-#### GetSprintValue
+#### `protected override bool GetSprintValue()`
 
 Determines if the bro can currently sprint. Prevents sprinting while exhausted from
  overexertion, otherwise delegates to base sprint logic.
 
 **Returns:**
-- False if exhausted; otherwise, returns base sprint value.
+- `bool`: False if exhausted; otherwise, returns base sprint value.
 
 ---
 
 <a id="special-abilities-methods-mustusepockettedspecialammo"></a>
-#### MustUsePockettedSpecialAmmo
+#### `protected override bool MustUsePockettedSpecialAmmo()`
 
 Determines if pocketed ammunition must be used before default specials. Forces
  players to consume pickups before accessing their character's built-in abilities,
  ensuring pickup utility.
 
 **Returns:**
-- True if any pocketed ammo exists; otherwise, false.
+- `bool`: True if any pocketed ammo exists; otherwise, false.
 
 ---
 
 <a id="special-abilities-methods-pickuppockettableammo"></a>
-#### PickupPockettableAmmo
+#### `public override void PickupPockettableAmmo(PockettedSpecialAmmoType ammoType)`
 
 Adds pocketed special ammunition to inventory stack. Validates ammo type, appends to
  end of list for LIFO usage order, and updates HUD to display the newly acquired
  special ability.
 
 **Parameters:**
-- **ammoType** (`PockettedSpecialAmmoType`): The type of special ammunition being picked up.
+- **PockettedSpecialAmmoType ammoType**: The type of special ammunition being picked up.
 
 ---
 
 <a id="special-abilities-methods-reducepockettedspecialammo"></a>
-#### ReducePockettedSpecialAmmo
+#### `protected void ReducePockettedSpecialAmmo()`
 
 Removes used pocketed ammunition from inventory stack. Removes from end of list
  maintaining LIFO order and updates HUD to reflect remaining ammunition or return to
@@ -651,7 +651,7 @@ Removes used pocketed ammunition from inventory stack. Removes from end of list
 ---
 
 <a id="special-abilities-methods-releaseremotecontrolcar"></a>
-#### ReleaseRemoteControlCar
+#### `public void ReleaseRemoteControlCar()`
 
 Deploys remote-controlled vehicle from inventory. Simple wrapper that delegates to
  base implementation for RC car spawning and control transfer mechanics.
@@ -659,7 +659,7 @@ Deploys remote-controlled vehicle from inventory. Simple wrapper that delegates 
 ---
 
 <a id="special-abilities-methods-setplayerhudammo"></a>
-#### SetPlayerHUDAmmo
+#### `private void SetPlayerHUDAmmo()`
 
 Updates HUD special ability display based on current inventory. Shows top pocketed
  ammo type with count of 1 if any exist, otherwise displays hero's default special
@@ -668,7 +668,7 @@ Updates HUD special ability display based on current inventory. Shows top pocket
 ---
 
 <a id="special-abilities-methods-startpockettedspecial"></a>
-#### StartPockettedSpecial
+#### `protected override void StartPockettedSpecial()`
 
 Initiates use of pocketed special ammunition pickups. Validates bro state (not
  acid-covered or meleeing), sets the active special type, flags special use, and
@@ -677,7 +677,7 @@ Initiates use of pocketed special ammunition pickups. Validates bro state (not
 ---
 
 <a id="special-abilities-methods-throwairstrikegrenade"></a>
-#### ThrowAirstrikeGrenade
+#### `public void ThrowAirstrikeGrenade()`
 
 Deploys airstrike grenade with stance-based trajectory. Crouching throws short (30
  velocity, 70 angle) for close targets, standing throws long (200 velocity, 150
@@ -687,7 +687,7 @@ Deploys airstrike grenade with stance-based trajectory. Crouching throws short (
 ---
 
 <a id="special-abilities-methods-throwalienpheromonegrenade"></a>
-#### ThrowAlienPheromoneGrenade
+#### `public void ThrowAlienPheromoneGrenade()`
 
 Deploys alien pheromone grenade for biological warfare. Uses standard stance-based
  throwing mechanics to deliver pheromones that affect alien behavior. Network-spawned
@@ -696,7 +696,7 @@ Deploys alien pheromone grenade for biological warfare. Uses standard stance-bas
 ---
 
 <a id="special-abilities-methods-throwmechdropgrenade"></a>
-#### ThrowMechDropGrenade
+#### `public void ThrowMechDropGrenade()`
 
 Deploys mech drop grenade with identical mechanics to airstrike. Uses stance-based
  throwing system to mark landing zone for mech deployment. Network-synchronized
@@ -705,7 +705,7 @@ Deploys mech drop grenade with identical mechanics to airstrike. Uses stance-bas
 ---
 
 <a id="special-abilities-methods-timeslowspecialrpc"></a>
-#### TimeSlowSpecialRPC
+#### `public void TimeSlowSpecialRPC()`
 
 Executes time-slowing special ability with mode-specific targeting. Plays bass drop
  sound, applies 1.2x general time boost, and adds color shift effect. In cooperative
@@ -715,7 +715,7 @@ Executes time-slowing special ability with mode-specific targeting. Plays bass d
 ---
 
 <a id="special-abilities-methods-usepockettedspecial"></a>
-#### UsePockettedSpecial
+#### `protected override void UsePockettedSpecial()`
 
 Executes pocketed special abilities via type-specific RPC calls. Handles Airstrike,
  Timeslow, RemoteControlCar, MechDrop, AlienPheromones, and Steroids. Manages ammo
@@ -724,7 +724,7 @@ Executes pocketed special abilities via type-specific RPC calls. Handles Airstri
 ---
 
 <a id="special-abilities-methods-usesteroids"></a>
-#### UseSteroids
+#### `public virtual void UseSteroids()`
 
 Activates 10-second performance enhancement state. Sets enhanced flag, plays flex
  sound at 0.6 volume, triggers flex gesture animation, and initializes grunt counter
@@ -733,19 +733,19 @@ Activates 10-second performance enhancement state. Sets enhanced flag, plays fle
 ---
 
 <a id="special-abilities-methods-usesteroidsforduration"></a>
-#### UseSteroidsForDuration
+#### `public virtual void UseSteroidsForDuration(float duration)`
 
 Activates performance enhancement for specified duration. Identical to standard
  steroids but with customizable timing, maintaining all visual and audio feedback
  effects.
 
 **Parameters:**
-- **duration** (`float`): Duration in seconds for the steroid effect.
+- **float duration**: Duration in seconds for the steroid effect.
 
 ---
 
 <a id="special-abilities-methods-usesteroidsnetworked"></a>
-#### UseSteroidsNetworked
+#### `public override void UseSteroidsNetworked()`
 
 Network wrapper for steroid activation across all players. Validates local ownership
  before broadcasting RPC to trigger steroid effects on all connected clients,
@@ -754,14 +754,14 @@ Network wrapper for steroid activation across all players. Validates local owner
 ---
 
 <a id="special-abilities-methods-usesteroidsnetworkedforduration"></a>
-#### UseSteroidsNetworkedForDuration
+#### `public override void UseSteroidsNetworkedForDuration(float duration)`
 
 Network wrapper for variable-duration steroid activation. Broadcasts typed RPC with
  custom duration parameter to apply performance enhancement across all players with
  specified timing.
 
 **Parameters:**
-- **duration** (`float`): Duration in seconds for the steroid effect.
+- **float duration**: Duration in seconds for the steroid effect.
 
 ---
 
@@ -769,14 +769,14 @@ Network wrapper for variable-duration steroid activation. Broadcasts typed RPC w
 ### Properties
 
 <a id="special-abilities-properties-specialammo"></a>
-#### SpecialAmmo
+#### `public override int SpecialAmmo { get; set; }`
 
 Gets or sets the special ammo count with support for pocketed special ammo. When
  getting, returns 1 if the bro has pocketed special ammo stored, otherwise returns
  the actual special ammo count.
 
 **Returns:**
-- 1 if has pocketed special ammo; otherwise, the base special ammo count.
+- `int`: 1 if has pocketed special ammo; otherwise, the base special ammo count.
 
 ---
 
@@ -784,7 +784,7 @@ Gets or sets the special ammo count with support for pocketed special ammo. When
 ### Fields
 
 <a id="special-abilities-fields-pockettedspecialammo"></a>
-#### pockettedSpecialAmmo
+#### `public List<PockettedSpecialAmmoType> pockettedSpecialAmmo = new List<PockettedSpecialAmmoType>()`
 
 Stack of special ammunition types collected from crates but not yet used. Functions
  as LIFO (last-in-first-out) where newest ammo is used first. When non-empty,
@@ -794,7 +794,7 @@ Stack of special ammunition types collected from crates but not yet used. Functi
 ---
 
 <a id="special-abilities-fields-usingpockettedspecialtype"></a>
-#### usingPockettedSpecialType
+#### `protected PockettedSpecialAmmoType usingPockettedSpecialType = PockettedSpecialAmmoType.Standard`
 
 Currently active pocketed special ammo type. Set during special ability use from
  inventory. Determines animation behavior for Airstrike, MechDrop, AlienPheromones.
@@ -809,7 +809,7 @@ Currently active pocketed special ammo type. Set during special ability use from
 ### Methods
 
 <a id="position--physics-methods-addspeedleft"></a>
-#### AddSpeedLeft
+#### `protected override void AddSpeedLeft()`
 
 Applies leftward movement with performance boost. When enhanced and not in
  quicksand, increases left movement to 120% speed (maintains dash multiplier if
@@ -818,7 +818,7 @@ Applies leftward movement with performance boost. When enhanced and not in
 ---
 
 <a id="position--physics-methods-addspeedright"></a>
-#### AddSpeedRight
+#### `protected override void AddSpeedRight()`
 
 Applies rightward movement with performance boost. When enhanced and not in
  quicksand, increases right movement to 120% speed (maintains dash multiplier if
@@ -827,7 +827,7 @@ Applies rightward movement with performance boost. When enhanced and not in
 ---
 
 <a id="position--physics-methods-airjump"></a>
-#### AirJump
+#### `protected override void AirJump()`
 
 Executes air jump with fart-based mechanics. Level 1 creates smoke and sound
  effects. Level 2 creates damaging explosion with huge fart sound. Jump force scales
@@ -836,41 +836,41 @@ Executes air jump with fart-based mechanics. Level 1 creates smoke and sound
 ---
 
 <a id="position--physics-methods-canusejetpack"></a>
-#### CanUseJetpack
+#### `protected override bool CanUseJetpack()`
 
 Validates jetpack availability for use. Requires both local jetpack availability
  flag and player having Jetpack value in ValueOrchestrator system.
 
 **Returns:**
-- True if jetpack is available and player has jetpack power-up; otherwise, false.
+- `bool`: True if jetpack is available and player has jetpack power-up; otherwise, false.
 
 ---
 
 <a id="position--physics-methods-createblastoffflames"></a>
-#### CreateBlastOffFlames
+#### `protected virtual void CreateBlastOffFlames(float yPos)`
 
 Creates flame explosion effect at specified height. Spawns visual flame wall,
  damages units in 14x10 area with fire damage, applies 50 upward force. Only executes
  for local player ownership.
 
 **Parameters:**
-- **yPos** (`float`): Vertical position for flame effect spawn.
+- **float yPos**: Vertical position for flame effect spawn.
 
 ---
 
 <a id="position--physics-methods-fart"></a>
-#### Fart
+#### `protected virtual void Fart(int fartLevel)`
 
 Virtual method for fart effects implementation. Empty base implementation provides
  hook for derived classes to implement custom fart behaviors based on fart level.
 
 **Parameters:**
-- **fartLevel** (`int`): Intensity level of the fart effect.
+- **int fartLevel**: Intensity level of the fart effect.
 
 ---
 
 <a id="position--physics-methods-hitleftwall"></a>
-#### HitLeftWall
+#### `protected override void HitLeftWall()`
 
 Handles left wall collisions with melee cancellation. Extends base wall hit behavior
  by canceling ongoing melee attacks if a target has already been hit, preventing
@@ -879,7 +879,7 @@ Handles left wall collisions with melee cancellation. Extends base wall hit beha
 ---
 
 <a id="position--physics-methods-hitrightwall"></a>
-#### HitRightWall
+#### `protected override void HitRightWall()`
 
 Handles right wall collisions with melee cancellation. Extends base wall hit
  behavior by canceling ongoing melee attacks if a target has already been hit,
@@ -888,19 +888,19 @@ Handles right wall collisions with melee cancellation. Extends base wall hit
 ---
 
 <a id="position--physics-methods-jump"></a>
-#### Jump
+#### `protected override void Jump(bool wallJump)`
 
 Initiates jump with air ability resets. Enables flex air jumps and fart jumps based
  on available powers. Resets elbow slam and somersault states for clean jump
  execution.
 
 **Parameters:**
-- **wallJump** (`bool`): Whether this is a wall jump.
+- **bool wallJump**: Whether this is a wall jump.
 
 ---
 
 <a id="position--physics-methods-land"></a>
-#### Land
+#### `protected override void Land()`
 
 Handles landing mechanics with special elbow slam effects. Elbow slam creates
  shockwave explosion, damages units in 22x8 area and ground in 24 radius. Normal
@@ -909,7 +909,7 @@ Handles landing mechanics with special elbow slam effects. Elbow slam creates
 ---
 
 <a id="position--physics-methods-startdashing"></a>
-#### StartDashing
+#### `protected override void StartDashing()`
 
 Initiates dashing with special "fart dash" enhancement. When specific conditions are
  met, creates smoke effects, disturbs wildlife within 100 units, plays fart sound,
@@ -918,7 +918,7 @@ Initiates dashing with special "fart dash" enhancement. When specific conditions
 ---
 
 <a id="position--physics-methods-stopelbowslamming"></a>
-#### StopElbowSlamming
+#### `private void StopElbowSlamming()`
 
 Cancels elbow slam state and restores abilities. Resets slam flag and re-enables
  wall climbing capability. Simple state cleanup for movement system.
@@ -926,7 +926,7 @@ Cancels elbow slam state and restores abilities. Resets slam flag and re-enables
 ---
 
 <a id="position--physics-methods-usejetpack"></a>
-#### UseJetpack
+#### `protected override void UseJetpack()`
 
 Activates jetpack thrust with context-sensitive boost. Near ground (within 20 units)
  creates blast-off flames and strong upward boost (140+ velocity). In air provides
@@ -938,26 +938,26 @@ Activates jetpack thrust with context-sensitive boost. Near ground (within 20 un
 ### Properties
 
 <a id="position--physics-properties-getspeed"></a>
-#### GetSpeed
+#### `protected override float GetSpeed { get; set; }`
 
 Gets movement speed with exhaustion penalty. Returns 75% speed when exhausted,
  normal speed when performance enhanced (negating exhaustion), or base speed
  otherwise.
 
 **Returns:**
-- Current movement speed multiplier.
+- `float`: Current movement speed multiplier.
 
 ---
 
 <a id="position--physics-properties-jumpforce"></a>
-#### jumpForce
+#### `public override float jumpForce { get; set; }`
 
 Gets or sets jump force with dynamic modifiers. Applies ValueOrchestrator
  modifications when player exists, adds 10% boost when performance enhanced. Setter
  stores base value for modification calculations.
 
 **Returns:**
-- Modified jump force value based on power-ups and performance state.
+- `float`: Modified jump force value based on power-ups and performance state.
 
 ---
 
@@ -965,7 +965,7 @@ Gets or sets jump force with dynamic modifiers. Applies ValueOrchestrator
 ### Fields
 
 <a id="position--physics-fields-cardiotime"></a>
-#### cardioTime
+#### `private float cardioTime`
 
 Current sprint duration counter in seconds. Increments while dashing, decreases when
  not. Clamped 0-3 seconds. Triggers exhaustion when exceeding player's modified
@@ -974,7 +974,7 @@ Current sprint duration counter in seconds. Increments while dashing, decreases 
 ---
 
 <a id="position--physics-fields-fartingcounter"></a>
-#### fartingCounter
+#### `private float fartingCounter`
 
 Timer for periodic fart explosions during flatulence. Resets every 0.07 seconds,
  triggering tiny explosions, ground damage, and velocity changes. Creates continuous
@@ -983,7 +983,7 @@ Timer for periodic fart explosions during flatulence. Resets every 0.07 seconds,
 ---
 
 <a id="position--physics-fields-fartingtime"></a>
-#### fartingTime
+#### `private float fartingTime`
 
 Active duration of flatulence explosion effect. Set to 0.3 for delayed fart, 0.36
  for huge fart. While active, creates periodic explosions via fartingCounter. Comedy
@@ -992,7 +992,7 @@ Active duration of flatulence explosion effect. Set to 0.3 for delayed fart, 0.3
 ---
 
 <a id="position--physics-fields-fartjumpsleftcount"></a>
-#### fartJumpsLeftCount
+#### `private int fartJumpsLeftCount`
 
 Counter for remaining flatulence-based air jumps. Reset to 1 when grounded or
  acquiring flatulence power. Decremented on use. Enables comedic double-jump mechanic
@@ -1001,7 +1001,7 @@ Counter for remaining flatulence-based air jumps. Reset to 1 when grounded or
 ---
 
 <a id="position--physics-fields-flexairjumpsleft"></a>
-#### flexAirJumpsLeft
+#### `private int flexAirJumpsLeft`
 
 Counter for remaining flex-powered air jumps. Set to 1 when landing or acquiring
  FlexAirJump perk. Consumed during air flex abilities. Enables acrobatic aerial
@@ -1010,7 +1010,7 @@ Counter for remaining flex-powered air jumps. Set to 1 when landing or acquiring
 ---
 
 <a id="position--physics-fields-frontsomersaulting"></a>
-#### frontSomersaulting
+#### `protected bool frontSomersaulting`
 
 Active state flag for front flip animation sequence. Set after air flex completion
  or specific actions. Enables chaining into elbow slam. Visual flourish for acrobatic
@@ -1019,7 +1019,7 @@ Active state flag for front flip animation sequence. Set after air flex completi
 ---
 
 <a id="position--physics-fields-lastairflexjumptime"></a>
-#### lastAirFlexJumpTime
+#### `private float lastAirFlexJumpTime`
 
 Timestamp of last air flex jump for cooldown enforcement. Prevents air flex spam
  with 0.1 second minimum interval. Ensures balanced aerial movement.
@@ -1027,7 +1027,7 @@ Timestamp of last air flex jump for cooldown enforcement. Prevents air flex spam
 ---
 
 <a id="position--physics-fields-lastteleportflexjumptime"></a>
-#### lastTeleportFlexJumpTime
+#### `private float lastTeleportFlexJumpTime`
 
 Timestamp of last teleport flex use for 0.2 second cooldown. Prevents teleport
  ability spam. Works with FlexTeleport perk for tactical repositioning.
@@ -1035,7 +1035,7 @@ Timestamp of last teleport flex use for 0.2 second cooldown. Prevents teleport
 ---
 
 <a id="position--physics-fields-maxcardioduration"></a>
-#### maxCardioDuration
+#### `private float maxCardioDuration = 2.5f`
 
 Base maximum sprint duration before exhaustion triggers. Default 2.5 seconds,
  modified by ValueOrchestrator. Compared against cardioTime to determine when stamina
@@ -1050,7 +1050,7 @@ Base maximum sprint duration before exhaustion triggers. Default 2.5 seconds,
 ### Methods
 
 <a id="character-state--effects-methods-alertnearbymooks"></a>
-#### AlertNearbyMooks
+#### `protected override void AlertNearbyMooks()`
 
 Alerts nearby enemies with special pickpocket mechanic when dashing. If player has
  PickPocketMoney value, finds unalerted mooks within 8x8 range, fully alerts them,
@@ -1059,7 +1059,7 @@ Alerts nearby enemies with special pickpocket mechanic when dashing. If player h
 ---
 
 <a id="character-state--effects-methods-applyperformanceenhancedflexing"></a>
-#### ApplyPerformanceEnhancedFlexing
+#### `protected virtual void ApplyPerformanceEnhancedFlexing()`
 
 Applies flexing animation when the bro is performance enhanced and idle. Virtual
  method allowing derived bros to customize their flexing behavior.
@@ -1067,7 +1067,7 @@ Applies flexing animation when the bro is performance enhanced and idle. Virtual
 ---
 
 <a id="character-state--effects-methods-becomeexhausted"></a>
-#### BecomeExhausted
+#### `protected virtual void BecomeExhausted()`
 
 Makes the bro exhausted from overexertion, preventing sprinting for 2.3 seconds.
  Stops any current dashing and resets cardio timer. Virtual method for subclass
@@ -1076,7 +1076,7 @@ Makes the bro exhausted from overexertion, preventing sprinting for 2.3 seconds.
 ---
 
 <a id="character-state--effects-methods-burstchest"></a>
-#### BurstChest
+#### `public override void BurstChest()`
 
 Handles chest burst effect with flex invulnerability protection. Only processes
  chest burst if not protected by flex invulnerability, preventing alien chest bursts
@@ -1085,30 +1085,30 @@ Handles chest burst effect with flex invulnerability protection. Only processes
 ---
 
 <a id="character-state--effects-methods-canfreeze"></a>
-#### CanFreeze
+#### `public override bool CanFreeze()`
 
 Determines if this bro can be affected by freeze effects. Always returns true for
  BroBase characters, maintaining the base class behavior that heroes can be frozen.
 
 **Returns:**
-- Always returns true.
+- `bool`: Always returns true.
 
 ---
 
 <a id="character-state--effects-methods-canreducelives"></a>
-#### CanReduceLives
+#### `protected override bool CanReduceLives()`
 
 Determines if death should consume a life. Returns false if marked for revival
  (preventing life loss), otherwise uses base logic. Critical for revival mechanics
  where death is temporary.
 
 **Returns:**
-- False if will revive; otherwise, base implementation result.
+- `bool`: False if will revive; otherwise, base implementation result.
 
 ---
 
 <a id="character-state--effects-methods-damage"></a>
-#### Damage
+#### `public override void Damage(int damage, DamageType damageType, float xI, float yI, int direction, MonoBehaviour damageSender, float hitX, float hitY)`
 
 Processes incoming damage with revival and flex invulnerability checks. If marked
  for revival and damaged within 5 seconds of death, accelerates revival to 0.6
@@ -1116,45 +1116,45 @@ Processes incoming damage with revival and flex invulnerability checks. If marke
  state when damaged.
 
 **Parameters:**
-- **damage** (`int`): Amount of damage to apply.
-- **damageType** (`DamageType`): Type of damage being inflicted.
-- **xI** (`float`): Horizontal knockback force.
-- **yI** (`float`): Vertical knockback force.
-- **direction** (`int`): Direction of the damage source.
-- **damageSender** (`MonoBehaviour`): The object that caused the damage.
-- **hitX** (`float`): X coordinate of the hit location.
-- **hitY** (`float`): Y coordinate of the hit location.
+- **int damage**: Amount of damage to apply.
+- **DamageType damageType**: Type of damage being inflicted.
+- **float xI**: Horizontal knockback force.
+- **float yI**: Vertical knockback force.
+- **int direction**: Direction of the damage source.
+- **MonoBehaviour damageSender**: The object that caused the damage.
+- **float hitX**: X coordinate of the hit location.
+- **float hitY**: Y coordinate of the hit location.
 
 ---
 
 <a id="character-state--effects-methods-death"></a>
-#### Death
+#### `public override void Death(float xI, float yI, DamageObject damage)`
 
 Handles character death with special effect cleanup. Sets posthumous fart delay
  (0.9s) for max flatulence level if not reviving. Destroys active flex effect
  GameObject. Delegates core death logic to base implementation.
 
 **Parameters:**
-- **xI** (`float`): Horizontal death force/velocity.
-- **yI** (`float`): Vertical death force/velocity.
-- **damage** (`DamageObject`): The damage object that caused death.
+- **float xI**: Horizontal death force/velocity.
+- **float yI**: Vertical death force/velocity.
+- **DamageObject damage**: The damage object that caused death.
 
 ---
 
 <a id="character-state--effects-methods-delayedrevive"></a>
-#### DelayedRevive
+#### `public override void DelayedRevive(float delay)`
 
 Configures delayed revival after death. Sets revival timer, prevents gibbing during
  revival window, marks for revival, and resets kill reporting. Integrates with holy
  water revival system for death recovery.
 
 **Parameters:**
-- **delay** (`float`): Time in seconds before revival occurs.
+- **float delay**: Time in seconds before revival occurs.
 
 ---
 
 <a id="character-state--effects-methods-holywaterrevive"></a>
-#### HolyWaterRevive
+#### `protected void HolyWaterRevive()`
 
 Revives a dead bro using holy water mechanics. Restores the bro to life with 1
  health, applies temporary invulnerability, launches them upward, triggers time
@@ -1163,7 +1163,7 @@ Revives a dead bro using holy water mechanics. Restores the bro to life with 1
 ---
 
 <a id="character-state--effects-methods-holywaterreviverpc"></a>
-#### HolyWaterReviveRPC
+#### `protected void HolyWaterReviveRPC()`
 
 Network RPC handler for holy water revival. Processes revival commands from other
  players in multiplayer, only executing if the bro is currently dead.
@@ -1171,19 +1171,19 @@ Network RPC handler for holy water revival. Processes revival commands from othe
 ---
 
 <a id="character-state--effects-methods-isalive"></a>
-#### IsAlive
+#### `public override bool IsAlive()`
 
 Checks character alive status including revival state. Returns true if marked for
  revival with time remaining OR base alive check passes. Allows systems to treat
  reviving characters as semi-alive.
 
 **Returns:**
-- True if reviving or health greater than 0; otherwise, false.
+- `bool`: True if reviving or health greater than 0; otherwise, false.
 
 ---
 
 <a id="character-state--effects-methods-performanceenhancedgrunt"></a>
-#### PerformanceEnhancedGrunt
+#### `protected virtual void PerformanceEnhancedGrunt()`
 
 Creates area effects when grunting while performance enhanced. Every 4th grunt
  panics nearby units within 64 units, and in competitive modes also stuns them.
@@ -1192,7 +1192,7 @@ Creates area effects when grunting while performance enhanced. Every 4th grunt
 ---
 
 <a id="character-state--effects-methods-setactionstatetoidle"></a>
-#### SetActionstateToIdle
+#### `protected override void SetActionstateToIdle()`
 
 Transitions the character to idle state with special handling for performance
  enhancement mode. Resets animation frame to 0 when performance enhanced and not
@@ -1201,7 +1201,7 @@ Transitions the character to idle state with special handling for performance
 ---
 
 <a id="character-state--effects-methods-setgestureanimation"></a>
-#### SetGestureAnimation
+#### `public override void SetGestureAnimation(GestureElement.Gestures gesture)`
 
 Complex gesture handler managing elbow slam, air flex, teleport flex, and visual
  effects. Triggers elbow slam when somersaulting+flex+down in air. Manages air flex
@@ -1209,12 +1209,12 @@ Complex gesture handler managing elbow slam, air flex, teleport flex, and visual
  initiation with time gates.
 
 **Parameters:**
-- **gesture** (`Gestures`): The gesture type to animate.
+- **Gestures gesture**: The gesture type to animate.
 
 ---
 
 <a id="character-state--effects-methods-triggerflexevent"></a>
-#### TriggerFlexEvent
+#### `protected override void TriggerFlexEvent()`
 
 Executes flex power effects based on player abilities. FlexAlluring attracts mooks
  within 96 units. FlexGoldenLight spawns 8-12 projectiles in arc pattern.
@@ -1226,25 +1226,25 @@ Executes flex power effects based on player abilities. FlexAlluring attracts moo
 ### Properties
 
 <a id="character-state--effects-properties-isperformanceenhanced"></a>
-#### IsPerformanceEnhanced
+#### `public override bool IsPerformanceEnhanced { get; set; }`
 
 Gets whether the character is currently performance enhanced from steroids. Returns
  the value of the performanceEnhanced field which is set when using steroids for
  temporary ability boosts.
 
 **Returns:**
-- True if performance enhanced; otherwise, false.
+- `bool`: True if performance enhanced; otherwise, false.
 
 ---
 
 <a id="character-state--effects-properties-willrevivealready"></a>
-#### WillReviveAlready
+#### `public override bool WillReviveAlready { get; set; }`
 
 Gets whether this bro will automatically revive after death. Set to true when holy
  water revival is triggered, checked during update to perform the actual revival.
 
 **Returns:**
-- True if the bro has a pending revival; otherwise, false.
+- `bool`: True if the bro has a pending revival; otherwise, false.
 
 ---
 
@@ -1252,7 +1252,7 @@ Gets whether this bro will automatically revive after death. Set to true when ho
 ### Fields
 
 <a id="character-state--effects-fields-cannotgibtime"></a>
-#### cannotGibTime
+#### `protected float cannotGibTime`
 
 Temporary gibbing immunity duration to preserve body during revival. Set during
  DelayedRevive to prevent destruction. Ensures revival animations can play properly
@@ -1261,7 +1261,7 @@ Temporary gibbing immunity duration to preserve body during revival. Set during
 ---
 
 <a id="character-state--effects-fields-exhaustedtime"></a>
-#### exhaustedTime
+#### `private float exhaustedTime`
 
 Duration of exhaustion state after sprint overexertion in seconds. Set to 2.3 when
  cardio limit exceeded. Prevents sprinting and continues sweat effects while active.
@@ -1270,7 +1270,7 @@ Duration of exhaustion state after sprint overexertion in seconds. Set to 2.3 wh
 ---
 
 <a id="character-state--effects-fields-fartdelay"></a>
-#### fartDelay
+#### `private float fartDelay`
 
 Timer for posthumous flatulence effect. Set to 0.9 seconds on death with max
  flatulence. Creates comedic delayed explosion after death. Decrements until
@@ -1279,7 +1279,7 @@ Timer for posthumous flatulence effect. Set to 0.9 seconds on death with max
 ---
 
 <a id="character-state--effects-fields-flexeffect"></a>
-#### flexEffect
+#### `private MuscleTempleFlexEffect flexEffect`
 
 Visual effect object for active flex powers. Created for golden light or
  invulnerability effects. Destroyed on state changes or death. Provides visual
@@ -1288,7 +1288,7 @@ Visual effect object for active flex powers. Created for golden light or
 ---
 
 <a id="character-state--effects-fields-flexinvulnerability"></a>
-#### flexInvulnerability
+#### `private float flexInvulnerability`
 
 Duration timer for flex-induced invulnerability in seconds. Set to 0.25 during flex
  power activation. Prevents all damage while active. Strategic defensive window.
@@ -1296,7 +1296,7 @@ Duration timer for flex-induced invulnerability in seconds. Set to 0.25 during f
 ---
 
 <a id="character-state--effects-fields-flexspecialframe"></a>
-#### flexSpecialFrame
+#### `private int flexSpecialFrame`
 
 Animation frame counter for flex special moves. Increments during air flex, elbow
  slam, and recovery. Controls sprite progression for special animations. Separate
@@ -1305,7 +1305,7 @@ Animation frame counter for flex special moves. Increments during air flex, elbo
 ---
 
 <a id="character-state--effects-fields-gettingupfromelbowslam"></a>
-#### gettingUpFromElbowSlam
+#### `private bool gettingUpFromElbowSlam`
 
 Recovery state after elbow slam impact. Controls standup animation sequence.
  Prevents other actions during recovery. Ensures smooth transition from slam.
@@ -1313,7 +1313,7 @@ Recovery state after elbow slam impact. Controls standup animation sequence.
 ---
 
 <a id="character-state--effects-fields-isairflexing"></a>
-#### isAirFlexing
+#### `private bool isAirFlexing`
 
 Active state for air flex special move. Controls animation state and physics during
  aerial flex. Cleared on landing or move completion. Part of flex combo system.
@@ -1321,7 +1321,7 @@ Active state for air flex special move. Controls animation state and physics dur
 ---
 
 <a id="character-state--effects-fields-iselbowslamming"></a>
-#### isElbowSlamming
+#### `private bool isElbowSlamming`
 
 Active state for downward elbow slam attack. Disables wall climbing and ladder
  interaction. Creates ground impact on landing. Aerial ground pound state.
@@ -1329,7 +1329,7 @@ Active state for downward elbow slam attack. Disables wall climbing and ladder
 ---
 
 <a id="character-state--effects-fields-isflatulent"></a>
-#### isFlatulent
+#### `private bool isFlatulent`
 
 Flag indicating active flatulence ability from power-ups. Set when Flatulence
  modifier greater than 0. Enables fart jumps and death effects. Core comedy mechanic
@@ -1338,7 +1338,7 @@ Flag indicating active flatulence ability from power-ups. Set when Flatulence
 ---
 
 <a id="character-state--effects-fields-performanceenhanced"></a>
-#### performanceEnhanced
+#### `protected bool performanceEnhanced`
 
 Active state flag for performance enhancement from steroids. When true, enables
  special abilities like enhanced speed/jump, sweat particles, and area grunt effects.
@@ -1347,7 +1347,7 @@ Active state flag for performance enhancement from steroids. When true, enables
 ---
 
 <a id="character-state--effects-fields-performanceenhancedcounter"></a>
-#### performanceEnhancedCounter
+#### `protected float performanceEnhancedCounter`
 
 Frame timer for performance enhancement visual and audio effects. Triggers sweat
  particles and grunt effects every 0.0667 seconds during enhancement or exhaustion.
@@ -1356,7 +1356,7 @@ Frame timer for performance enhancement visual and audio effects. Triggers sweat
 ---
 
 <a id="character-state--effects-fields-performanceenhancedtime"></a>
-#### performanceEnhancedTime
+#### `protected float performanceEnhancedTime`
 
 Remaining duration of performance enhancement (steroid) effect in seconds. Set to 10
  seconds by default or custom duration via UseSteroidsForDuration. Decrements each
@@ -1365,7 +1365,7 @@ Remaining duration of performance enhancement (steroid) effect in seconds. Set t
 ---
 
 <a id="character-state--effects-fields-performancegruncount"></a>
-#### performanceGrunCount
+#### `protected int performanceGrunCount`
 
 Counter for performance enhancement grunt effects timing. Initialized to playerNum*4
  when steroids activate. Every 4 grunts panics nearby units, every 16 plays flex
@@ -1374,7 +1374,7 @@ Counter for performance enhancement grunt effects timing. Initialized to playerN
 ---
 
 <a id="character-state--effects-fields-revivetime"></a>
-#### reviveTime
+#### `private float reviveTime`
 
 Delay in seconds before automatic revival triggers. Set by DelayedRevive method, can
  be extended by damage while dead. Compared against death time to initiate holy water
@@ -1383,7 +1383,7 @@ Delay in seconds before automatic revival triggers. Set by DelayedRevive method,
 ---
 
 <a id="character-state--effects-fields-willrevive"></a>
-#### willRevive
+#### `private bool willRevive`
 
 Flag indicating pending automatic revival after death. Set by DelayedRevive or holy
  water mechanics. Prevents life loss and triggers revival when reviveTime expires.
@@ -1398,7 +1398,7 @@ Flag indicating pending automatic revival after death. Set by DelayedRevive or h
 ### Methods
 
 <a id="animation--sprite-systems-methods-animateactualidleduckingframes"></a>
-#### AnimateActualIdleDuckingFrames
+#### `public override void AnimateActualIdleDuckingFrames()`
 
 Handles ducking idle animation with elbow slam recovery override. Displays recovery
  animation when getting up from elbow slam, otherwise uses standard ducking idle
@@ -1407,7 +1407,7 @@ Handles ducking idle animation with elbow slam recovery override. Displays recov
 ---
 
 <a id="animation--sprite-systems-methods-animateactualidleframes"></a>
-#### AnimateActualIdleFrames
+#### `public override void AnimateActualIdleFrames()`
 
 Manages idle animation with priority system for special states. Prioritizes elbow
  slam recovery and air flexing animations over standard idle when hasNewAirFlexFrames
@@ -1416,7 +1416,7 @@ Manages idle animation with priority system for special states. Prioritizes elbo
 ---
 
 <a id="animation--sprite-systems-methods-animateactualjumpingframes"></a>
-#### AnimateActualJumpingFrames
+#### `protected override void AnimateActualJumpingFrames()`
 
 Complex jumping animation controller managing multiple aerial states. Handles elbow
  slam (row 14), air flexing, front somersault (row 11, 12 frames), and recovery
@@ -1425,7 +1425,7 @@ Complex jumping animation controller managing multiple aerial states. Handles el
 ---
 
 <a id="animation--sprite-systems-methods-animateairflexing"></a>
-#### AnimateAirFlexing
+#### `private void AnimateAirFlexing()`
 
 Manages air flex animation sequence on sprite row 13. Creates flex effect during
  early frames, triggers air jump at frame 3, transitions to somersault at frame 4+.
@@ -1434,7 +1434,7 @@ Manages air flex animation sequence on sprite row 13. Creates flex effect during
 ---
 
 <a id="animation--sprite-systems-methods-animatefrozen"></a>
-#### AnimateFrozen
+#### `protected override void AnimateFrozen()`
 
 Overrides frozen animation with empty implementation. BroBase characters do not
  display frozen animations, maintaining normal appearance even when frozen status is
@@ -1443,7 +1443,7 @@ Overrides frozen animation with empty implementation. BroBase characters do not
 ---
 
 <a id="animation--sprite-systems-methods-animategesture"></a>
-#### AnimateGesture
+#### `protected override void AnimateGesture()`
 
 Animates gestures with special flex power effects. When flexing with appropriate
  powers, grants temporary invulnerability (0.25s) and creates golden light visual
@@ -1452,7 +1452,7 @@ Animates gestures with special flex power effects. When flexing with appropriate
 ---
 
 <a id="animation--sprite-systems-methods-animategettingupfromelbowslam"></a>
-#### AnimateGettingUpFromElbowSlam
+#### `private void AnimateGettingUpFromElbowSlam()`
 
 Handles 4-frame recovery animation from elbow slam on row 15. Fixed 0.07 frame rate,
  deactivates gun during animation, calls cleanup when complete to restore normal
@@ -1461,7 +1461,7 @@ Handles 4-frame recovery animation from elbow slam on row 15. Fixed 0.07 frame r
 ---
 
 <a id="animation--sprite-systems-methods-frontsomersault"></a>
-#### FrontSomersault
+#### `public override void FrontSomersault()`
 
 Initiates front somersault animation state. Sets frontSomersaulting flag to trigger
  rolling animation in the animation system.
@@ -1469,7 +1469,7 @@ Initiates front somersault animation state. Sets frontSomersaulting flag to trig
 ---
 
 <a id="animation--sprite-systems-methods-increaseframe"></a>
-#### IncreaseFrame
+#### `protected override void IncreaseFrame()`
 
 Advances animation frames with special counter for flex animations. Increments
  flexSpecialFrame when performing air flex, elbow slam, or recovery animations,
@@ -1481,7 +1481,7 @@ Advances animation frames with special counter for flex animations. Increments
 ### Fields
 
 <a id="animation--sprite-systems-fields-hasnewairflexframes"></a>
-#### hasNewAirFlexFrames
+#### `public bool hasNewAirFlexFrames`
 
 Indicates availability of enhanced animation frames for flex moves. Controls which
  sprite sequences are used. Affects elbow slam, air flex, and recovery animations.
@@ -1496,7 +1496,7 @@ Indicates availability of enhanced animation frames for flex moves. Controls whi
 ### Methods
 
 <a id="input--control-methods-checkinput"></a>
-#### CheckInput
+#### `protected override void CheckInput()`
 
 Processes gesture button input for teleport cancellation. Destroys remote teleport
  projectile when gesture button is pressed, allowing players to cancel teleport
@@ -1505,7 +1505,7 @@ Processes gesture button input for teleport cancellation. Destroys remote telepo
 ---
 
 <a id="input--control-methods-checkwhethershouldclearinput"></a>
-#### CheckWhetherShouldClearInput
+#### `protected override void CheckWhetherShouldClearInput()`
 
 Manages input restrictions during special animation states. Clears specific inputs
  during elbow slam (fire/highfive/special), recovery (movement unless other input
@@ -1514,7 +1514,7 @@ Manages input restrictions during special animation states. Clears specific inpu
 ---
 
 <a id="input--control-methods-destroyremoteprojectile"></a>
-#### DestroyRemoteProjectile
+#### `protected override void DestroyRemoteProjectile()`
 
 Cleans up remote projectile with cooldown update. Calls base destruction logic and
  sets teleport cooldown timer to manage ability frequency.
@@ -1528,7 +1528,7 @@ Cleans up remote projectile with cooldown update. Calls base destruction logic a
 ### Methods
 
 <a id="audio-system-methods-playbackflipgruntsound"></a>
-#### PlayBackflipGruntSound
+#### `protected void PlayBackflipGruntSound()`
 
 Plays a specific grunt sound for backflip maneuvers. Uses voice pack backflip grunt
  clips at a fixed volume of 0.12. Called during chimney flips and other acrobatic
@@ -1537,18 +1537,18 @@ Plays a specific grunt sound for backflip maneuvers. Uses voice pack backflip gr
 ---
 
 <a id="audio-system-methods-playchimneyflipsound"></a>
-#### PlayChimneyFlipSound
+#### `public override void PlayChimneyFlipSound(float volume)`
 
 Plays sound during chimney flip/wall jump maneuvers. Combines a backflip grunt sound
  with the base dash sound effect for the complete audio experience.
 
 **Parameters:**
-- **volume** (`float`): Volume level for the dash sound component.
+- **float volume**: Volume level for the dash sound component.
 
 ---
 
 <a id="audio-system-methods-playclimbsound"></a>
-#### PlayClimbSound
+#### `protected override void PlayClimbSound()`
 
 Plays climbing sound with voice pack support and frequency-based volume reduction.
  Reduces volume to 66% if another climb sound was played within 1.5 seconds. Uses
@@ -1557,7 +1557,7 @@ Plays climbing sound with voice pack support and frequency-based volume reductio
 ---
 
 <a id="audio-system-methods-playdeathsound"></a>
-#### PlayDeathSound
+#### `protected override void PlayDeathSound()`
 
 Plays death sound when the bro dies. Uses voice pack death clips if available at 0.3
  volume, otherwise falls back to standard hit sounds. Provides character-specific
@@ -1566,7 +1566,7 @@ Plays death sound when the bro dies. Uses voice pack death clips if available at
 ---
 
 <a id="audio-system-methods-playexitladdersound"></a>
-#### PlayExitLadderSound
+#### `protected override void PlayExitLadderSound()`
 
 Plays sound when exiting a ladder. Simply delegates to the jump sound system to
  provide appropriate footstep audio.
@@ -1574,30 +1574,30 @@ Plays sound when exiting a ladder. Simply delegates to the jump sound system to
 ---
 
 <a id="audio-system-methods-playflexsound"></a>
-#### PlayFlexSound
+#### `public override void PlayFlexSound(float volumne)`
 
 Plays flexing sound during flex gestures. Cycles through an array of flex sounds
  using a static index to provide variety. Each bro can have multiple unique flex
  sounds that play in sequence.
 
 **Parameters:**
-- **volumne** (`float`): Volume level for the flex sound.
+- **float volumne**: Volume level for the flex sound.
 
 ---
 
 <a id="audio-system-methods-playjetpacksound"></a>
-#### PlayJetpackSound
+#### `public void PlayJetpackSound(float volumne)`
 
 Plays jetpack sound effect. Initializes and manages the jetpack sound instance for
  continuous jetpack audio during flight.
 
 **Parameters:**
-- **volumne** (`float`): Volume level for the jetpack sound.
+- **float volumne**: Volume level for the jetpack sound.
 
 ---
 
 <a id="audio-system-methods-playjumpsound"></a>
-#### PlayJumpSound
+#### `protected override void PlayJumpSound()`
 
 Plays jump sound with voice pack support and frequency-based volume reduction.
  Reduces volume to 66% if another jump sound was played within 2.5 seconds to prevent
@@ -1606,7 +1606,7 @@ Plays jump sound with voice pack support and frequency-based volume reduction.
 ---
 
 <a id="audio-system-methods-playpushblocksound"></a>
-#### PlayPushBlockSound
+#### `public override void PlayPushBlockSound()`
 
 Plays grunt sound when pushing blocks with voice pack support. Reduces volume by 40%
  if called within 1.7 seconds of the last push sound to prevent audio spam during
@@ -1615,7 +1615,7 @@ Plays grunt sound when pushing blocks with voice pack support. Reduces volume by
 ---
 
 <a id="audio-system-methods-playrolllandsound"></a>
-#### PlayRollLandSound
+#### `protected override void PlayRollLandSound()`
 
 Plays a landing grunt sound when the bro lands from a roll. Uses voice pack fall
  grunt clips with a 2-second cooldown to prevent spam. Volume varies randomly between
@@ -1624,39 +1624,39 @@ Plays a landing grunt sound when the bro lands from a roll. Uses voice pack fall
 ---
 
 <a id="audio-system-methods-playthrowheavysound"></a>
-#### PlayThrowHeavySound
+#### `public override void PlayThrowHeavySound(float v)`
 
 Plays the heavy throwing sound (typically for throwing mooks) with voice pack
  support. Uses unique bro voice if available and not bypassed, otherwise plays
  standard throw sound.
 
 **Parameters:**
-- **v** (`float`): Volume multiplier for the sound playback.
+- **float v**: Volume multiplier for the sound playback.
 
 ---
 
 <a id="audio-system-methods-playthrowlightsound"></a>
-#### PlayThrowLightSound
+#### `public override void PlayThrowLightSound(float v)`
 
 Plays the light throwing sound (typically for grenades) with voice pack support.
  Uses unique bro voice if available and not bypassed, otherwise plays standard throw
  sound.
 
 **Parameters:**
-- **v** (`float`): Volume multiplier for the sound playback.
+- **float v**: Volume multiplier for the sound playback.
 
 ---
 
 <a id="audio-system-methods-playyeahsound"></a>
-#### PlayYeahSound
+#### `public override void PlayYeahSound(float volumne, float pitch, bool bypassReverb)`
 
 Plays celebration/victory sound with voice pack support. Uses character-specific
  "yeah" clips if available, otherwise falls back to standard power-up sounds.
 
 **Parameters:**
-- **volumne** (`float`): Base volume level for the sound.
-- **pitch** (`float`): Pitch modification for the sound.
-- **bypassReverb** (`bool`): Whether to bypass reverb effects.
+- **float volumne**: Base volume level for the sound.
+- **float pitch**: Pitch modification for the sound.
+- **bool bypassReverb**: Whether to bypass reverb effects.
 
 ---
 
@@ -1664,24 +1664,24 @@ Plays celebration/victory sound with voice pack support. Uses character-specific
 ### Properties
 
 <a id="audio-system-properties-bypassnewvoices"></a>
-#### BypassNewVoices
+#### `public bool BypassNewVoices { get; set; }`
 
 Gets whether new voice lines should be bypassed for this bro. Combines a static
  class-wide bypass flag with an instance-specific bypass flag.
 
 **Returns:**
-- True if voices should be bypassed globally or for this specific bro; otherwise, false.
+- `bool`: True if voices should be bypassed globally or for this specific bro; otherwise, false.
 
 ---
 
 <a id="audio-system-properties-soundholdervoice"></a>
-#### SoundHolderVoice
+#### `protected virtual SoundHolderVoice SoundHolderVoice { get; set; }`
 
 Gets the voice sound holder for this bro, providing access to unique character voice
  lines. Virtual property allowing derived bros to provide different voice packs.
 
 **Returns:**
-- The SoundHolderVoice instance for this bro.
+- `SoundHolderVoice`: The SoundHolderVoice instance for this bro.
 
 ---
 
@@ -1689,7 +1689,7 @@ Gets the voice sound holder for this bro, providing access to unique character v
 ### Fields
 
 <a id="audio-system-fields-bypassnewvoices"></a>
-#### byPassNewVoices
+#### `private static bool byPassNewVoices = false`
 
 Global static flag to disable voice pack system for all bros. When true, forces all
  BroBase instances to use standard sound effects instead of character-specific voice
@@ -1698,7 +1698,7 @@ Global static flag to disable voice pack system for all bros. When true, forces 
 ---
 
 <a id="audio-system-fields-bypassnewvoicesonthisbro"></a>
-#### bypassNewVoicesOnThisBro
+#### `public bool bypassNewVoicesOnThisBro`
 
 Instance-specific flag to disable voice pack for individual bro. Public field
  allowing per-character voice configuration. Combines with static byPassNewVoices in
@@ -1707,7 +1707,7 @@ Instance-specific flag to disable voice pack for individual bro. Public field
 ---
 
 <a id="audio-system-fields-flexsoundindex"></a>
-#### flexSoundIndex
+#### `protected static int flexSoundIndex = 0`
 
 Shared static counter for cycling through flex sound variations. Incremented each
  time any bro plays flex sound, used with modulo to select from flex sound array.
@@ -1716,7 +1716,7 @@ Shared static counter for cycling through flex sound variations. Incremented eac
 ---
 
 <a id="audio-system-fields-lastclimbsoundtime"></a>
-#### lastClimbSoundTime
+#### `protected float lastClimbSoundTime`
 
 Tracks timestamp of last climbing sound for frequency-based volume control. Reduces
  climb sound volume to 66% if played within 1.5 seconds of previous climb sound,
@@ -1725,7 +1725,7 @@ Tracks timestamp of last climbing sound for frequency-based volume control. Redu
 ---
 
 <a id="audio-system-fields-lastjumpsoundtime"></a>
-#### lastJumpSoundTime
+#### `protected float lastJumpSoundTime`
 
 Tracks timestamp of last jump sound playback for volume management. Used to reduce
  volume to 66% if jumps occur within 2.5 seconds, preventing audio spam while
@@ -1734,7 +1734,7 @@ Tracks timestamp of last jump sound playback for volume management. Used to redu
 ---
 
 <a id="audio-system-fields-lastlandsoundtime"></a>
-#### lastLandSoundTime
+#### `protected float lastLandSoundTime`
 
 Tracks timestamp of last roll landing sound to prevent audio spam. Prevents landing
  sounds from playing if less than 2 seconds have passed since last landing, managing
@@ -1743,7 +1743,7 @@ Tracks timestamp of last roll landing sound to prevent audio spam. Prevents land
 ---
 
 <a id="audio-system-fields-lastpushsoundtime"></a>
-#### lastPushSoundTime
+#### `protected float lastPushSoundTime`
 
 Tracks timestamp of last block pushing sound for volume management. Reduces push
  grunt volume by 40% if played within 1.7 seconds, preventing repetitive audio during
@@ -1752,7 +1752,7 @@ Tracks timestamp of last block pushing sound for volume management. Reduces push
 ---
 
 <a id="audio-system-fields-soundholdervoice"></a>
-#### soundHolderVoice
+#### `public SoundHolderVoice soundHolderVoice`
 
 Stores reference to the voice sound collection component containing
  character-specific voice clips. Used throughout audio methods for jump grunts, climb
@@ -1768,36 +1768,36 @@ Stores reference to the voice sound collection component containing
 ### Methods
 
 <a id="environmental-interaction-methods-isoverladder"></a>
-#### IsOverLadder
+#### `protected override bool IsOverLadder(float xOffset, ref float ladderXPos)`
 
 Checks if the bro is positioned over a ladder for climbing. Prevents ladder
  interaction during elbow slam state to maintain downward attack momentum.
 
 **Parameters:**
-- **ladderXPos** (`out float`): Output parameter for the ladder's X position if found.
+- **out float ladderXPos**: Output parameter for the ladder's X position if found.
 
 **Returns:**
-- True if over a ladder and not elbow slamming; otherwise, false.
+- `bool`: True if over a ladder and not elbow slamming; otherwise, false.
 
 ---
 
 <a id="environmental-interaction-methods-isoverladder"></a>
-#### IsOverLadder
+#### `protected override bool IsOverLadder(float xOffset, ref float ladderXPos)`
 
 Checks if the bro is over a ladder with horizontal offset consideration. Prevents
  ladder grabbing during elbow slam attacks to ensure attack completion.
 
 **Parameters:**
-- **xOffset** (`float`): Horizontal offset from bro position to check.
-- **ladderXPos** (`out float`): Output parameter for the ladder's X position if found.
+- **float xOffset**: Horizontal offset from bro position to check.
+- **out float ladderXPos**: Output parameter for the ladder's X position if found.
 
 **Returns:**
-- True if over a ladder at offset and not elbow slamming; otherwise, false.
+- `bool`: True if over a ladder at offset and not elbow slamming; otherwise, false.
 
 ---
 
 <a id="environmental-interaction-methods-reachedcheckpoint"></a>
-#### ReachedCheckPoint
+#### `protected override void ReachedCheckPoint()`
 
 Called when the bro reaches a checkpoint. Performs base checkpoint behavior and
  attempts to spawn a companion drone.
@@ -1805,7 +1805,7 @@ Called when the bro reaches a checkpoint. Performs base checkpoint behavior and
 ---
 
 <a id="environmental-interaction-methods-spawndrone"></a>
-#### SpawnDrone
+#### `protected virtual void SpawnDrone()`
 
 Spawns a networked drone companion at the player's position. Creates drone 3 units
  above player, stores reference in currentDrone field for tracking. Virtual method
@@ -1814,7 +1814,7 @@ Spawns a networked drone companion at the player's position. Creates drone 3 uni
 ---
 
 <a id="environmental-interaction-methods-tryspawndrone"></a>
-#### TrySpawnDrone
+#### `private void TrySpawnDrone()`
 
 Attempts to spawn a companion drone for the bro. Only spawns if no current drone
  exists. Sets tracking flag after spawning.
@@ -1825,7 +1825,7 @@ Attempts to spawn a companion drone for the bro. Only spawns if no current drone
 ### Fields
 
 <a id="environmental-interaction-fields-currentdrone"></a>
-#### currentDrone
+#### `protected Drone currentDrone`
 
 Reference to active drone companion. Spawned when player has Drones modifier.
  Checked for null/alive status before spawning new drone. Persistent AI companion.
@@ -1833,7 +1833,7 @@ Reference to active drone companion. Spawned when player has Drones modifier.
 ---
 
 <a id="environmental-interaction-fields-dronecounter"></a>
-#### droneCounter
+#### `private float droneCounter = 1f`
 
 Unused timer initialized to 1.0 for drone system. Currently has no active
  functionality. Placeholder for potential future drone mechanics.
@@ -1841,7 +1841,7 @@ Unused timer initialized to 1.0 for drone system. Currently has no active
 ---
 
 <a id="environmental-interaction-fields-hashaddrone"></a>
-#### hasHadDrone
+#### `private bool hasHadDrone`
 
 Tracks if drone has been spawned this session. Triggers initial drone spawn attempt
  when false. Set true after first successful spawn. One-time spawn flag.
@@ -1855,7 +1855,7 @@ Tracks if drone has been spawned this session. Triggers initial drone spawn atte
 ### Methods
 
 <a id="helper--utility-methods-airflexjump"></a>
-#### AirFlexJump
+#### `private void AirFlexJump()`
 
 Executes flex-powered air jump with dynamic velocity scaling. Time-gated at 0.1s
  intervals, calculates jump boost between 0.5x-1.8x based on current velocity.
@@ -1864,43 +1864,43 @@ Executes flex-powered air jump with dynamic velocity scaling. Time-gated at 0.1s
 ---
 
 <a id="helper--utility-methods-createjetpackflames"></a>
-#### CreateJetpackFlames
+#### `protected void CreateJetpackFlames(Vector3 currentJetpackDirection)`
 
 Creates vertical jetpack flame particles for upward thrust visualization. Generates
  dual plume effects positioned at ±2.5 units horizontally, with -70 downward velocity
  creating realistic exhaust. Particles last 0.4 seconds with 1.3x fade rate.
 
 **Parameters:**
-- **currentJetpackDirection** (`Vector3`): Direction vector for jetpack thrust orientation.
+- **Vector3 currentJetpackDirection**: Direction vector for jetpack thrust orientation.
 
 ---
 
 <a id="helper--utility-methods-createjetpackflamesdash"></a>
-#### CreateJetpackFlamesDash
+#### `protected void CreateJetpackFlamesDash(ref Vector3 lastFlamePos)`
 
 Creates continuous flame trail during jetpack dash movements. Calculates path
  between positions, generates particles at 2 unit intervals up to 50 units maximum.
  Updates reference position for smooth trail continuity across frames.
 
 **Parameters:**
-- **lastFlamePos** (`out Vector3`): Reference to last flame position for trail calculation.
+- **out Vector3 lastFlamePos**: Reference to last flame position for trail calculation.
 
 ---
 
 <a id="helper--utility-methods-createjetpackflameshorizontal"></a>
-#### CreateJetpackFlamesHorizontal
+#### `protected void CreateJetpackFlamesHorizontal(Vector3 currentJetpackDirection)`
 
 Creates horizontal jetpack flame particles for lateral movement. Similar to vertical
  flames but with -10 downward velocity for wider spread pattern. Provides visual
  feedback for horizontal jetpack maneuvers.
 
 **Parameters:**
-- **currentJetpackDirection** (`Vector3`): Direction vector for jetpack thrust orientation.
+- **Vector3 currentJetpackDirection**: Direction vector for jetpack thrust orientation.
 
 ---
 
 <a id="helper--utility-methods-createsweatparticle"></a>
-#### CreateSweatParticle
+#### `protected void CreateSweatParticle()`
 
 Creates visual sweat particle effects near the bro. Generates water drip particles
  with random position offset within a unit circle, adjusted for ducking state.
@@ -1909,32 +1909,32 @@ Creates visual sweat particle effects near the bro. Generates water drip particl
 ---
 
 <a id="helper--utility-methods-mustsync"></a>
-#### MustSync
+#### `protected virtual bool MustSync()`
 
 Indicates whether this character requires network synchronization. Virtual method
  always returning true for BroBase, ensuring all player characters are synchronized
  in multiplayer.
 
 **Returns:**
-- Always returns true.
+- `bool`: Always returns true.
 
 ---
 
 <a id="helper--utility-methods-setupthrownmookvelocity"></a>
-#### SetupThrownMookVelocity
+#### `protected override void SetupThrownMookVelocity(out float XI, out float YI)`
 
 Configures the throwing velocity for captured mooks. Uses stronger throw velocity
  (360 horizontal, 120 vertical) when performance enhanced, otherwise uses standard
  velocity (210 horizontal, 120 vertical). Adds portion of current velocity to throw.
 
 **Parameters:**
-- **XI** (`out float`): Output horizontal velocity for the thrown mook.
-- **YI** (`out float`): Output vertical velocity for the thrown mook.
+- **out float XI**: Output horizontal velocity for the thrown mook.
+- **out float YI**: Output vertical velocity for the thrown mook.
 
 ---
 
 <a id="helper--utility-methods-startelbowslam"></a>
-#### StartElbowSlam
+#### `private void StartElbowSlam()`
 
 Initiates elbow slam attack sequence with physics modifications. Disables wall
  climbing, sets animation timing (0.066f), adjusts downward velocity (minimum 210),
@@ -1943,7 +1943,7 @@ Initiates elbow slam attack sequence with physics modifications. Disables wall
 ---
 
 <a id="helper--utility-methods-startteleportflexing"></a>
-#### StartTeleportFlexing
+#### `protected virtual void StartTeleportFlexing()`
 
 Initiates teleport targeting with 0.2s cooldown check. Spawns RemoteTeleportTarget
  projectile for position marking if no existing projectile and cooldown expired.
@@ -1952,7 +1952,7 @@ Initiates teleport targeting with 0.2s cooldown check. Spawns RemoteTeleportTarg
 ---
 
 <a id="helper--utility-methods-trycreateflexeffect"></a>
-#### TryCreateFlexEffect
+#### `private void TryCreateFlexEffect()`
 
 Creates visual effects for flex powers when not already active. Spawns golden light
  effect for FlexGoldenLight power or invulnerability effect for FlexInvulnerability
@@ -1964,7 +1964,7 @@ Creates visual effects for flex powers when not already active. Spawns golden li
 ### Fields
 
 <a id="helper--utility-fields-bros"></a>
-#### bros
+#### `public static List<TestVanDammeAnim> bros = new List<TestVanDammeAnim>()`
 
 Static registry of all active BroBase instances in the game. Automatically managed
  through Awake/OnDestroy lifecycle. Used by Map.GetNearestHero and other systems for
@@ -1974,7 +1974,7 @@ Static registry of all active BroBase instances in the game. Automatically manag
 ---
 
 <a id="helper--utility-fields-jetpackactive"></a>
-#### jetPackActive
+#### `private bool jetPackActive`
 
 Active state flag for jetpack thrust effect. When true, provides upward velocity and
  creates flame particles. Controlled by jetPackTime duration and manages thrust
@@ -1983,7 +1983,7 @@ Active state flag for jetpack thrust effect. When true, provides upward velocity
 ---
 
 <a id="helper--utility-fields-jetpackavailable"></a>
-#### jetPackAvailable
+#### `private bool jetPackAvailable`
 
 One-time use flag for jetpack power-up availability. Set false when consumed via
  UseJetpack. Reset on landing. Gates access to jetpack ability.
@@ -1991,7 +1991,7 @@ One-time use flag for jetpack power-up availability. Set false when consumed via
 ---
 
 <a id="helper--utility-fields-jetpackflamecounter"></a>
-#### jetPackFlameCounter
+#### `protected float jetPackFlameCounter`
 
 Timer for jetpack flame particle spawning. Triggers effects every 0.0225 seconds.
  Active during jetpack use and JetpackPunch attacks. Visual effect timing control.
@@ -1999,7 +1999,7 @@ Timer for jetpack flame particle spawning. Triggers effects every 0.0225 seconds
 ---
 
 <a id="helper--utility-fields-jetpacksprite"></a>
-#### jetPackSprite
+#### `public SpriteSM jetPackSprite`
 
 Visual sprite component for jetpack equipment display. Activated when jetpack is
  used, deactivated when jetPackTime expires. Provides visual feedback for jetpack
@@ -2008,7 +2008,7 @@ Visual sprite component for jetpack equipment display. Activated when jetpack is
 ---
 
 <a id="helper--utility-fields-jetpacktime"></a>
-#### jetPackTime
+#### `private float jetPackTime`
 
 Active jetpack thrust duration timer. Set to 0.66 seconds on activation. Different
  thrust levels: extra boost above 0.36s, normal boost above 0.16s. Controls jetpack

@@ -205,7 +205,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `protected override void Awake()`
 
 Unity's Awake method that initializes the unit by caching AI components. Searches
  for PolymorphicAI components both on the unit itself and recursively through its
@@ -220,167 +220,167 @@ Unity's Awake method that initializes the unit by caching AI components. Searche
 ### Methods
 
 <a id="combat--damage-methods-burninternal"></a>
-#### BurnInternal
+#### `public virtual void BurnInternal(int damage, int direction)`
 
 Handles internal burn damage to the unit. Base implementation is empty. Override in
  derived classes to implement burn damage effects and animations.
 
 **Parameters:**
-- **damage** (`int`): The amount of burn damage to apply.
-- **direction** (`int`): The direction of the burn effect (-1 for left, 1 for right).
+- **int damage**: The amount of burn damage to apply.
+- **int direction**: The direction of the burn effect (-1 for left, 1 for right).
 
 ---
 
 <a id="combat--damage-methods-creategibeffects"></a>
-#### CreateGibEffects
+#### `public virtual void CreateGibEffects(DamageType damageType, float xI, float yI)`
 
 Creates visual gib effects when the unit is destroyed. Base implementation is empty.
  Override in derived classes to spawn gib particles and effects.
 
 **Parameters:**
-- **damageType** (`DamageType`): The type of damage that caused the gibbing.
-- **xI** (`float`): The horizontal force for gib particles.
-- **yI** (`float`): The vertical force for gib particles.
+- **DamageType damageType**: The type of damage that caused the gibbing.
+- **float xI**: The horizontal force for gib particles.
+- **float yI**: The vertical force for gib particles.
 
 ---
 
 <a id="combat--damage-methods-damage"></a>
-#### Damage
+#### `public virtual void Damage(int damage, DamageType damageType, float xI, float yI, int direction, MonoBehaviour damageSender, float hitX, float hitY)`
 
 Handles damage dealt to the unit. Base implementation is empty. Override in derived
  classes to implement damage processing, health reduction, and death handling.
 
 **Parameters:**
-- **damage** (`int`): The amount of damage to deal.
-- **damageType** (`DamageType`): The type of damage being dealt.
-- **xI** (`float`): The X impulse force from the damage.
-- **yI** (`float`): The Y impulse force from the damage.
-- **direction** (`int`): The direction the damage came from (-1 for left, 1 for right).
-- **damageSender** (`MonoBehaviour`): The MonoBehaviour that caused the damage.
-- **hitX** (`float`): The X coordinate where the damage hit.
-- **hitY** (`float`): The Y coordinate where the damage hit.
+- **int damage**: The amount of damage to deal.
+- **DamageType damageType**: The type of damage being dealt.
+- **float xI**: The X impulse force from the damage.
+- **float yI**: The Y impulse force from the damage.
+- **int direction**: The direction the damage came from (-1 for left, 1 for right).
+- **MonoBehaviour damageSender**: The MonoBehaviour that caused the damage.
+- **float hitX**: The X coordinate where the damage hit.
+- **float hitY**: The Y coordinate where the damage hit.
 
 ---
 
 <a id="combat--damage-methods-death"></a>
-#### Death
+#### `public virtual void Death(float xI, float yI, DamageObject damage)`
 
 Handles the unit's death, hiding attachments and setting the action state to Dead.
  Sends death notification via RPC if the unit is owned by the local player or is not
  a hero. Special handling for MookArmouredGuy with SelfEsteem damage.
 
 **Parameters:**
-- **xI** (`float`): The horizontal force applied at death.
-- **yI** (`float`): The vertical force applied at death.
-- **damage** (`DamageObject`): The damage object containing information about what killed the unit.
+- **float xI**: The horizontal force applied at death.
+- **float yI**: The vertical force applied at death.
+- **DamageObject damage**: The damage object containing information about what killed the unit.
 
 ---
 
 <a id="combat--damage-methods-deathrpc"></a>
-#### DeathRPC
+#### `public void DeathRPC(float xI, float yI, float _x, float _y)`
 
 Remote procedure call for synchronizing death across the network. Sets the unit's
  position and triggers the Death method if the unit isn't already dead.
 
 **Parameters:**
-- **xI** (`float`): The horizontal force applied at death.
-- **yI** (`float`): The vertical force applied at death.
-- **_x** (`float`): The X position where death occurred.
-- **_y** (`float`): The Y position where death occurred.
+- **float xI**: The horizontal force applied at death.
+- **float yI**: The vertical force applied at death.
+- **float _x**: The X position where death occurred.
+- **float _y**: The Y position where death occurred.
 
 ---
 
 <a id="combat--damage-methods-gib"></a>
-#### Gib
+#### `protected virtual void Gib(DamageType damageType, float xI, float yI)`
 
 Protected method for gibbing the unit into pieces. Base implementation is empty.
  Override in derived classes to implement gibbing mechanics.
 
 **Parameters:**
-- **damageType** (`DamageType`): The type of damage that caused the gibbing.
-- **xI** (`float`): The horizontal force of the gibbing.
-- **yI** (`float`): The vertical force of the gibbing.
+- **DamageType damageType**: The type of damage that caused the gibbing.
+- **float xI**: The horizontal force of the gibbing.
+- **float yI**: The vertical force of the gibbing.
 
 ---
 
 <a id="combat--damage-methods-gibnow"></a>
-#### GibNow
+#### `public virtual void GibNow(DamageType damageType, float xI, float yI)`
 
 Immediately gibs (explodes into pieces) the unit. Public wrapper that calls the
  protected Gib method.
 
 **Parameters:**
-- **damageType** (`DamageType`): The type of damage that caused the gibbing.
-- **xI** (`float`): The horizontal force of the gibbing.
-- **yI** (`float`): The vertical force of the gibbing.
+- **DamageType damageType**: The type of damage that caused the gibbing.
+- **float xI**: The horizontal force of the gibbing.
+- **float yI**: The vertical force of the gibbing.
 
 ---
 
 <a id="combat--damage-methods-headshot"></a>
-#### HeadShot
+#### `public virtual void HeadShot(int damage, DamageType damageType, float xI, float yI, int direction, float xHit, float yHit, MonoBehaviour damageSender)`
 
 Handles headshot damage to the unit. Simply delegates to the regular Damage method
  with the same parameters. Override in derived classes to implement special headshot
  behavior.
 
 **Parameters:**
-- **damage** (`int`): The amount of damage to deal.
-- **damageType** (`DamageType`): The type of damage being dealt.
-- **xI** (`float`): The X impulse force from the damage.
-- **yI** (`float`): The Y impulse force from the damage.
-- **direction** (`int`): The direction the damage came from (-1 for left, 1 for right).
-- **xHit** (`float`): The X coordinate where the headshot hit.
-- **yHit** (`float`): The Y coordinate where the headshot hit.
-- **damageSender** (`MonoBehaviour`): The MonoBehaviour that caused the damage.
+- **int damage**: The amount of damage to deal.
+- **DamageType damageType**: The type of damage being dealt.
+- **float xI**: The X impulse force from the damage.
+- **float yI**: The Y impulse force from the damage.
+- **int direction**: The direction the damage came from (-1 for left, 1 for right).
+- **float xHit**: The X coordinate where the headshot hit.
+- **float yHit**: The Y coordinate where the headshot hit.
+- **MonoBehaviour damageSender**: The MonoBehaviour that caused the damage.
 
 ---
 
 <a id="combat--damage-methods-impale"></a>
-#### Impale
+#### `public virtual void Impale(Transform impaleTransform, Vector3 direction, int damage, float xI, float yI, float xOffset, float yOffset)`
 
 Impales the unit on an object, attaching it to the specified transform. Base
  implementation is empty. Override in derived classes to implement impalement
  mechanics.
 
 **Parameters:**
-- **impaleTransform** (`Transform`): The transform to attach the impaled unit to.
-- **direction** (`Vector3`): The direction vector of the impalement.
-- **damage** (`int`): The damage dealt by the impalement.
-- **xI** (`float`): The horizontal velocity imparted by the impalement.
-- **yI** (`float`): The vertical velocity imparted by the impalement.
-- **xOffset** (`float`): The horizontal offset from the impale transform.
-- **yOffset** (`float`): The vertical offset from the impale transform.
+- **Transform impaleTransform**: The transform to attach the impaled unit to.
+- **Vector3 direction**: The direction vector of the impalement.
+- **int damage**: The damage dealt by the impalement.
+- **float xI**: The horizontal velocity imparted by the impalement.
+- **float yI**: The vertical velocity imparted by the impalement.
+- **float xOffset**: The horizontal offset from the impale transform.
+- **float yOffset**: The vertical offset from the impale transform.
 
 ---
 
 <a id="combat--damage-methods-knock"></a>
-#### Knock
+#### `public virtual void Knock(DamageType damageType, float xI, float yI, bool forceTumble)`
 
 Applies knockback force to the unit. Base implementation is empty. Override in
  derived classes to implement knockback physics and animations.
 
 **Parameters:**
-- **damageType** (`DamageType`): The type of damage causing the knockback.
-- **xI** (`float`): The X knockback force.
-- **yI** (`float`): The Y knockback force.
-- **forceTumble** (`bool`): Whether to force the unit into a tumbling state.
+- **DamageType damageType**: The type of damage causing the knockback.
+- **float xI**: The X knockback force.
+- **float yI**: The Y knockback force.
+- **bool forceTumble**: Whether to force the unit into a tumbling state.
 
 ---
 
 <a id="combat--damage-methods-knocksimple"></a>
-#### KnockSimple
+#### `public virtual void KnockSimple(DamageObject damageObject)`
 
 Simplified knockback method that processes knockback from a DamageObject. Base
  implementation is empty. Override in derived classes to extract knockback parameters
  from the damage object.
 
 **Parameters:**
-- **damageObject** (`DamageObject`): The damage object containing knockback information.
+- **DamageObject damageObject**: The damage object containing knockback information.
 
 ---
 
 <a id="combat--damage-methods-quietdeath"></a>
-#### QuietDeath
+#### `public virtual void QuietDeath()`
 
 Kills the unit quietly without visual or audio effects. Sets health to 0, action
  state to Dead, and sends RPC notification if not already sent.
@@ -388,32 +388,32 @@ Kills the unit quietly without visual or audio effects. Sets health to 0, action
 ---
 
 <a id="combat--damage-methods-quietdeathrpc"></a>
-#### QuietDeathRPC
+#### `public void QuietDeathRPC(float _x, float _y)`
 
 Remote procedure call for synchronizing quiet death across the network. Sets the
  unit's position and triggers QuietDeath if the unit isn't already dead.
 
 **Parameters:**
-- **_x** (`float`): The X position where death occurred.
-- **_y** (`float`): The Y position where death occurred.
+- **float _x**: The X position where death occurred.
+- **float _y**: The Y position where death occurred.
 
 ---
 
 <a id="combat--damage-methods-reducedeathtimer"></a>
-#### ReduceDeathTimer
+#### `public virtual void ReduceDeathTimer(int playerNum, float newTime)`
 
 Reduces the unit's death timer, potentially used for revival mechanics. Base
  implementation is empty. Override in derived classes to implement death timer
  reduction.
 
 **Parameters:**
-- **playerNum** (`int`): The player number requesting the timer reduction.
-- **newTime** (`float`): The new death timer value.
+- **int playerNum**: The player number requesting the timer reduction.
+- **float newTime**: The new death timer value.
 
 ---
 
 <a id="combat--damage-methods-setdeathtype"></a>
-#### SetDeathType
+#### `protected virtual void SetDeathType(DamageType damageType, int health)`
 
 Determines the death animation type based on damage type and remaining health. If
  health is below -10, sets to Gibbed (or Explode for Unholy/Explosion damage).
@@ -421,27 +421,27 @@ Determines the death animation type based on damage type and remaining health. I
  cause bullet death, melee/knife causes knife death, falls cause fall death, etc.
 
 **Parameters:**
-- **damageType** (`DamageType`): The type of damage that killed the unit.
-- **health** (`int`): The unit's health at time of death.
+- **DamageType damageType**: The type of damage that killed the unit.
+- **int health**: The unit's health at time of death.
 
 ---
 
 <a id="combat--damage-methods-setvelocity"></a>
-#### SetVelocity
+#### `public virtual void SetVelocity(DamageType damageType, float xI, float xIBlast, float yIBlast)`
 
 Sets the unit's velocity from damage or explosion effects. Base implementation is
  empty. Override in derived classes to apply velocity changes.
 
 **Parameters:**
-- **damageType** (`DamageType`): The type of damage causing the velocity change.
-- **xI** (`float`): The base X velocity.
-- **xIBlast** (`float`): The additional X blast velocity.
-- **yIBlast** (`float`): The Y blast velocity.
+- **DamageType damageType**: The type of damage causing the velocity change.
+- **float xI**: The base X velocity.
+- **float xIBlast**: The additional X blast velocity.
+- **float yIBlast**: The Y blast velocity.
 
 ---
 
 <a id="combat--damage-methods-silentdeath"></a>
-#### SilentDeath
+#### `public virtual void SilentDeath()`
 
 Alias for QuietDeath that kills the unit without visual or audio effects. Simply
  calls QuietDeath internally.
@@ -449,18 +449,18 @@ Alias for QuietDeath that kills the unit without visual or audio effects. Simply
 ---
 
 <a id="combat--damage-methods-unimpale"></a>
-#### Unimpale
+#### `public virtual void Unimpale(int damage, DamageType damageType, float xI, float yI, MonoBehaviour firedBy)`
 
 Removes the unit from an impaled state and applies damage. Reduces the knockback
  velocity by 20% and applies damage at the unit's position with an 8 unit vertical
  offset.
 
 **Parameters:**
-- **damage** (`int`): The damage to apply when unimpaling.
-- **damageType** (`DamageType`): The type of damage to apply.
-- **xI** (`float`): The horizontal knockback force.
-- **yI** (`float`): The vertical knockback force.
-- **firedBy** (`MonoBehaviour`): The MonoBehaviour that caused the unimpalement.
+- **int damage**: The damage to apply when unimpaling.
+- **DamageType damageType**: The type of damage to apply.
+- **float xI**: The horizontal knockback force.
+- **float yI**: The vertical knockback force.
+- **MonoBehaviour firedBy**: The MonoBehaviour that caused the unimpalement.
 
 ---
 
@@ -468,7 +468,7 @@ Removes the unit from an impaled state and applies damage. Reduces the knockback
 ### Fields
 
 <a id="combat--damage-fields-diedfromoob"></a>
-#### _diedFromOOB
+#### `protected bool _diedFromOOB`
 
 Protected flag indicating whether this unit died from going out of bounds. Set
  during death processing to track boundary-related deaths.
@@ -476,7 +476,7 @@ Protected flag indicating whether this unit died from going out of bounds. Set
 ---
 
 <a id="combat--damage-fields-burncounter"></a>
-#### burnCounter
+#### `protected float burnCounter`
 
 Protected timer that tracks when to apply the next burn damage tick. Counts down
  between damage applications.
@@ -484,7 +484,7 @@ Protected timer that tracks when to apply the next burn damage tick. Counts down
 ---
 
 <a id="combat--damage-fields-burndamage"></a>
-#### burnDamage
+#### `protected int burnDamage`
 
 Protected value specifying the amount of damage dealt per burn tick. Applied
  periodically while the unit is burning.
@@ -492,7 +492,7 @@ Protected value specifying the amount of damage dealt per burn tick. Applied
 ---
 
 <a id="combat--damage-fields-burntime"></a>
-#### burnTime
+#### `public float burnTime`
 
 The total duration in seconds that the unit will burn when set on fire. Hidden in
  Unity Inspector. Controls how long burn damage is applied.
@@ -500,7 +500,7 @@ The total duration in seconds that the unit will burn when set on fire. Hidden i
 ---
 
 <a id="combat--damage-fields-deathnotificationsent"></a>
-#### deathNotificationSent
+#### `public bool deathNotificationSent`
 
 Public flag tracking whether death has been synchronized across the network.
  Prevents duplicate death RPCs in multiplayer.
@@ -508,7 +508,7 @@ Public flag tracking whether death has been synchronized across the network.
 ---
 
 <a id="combat--damage-fields-deathtime"></a>
-#### deathTime
+#### `protected float deathTime`
 
 Protected timestamp recording when the unit died. Used for death animation timing
  and cleanup scheduling.
@@ -516,7 +516,7 @@ Protected timestamp recording when the unit died. Used for death animation timin
 ---
 
 <a id="combat--damage-fields-deathtype"></a>
-#### deathType
+#### `protected DeathType deathType`
 
 Protected enum storing how this unit died (Bullet, Explode, Fire, etc.). Used to
  select appropriate death animations and effects. Set by SetDeathType method.
@@ -524,7 +524,7 @@ Protected enum storing how this unit died (Bullet, Explode, Fire, etc.). Used to
 ---
 
 <a id="combat--damage-fields-hasnotifieddeathtype"></a>
-#### hasNotifiedDeathType
+#### `protected bool hasNotifiedDeathType`
 
 Protected flag indicating whether the death type has been reported for achievements
  or statistics. Ensures deaths are only counted once.
@@ -532,7 +532,7 @@ Protected flag indicating whether the death type has been reported for achieveme
 ---
 
 <a id="combat--damage-fields-hasreportedkill"></a>
-#### hasReportedKill
+#### `protected bool hasReportedKill`
 
 Protected flag tracking whether kill credit has been given to the player who killed
  this unit. Prevents duplicate kill scoring.
@@ -540,7 +540,7 @@ Protected flag tracking whether kill credit has been given to the player who kil
 ---
 
 <a id="combat--damage-fields-plasmacounter"></a>
-#### plasmaCounter
+#### `protected float plasmaCounter`
 
 Protected timer that tracks when to apply the next plasma damage tick. Counts down
  between damage applications.
@@ -548,7 +548,7 @@ Protected timer that tracks when to apply the next plasma damage tick. Counts do
 ---
 
 <a id="combat--damage-fields-plasmadamage"></a>
-#### plasmaDamage
+#### `protected int plasmaDamage`
 
 Protected value specifying the amount of damage dealt per plasma damage tick.
  Applied periodically while affected by plasma.
@@ -556,7 +556,7 @@ Protected value specifying the amount of damage dealt per plasma damage tick.
 ---
 
 <a id="combat--damage-fields-projectile"></a>
-#### projectile
+#### `public Projectile projectile`
 
 Reference to a projectile this unit has caught or is holding. Used by units that can
  catch and redirect projectiles. Null when not holding anything.
@@ -564,7 +564,7 @@ Reference to a projectile this unit has caught or is holding. Used by units that
 ---
 
 <a id="combat--damage-fields-shockcounter"></a>
-#### shockCounter
+#### `protected float shockCounter`
 
 Protected timer that tracks when to apply the next shock damage tick. Counts down
  between damage applications.
@@ -572,7 +572,7 @@ Protected timer that tracks when to apply the next shock damage tick. Counts dow
 ---
 
 <a id="combat--damage-fields-shockdamage"></a>
-#### shockDamage
+#### `protected int shockDamage`
 
 Protected value specifying the amount of damage dealt per electrical shock tick.
  Applied periodically while being shocked.
@@ -580,7 +580,7 @@ Protected value specifying the amount of damage dealt per electrical shock tick.
 ---
 
 <a id="combat--damage-fields-timeskickedbyvandammesincelanding"></a>
-#### timesKickedByVanDammeSinceLanding
+#### `public int timesKickedByVanDammeSinceLanding`
 
 Tracks the number of consecutive kicks received from Van Damme (JCVD) characters
  since the unit last touched the ground. Used for multi-kick combo tracking and
@@ -595,88 +595,88 @@ Tracks the number of consecutive kicks received from Van Damme (JCVD) characters
 ### Methods
 
 <a id="special-abilities-methods-catchfriendlybullets"></a>
-#### CatchFriendlyBullets
+#### `public virtual bool CatchFriendlyBullets()`
 
 Determines whether this unit can catch and neutralize friendly projectiles. Base
  implementation returns false. Override in units with bullet-catching abilities.
 
 **Returns:**
-- True if the unit can catch friendly bullets, false otherwise.
+- `bool`: True if the unit can catch friendly bullets, false otherwise.
 
 ---
 
 <a id="special-abilities-methods-getspecialammo"></a>
-#### GetSpecialAmmo
+#### `public virtual int GetSpecialAmmo()`
 
 Returns the current amount of special ammunition for this unit. Base implementation
  returns 0. Override in units with special weapons to return actual ammo count.
 
 **Returns:**
-- The amount of special ammunition available.
+- `int`: The amount of special ammunition available.
 
 ---
 
 <a id="special-abilities-methods-isflexing"></a>
-#### IsFlexing
+#### `public virtual bool IsFlexing()`
 
 Checks whether the unit is currently performing a flex animation or pose. Base
  implementation returns false. Override in units with flex animations to return
  actual state.
 
 **Returns:**
-- True if flexing, false otherwise.
+- `bool`: True if flexing, false otherwise.
 
 ---
 
 <a id="special-abilities-methods-isinstealthmode"></a>
-#### IsInStealthMode
+#### `public virtual bool IsInStealthMode()`
 
 Checks whether the unit is currently in stealth mode. Base implementation returns
  false. Override in stealth-capable units to return actual stealth state.
 
 **Returns:**
-- True if in stealth mode, false otherwise.
+- `bool`: True if in stealth mode, false otherwise.
 
 ---
 
 <a id="special-abilities-methods-playingsummoninganimation"></a>
-#### PlayingSummoningAnimation
+#### `public virtual bool PlayingSummoningAnimation()`
 
 Checks whether the unit is currently playing any part of a summoning animation. Base
  implementation returns false. Override in summoning units to return actual animation
  state.
 
 **Returns:**
-- True if playing any summoning animation, false otherwise.
+- `bool`: True if playing any summoning animation, false otherwise.
 
 ---
 
 <a id="special-abilities-methods-playingsummoninganimationintro"></a>
-#### PlayingSummoningAnimationIntro
+#### `public virtual bool PlayingSummoningAnimationIntro()`
 
 Checks whether the unit is currently playing the intro portion of a summoning
  animation. Base implementation returns false. Override in summoning units to track
  animation state.
 
 **Returns:**
-- True if playing summoning intro animation, false otherwise.
+- `bool`: True if playing summoning intro animation, false otherwise.
 
 ---
 
 <a id="special-abilities-methods-showfuelgauge"></a>
-#### ShowFuelGauge
+#### `public virtual bool ShowFuelGauge()`
 
 Determines whether this unit should display a fuel gauge in the UI. Base
  implementation returns false. Override in fuel-consuming units to enable fuel gauge
  display.
 
 **Returns:**
-- True if fuel gauge should be shown, false otherwise.
+- `bool`: True if fuel gauge should be shown, false otherwise.
 
 ---
 
 <a id="special-abilities-methods-startsummoninganimation"></a>
-#### StartSummoningAnimation
+#### `public virtual void StartSummoningAnimation()`
 
 Begins playing a summoning animation sequence. Base implementation is empty.
  Override in units with summoning abilities to trigger the animation.
@@ -684,7 +684,7 @@ Begins playing a summoning animation sequence. Base implementation is empty.
 ---
 
 <a id="special-abilities-methods-stopsummoninganimation"></a>
-#### StopSummoningAnimation
+#### `public virtual void StopSummoningAnimation()`
 
 Stops the currently playing summoning animation. Base implementation is empty.
  Override in units with summoning abilities to handle animation cleanup.
@@ -692,13 +692,13 @@ Stops the currently playing summoning animation. Base implementation is empty.
 ---
 
 <a id="special-abilities-methods-usingjetpack"></a>
-#### UsingJetpack
+#### `public virtual bool UsingJetpack()`
 
 Checks whether the unit is currently using a jetpack. Base implementation returns
  false. Override in jetpack-equipped units to return actual jetpack usage state.
 
 **Returns:**
-- True if using jetpack, false otherwise.
+- `bool`: True if using jetpack, false otherwise.
 
 ---
 
@@ -709,42 +709,42 @@ Checks whether the unit is currently using a jetpack. Base implementation return
 ### Methods
 
 <a id="position--physics-methods-backsomersault"></a>
-#### BackSomersault
+#### `public virtual void BackSomersault(bool forceTumble)`
 
 Performs a backward somersault animation or movement. Base implementation is empty.
  Override in acrobatic units to implement backflip mechanics.
 
 **Parameters:**
-- **forceTumble** (`bool`): Whether to force the unit into a tumbling state.
+- **bool forceTumble**: Whether to force the unit into a tumbling state.
 
 ---
 
 <a id="position--physics-methods-candisableoffground"></a>
-#### CanDisableOffGround
+#### `public virtual bool CanDisableOffGround()`
 
 Determines whether this unit can be disabled when not touching the ground. Base
  implementation always returns false. Override in derived classes to allow air
  disabling.
 
 **Returns:**
-- True if the unit can be disabled while airborne, false otherwise.
+- `bool`: True if the unit can be disabled while airborne, false otherwise.
 
 ---
 
 <a id="position--physics-methods-forcefacedirection"></a>
-#### ForceFaceDirection
+#### `public virtual void ForceFaceDirection(int direction)`
 
 Forces the unit to face a specific direction by flipping its transform scale.
  Negative values face left (X scale -1), positive values face right (X scale 1), and
  zero does nothing.
 
 **Parameters:**
-- **direction** (`int`): The direction to face (-1 for left, 1 for right, 0 for no change).
+- **int direction**: The direction to face (-1 for left, 1 for right, 0 for no change).
 
 ---
 
 <a id="position--physics-methods-frontsomersault"></a>
-#### FrontSomersault
+#### `public virtual void FrontSomersault()`
 
 Performs a forward somersault animation or movement. Base implementation is empty.
  Override in acrobatic units to implement frontflip mechanics.
@@ -752,44 +752,44 @@ Performs a forward somersault animation or movement. Base implementation is empt
 ---
 
 <a id="position--physics-methods-isinquicksand"></a>
-#### IsInQuicksand
+#### `public virtual bool IsInQuicksand()`
 
 Checks whether the unit is currently in quicksand. Base implementation always
  returns false. Override in derived classes to implement quicksand detection.
 
 **Returns:**
-- True if the unit is in quicksand, false otherwise.
+- `bool`: True if the unit is in quicksand, false otherwise.
 
 ---
 
 <a id="position--physics-methods-isnearground"></a>
-#### IsNearGround
+#### `public virtual bool IsNearGround(float maxOffset)`
 
 Checks whether the unit is within a specified distance from the ground. Base
  implementation always returns true regardless of the offset parameter. Override in
  derived classes for actual distance checking.
 
 **Parameters:**
-- **maxOffset** (`float`): The maximum distance from ground to check.
+- **float maxOffset**: The maximum distance from ground to check.
 
 **Returns:**
-- True if within maxOffset distance from ground, false otherwise.
+- `bool`: True if within maxOffset distance from ground, false otherwise.
 
 ---
 
 <a id="position--physics-methods-isonground"></a>
-#### IsOnGround
+#### `public virtual bool IsOnGround()`
 
 Checks whether the unit is currently on the ground. Base implementation always
  returns true. Override in derived classes to implement ground detection logic.
 
 **Returns:**
-- True if the unit is on ground, false otherwise.
+- `bool`: True if the unit is on ground, false otherwise.
 
 ---
 
 <a id="position--physics-methods-setposition"></a>
-#### SetPosition
+#### `public virtual void SetPosition()`
 
 Updates the unit's world position using the X and Y coordinates with Z offset
  adjustments. If the unit is submerged in a blood pool, adds an additional 8 units to
@@ -798,29 +798,29 @@ Updates the unit's world position using the X and Y coordinates with Z offset
 ---
 
 <a id="position--physics-methods-setpositionandvelocity"></a>
-#### SetPositionAndVelocity
+#### `public virtual void SetPositionAndVelocity(float X, float Y, float xi, float yi)`
 
 Sets both the position and velocity of the unit in one operation. Base
  implementation is empty. Override in derived classes to handle synchronized position
  and velocity updates.
 
 **Parameters:**
-- **X** (`float`): The X coordinate to set.
-- **Y** (`float`): The Y coordinate to set.
-- **xi** (`float`): The X velocity to set.
-- **yi** (`float`): The Y velocity to set.
+- **float X**: The X coordinate to set.
+- **float Y**: The Y coordinate to set.
+- **float xi**: The X velocity to set.
+- **float yi**: The Y velocity to set.
 
 ---
 
 <a id="position--physics-methods-setspeed"></a>
-#### SetSpeed
+#### `public override void SetSpeed(float xi, float yi)`
 
 Sets the unit's horizontal and vertical velocity components. Overrides the base
  implementation to directly assign both velocity values.
 
 **Parameters:**
-- **xi** (`float`): The horizontal velocity to set.
-- **yi** (`float`): The vertical velocity to set.
+- **float xi**: The horizontal velocity to set.
+- **float yi**: The vertical velocity to set.
 
 ---
 
@@ -828,7 +828,7 @@ Sets the unit's horizontal and vertical velocity components. Overrides the base
 ### Properties
 
 <a id="position--physics-properties-isparachuteactive"></a>
-#### IsParachuteActive
+#### `public virtual bool IsParachuteActive { get; set; }`
 
 Gets or sets whether the unit's parachute is currently active. Base implementation
  always returns true for the getter and does nothing for the setter. Override in
@@ -837,7 +837,7 @@ Gets or sets whether the unit's parachute is currently active. Base implementati
 ---
 
 <a id="position--physics-properties-thecollider"></a>
-#### TheCollider
+#### `public Collider TheCollider { get; set; }`
 
 Gets the cached Collider component for this unit. Lazy-loads and caches the
  component on first access for efficient physics interactions.
@@ -848,7 +848,7 @@ Gets the cached Collider component for this unit. Lazy-loads and caches the
 ### Fields
 
 <a id="position--physics-fields-attachedtozipline"></a>
-#### attachedToZipline
+#### `public ZipLine attachedToZipline`
 
 Reference to the ZipLine object this unit is currently attached to. Null when not on
  a zipline. Set by AttachToZipline method.
@@ -856,7 +856,7 @@ Reference to the ZipLine object this unit is currently attached to. Null when no
 ---
 
 <a id="position--physics-fields-collider"></a>
-#### collider_
+#### `private Collider collider_`
 
 Private cached reference to the unit's Collider component. Used by the TheCollider
  property to avoid repeated GetComponent calls.
@@ -864,7 +864,7 @@ Private cached reference to the unit's Collider component. Used by the TheCollid
 ---
 
 <a id="position--physics-fields-collumn"></a>
-#### collumn
+#### `public int collumn`
 
 The grid column position of this unit. Used for grid-based positioning systems in
  certain game modes or enemy formations. Note: Field name is misspelled.
@@ -872,7 +872,7 @@ The grid column position of this unit. Used for grid-based positioning systems i
 ---
 
 <a id="position--physics-fields-headheight"></a>
-#### headHeight
+#### `public float headHeight = 15f`
 
 The height of the unit's head hitbox for headshot detection in game units. Defaults
  to 15 units. Hidden in Unity Inspector.
@@ -880,7 +880,7 @@ The height of the unit's head hitbox for headshot detection in game units. Defau
 ---
 
 <a id="position--physics-fields-height"></a>
-#### height
+#### `public float height = 8f`
 
 The height of the unit's collision bounds in game units. Defaults to 8 units. Used
  for physics collision detection and spatial calculations.
@@ -888,7 +888,7 @@ The height of the unit's collision bounds in game units. Defaults to 8 units. Us
 ---
 
 <a id="position--physics-fields-lastwallattachdirection"></a>
-#### lastWallAttachDirection
+#### `protected DirectionEnum lastWallAttachDirection`
 
 Protected storage of the previous wall attachment direction. Used to detect
  direction changes during wall climbing transitions.
@@ -896,7 +896,7 @@ Protected storage of the previous wall attachment direction. Used to detect
 ---
 
 <a id="position--physics-fields-rope"></a>
-#### rope
+#### `protected PredabroRope rope`
 
 Protected reference to a PredabroRope object for general rope interactions.
  Different from strungUpBy which specifically handles trap suspension. Used for
@@ -905,7 +905,7 @@ Protected reference to a PredabroRope object for general rope interactions.
 ---
 
 <a id="position--physics-fields-row"></a>
-#### row
+#### `public int row`
 
 The grid row position of this unit. Used for grid-based positioning systems in
  certain game modes or enemy formations.
@@ -913,7 +913,7 @@ The grid row position of this unit. Used for grid-based positioning systems in
 ---
 
 <a id="position--physics-fields-slidingonzipline"></a>
-#### slidingOnZipline
+#### `public bool slidingOnZipline`
 
 Flag indicating whether the unit is actively sliding along a zipline. True during
  zipline traversal, false when stationary or not on zipline.
@@ -921,7 +921,7 @@ Flag indicating whether the unit is actively sliding along a zipline. True durin
 ---
 
 <a id="position--physics-fields-strungupby"></a>
-#### strungUpBy
+#### `public PredabroRope strungUpBy`
 
 Reference to the PredabroRope that has trapped and suspended this unit. Used by
  Predator-style rope trap mechanics. Null when not trapped.
@@ -929,7 +929,7 @@ Reference to the PredabroRope that has trapped and suspended this unit. Used by
 ---
 
 <a id="position--physics-fields-strungupx"></a>
-#### strungUpX
+#### `public float strungUpX`
 
 The X coordinate where this unit is suspended when caught in a rope trap. Used with
  Predator-style rope trap mechanics. Hidden in Unity Inspector.
@@ -937,7 +937,7 @@ The X coordinate where this unit is suspended when caught in a rope trap. Used w
 ---
 
 <a id="position--physics-fields-strungupy"></a>
-#### strungUpY
+#### `public float strungUpY`
 
 The Y coordinate where this unit is suspended when caught in a rope trap. Paired
  with strungUpX for complete position storage during rope suspension. Hidden in Unity
@@ -946,7 +946,7 @@ The Y coordinate where this unit is suspended when caught in a rope trap. Paired
 ---
 
 <a id="position--physics-fields-suspendfromrope"></a>
-#### suspendFromRope
+#### `public bool suspendFromRope`
 
 Flag indicating whether this unit should be suspended from a rope trap. Controls
  whether the SuspendFromRope method will create a rope trap for this unit.
@@ -954,7 +954,7 @@ Flag indicating whether this unit should be suspended from a rope trap. Controls
 ---
 
 <a id="position--physics-fields-t"></a>
-#### t
+#### `protected float t = 0.1f`
 
 Protected time value used for frame-independent calculations. Defaults to 0.1f. When
  set to 0, the T property returns clamped delta time instead of this value.
@@ -962,7 +962,7 @@ Protected time value used for frame-independent calculations. Defaults to 0.1f. 
 ---
 
 <a id="position--physics-fields-wallattachdirection"></a>
-#### wallAttachDirection
+#### `public DirectionEnum wallAttachDirection`
 
 The current direction this unit is attached to a wall. Uses DirectionEnum (Up, Down,
  Left, Right, Any) to track wall climbing orientation.
@@ -970,7 +970,7 @@ The current direction this unit is attached to a wall. Uses DirectionEnum (Up, D
 ---
 
 <a id="position--physics-fields-width"></a>
-#### width
+#### `public float width = 8f`
 
 The width of the unit's collision bounds in game units. Defaults to 8 units. Used
  for physics collision detection and spatial calculations.
@@ -978,7 +978,7 @@ The width of the unit's collision bounds in game units. Defaults to 8 units. Use
 ---
 
 <a id="position--physics-fields-zoffset"></a>
-#### zOffset
+#### `public float zOffset`
 
 The Z-axis offset for this unit's position. Used for depth sorting and visual
  layering. Modified when submerged in blood pools or for special effects.
@@ -992,7 +992,7 @@ The Z-axis offset for this unit's position. Used for depth sorting and visual
 ### Properties
 
 <a id="character-state--effects-properties-actionstate"></a>
-#### actionState
+#### `public ActionState actionState { get; set; }`
 
 Gets or sets the current action state of the unit, such as Dead or other states that
  define what the unit is currently doing.
@@ -1000,7 +1000,7 @@ Gets or sets the current action state of the unit, such as Dead or other states 
 ---
 
 <a id="character-state--effects-properties-candisembowel"></a>
-#### CanDisembowel
+#### `public bool CanDisembowel { get; set; }`
 
 Gets whether this unit can be disemboweled for gruesome death animations. Returns
  true if the canDisembowel field is set. Special handling for MookRiotShield units
@@ -1009,7 +1009,7 @@ Gets whether this unit can be disemboweled for gruesome death animations. Return
 ---
 
 <a id="character-state--effects-properties-canhear"></a>
-#### CanHear
+#### `public bool CanHear { get; set; }`
 
 Gets or sets whether this unit can detect sounds and noise from other units. Only
  returns true if both the internal canHear flag is true AND the GameObject is active
@@ -1018,7 +1018,7 @@ Gets or sets whether this unit can detect sounds and noise from other units. Onl
 ---
 
 <a id="character-state--effects-properties-canhearfriendlies"></a>
-#### CanHearFriendlies
+#### `public virtual bool CanHearFriendlies { get; set; }`
 
 Gets whether this unit can hear sounds from friendly units. Base implementation
  always returns false, but can be overridden in derived classes to allow friendly
@@ -1027,7 +1027,7 @@ Gets whether this unit can hear sounds from friendly units. Base implementation
 ---
 
 <a id="character-state--effects-properties-frame"></a>
-#### frame
+#### `public int frame { get; set; }`
 
 Gets or sets the current animation frame number for this unit. Used to track which
  frame of animation is currently being displayed.
@@ -1035,7 +1035,7 @@ Gets or sets the current animation frame number for this unit. Used to track whi
 ---
 
 <a id="character-state--effects-properties-invulnerable"></a>
-#### invulnerable
+#### `public virtual bool invulnerable { get; set; }`
 
 Gets or sets whether the unit is invulnerable to damage. Returns true if the
  Invulnerable field is set, the GameObject is inactive, or if force invulnerability
@@ -1045,7 +1045,7 @@ Gets or sets whether the unit is invulnerable to damage. Returns true if the
 ---
 
 <a id="character-state--effects-properties-t"></a>
-#### T
+#### `public float T { get; set; }`
 
 Gets the frame-independent time value used for animations and movement calculations.
  If the internal time field is 0, returns the current delta time clamped to a maximum
@@ -1057,7 +1057,7 @@ Gets the frame-independent time value used for animations and movement calculati
 ### Fields
 
 <a id="character-state--effects-fields-actionstate"></a>
-#### _actionState
+#### `public ActionState _actionState`
 
 Public backing field for the actionState property. Stores the current action state
  (e.g., Dead, Idle) of the unit. Part of the main state machine system.
@@ -1065,7 +1065,7 @@ Public backing field for the actionState property. Stores the current action sta
 ---
 
 <a id="character-state--effects-fields-frame"></a>
-#### _frame
+#### `protected int _frame`
 
 Protected backing field for the frame property. Stores the current animation frame
  number for this unit.
@@ -1073,7 +1073,7 @@ Protected backing field for the frame property. Stores the current animation fra
 ---
 
 <a id="character-state--effects-fields-bloodcolor"></a>
-#### bloodColor
+#### `public BloodColor bloodColor`
 
 The color of blood particles emitted when this unit takes damage. Enum values
  include Red (default), Green (alien), Oil (mechanical), Ash (fire), and Blue_Flash
@@ -1082,7 +1082,7 @@ The color of blood particles emitted when this unit takes damage. Enum values
 ---
 
 <a id="character-state--effects-fields-candisembowel"></a>
-#### canDisembowel
+#### `public bool canDisembowel`
 
 Flag determining whether this unit can be disemboweled for gruesome death
  animations. Used by the CanDisembowel property which adds special handling for
@@ -1091,7 +1091,7 @@ Flag determining whether this unit can be disemboweled for gruesome death
 ---
 
 <a id="character-state--effects-fields-flash"></a>
-#### flash
+#### `public bool flash`
 
 Controls whether the unit should flash white when taking damage. Used for visual
  feedback to indicate the unit has been hit.
@@ -1099,7 +1099,7 @@ Controls whether the unit should flash white when taking damage. Used for visual
 ---
 
 <a id="character-state--effects-fields-invulnerable"></a>
-#### Invulnerable
+#### `private bool Invulnerable`
 
 Private backing field for the invulnerable property. Controls whether the unit can
  take damage. Used in conjunction with other invulnerability conditions.
@@ -1107,7 +1107,7 @@ Private backing field for the invulnerable property. Controls whether the unit c
 ---
 
 <a id="character-state--effects-fields-ishellenemy"></a>
-#### isHellEnemy
+#### `public bool isHellEnemy`
 
 Flag marking this unit as a Hell-themed enemy. Affects enemy behavior, scoring
  systems, and potentially damage resistances or special abilities.
@@ -1115,7 +1115,7 @@ Flag marking this unit as a Hell-themed enemy. Affects enemy behavior, scoring
 ---
 
 <a id="character-state--effects-fields-iszombie"></a>
-#### isZombie
+#### `protected bool isZombie`
 
 Protected flag indicating whether this unit is an undead/zombie type. Affects AI
  behavior and potentially damage resistance or animation sets.
@@ -1123,7 +1123,7 @@ Protected flag indicating whether this unit is an undead/zombie type. Affects AI
 ---
 
 <a id="character-state--effects-fields-skinnedprefab"></a>
-#### skinnedPrefab
+#### `public Unit skinnedPrefab`
 
 Reference to an alternate "skinned" version of this unit prefab. Used to spawn a
  flayed variant when the unit dies from specific damage types or conditions.
@@ -1131,7 +1131,7 @@ Reference to an alternate "skinned" version of this unit prefab. Used to spawn a
 ---
 
 <a id="character-state--effects-fields-useimpaledframes"></a>
-#### useImpaledFrames
+#### `public bool useImpaledFrames`
 
 Determines whether the unit should use special impaled animation frames when impaled
  on spikes or other objects. Enables death-specific animations.
@@ -1145,36 +1145,36 @@ Determines whether the unit should use special impaled animation frames when imp
 ### Methods
 
 <a id="input--control-methods-anyinput"></a>
-#### AnyInput
+#### `public virtual bool AnyInput()`
 
 Checks whether the unit is receiving any input from a controller or AI. Base
  implementation always returns false. Override in derived classes to detect input.
 
 **Returns:**
-- True if any input is detected, false otherwise.
+- `bool`: True if any input is detected, false otherwise.
 
 ---
 
 <a id="input--control-methods-ispressingdown"></a>
-#### IsPressingDown
+#### `public virtual bool IsPressingDown()`
 
 Checks whether the unit is pressing the down input direction. Base implementation
  returns false. Override in controllable units to check actual input state.
 
 **Returns:**
-- True if pressing down, false otherwise.
+- `bool`: True if pressing down, false otherwise.
 
 ---
 
 <a id="input--control-methods-ispressingleftorright"></a>
-#### IsPressingLeftOrRight
+#### `public virtual bool IsPressingLeftOrRight()`
 
 Checks whether the unit is pressing left or right directional input. Base
  implementation returns false. Override in controllable units to check actual
  horizontal input state.
 
 **Returns:**
-- True if pressing left or right, false otherwise.
+- `bool`: True if pressing left or right, false otherwise.
 
 ---
 
@@ -1185,40 +1185,40 @@ Checks whether the unit is pressing left or right directional input. Base
 ### Methods
 
 <a id="environmental-interaction-methods-attachtozipline"></a>
-#### AttachToZipline
+#### `public virtual void AttachToZipline(ZipLine zipLine)`
 
 Attaches the unit to a zipline for traversal. Sets the attachedToZipline field to
  the provided zipline reference.
 
 **Parameters:**
-- **zipLine** (`ZipLine`): The zipline to attach to.
+- **ZipLine zipLine**: The zipline to attach to.
 
 ---
 
 <a id="environmental-interaction-methods-issubmergedinpool"></a>
-#### IsSubmergedInPool
+#### `protected virtual bool IsSubmergedInPool()`
 
 Checks whether the unit is currently standing in a blood pool. Returns true if the
  block the unit is standing on has a blood pool above it.
 
 **Returns:**
-- True if submerged in a blood pool, false otherwise.
+- `bool`: True if submerged in a blood pool, false otherwise.
 
 ---
 
 <a id="environmental-interaction-methods-rollonto"></a>
-#### RollOnto
+#### `public virtual void RollOnto(int direction)`
 
 Handles the unit being rolled onto by another object. Base implementation is empty.
  Override in derived classes to implement crushing or rolling interactions.
 
 **Parameters:**
-- **direction** (`int`): The direction of the rolling object (-1 for left, 1 for right).
+- **int direction**: The direction of the rolling object (-1 for left, 1 for right).
 
 ---
 
 <a id="environmental-interaction-methods-suspendfromrope"></a>
-#### SuspendFromRope
+#### `public void SuspendFromRope()`
 
 Suspends the unit from a rope by instantiating a PredabroRope object from the Map's
  prefab and setting it up with this unit.
@@ -1229,7 +1229,7 @@ Suspends the unit from a rope by instantiating a PredabroRope object from the Ma
 ### Fields
 
 <a id="environmental-interaction-fields-barbedwirewithin"></a>
-#### barbedWireWithin
+#### `protected Spikes barbedWireWithin`
 
 Protected reference to barbed wire (Spikes object) that the unit is currently in
  contact with. Used for environmental damage and movement restriction from barbed
@@ -1238,7 +1238,7 @@ Protected reference to barbed wire (Spikes object) that the unit is currently in
 ---
 
 <a id="environmental-interaction-fields-blockcurrentlystandingon"></a>
-#### blockCurrentlyStandingOn
+#### `public Block blockCurrentlyStandingOn`
 
 Reference to the terrain Block that this unit is currently standing on. Used for
  ground detection and environmental hazard checks like blood pools.
@@ -1246,7 +1246,7 @@ Reference to the terrain Block that this unit is currently standing on. Used for
 ---
 
 <a id="environmental-interaction-fields-submergedinpool"></a>
-#### submergedInPool
+#### `protected bool submergedInPool`
 
 Protected flag tracking whether the unit is currently standing in a blood pool. Set
  based on the block the unit is standing on having a blood pool above it.
@@ -1254,7 +1254,7 @@ Protected flag tracking whether the unit is currently standing in a blood pool. 
 ---
 
 <a id="environmental-interaction-fields-submergedoffset"></a>
-#### submergedOffset
+#### `public float submergedOffset = 8f`
 
 The Z-axis offset applied when the unit is submerged in a blood pool. Defaults to 8
  units. Creates a visual depth effect by adjusting the unit's rendering layer.
@@ -1268,19 +1268,19 @@ The Z-axis offset applied when the unit is submerged in a blood pool. Defaults t
 ### Methods
 
 <a id="status-effects-methods-blind"></a>
-#### Blind
+#### `public virtual void Blind()`
 
 Applies a blind status effect to the unit for the specified duration. Base
  implementation is empty. Override in derived classes to implement vision impairment
  effects.
 
 **Parameters:**
-- **time** (`float`): The duration of the blind effect in seconds.
+- **float time**: The duration of the blind effect in seconds.
 
 ---
 
 <a id="status-effects-methods-blind"></a>
-#### Blind
+#### `public virtual void Blind()`
 
 Applies a blind status effect to the unit with a default duration. Base
  implementation is empty. Override in derived classes to implement vision impairment
@@ -1289,103 +1289,103 @@ Applies a blind status effect to the unit with a default duration. Base
 ---
 
 <a id="status-effects-methods-canfreeze"></a>
-#### CanFreeze
+#### `public virtual bool CanFreeze()`
 
 Checks whether this unit can be affected by freeze effects. Base implementation
  returns false, providing freeze immunity by default. Override to allow freezing.
 
 **Returns:**
-- True if the unit can be frozen, false otherwise.
+- `bool`: True if the unit can be frozen, false otherwise.
 
 ---
 
 <a id="status-effects-methods-dance"></a>
-#### Dance
+#### `public virtual void Dance(float time)`
 
 Forces the unit to dance for the specified duration as a crowd control effect. Base
  implementation is empty. Override in derived classes to implement dancing animations
  and behavior.
 
 **Parameters:**
-- **time** (`float`): The duration of the dance effect in seconds.
+- **float time**: The duration of the dance effect in seconds.
 
 ---
 
 <a id="status-effects-methods-freeze"></a>
-#### Freeze
+#### `public virtual void Freeze(float time)`
 
 Applies a freeze status effect to the unit for the specified duration. Base
  implementation is empty. Override in derived classes to implement freezing mechanics
  and visuals.
 
 **Parameters:**
-- **time** (`float`): The duration of the freeze effect in seconds.
+- **float time**: The duration of the freeze effect in seconds.
 
 ---
 
 <a id="status-effects-methods-isblind"></a>
-#### IsBlind
+#### `public virtual bool IsBlind()`
 
 Checks whether the unit is currently affected by a blind status effect. Base
  implementation always returns false. Override in derived classes to return actual
  blind state.
 
 **Returns:**
-- True if the unit is blinded, false otherwise.
+- `bool`: True if the unit is blinded, false otherwise.
 
 ---
 
 <a id="status-effects-methods-isincapacitated"></a>
-#### IsIncapacitated
+#### `public virtual bool IsIncapacitated()`
 
 Checks whether the unit is currently incapacitated and unable to act. Base
  implementation always returns false. Override in derived classes to implement
  incapacitation logic.
 
 **Returns:**
-- True if incapacitated, false otherwise.
+- `bool`: True if incapacitated, false otherwise.
 
 ---
 
 <a id="status-effects-methods-panic"></a>
-#### Panic
+#### `public virtual void Panic(int direction, float time, bool forgetPlayer)`
 
 Causes the unit to panic, affecting its AI behavior. Base implementation is empty.
  Override in derived classes to implement panic behavior.
 
 **Parameters:**
-- **forgetPlayer** (`bool`): Whether the unit should forget its current target player.
+- **bool forgetPlayer**: Whether the unit should forget its current target player.
 
 ---
 
 <a id="status-effects-methods-panic"></a>
-#### Panic
+#### `public virtual void Panic(int direction, float time, bool forgetPlayer)`
 
 Causes the unit to panic for a specified duration. Base implementation is empty.
  Override in derived classes to implement timed panic behavior.
 
 **Parameters:**
-- **time** (`float`): The duration of the panic effect in seconds.
-- **forgetPlayer** (`bool`): Whether the unit should forget its current target player.
+- **float time**: The duration of the panic effect in seconds.
+- **bool forgetPlayer**: Whether the unit should forget its current target player.
 
 ---
 
 <a id="status-effects-methods-panic"></a>
-#### Panic
+#### `public virtual void Panic(int direction, float time, bool forgetPlayer)`
 
 Causes the unit to panic in a specific direction for a specified duration. Base
  implementation is empty. Override in derived classes to implement directional panic
  behavior.
 
 **Parameters:**
-- **direction** (`int`): The direction to panic in (-1 for left, 1 for right).
-- **time** (`float`): The duration of the panic effect in seconds.
-- **forgetPlayer** (`bool`): Whether the unit should forget its current target player.
+- **int direction**: The direction to panic in (-1 for left, 1 for right).
+- **float time**: The duration of the panic effect in seconds.
+- **bool forgetPlayer**: Whether the unit should forget its current target player.
 
 ---
 
 <a id="status-effects-methods-recoverfrominsemination"></a>
-#### RecoverFromInsemination
+#### `public virtual void RecoverFromInsemination()`
 
 Allows the unit to recover from alien insemination status. Base implementation is
  empty. Override in units that can be inseminated to implement recovery logic.
@@ -1393,19 +1393,19 @@ Allows the unit to recover from alien insemination status. Base implementation i
 ---
 
 <a id="status-effects-methods-stun"></a>
-#### Stun
+#### `public virtual void Stun()`
 
 Applies a stun status effect to the unit for the specified duration, preventing
  actions. Base implementation is empty. Override in derived classes to implement stun
  behavior.
 
 **Parameters:**
-- **time** (`float`): The duration of the stun effect in seconds.
+- **float time**: The duration of the stun effect in seconds.
 
 ---
 
 <a id="status-effects-methods-stun"></a>
-#### Stun
+#### `public virtual void Stun()`
 
 Applies a stun status effect to the unit with a default duration. Base
  implementation is empty. Override in derived classes to implement stun behavior.
@@ -1413,19 +1413,19 @@ Applies a stun status effect to the unit with a default duration. Base
 ---
 
 <a id="status-effects-methods-teargas"></a>
-#### TearGas
+#### `public virtual void TearGas(float time)`
 
 Applies a tear gas status effect to the unit for the specified duration. Base
  implementation is empty. Override in derived classes to implement tear gas effects
  like impaired vision and movement.
 
 **Parameters:**
-- **time** (`float`): The duration of the tear gas effect in seconds.
+- **float time**: The duration of the tear gas effect in seconds.
 
 ---
 
 <a id="status-effects-methods-terrify"></a>
-#### Terrify
+#### `public virtual void Terrify()`
 
 Applies a terrify effect to the unit, likely more intense than panic. Base
  implementation is empty. Override in derived classes to implement terror behavior.
@@ -1439,55 +1439,55 @@ Applies a terrify effect to the unit, likely more intense than panic. Base
 ### Methods
 
 <a id="unit-management-methods-activate"></a>
-#### Activate
+#### `public virtual bool Activate()`
 
 Activates the unit, enabling its functionality. Base implementation always returns
  true indicating success. Override to implement activation logic.
 
 **Returns:**
-- True if activation was successful, false otherwise.
+- `bool`: True if activation was successful, false otherwise.
 
 ---
 
 <a id="unit-management-methods-canbethrown"></a>
-#### CanBeThrown
+#### `public virtual bool CanBeThrown()`
 
 Determines whether this unit can be thrown by other units. Returns the inverse of
  IsHeavy() - units that are not heavy can be thrown.
 
 **Returns:**
-- True if the unit can be thrown, false if too heavy.
+- `bool`: True if the unit can be thrown, false if too heavy.
 
 ---
 
 <a id="unit-management-methods-canheadshot"></a>
-#### CanHeadShot
+#### `public virtual bool CanHeadShot()`
 
 Determines whether this unit can receive headshot damage. Base implementation
  returns true. Override to disable headshot vulnerability for specific units.
 
 **Returns:**
-- True if the unit can be headshot, false otherwise.
+- `bool`: True if the unit can be headshot, false otherwise.
 
 ---
 
 <a id="unit-management-methods-canpilotunit"></a>
-#### CanPilotUnit
+#### `public virtual bool CanPilotUnit(int newPlayerNum)`
 
 Determines whether this unit can pilot another unit (such as vehicles or mechs).
  Base implementation returns false. Override in units capable of piloting to
  implement eligibility checks.
 
 **Parameters:**
-- **newPlayerNum** (`int`): The player number attempting to pilot.
+- **int newPlayerNum**: The player number attempting to pilot.
 
 **Returns:**
-- True if this unit can pilot other units, false otherwise.
+- `bool`: True if this unit can pilot other units, false otherwise.
 
 ---
 
 <a id="unit-management-methods-checkdestroyed"></a>
-#### CheckDestroyed
+#### `public virtual void CheckDestroyed()`
 
 Checks whether the unit should be destroyed or removed from the game. Base
  implementation is empty. Override in derived classes to implement destruction
@@ -1496,18 +1496,18 @@ Checks whether the unit should be destroyed or removed from the game. Base
 ---
 
 <a id="unit-management-methods-deactivate"></a>
-#### Deactivate
+#### `public virtual bool Deactivate()`
 
 Deactivates the unit, disabling its functionality. Base implementation always
  returns true indicating success. Override to implement deactivation logic.
 
 **Returns:**
-- True if deactivation was successful, false otherwise.
+- `bool`: True if deactivation was successful, false otherwise.
 
 ---
 
 <a id="unit-management-methods-destroycharacter"></a>
-#### DestroyCharacter
+#### `public virtual void DestroyCharacter()`
 
 Destroys this unit's game object, removing it from the game. Can be overridden to
  implement custom destruction behavior or cleanup.
@@ -1515,101 +1515,101 @@ Destroys this unit's game object, removing it from the game. Can be overridden t
 ---
 
 <a id="unit-management-methods-dischargepilotingunit"></a>
-#### DischargePilotingUnit
+#### `public virtual void DischargePilotingUnit(float x, float y, float xI, float yI, bool stunUnit)`
 
 Ejects the pilot from this unit at the specified position and velocity. Base
  implementation is empty. Override in pilotable units to implement pilot ejection
  mechanics.
 
 **Parameters:**
-- **x** (`float`): The X position where the pilot should be ejected.
-- **y** (`float`): The Y position where the pilot should be ejected.
-- **xI** (`float`): The horizontal velocity to apply to the ejected pilot.
-- **yI** (`float`): The vertical velocity to apply to the ejected pilot.
-- **stunUnit** (`bool`): Whether to stun the pilot upon ejection.
+- **float x**: The X position where the pilot should be ejected.
+- **float y**: The Y position where the pilot should be ejected.
+- **float xI**: The horizontal velocity to apply to the ejected pilot.
+- **float yI**: The vertical velocity to apply to the ejected pilot.
+- **bool stunUnit**: Whether to stun the pilot upon ejection.
 
 ---
 
 <a id="unit-management-methods-getfuel"></a>
-#### GetFuel
+#### `public virtual float GetFuel()`
 
 Returns the current fuel level of the unit. Base implementation returns 0. Override
  in fuel-consuming units like vehicles or jetpack units to return actual fuel amount.
 
 **Returns:**
-- The current fuel level as a float value.
+- `float`: The current fuel level as a float value.
 
 ---
 
 <a id="unit-management-methods-getfuelwarning"></a>
-#### GetFuelWarning
+#### `public virtual bool GetFuelWarning()`
 
 Checks whether the unit's fuel is low enough to display a warning. Base
  implementation returns false. Override in fuel-consuming units to implement low fuel
  detection.
 
 **Returns:**
-- True if fuel is critically low, false otherwise.
+- `bool`: True if fuel is critically low, false otherwise.
 
 ---
 
 <a id="unit-management-methods-getmooktype"></a>
-#### GetMookType
+#### `public virtual MookType GetMookType()`
 
 Returns the type of mook (enemy) this unit represents. Base implementation returns
  MookType.None. Override in enemy units to return specific mook type.
 
 **Returns:**
-- The MookType enum value for this unit.
+- `MookType`: The MookType enum value for this unit.
 
 ---
 
 <a id="unit-management-methods-getpilottedunit"></a>
-#### GetPilottedUnit
+#### `public virtual Unit GetPilottedUnit()`
 
 Returns the unit currently being piloted by this unit. Base implementation returns
  null. Override in pilot-capable units to return the actual piloted unit reference.
 
 **Returns:**
-- The piloted unit, or null if not piloting anything.
+- `Unit`: The piloted unit, or null if not piloting anything.
 
 ---
 
 <a id="unit-management-methods-isdecapitated"></a>
-#### IsDecapitated
+#### `public virtual bool IsDecapitated()`
 
 Checks whether the unit has been decapitated (head removed). Base implementation
  returns false. Override in units that can be decapitated to track headless state.
 
 **Returns:**
-- True if decapitated, false otherwise.
+- `bool`: True if decapitated, false otherwise.
 
 ---
 
 <a id="unit-management-methods-isevil"></a>
-#### IsEvil
+#### `public virtual bool IsEvil()`
 
 Determines whether this unit is an evil/enemy character. Base implementation returns
  false. Override in enemy units to return true.
 
 **Returns:**
-- True if the unit is evil, false otherwise.
+- `bool`: True if the unit is evil, false otherwise.
 
 ---
 
 <a id="unit-management-methods-isheavy"></a>
-#### IsHeavy
+#### `public virtual bool IsHeavy()`
 
 Determines whether this unit is too heavy for certain interactions like throwing.
  Base implementation returns false. Override in heavy units to return true.
 
 **Returns:**
-- True if the unit is heavy, false otherwise.
+- `bool`: True if the unit is heavy, false otherwise.
 
 ---
 
 <a id="unit-management-methods-openparachute"></a>
-#### OpenParachute
+#### `public virtual void OpenParachute()`
 
 Opens the unit's parachute for controlled descent. Base implementation is empty.
  Override in derived classes to implement parachute deployment.
@@ -1617,60 +1617,60 @@ Opens the unit's parachute for controlled descent. Base implementation is empty.
 ---
 
 <a id="unit-management-methods-pilotunit"></a>
-#### PilotUnit
+#### `public virtual void PilotUnit(Unit pilotUnit)`
 
 Initiates the piloting of this unit by another unit. Only processes if the piloting
  unit belongs to the local player and sends RPC to synchronize the piloting state
  across all players.
 
 **Parameters:**
-- **pilotUnit** (`Unit`): The unit that will pilot this unit.
+- **Unit pilotUnit**: The unit that will pilot this unit.
 
 ---
 
 <a id="unit-management-methods-pilotunitrpc"></a>
-#### PilotUnitRPC
+#### `public virtual void PilotUnitRPC(Unit newPilotUnit)`
 
 Remote procedure call handler for synchronizing pilot unit changes across the
  network. Base implementation is empty. Override in pilotable units to handle the
  pilot assignment.
 
 **Parameters:**
-- **newPilotUnit** (`Unit`): The new pilot unit to assign.
+- **Unit newPilotUnit**: The new pilot unit to assign.
 
 ---
 
 <a id="unit-management-methods-revive"></a>
-#### Revive
+#### `public virtual bool Revive(int playerNum, bool isUnderPlayerControl, TestVanDammeAnim reviveSource)`
 
 Attempts to revive this unit from death or incapacitation. Base implementation
  returns false. Override in revivable units to implement revival mechanics.
 
 **Parameters:**
-- **playerNum** (`int`): The player number who will control the revived unit.
-- **isUnderPlayerControl** (`bool`): Whether the revived unit will be under player control.
-- **reviveSource** (`TestVanDammeAnim`): The unit performing the revival.
+- **int playerNum**: The player number who will control the revived unit.
+- **bool isUnderPlayerControl**: Whether the revived unit will be under player control.
+- **TestVanDammeAnim reviveSource**: The unit performing the revival.
 
 **Returns:**
-- True if revival was successful, false otherwise.
+- `bool`: True if revival was successful, false otherwise.
 
 ---
 
 <a id="unit-management-methods-reviverpc"></a>
-#### ReviveRPC
+#### `public virtual void ReviveRPC(int playerNum, bool isUnderPlayerControl, TestVanDammeAnim reviveSource)`
 
 Remote procedure call for synchronizing unit revival across the network. Calls the
  local Revive method with the provided parameters.
 
 **Parameters:**
-- **playerNum** (`int`): The player number who will control the revived unit.
-- **isUnderPlayerControl** (`bool`): Whether the revived unit will be under player control.
-- **reviveSource** (`TestVanDammeAnim`): The unit performing the revival.
+- **int playerNum**: The player number who will control the revived unit.
+- **bool isUnderPlayerControl**: Whether the revived unit will be under player control.
+- **TestVanDammeAnim reviveSource**: The unit performing the revival.
 
 ---
 
 <a id="unit-management-methods-setcanparachute"></a>
-#### SetCanParachute
+#### `public virtual void SetCanParachute(bool canParachute)`
 
 Enables the unit's ability to use a parachute. Calls SetCanParachute(true)
  internally.
@@ -1678,18 +1678,18 @@ Enables the unit's ability to use a parachute. Calls SetCanParachute(true)
 ---
 
 <a id="unit-management-methods-setcanparachute"></a>
-#### SetCanParachute
+#### `public virtual void SetCanParachute(bool canParachute)`
 
 Sets whether the unit can use a parachute. Base implementation is empty. Override in
  derived classes to implement parachute capability toggling.
 
 **Parameters:**
-- **canParachute** (`bool`): True to enable parachute capability, false to disable.
+- **bool canParachute**: True to enable parachute capability, false to disable.
 
 ---
 
 <a id="unit-management-methods-setfriendlyexplosion"></a>
-#### SetFriendlyExplosion
+#### `public virtual void SetFriendlyExplosion()`
 
 Marks explosions created by this unit as friendly, preventing them from damaging
  allies. Base implementation is empty. Override to implement friendly fire
@@ -1698,7 +1698,7 @@ Marks explosions created by this unit as friendly, preventing them from damaging
 ---
 
 <a id="unit-management-methods-setimmunetooutofbounds"></a>
-#### SetImmuneToOutOfBounds
+#### `public virtual void SetImmuneToOutOfBounds()`
 
 Makes the unit immune to out-of-bounds death. Base implementation is empty. Override
  to implement immunity to boundary-based destruction.
@@ -1706,35 +1706,35 @@ Makes the unit immune to out-of-bounds death. Base implementation is empty. Over
 ---
 
 <a id="unit-management-methods-startpilotingunit"></a>
-#### StartPilotingUnit
+#### `public virtual void StartPilotingUnit(Unit pilottedUnit)`
 
 Called when this unit begins piloting another unit. Base implementation is empty.
  Override in units that can pilot to implement pilot initialization logic.
 
 **Parameters:**
-- **pilottedUnit** (`Unit`): The unit that this unit is starting to pilot.
+- **Unit pilottedUnit**: The unit that this unit is starting to pilot.
 
 ---
 
 <a id="unit-management-methods-tryconnecthighfive"></a>
-#### TryConnectHighFive
+#### `public virtual bool TryConnectHighFive()`
 
 Attempts to connect a high-five with another unit. Base implementation always
  returns false. Override in player units to enable high-five connections.
 
 **Returns:**
-- True if high-five was successful, false otherwise.
+- `bool`: True if high-five was successful, false otherwise.
 
 ---
 
 <a id="unit-management-methods-wheredididie"></a>
-#### WhereDidIDie
+#### `public virtual Vector3 WhereDidIDie()`
 
 Returns the position where this unit died. Base implementation returns the current
  transform position. Override to return a stored death location if needed.
 
 **Returns:**
-- The 3D position where the unit died.
+- `Vector3`: The 3D position where the unit died.
 
 ---
 
@@ -1742,7 +1742,7 @@ Returns the position where this unit died. Base implementation returns the curre
 ### Properties
 
 <a id="unit-management-properties-isnotreplicanthero"></a>
-#### IsNotReplicantHero
+#### `public bool IsNotReplicantHero { get; set; }`
 
 Gets whether this unit is not a replicated hero from another player. Returns true if
  the unit belongs to the local player or if it's not a hero unit. Used for network
@@ -1754,7 +1754,7 @@ Gets whether this unit is not a replicated hero from another player. Returns tru
 ### Fields
 
 <a id="unit-management-fields-beingcontrolledbytriggeraction"></a>
-#### beingControlledByTriggerAction
+#### `public bool beingControlledByTriggerAction`
 
 Flag indicating this unit is under scripted control from a trigger action. When
  true, normal AI behavior is suspended.
@@ -1762,7 +1762,7 @@ Flag indicating this unit is under scripted control from a trigger action. When
 ---
 
 <a id="unit-management-fields-controllingtriggeraction"></a>
-#### controllingTriggerAction
+#### `public CharacterAction controllingTriggerAction`
 
 Reference to the CharacterAction that is currently controlling this unit through
  scripted sequences. Null when under normal AI control.
@@ -1776,101 +1776,101 @@ Reference to the CharacterAction that is currently controlling this unit through
 ### Methods
 
 <a id="ai-awareness-methods-alert"></a>
-#### Alert
+#### `public virtual void Alert(float alertX, float alertY)`
 
 Alerts the unit to activity at specific coordinates, raising its awareness level.
  Base implementation is empty. Override in derived classes to implement alert
  behavior.
 
 **Parameters:**
-- **alertX** (`float`): The X coordinate of the alert source.
-- **alertY** (`float`): The Y coordinate of the alert source.
+- **float alertX**: The X coordinate of the alert source.
+- **float alertY**: The Y coordinate of the alert source.
 
 ---
 
 <a id="ai-awareness-methods-attract"></a>
-#### Attract
+#### `public virtual void Attract(float xTarget, float yTarget)`
 
 Attracts the unit's attention to specific coordinates, affecting AI targeting and
  movement. Base implementation is empty. Override in derived classes to implement
  attraction behavior.
 
 **Parameters:**
-- **xTarget** (`float`): The X coordinate to be attracted to.
-- **yTarget** (`float`): The Y coordinate to be attracted to.
+- **float xTarget**: The X coordinate to be attracted to.
+- **float yTarget**: The Y coordinate to be attracted to.
 
 ---
 
 <a id="ai-awareness-methods-fetchobject"></a>
-#### FetchObject
+#### `public virtual void FetchObject(Transform fetchObject)`
 
 Allows the unit to fetch or pick up an object. Base implementation is empty.
  Override in derived classes to implement object fetching behavior.
 
 **Parameters:**
-- **fetchObject** (`Transform`): The transform of the object to fetch.
+- **Transform fetchObject**: The transform of the object to fetch.
 
 ---
 
 <a id="ai-awareness-methods-forgetplayer"></a>
-#### ForgetPlayer
+#### `public virtual void ForgetPlayer(int deadPlayerNum)`
 
 Removes a dead player from the unit's memory and targeting system. Base
  implementation is empty. Override in derived classes to implement AI memory
  management.
 
 **Parameters:**
-- **deadPlayerNum** (`int`): The player number to forget.
+- **int deadPlayerNum**: The player number to forget.
 
 ---
 
 <a id="ai-awareness-methods-fullyalert"></a>
-#### FullyAlert
+#### `public virtual void FullyAlert(float x, float y, int playerNum)`
 
 Fully alerts the unit to a specific player's presence at given coordinates,
  maximizing awareness. Base implementation is empty. Override in derived classes to
  implement full alert behavior.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the player.
-- **y** (`float`): The Y coordinate of the player.
-- **playerNum** (`int`): The player number that triggered the full alert.
+- **float x**: The X coordinate of the player.
+- **float y**: The Y coordinate of the player.
+- **int playerNum**: The player number that triggered the full alert.
 
 ---
 
 <a id="ai-awareness-methods-hearsound"></a>
-#### HearSound
+#### `public virtual void HearSound(float alertX, float alertY)`
 
 Allows the unit to respond to sounds at specific coordinates. Base implementation is
  empty. Override in derived classes to implement sound-based AI awareness.
 
 **Parameters:**
-- **alertX** (`float`): The X coordinate of the sound source.
-- **alertY** (`float`): The Y coordinate of the sound source.
+- **float alertX**: The X coordinate of the sound source.
+- **float alertY**: The Y coordinate of the sound source.
 
 ---
 
 <a id="ai-awareness-methods-runwarning"></a>
-#### RunWarning
+#### `public virtual void RunWarning(float t, float explosionTime)`
 
 Provides warning to the unit about an incoming explosion. Base implementation is
  empty. Override in derived classes to implement evasion or protective behavior.
 
 **Parameters:**
-- **t** (`float`): The current time or progress value.
-- **explosionTime** (`float`): The time until the explosion occurs.
+- **float t**: The current time or progress value.
+- **float explosionTime**: The time until the explosion occurs.
 
 ---
 
 <a id="ai-awareness-methods-settargetplayernum"></a>
-#### SetTargetPlayerNum
+#### `public virtual void SetTargetPlayerNum(int pN, Vector3 TargetPosition)`
 
 Sets the target player number and position for AI targeting. Base implementation is
  empty. Override in AI-controlled units to implement targeting behavior.
 
 **Parameters:**
-- **pN** (`int`): The player number to target.
-- **TargetPosition** (`Vector3`): The 3D position of the target.
+- **int pN**: The player number to target.
+- **Vector3 TargetPosition**: The 3D position of the target.
 
 ---
 
@@ -1878,7 +1878,7 @@ Sets the target player number and position for AI targeting. Base implementation
 ### Fields
 
 <a id="ai-awareness-fields-canhear"></a>
-#### canHear
+#### `public bool canHear = true`
 
 Master toggle for the unit's hearing ability. Defaults to true. When false, the unit
  ignores all sound-based alerts regardless of range.
@@ -1886,7 +1886,7 @@ Master toggle for the unit's hearing ability. Defaults to true. When false, the 
 ---
 
 <a id="ai-awareness-fields-hearingrangex"></a>
-#### hearingRangeX
+#### `public float hearingRangeX = 300f`
 
 The horizontal range in game units within which this unit can hear sounds and become
  alerted. Defaults to 300 units. Used by the AI detection system.
@@ -1894,7 +1894,7 @@ The horizontal range in game units within which this unit can hear sounds and be
 ---
 
 <a id="ai-awareness-fields-hearingrangey"></a>
-#### hearingRangeY
+#### `public float hearingRangeY = 200f`
 
 The vertical range in game units within which this unit can hear sounds and become
  alerted. Defaults to 200 units. Used by the AI detection system.
@@ -1908,7 +1908,7 @@ The vertical range in game units within which this unit can hear sounds and beco
 ### Fields
 
 <a id="helper--utility-fields-showdebuginfoforthisenemy"></a>
-#### showDebugInfoForThisEnemy
+#### `public bool showDebugInfoForThisEnemy = true`
 
 Controls whether debug information is displayed for this specific unit. Defaults to
  true. Useful for debugging individual unit behavior.
@@ -1922,35 +1922,35 @@ Controls whether debug information is displayed for this specific unit. Defaults
 ### Methods
 
 <a id="alien-infection-system-methods-caninseminate"></a>
-#### CanInseminate
+#### `public virtual bool CanInseminate(float xI, float yI)`
 
 Checks whether this unit can be inseminated by an alien facehugger at the given
  velocity. Base implementation returns false. Override in units that can be infected
  to implement eligibility checks.
 
 **Parameters:**
-- **xI** (`float`): The horizontal velocity of the insemination attempt.
-- **yI** (`float`): The vertical velocity of the insemination attempt.
+- **float xI**: The horizontal velocity of the insemination attempt.
+- **float yI**: The vertical velocity of the insemination attempt.
 
 **Returns:**
-- True if the unit can be inseminated, false otherwise.
+- `bool`: True if the unit can be inseminated, false otherwise.
 
 ---
 
 <a id="alien-infection-system-methods-inseminate"></a>
-#### Inseminate
+#### `public virtual bool Inseminate(AlienFaceHugger unit, float xForce, float yForce)`
 
 Attempts to inseminate this unit with an alien facehugger. Base implementation
  returns false. Override in units that can be infected to implement insemination
  mechanics.
 
 **Parameters:**
-- **unit** (`AlienFaceHugger`): The AlienFaceHugger attempting to inseminate.
-- **xForce** (`float`): The horizontal force applied during insemination.
-- **yForce** (`float`): The vertical force applied during insemination.
+- **AlienFaceHugger unit**: The AlienFaceHugger attempting to inseminate.
+- **float xForce**: The horizontal force applied during insemination.
+- **float yForce**: The vertical force applied during insemination.
 
 **Returns:**
-- True if insemination was successful, false otherwise.
+- `bool`: True if insemination was successful, false otherwise.
 
 ---
 
@@ -1961,18 +1961,18 @@ Attempts to inseminate this unit with an alien facehugger. Base implementation
 ### Methods
 
 <a id="acid-coverage-system-methods-hasbeencoveredinacid"></a>
-#### HasBeenCoveredInAcid
+#### `public virtual bool HasBeenCoveredInAcid()`
 
 Checks whether the unit has been covered in acid and has the acid status effect.
  Base implementation returns false. Override in units that can be affected by acid.
 
 **Returns:**
-- True if covered in acid, false otherwise.
+- `bool`: True if covered in acid, false otherwise.
 
 ---
 
 <a id="acid-coverage-system-methods-removeacid"></a>
-#### RemoveAcid
+#### `public virtual void RemoveAcid()`
 
 Removes the acid status effect from the unit. Base implementation is empty. Override
  in units that can be affected by acid to implement acid removal logic.

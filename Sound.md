@@ -223,7 +223,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `private void Awake()`
 
 Initializes the Sound singleton instance and sets up all audio components. Creates
  four primary AudioSource components: the main music source, high/low intensity music
@@ -235,7 +235,7 @@ Initializes the Sound singleton instance and sets up all audio components. Creat
 ---
 
 <a id="unity-lifecycle--setup-methods-lateupdate"></a>
-#### LateUpdate
+#### `private void LateUpdate()`
 
 Main update loop for the Sound system. Handles ambient sound delays, music fading
  in/out, intensity-based music transitions, low pass filter effects, pitch shifting,
@@ -246,7 +246,7 @@ Main update loop for the Sound system. Handles ambient sound delays, music fadin
 ---
 
 <a id="unity-lifecycle--setup-methods-onenable"></a>
-#### OnEnable
+#### `private void OnEnable()`
 
 Unity callback when the Sound object is enabled. Checks if automatic music playback
  should start based on several conditions: musicClip must be assigned, music volume
@@ -257,7 +257,7 @@ Unity callback when the Sound object is enabled. Checks if automatic music playb
 ---
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `private void Start()`
 
 Handles initial music playback setup when the component starts. Automatically plays
  music if playDelay is 0, playAutomatically is true, music is enabled, and no music
@@ -269,7 +269,7 @@ Handles initial music playback setup when the component starts. Automatically pl
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-isinmenuscreen"></a>
-#### isInMenuScreen
+#### `public bool isInMenuScreen`
 
 Indicates whether the Sound system is currently being used in a menu screen rather
  than gameplay. This affects music volume calculations in SetMusicVolume() and
@@ -279,7 +279,7 @@ Indicates whether the Sound system is currently being used in a menu screen rath
 ---
 
 <a id="unity-lifecycle--setup-fields-playautomatically"></a>
-#### playAutomatically
+#### `public bool playAutomatically`
 
 Controls whether music should start playing automatically when the Sound system
  initializes. When true, the music will begin playing in Start() or OnEnable() if
@@ -290,7 +290,7 @@ Controls whether music should start playing automatically when the Sound system
 ---
 
 <a id="unity-lifecycle--setup-fields-playdelay"></a>
-#### playDelay
+#### `public float playDelay`
 
 The delay in seconds before music starts playing automatically after initialization.
  Used in Start() and OnEnable() to postpone music playback. When greater than 0, the
@@ -306,18 +306,18 @@ The delay in seconds before music starts playing automatically after initializat
 ### Methods
 
 <a id="audio-system-management-methods-getinstance"></a>
-#### GetInstance
+#### `public static Sound GetInstance()`
 
 Returns the singleton instance of the Sound class for global access to the audio
  system.
 
 **Returns:**
-- The single Sound instance managing all game audio
+- `Sound`: The single Sound instance managing all game audio
 
 ---
 
 <a id="audio-system-management-methods-pause"></a>
-#### Pause
+#### `public static void Pause()`
 
 Pauses all audio playback by deactivating the Sound instance GameObject. This stops
  all music, sound effects, and ambient sounds while preserving their state. The audio
@@ -326,25 +326,25 @@ Pauses all audio playback by deactivating the Sound instance GameObject. This st
 ---
 
 <a id="audio-system-management-methods-playannouncer"></a>
-#### PlayAnnouncer
+#### `public AudioSource PlayAnnouncer(AudioClip clip, float v, float pitch, float delay = 0f)`
 
 Plays a random announcer sound from an array. Returns null if clips array is null or
  empty. Otherwise selects a random clip from the array and calls the single-clip
  overload with all parameters.
 
 **Parameters:**
-- **clips** (`AudioClip[]`): Array of AudioClips to randomly select from
-- **v** (`float`): Volume level for playback
-- **pitch** (`float`): Pitch multiplier for playback
-- **delay** (`float`): Delay in seconds before playing (default 0)
+- **AudioClip[] clips**: Array of AudioClips to randomly select from
+- **float v**: Volume level for playback
+- **float pitch**: Pitch multiplier for playback
+- **float delay**: Delay in seconds before playing (default 0)
 
 **Returns:**
-- The AudioSource playing the announcer sound, or null if clips array was invalid
+- `AudioSource`: The AudioSource playing the announcer sound, or null if clips array was invalid
 
 ---
 
 <a id="audio-system-management-methods-playannouncer"></a>
-#### PlayAnnouncer
+#### `public AudioSource PlayAnnouncer(AudioClip clip, float v, float pitch, float delay = 0f)`
 
 Plays an announcer sound with special audio settings. Positions the sound at the
  Sound instance position, or camera position if Sound instance is null. Creates the
@@ -353,18 +353,18 @@ Plays an announcer sound with special audio settings. Positions the sound at the
  with DontDestroyOnLoad to persist across scene changes.
 
 **Parameters:**
-- **clip** (`AudioClip`): The AudioClip to play
-- **v** (`float`): Volume level for playback
-- **pitch** (`float`): Pitch multiplier for playback
-- **delay** (`float`): Delay in seconds before playing (default 0)
+- **AudioClip clip**: The AudioClip to play
+- **float v**: Volume level for playback
+- **float pitch**: Pitch multiplier for playback
+- **float delay**: Delay in seconds before playing (default 0)
 
 **Returns:**
-- The AudioSource playing the announcer sound, or null if unable to create
+- `AudioSource`: The AudioSource playing the announcer sound, or null if unable to create
 
 ---
 
 <a id="audio-system-management-methods-resume"></a>
-#### Resume
+#### `public static void Resume()`
 
 Resumes audio playback after a pause by reactivating the Sound GameObject.
  Repositions the Sound transform to match the SortOfFollow camera position if
@@ -374,7 +374,7 @@ Resumes audio playback after a pause by reactivating the Sound GameObject.
 ---
 
 <a id="audio-system-management-methods-setposition"></a>
-#### SetPosition
+#### `public static void SetPosition(Vector3 position)`
 
 Updates the world position of the Sound instance GameObject. This affects the
  listener position for 3D audio calculations and determines where ambient sounds and
@@ -382,7 +382,7 @@ Updates the world position of the Sound instance GameObject. This affects the
  proper audio spatialization.
 
 **Parameters:**
-- **position** (`Vector3`): The new world position for the Sound system
+- **Vector3 position**: The new world position for the Sound system
 
 ---
 
@@ -390,7 +390,7 @@ Updates the world position of the Sound instance GameObject. This affects the
 ### Properties
 
 <a id="audio-system-management-properties-musicenabled"></a>
-#### MusicEnabled
+#### `public static bool MusicEnabled { get; set; }`
 
 Gets whether music is enabled based on the player's music volume setting. Music is
  considered enabled if the volume is greater than 0.01f.
@@ -401,7 +401,7 @@ Gets whether music is enabled based on the player's music volume setting. Music 
 ### Fields
 
 <a id="audio-system-management-fields-instance"></a>
-#### instance
+#### `protected static Sound instance`
 
 Static reference to the singleton Sound instance. Set during Awake() and accessed
  globally via GetInstance(). Provides centralized access to all audio playback
@@ -410,7 +410,7 @@ Static reference to the singleton Sound instance. Set during Awake() and accesse
 ---
 
 <a id="audio-system-management-fields-music"></a>
-#### music
+#### `public AudioSource music`
 
 Main AudioSource component for background music playback. Created in Awake() with
  specific settings (looping, no doppler, priority 1). Handles standard music tracks,
@@ -425,7 +425,7 @@ Main AudioSource component for background music playback. Created in Awake() wit
 ### Methods
 
 <a id="music-playback--control-methods-fadeinlevelmusic"></a>
-#### FadeInLevelMusic
+#### `public void FadeInLevelMusic()`
 
 Fades in the level's intensity-based music system. Only executes if music volume is
  above 0.01f. Enables the music intensity system, stops all currently playing music
@@ -435,7 +435,7 @@ Fades in the level's intensity-based music system. Only executes if music volume
 ---
 
 <a id="music-playback--control-methods-fadeinmusic"></a>
-#### FadeInMusic
+#### `public void FadeInMusic()`
 
 Starts fading in the music from silence to full volume. If music isn't already
  playing, calls PlayMusic() first. Sets playingMusicLoud to false, enables
@@ -445,7 +445,7 @@ Starts fading in the music from silence to full volume. If music isn't already
 ---
 
 <a id="music-playback--control-methods-fademusic"></a>
-#### FadeMusic
+#### `public void FadeMusic()`
 
 Sets the static fading flag to true and disables automatic music playback. This
  appears to be a simplified fade control that affects the global music state.
@@ -453,7 +453,7 @@ Sets the static fading flag to true and disables automatic music playback. This
 ---
 
 <a id="music-playback--control-methods-fadeoutmusic"></a>
-#### FadeOutMusic
+#### `public void FadeOutMusic()`
 
 Starts fading out the currently playing music to silence. Only executes if music
  volume is above 0.01f. Enables fadingOutMusic, disables fadingInMusic, sets fade
@@ -462,22 +462,22 @@ Starts fading out the currently playing music to silence. Only executes if music
 ---
 
 <a id="music-playback--control-methods-getbossmusicvolumem"></a>
-#### GetBossMusicVolumeM
+#### `public float GetBossMusicVolumeM(AudioClip clip)`
 
 Returns a volume multiplier specific to different boss music tracks. Alien boss
  music gets 1.6666x volume, Forest boss gets 1.28x, and all others get 1.1x. Also
  sets playingMusicLoud to false.
 
 **Parameters:**
-- **clip** (`AudioClip`): The boss music clip to get volume multiplier for
+- **AudioClip clip**: The boss music clip to get volume multiplier for
 
 **Returns:**
-- Volume multiplier value between 1.1 and 1.6666
+- `float`: Volume multiplier value between 1.1 and 1.6666
 
 ---
 
 <a id="music-playback--control-methods-getvictorysting"></a>
-#### GetVictorySting
+#### `public AudioClip GetVictorySting()`
 
 Gets the appropriate victory music clip based on the currently playing boss music.
  The method sets playingMusicLoud to false and returns specific victory clips for
@@ -486,23 +486,23 @@ Gets the appropriate victory music clip based on the currently playing boss musi
  clip.
 
 **Returns:**
-- The victory music AudioClip that corresponds to the current boss theme, or the default victory sting
+- `AudioClip`: The victory music AudioClip that corresponds to the current boss theme, or the default victory sting
 
 ---
 
 <a id="music-playback--control-methods-isvictorystingplaying"></a>
-#### IsVictoryStingPlaying
+#### `public static bool IsVictoryStingPlaying()`
 
 Returns whether a victory sting (short celebratory music clip) is currently playing
  after defeating a boss or completing a level.
 
 **Returns:**
-- True if victory music is playing, false otherwise
+- `bool`: True if victory music is playing, false otherwise
 
 ---
 
 <a id="music-playback--control-methods-playdeathmusic"></a>
-#### PlayDeathMusic
+#### `public static void PlayDeathMusic()`
 
 Static method that plays the death music clip when the player dies. Only plays if
  music volume is above 0.01f. Sets the music AudioSource to play the death clip
@@ -511,7 +511,7 @@ Static method that plays the death music clip when the player dies. Only plays i
 ---
 
 <a id="music-playback--control-methods-playmainmusic"></a>
-#### PlayMainMusic
+#### `public void PlayMainMusic()`
 
 Plays the main background music clip. Sets playingMusicLoud to false and only plays
  if music volume is above 0.01f. Configures the music AudioSource to play the
@@ -520,7 +520,7 @@ Plays the main background music clip. Sets playingMusicLoud to false and only pl
 ---
 
 <a id="music-playback--control-methods-playmusic"></a>
-#### PlayMusic
+#### `protected void PlayMusic()`
 
 Main music playback method that handles all music selection logic. Checks map data
  for music type and theme, selects appropriate low/high intensity music clips based
@@ -532,7 +532,7 @@ Main music playback method that handles all music selection logic. Checks map da
 ---
 
 <a id="music-playback--control-methods-playvictorysting"></a>
-#### PlayVictorySting
+#### `public static void PlayVictorySting()`
 
 Static method that plays the victory music by calling the internal implementation on
  the singleton instance. This is a convenience wrapper for external classes to
@@ -541,7 +541,7 @@ Static method that plays the victory music by calling the internal implementatio
 ---
 
 <a id="music-playback--control-methods-playvictorystinginternal"></a>
-#### PlayVictoryStingInternal
+#### `public void PlayVictoryStingInternal()`
 
 Internal method that plays the victory music. Sets playingMusicLoud to false and
  prevents multiple plays by checking isVictoryStingPlaying. Stops all intensity music
@@ -555,7 +555,7 @@ Internal method that plays the victory music. Sets playingMusicLoud to false and
 ### Fields
 
 <a id="music-playback--control-fields-alertnesscounter"></a>
-#### alertnessCounter
+#### `protected float alertnessCounter`
 
 Counter for tracking alertness or intensity level. Currently unused in the codebase
  - appears to be a placeholder for a music intensity or alert state system that was
@@ -564,7 +564,7 @@ Counter for tracking alertness or intensity level. Currently unused in the codeb
 ---
 
 <a id="music-playback--control-fields-currentintensitymusicvolume"></a>
-#### currentIntensityMusicVolume
+#### `protected float currentIntensityMusicVolume = 0.13f`
 
 The current volume level for intensity-based music tracks (range 0-0.7f). This value
  can be adjusted during gameplay using PageUp/PageDown keys and is affected by fade
@@ -577,7 +577,7 @@ The current volume level for intensity-based music tracks (range 0-0.7f). This v
 ---
 
 <a id="music-playback--control-fields-deathclip"></a>
-#### deathClip
+#### `public AudioClip deathClip`
 
 Audio clip played when the player dies. Used by PlayDeathMusic() static method,
  plays once (not looped) at the current music volume setting.
@@ -585,7 +585,7 @@ Audio clip played when the player dies. Used by PlayDeathMusic() static method,
 ---
 
 <a id="music-playback--control-fields-fadespeed"></a>
-#### fadeSpeed
+#### `protected float fadeSpeed = 0.1f`
 
 The rate at which music volume changes during fade in/out operations, measured in
  volume units per second. Default value is 0.1f for gradual fades. Can be set to
@@ -597,7 +597,7 @@ The rate at which music volume changes during fade in/out operations, measured i
 ---
 
 <a id="music-playback--control-fields-fading"></a>
-#### fading
+#### `protected static bool fading`
 
 A static flag controlling global music fade-out behavior. When true, the main music
  volume decreases by 0.5f per second until it reaches 0.01f, then stops playing. This
@@ -609,7 +609,7 @@ A static flag controlling global music fade-out behavior. When true, the main mu
 ---
 
 <a id="music-playback--control-fields-fadinginmusic"></a>
-#### fadingInMusic
+#### `public bool fadingInMusic`
 
 Controls whether music is currently fading in with configurable speed. When true,
  music volume increases from its current level up to the target volume at the rate
@@ -620,7 +620,7 @@ Controls whether music is currently fading in with configurable speed. When true
 ---
 
 <a id="music-playback--control-fields-fadingoutmusic"></a>
-#### fadingOutMusic
+#### `public bool fadingOutMusic`
 
 Controls whether music is currently fading out with configurable speed. When true,
  both regular music and intensity music volumes decrease at the rate specified by
@@ -631,7 +631,7 @@ Controls whether music is currently fading out with configurable speed. When tru
 ---
 
 <a id="music-playback--control-fields-highalienclip"></a>
-#### highAlienClip
+#### `public AudioClip highAlienClip`
 
 High intensity music for Alien theme. Used as highIntensityMusicClip in SetMusic()
  when MusicType is Alien. Has a 1.25x volume multiplier for increased loudness.
@@ -639,7 +639,7 @@ High intensity music for Alien theme. Used as highIntensityMusicClip in SetMusic
 ---
 
 <a id="music-playback--control-fields-highdesertclip"></a>
-#### highDesertClip
+#### `public AudioClip highDesertClip`
 
 Audio clip for high intensity desert theme music. Assigned to highIntensityMusicClip
  when MusicType.Desert is selected. Used as part of the dynamic music system that
@@ -648,7 +648,7 @@ Audio clip for high intensity desert theme music. Assigned to highIntensityMusic
 ---
 
 <a id="music-playback--control-fields-highfactoryclip"></a>
-#### highFactoryClip
+#### `public AudioClip highFactoryClip`
 
 High intensity music for Factory/Forest theme. Used as highIntensityMusicClip in
  SetMusic() when MusicType is Factory (typically for Forest and City theme levels).
@@ -656,7 +656,7 @@ High intensity music for Factory/Forest theme. Used as highIntensityMusicClip in
 ---
 
 <a id="music-playback--control-fields-highhellclip"></a>
-#### highHellClip
+#### `public AudioClip highHellClip`
 
 High intensity music for Hell theme. Used as highIntensityMusicClip in SetMusic()
  when MusicType is Hell (for Hell-themed levels).
@@ -664,7 +664,7 @@ High intensity music for Hell theme. Used as highIntensityMusicClip in SetMusic(
 ---
 
 <a id="music-playback--control-fields-highintensitymusic"></a>
-#### highIntensityMusic
+#### `protected AudioSource highIntensityMusic`
 
 AudioSource for high-intensity music layer in the dynamic music system. Fades in
  during combat or high-action sequences based on
@@ -674,7 +674,7 @@ AudioSource for high-intensity music layer in the dynamic music system. Fades in
 ---
 
 <a id="music-playback--control-fields-highintensitymusicclip"></a>
-#### highIntensityMusicClip
+#### `protected AudioClip highIntensityMusicClip`
 
 Current high intensity music clip selected based on the map's MusicType (jungle,
  factory, hell, desert, etc). This clip is assigned to the highIntensityMusic
@@ -684,7 +684,7 @@ Current high intensity music clip selected based on the map's MusicType (jungle,
 ---
 
 <a id="music-playback--control-fields-highintensitytime"></a>
-#### highIntensityTime
+#### `public float highIntensityTime = 1.2f`
 
 The remaining time in seconds to continue playing high intensity music after combat
  ends. When gameplay action triggers high intensity music, this timer is set (default
@@ -696,7 +696,7 @@ The remaining time in seconds to continue playing high intensity music after com
 ---
 
 <a id="music-playback--control-fields-highjungleblueskyclip"></a>
-#### highJungleBlueSkyClip
+#### `public AudioClip highJungleBlueSkyClip`
 
 High intensity music for jungle blue sky theme. Used as highIntensityMusicClip in
  SetMusic() when MusicType is JungleBlueSky or as the default fallback music.
@@ -704,7 +704,7 @@ High intensity music for jungle blue sky theme. Used as highIntensityMusicClip i
 ---
 
 <a id="music-playback--control-fields-highjungleredskyclip"></a>
-#### highJungleRedSkyClip
+#### `public AudioClip highJungleRedSkyClip`
 
 High intensity music for jungle red sky theme. Used as highIntensityMusicClip in
  SetMusic() when MusicType is JungleRedSky (typically for BurningJungle theme
@@ -713,7 +713,7 @@ High intensity music for jungle red sky theme. Used as highIntensityMusicClip in
 ---
 
 <a id="music-playback--control-fields-highoriginalmusicclip"></a>
-#### highOriginalMusicClip
+#### `public AudioClip highOriginalMusicClip`
 
 High intensity version of the original Broforce drums music. Used as
  highIntensityMusicClip in SetMusic() when MusicType is BroforceDrums (typically for
@@ -722,7 +722,7 @@ High intensity version of the original Broforce drums music. Used as
 ---
 
 <a id="music-playback--control-fields-isvictorystingplaying"></a>
-#### isVictoryStingPlaying
+#### `protected bool isVictoryStingPlaying`
 
 Tracks whether a victory sting is currently playing. Prevents multiple victory
  stings from playing simultaneously and is checked by other systems (like Helicopter)
@@ -732,7 +732,7 @@ Tracks whether a victory sting is currently playing. Prevents multiple victory
 ---
 
 <a id="music-playback--control-fields-lowalienclip"></a>
-#### lowAlienClip
+#### `public AudioClip lowAlienClip`
 
 Low intensity music for Alien theme. Used as lowIntensityMusicClip in SetMusic()
  when MusicType is Alien. Has a 1.25x volume multiplier for increased loudness.
@@ -740,7 +740,7 @@ Low intensity music for Alien theme. Used as lowIntensityMusicClip in SetMusic()
 ---
 
 <a id="music-playback--control-fields-lowdesertclip"></a>
-#### lowDesertClip
+#### `public AudioClip lowDesertClip`
 
 Audio clip for low intensity desert theme music. Assigned to lowIntensityMusicClip
  when MusicType.Desert is selected. Used as part of the dynamic music system that
@@ -749,7 +749,7 @@ Audio clip for low intensity desert theme music. Assigned to lowIntensityMusicCl
 ---
 
 <a id="music-playback--control-fields-lowfactoryclip"></a>
-#### lowFactoryClip
+#### `public AudioClip lowFactoryClip`
 
 Low intensity music for Factory/Forest theme. Used as lowIntensityMusicClip in
  SetMusic() when MusicType is Factory (typically for Forest and City theme levels).
@@ -757,7 +757,7 @@ Low intensity music for Factory/Forest theme. Used as lowIntensityMusicClip in
 ---
 
 <a id="music-playback--control-fields-lowhellclip"></a>
-#### lowHellClip
+#### `public AudioClip lowHellClip`
 
 Low intensity music for Hell theme. Used as lowIntensityMusicClip in SetMusic() when
  MusicType is Hell (for Hell-themed levels).
@@ -765,7 +765,7 @@ Low intensity music for Hell theme. Used as lowIntensityMusicClip in SetMusic() 
 ---
 
 <a id="music-playback--control-fields-lowintensitymusic"></a>
-#### lowIntensityMusic
+#### `protected AudioSource lowIntensityMusic`
 
 AudioSource for low-intensity music layer in the dynamic music system. Plays during
  exploration or calm moments, fading out when action increases. Created in Awake()
@@ -774,7 +774,7 @@ AudioSource for low-intensity music layer in the dynamic music system. Plays dur
 ---
 
 <a id="music-playback--control-fields-lowintensitymusicclip"></a>
-#### lowIntensityMusicClip
+#### `protected AudioClip lowIntensityMusicClip`
 
 Current low intensity music clip selected based on the map's MusicType (jungle,
  factory, hell, desert, etc). This clip is assigned to the lowIntensityMusic
@@ -784,7 +784,7 @@ Current low intensity music clip selected based on the map's MusicType (jungle,
 ---
 
 <a id="music-playback--control-fields-lowjungleblueskyclip"></a>
-#### lowJungleBlueSkyClip
+#### `public AudioClip lowJungleBlueSkyClip`
 
 Low intensity music for jungle blue sky theme. Used as lowIntensityMusicClip in
  SetMusic() when MusicType is JungleBlueSky or as the default fallback music.
@@ -792,7 +792,7 @@ Low intensity music for jungle blue sky theme. Used as lowIntensityMusicClip in
 ---
 
 <a id="music-playback--control-fields-lowjungleredskyclip"></a>
-#### lowJungleRedSkyClip
+#### `public AudioClip lowJungleRedSkyClip`
 
 Low intensity music for jungle red sky theme. Used as lowIntensityMusicClip in
  SetMusic() when MusicType is JungleRedSky (typically for BurningJungle theme
@@ -801,7 +801,7 @@ Low intensity music for jungle red sky theme. Used as lowIntensityMusicClip in
 ---
 
 <a id="music-playback--control-fields-loworiginalmusicclip"></a>
-#### lowOriginalMusicClip
+#### `public AudioClip lowOriginalMusicClip`
 
 Low intensity version of the original Broforce drums music. Used as
  lowIntensityMusicClip in SetMusic() when MusicType is BroforceDrums (typically for
@@ -810,7 +810,7 @@ Low intensity version of the original Broforce drums music. Used as
 ---
 
 <a id="music-playback--control-fields-musicclip"></a>
-#### musicClip
+#### `public AudioClip musicClip`
 
 The main background music AudioClip for the current level or menu. This is the
  primary music track that plays during normal gameplay when not in boss fights or
@@ -820,7 +820,7 @@ The main background music AudioClip for the current level or menu. This is the
 ---
 
 <a id="music-playback--control-fields-musicon"></a>
-#### musicOn
+#### `protected static bool musicOn = true`
 
 A static flag indicating whether music is globally enabled in the game. This is
  toggled by the F2 key during gameplay and affects all music playback decisions. When
@@ -831,7 +831,7 @@ A static flag indicating whether music is globally enabled in the game. This is
 ---
 
 <a id="music-playback--control-fields-musicstarttime"></a>
-#### musicStartTime
+#### `public float musicStartTime`
 
 The timestamp in seconds where music playback should begin when starting a track.
  This allows music to start at a specific point rather than the beginning, useful for
@@ -842,7 +842,7 @@ The timestamp in seconds where music playback should begin when starting a track
 ---
 
 <a id="music-playback--control-fields-musicvolumecasespecificmultiplier"></a>
-#### musicVolumeCaseSpecificMultiplier
+#### `protected float musicVolumeCaseSpecificMultiplier = 1f`
 
 Volume multiplier for music tracks based on the selected MusicType. Default is 1.0f
  for most types. Alien music uses 1.25f for higher volume. Applied to both low and
@@ -851,7 +851,7 @@ Volume multiplier for music tracks based on the selected MusicType. Default is 1
 ---
 
 <a id="music-playback--control-fields-overridevolumelevel"></a>
-#### overrideVolumeLevel
+#### `public float overrideVolumeLevel = -1f`
 
 An override multiplier for music volume that takes precedence over standard volume
  calculations. When greater than 0, music volume is clamped to this value times the
@@ -863,7 +863,7 @@ An override multiplier for music volume that takes precedence over standard volu
 ---
 
 <a id="music-playback--control-fields-playingintensityintro"></a>
-#### playingIntensityIntro
+#### `protected bool playingIntensityIntro`
 
 Indicates whether the music intensity system is playing intro versions of the
  intensity tracks. When true, switching between low and high intensity will play the
@@ -875,7 +875,7 @@ Indicates whether the music intensity system is playing intro versions of the
 ---
 
 <a id="music-playback--control-fields-shopmusicelevatorjingle"></a>
-#### shopMusicElevatorJingle
+#### `public AudioClip shopMusicElevatorJingle`
 
 Elevator music jingle used in shop sequences
  (BossPulseType.ShopMusicElevatorJingle). Provides light background music for shop or
@@ -884,7 +884,7 @@ Elevator music jingle used in shop sequences
 ---
 
 <a id="music-playback--control-fields-starspangledbanner"></a>
-#### starSpangledBanner
+#### `public AudioClip starSpangledBanner`
 
 The Star-Spangled Banner (US national anthem) music clip used for patriotic moments.
  Played during BossPulseType.StarSpangledBanner with playingMusicLoud flag set to
@@ -893,7 +893,7 @@ The Star-Spangled Banner (US national anthem) music clip used for patriotic mome
 ---
 
 <a id="music-playback--control-fields-usemusicintensity"></a>
-#### useMusicIntensity
+#### `protected bool useMusicIntensity`
 
 Controls whether the dynamic music intensity system is active. When true, music
  switches between low and high intensity tracks based on gameplay action (via
@@ -905,7 +905,7 @@ Controls whether the dynamic music intensity system is active. When true, music
 ---
 
 <a id="music-playback--control-fields-victorysting"></a>
-#### victorySting
+#### `public AudioClip victorySting`
 
 Default audio clip for victory music. Used by GetVictorySting() as the fallback
  victory music when no boss-specific victory clip matches or when Map.MapData exists.
@@ -920,7 +920,7 @@ Default audio clip for victory music. Used by GetVictorySting() as the fallback
 ### Methods
 
 <a id="ambient-sound-management-methods-checkinitialambience"></a>
-#### CheckInitialAmbience
+#### `private void CheckInitialAmbience()`
 
 Checks if ambient sounds should start playing based on map data. Called early in
  initialization to set up environmental audio. Only switches ambience if not already
@@ -929,7 +929,7 @@ Checks if ambient sounds should start playing based on map data. Called early in
 ---
 
 <a id="ambient-sound-management-methods-playambientsource"></a>
-#### PlayAmbientSource
+#### `private void PlayAmbientSource()`
 
 Internal helper method that starts playing the currently selected ambient sound
  holder. Sets the background audio clip from the first sound in the holder's
@@ -938,7 +938,7 @@ Internal helper method that starts playing the currently selected ambient sound
 ---
 
 <a id="ambient-sound-management-methods-playautomaticambient"></a>
-#### PlayAutomaticAmbient
+#### `public void PlayAutomaticAmbient()`
 
 Automatically selects and plays ambient background sounds based on the current level
  theme. Maps themes to specific ambient sound holders: Jungle/Forest use jungle
@@ -949,7 +949,7 @@ Automatically selects and plays ambient background sounds based on the current l
 ---
 
 <a id="ambient-sound-management-methods-setambienttoaliencave"></a>
-#### SetAmbientToAlienCave
+#### `public void SetAmbientToAlienCave()`
 
 Sets the ambient background sounds to alien cave environment with otherworldly
  sounds and alien atmosphere. Includes direct audio source setup, playing immediately
@@ -958,7 +958,7 @@ Sets the ambient background sounds to alien cave environment with otherworldly
 ---
 
 <a id="ambient-sound-management-methods-setambienttoburningjungle"></a>
-#### SetAmbientToBurningJungle
+#### `public void SetAmbientToBurningJungle()`
 
 Sets the ambient background sounds to burning jungle environment (fire crackling,
  destruction sounds). Only changes if not already using burning jungle ambience.
@@ -966,7 +966,7 @@ Sets the ambient background sounds to burning jungle environment (fire crackling
 ---
 
 <a id="ambient-sound-management-methods-setambienttocave"></a>
-#### SetAmbientToCave
+#### `public void SetAmbientToCave()`
 
 Sets the ambient background sounds to cave environment (echoes, dripping water, cave
  ambience). Includes direct audio source setup, playing immediately after assignment.
@@ -974,7 +974,7 @@ Sets the ambient background sounds to cave environment (echoes, dripping water, 
 ---
 
 <a id="ambient-sound-management-methods-setambienttocity"></a>
-#### SetAmbientToCity
+#### `public void SetAmbientToCity()`
 
 Sets the ambient background sounds to city environment (traffic, urban noise). Only
  changes if not already using city ambience.
@@ -982,7 +982,7 @@ Sets the ambient background sounds to city environment (traffic, urban noise). O
 ---
 
 <a id="ambient-sound-management-methods-setambienttodesert"></a>
-#### SetAmbientToDesert
+#### `public void SetAmbientToDesert()`
 
 Sets the ambient background sounds to desert environment (wind, sand, sparse
  wildlife). Includes direct audio source setup, playing immediately after assignment.
@@ -990,7 +990,7 @@ Sets the ambient background sounds to desert environment (wind, sand, sparse
 ---
 
 <a id="ambient-sound-management-methods-setambienttoheavyrain"></a>
-#### SetAmbientToHeavyRain
+#### `public void SetAmbientToHeavyRain()`
 
 Sets the ambient background sounds to heavy rain environment with more intense storm
  sounds. Includes direct audio source setup, playing immediately after assignment.
@@ -998,7 +998,7 @@ Sets the ambient background sounds to heavy rain environment with more intense s
 ---
 
 <a id="ambient-sound-management-methods-setambienttohell"></a>
-#### SetAmbientToHell
+#### `public void SetAmbientToHell()`
 
 Sets the ambient background sounds to hell environment (demonic sounds, lava). Only
  changes if not already using hell ambience.
@@ -1006,7 +1006,7 @@ Sets the ambient background sounds to hell environment (demonic sounds, lava). O
 ---
 
 <a id="ambient-sound-management-methods-setambienttohellfirey"></a>
-#### SetAmbientToHellFirey
+#### `public void SetAmbientToHellFirey()`
 
 Sets the ambient background sounds to fiery hell variant with more intense fire and
  flame sounds. Only changes if not already using hell fiery ambience.
@@ -1014,7 +1014,7 @@ Sets the ambient background sounds to fiery hell variant with more intense fire 
 ---
 
 <a id="ambient-sound-management-methods-setambienttojungle"></a>
-#### SetAmbientToJungle
+#### `public void SetAmbientToJungle()`
 
 Sets the ambient background sounds to jungle environment (birds, insects, foliage).
  Only changes if not already using jungle ambience to avoid restarting sounds.
@@ -1022,7 +1022,7 @@ Sets the ambient background sounds to jungle environment (birds, insects, foliag
 ---
 
 <a id="ambient-sound-management-methods-setambienttolightrain"></a>
-#### SetAmbientToLightRain
+#### `public void SetAmbientToLightRain()`
 
 Sets the ambient background sounds to light rain environment. Includes direct audio
  source setup unlike other ambient setters, playing the rain sounds immediately after
@@ -1031,7 +1031,7 @@ Sets the ambient background sounds to light rain environment. Includes direct au
 ---
 
 <a id="ambient-sound-management-methods-stopambience"></a>
-#### StopAmbience
+#### `public void StopAmbience()`
 
 Completely stops all ambient background sounds by setting playingAmbient to false
  and clearing the current ambient sound holder reference.
@@ -1039,7 +1039,7 @@ Completely stops all ambient background sounds by setting playingAmbient to fals
 ---
 
 <a id="ambient-sound-management-methods-stoprainambience"></a>
-#### StopRainAmbience
+#### `public void StopRainAmbience()`
 
 Specifically stops rain ambience (both light and heavy variants) and switches back
  to automatic ambient selection based on level theme. Only acts if currently playing
@@ -1048,7 +1048,7 @@ Specifically stops rain ambience (both light and heavy variants) and switches ba
 ---
 
 <a id="ambient-sound-management-methods-switchambienceto"></a>
-#### SwitchAmbienceTo
+#### `public void SwitchAmbienceTo(AmbienceType ambienceType)`
 
 Central ambient sound switching method that routes to specific ambient setters based
  on the AmbienceType enum. Handles all ambient types including None, Auto, Jungle,
@@ -1056,7 +1056,7 @@ Central ambient sound switching method that routes to specific ambient setters b
  uses automatic selection for Auto type.
 
 **Parameters:**
-- **ambienceType** (`AmbienceType`): The type of ambient sound environment to switch to
+- **AmbienceType ambienceType**: The type of ambient sound environment to switch to
 
 ---
 
@@ -1064,7 +1064,7 @@ Central ambient sound switching method that routes to specific ambient setters b
 ### Fields
 
 <a id="ambient-sound-management-fields-ambiencestartdelay"></a>
-#### ambienceStartDelay
+#### `protected float ambienceStartDelay = 0.1f`
 
 Delay in seconds before ambient sounds begin playing at level start. Defaults to
  0.1f seconds. Counts down in LateUpdate() and triggers CheckInitialAmbience() when
@@ -1073,7 +1073,7 @@ Delay in seconds before ambient sounds begin playing at level start. Defaults to
 ---
 
 <a id="ambient-sound-management-fields-ambiencevolume"></a>
-#### ambienceVolume
+#### `public float ambienceVolume = 0.6f`
 
 The maximum volume level for ambient background sounds (range 0-1). This controls
  the volume ceiling that ambient sounds can reach when fading in. During gameplay,
@@ -1085,7 +1085,7 @@ The maximum volume level for ambient background sounds (range 0-1). This control
 ---
 
 <a id="ambient-sound-management-fields-ambientbackground"></a>
-#### ambientBackground
+#### `protected AudioSource ambientBackground`
 
 AudioSource for continuous ambient background sounds. Plays looping environmental
  audio from the active SoundHolderAmbient. Volume fades in over time (0.15f per
@@ -1094,7 +1094,7 @@ AudioSource for continuous ambient background sounds. Plays looping environmenta
 ---
 
 <a id="ambient-sound-management-fields-ambienteffectdelay"></a>
-#### ambientEffectDelay
+#### `private float ambientEffectDelay`
 
 The countdown timer in seconds until the next random ambient effect sound plays.
  When this reaches zero while ambient sounds are active, a random effect sound from
@@ -1106,7 +1106,7 @@ The countdown timer in seconds until the next random ambient effect sound plays.
 ---
 
 <a id="ambient-sound-management-fields-ambienteffects"></a>
-#### ambientEffects
+#### `protected AudioSource ambientEffects`
 
 AudioSource for occasional ambient effect sounds. Plays random one-shot effects from
  the active SoundHolderAmbient at randomized intervals (1-5 seconds) and stereo
@@ -1115,7 +1115,7 @@ AudioSource for occasional ambient effect sounds. Plays random one-shot effects 
 ---
 
 <a id="ambient-sound-management-fields-playingambient"></a>
-#### playingAmbient
+#### `private bool playingAmbient`
 
 Tracks whether ambient environmental sounds are currently playing. When true, the
  ambient background AudioSource is either playing or fading in, and ambient effect
@@ -1127,7 +1127,7 @@ Tracks whether ambient environmental sounds are currently playing. When true, th
 ---
 
 <a id="ambient-sound-management-fields-soundholderambient"></a>
-#### soundHolderAmbient
+#### `private SoundHolderAmbient soundHolderAmbient`
 
 The currently active ambient sound holder. Points to one of the specific ambient
  holders (jungle, city, etc.) based on the current level theme or manual selection.
@@ -1136,7 +1136,7 @@ The currently active ambient sound holder. Points to one of the specific ambient
 ---
 
 <a id="ambient-sound-management-fields-soundholderambientcave"></a>
-#### soundholderAmbientCave
+#### `public SoundHolderAmbient soundholderAmbientCave`
 
 Ambient sound holder for cave environments. Contains echoing cave ambience with
  dripping water and other underground sounds. Activated via
@@ -1145,7 +1145,7 @@ Ambient sound holder for cave environments. Contains echoing cave ambience with
 ---
 
 <a id="ambient-sound-management-fields-soundholderambientcavealien"></a>
-#### soundholderAmbientCaveAlien
+#### `public SoundHolderAmbient soundholderAmbientCaveAlien`
 
 Ambient sound holder for alien cave environments. Contains otherworldly cave
  ambience with alien atmospheric sounds. Activated via
@@ -1154,7 +1154,7 @@ Ambient sound holder for alien cave environments. Contains otherworldly cave
 ---
 
 <a id="ambient-sound-management-fields-soundholderambientcity"></a>
-#### soundholderAmbientCity
+#### `public SoundHolderAmbient soundholderAmbientCity`
 
 Ambient sound holder for city-themed levels. Contains background ambience and
  occasional effect sounds appropriate for urban environments. Automatically selected
@@ -1163,7 +1163,7 @@ Ambient sound holder for city-themed levels. Contains background ambience and
 ---
 
 <a id="ambient-sound-management-fields-soundholderambientdesert"></a>
-#### soundholderAmbientDesert
+#### `public SoundHolderAmbient soundholderAmbientDesert`
 
 Ambient sound holder for desert environments. Contains wind and sand ambience
  appropriate for arid landscapes. Automatically selected for Desert theme levels or
@@ -1172,7 +1172,7 @@ Ambient sound holder for desert environments. Contains wind and sand ambience
 ---
 
 <a id="ambient-sound-management-fields-soundholderambientheavyrain"></a>
-#### soundholderAmbientHeavyRain
+#### `public SoundHolderAmbient soundholderAmbientHeavyRain`
 
 Ambient sound holder for heavy rain atmosphere. Contains intense rain and storm
  sounds. Activated via SwitchAmbienceTo(AmbienceType.HeavyRain) or
@@ -1181,7 +1181,7 @@ Ambient sound holder for heavy rain atmosphere. Contains intense rain and storm
 ---
 
 <a id="ambient-sound-management-fields-soundholderambienthell"></a>
-#### soundholderAmbientHell
+#### `public SoundHolderAmbient soundholderAmbientHell`
 
 Ambient sound holder for hell-themed levels. Contains demonic ambience with fire and
  brimstone sounds. Automatically selected for Hell theme levels or via
@@ -1190,7 +1190,7 @@ Ambient sound holder for hell-themed levels. Contains demonic ambience with fire
 ---
 
 <a id="ambient-sound-management-fields-soundholderambienthellfirey"></a>
-#### soundholderAmbientHellFirey
+#### `public SoundHolderAmbient soundholderAmbientHellFirey`
 
 Ambient sound holder for intense hell environments with heavy fire effects. Contains
  more aggressive hell ambience with prominent fire sounds. Activated via
@@ -1199,7 +1199,7 @@ Ambient sound holder for intense hell environments with heavy fire effects. Cont
 ---
 
 <a id="ambient-sound-management-fields-soundholderambientjungle"></a>
-#### soundholderAmbientJungle
+#### `public SoundHolderAmbient soundholderAmbientJungle`
 
 Ambient sound holder for jungle-themed levels. Contains background ambience (birds,
  insects) and occasional jungle effect sounds. Used for both Jungle and Forest
@@ -1208,7 +1208,7 @@ Ambient sound holder for jungle-themed levels. Contains background ambience (bir
 ---
 
 <a id="ambient-sound-management-fields-soundholderambientjungleburning"></a>
-#### soundholderAmbientJungleBurning
+#### `public SoundHolderAmbient soundholderAmbientJungleBurning`
 
 Ambient sound holder for burning jungle environments. Combines jungle ambience with
  fire crackling and burning sounds. Automatically selected for BurningJungle theme or
@@ -1217,7 +1217,7 @@ Ambient sound holder for burning jungle environments. Combines jungle ambience w
 ---
 
 <a id="ambient-sound-management-fields-soundholderambientrainy"></a>
-#### soundholderAmbientRainy
+#### `public SoundHolderAmbient soundholderAmbientRainy`
 
 Ambient sound holder for light rain atmosphere. Contains rain background sounds and
  occasional thunder effects. Can be activated via SwitchAmbienceTo(AmbienceType.Rain)
@@ -1232,7 +1232,7 @@ Ambient sound holder for light rain atmosphere. Contains rain background sounds 
 ### Methods
 
 <a id="helper--utility-methods-disablelowpass"></a>
-#### DisableLowPass
+#### `public static void DisableLowPass()`
 
 Static helper method to disable the low pass audio filter effect. Safely checks for
  null instance and filter before disabling to avoid errors.
@@ -1246,7 +1246,7 @@ Static helper method to disable the low pass audio filter effect. Safely checks 
 ### Methods
 
 <a id="boss-music-system-methods-playbossfightmusic"></a>
-#### PlayBossFightMusic
+#### `public void PlayBossFightMusic(BossMusicType bossMusicType = BossMusicType.Default)`
 
 Plays boss fight music based on the specified type or map theme. Sets
  playingMusicLoud to false and only plays if music volume is above 0.01f and not
@@ -1257,12 +1257,12 @@ Plays boss fight music based on the specified type or map theme. Sets
  tracks.
 
 **Parameters:**
-- **bossMusicType** (`BossMusicType`): The type of boss music to play, or Default to auto-select based on map
+- **BossMusicType bossMusicType**: The type of boss music to play, or Default to auto-select based on map
 
 ---
 
 <a id="boss-music-system-methods-playbosspulse"></a>
-#### PlayBossPulse
+#### `public void PlayBossPulse(BossPulseType type, bool fadeIn = false)`
 
 Plays specific boss pulse music based on the BossPulseType. Only plays if music
  volume is above 0.01f. Disables automatic playback and sets various music state
@@ -1273,13 +1273,13 @@ Plays specific boss pulse music based on the BossPulseType. Only plays if music
  music tracks when switching to boss pulse.
 
 **Parameters:**
-- **type** (`BossPulseType`): The type of boss pulse music to play, determining which AudioClip to use
-- **fadeIn** (`bool`): Whether to fade in the music from silence (default false)
+- **BossPulseType type**: The type of boss pulse music to play, determining which AudioClip to use
+- **bool fadeIn**: Whether to fade in the music from silence (default false)
 
 ---
 
 <a id="boss-music-system-methods-setbossmusicvolume"></a>
-#### SetBossMusicVolume
+#### `private void SetBossMusicVolume()`
 
 Sets the volume for boss fight music based on the current clip and game mode. Final
  boss music plays at 1.0x player volume, deathmatch mode plays at 0.85x, and all
@@ -1291,7 +1291,7 @@ Sets the volume for boss fight music based on the current clip and game mode. Fi
 ### Fields
 
 <a id="boss-music-system-fields-bossfightclipalien"></a>
-#### bossFightClipAlien
+#### `public AudioClip bossFightClipAlien`
 
 The boss fight music AudioClip for alien-themed boss encounters. Selected when
  PlayBossFightMusic() is called with BossMusicType.Alien. Creates an otherworldly
@@ -1300,7 +1300,7 @@ The boss fight music AudioClip for alien-themed boss encounters. Selected when
 ---
 
 <a id="boss-music-system-fields-bossfightclipcharlie"></a>
-#### bossFightClipCharlie
+#### `public AudioClip bossFightClipCharlie`
 
 Audio clip for the boss fight music in City/Charlie-themed levels. Selected in
  PlayBossFightMusic() when the level theme is City or when BossMusicType.Charlie is
@@ -1309,7 +1309,7 @@ Audio clip for the boss fight music in City/Charlie-themed levels. Selected in
 ---
 
 <a id="boss-music-system-fields-bossfightclipdelta"></a>
-#### bossFightClipDelta
+#### `public AudioClip bossFightClipDelta`
 
 Audio clip for the boss fight music in BurningJungle/Delta-themed levels. Selected
  in PlayBossFightMusic() when the level theme is BurningJungle, BossMusicType.Delta,
@@ -1318,7 +1318,7 @@ Audio clip for the boss fight music in BurningJungle/Delta-themed levels. Select
 ---
 
 <a id="boss-music-system-fields-bossfightclipdesert"></a>
-#### bossFightClipDesert
+#### `public AudioClip bossFightClipDesert`
 
 Audio clip for the boss fight music in Desert-themed levels. Currently not used in
  the code but appears to be intended for desert boss fights.
@@ -1326,7 +1326,7 @@ Audio clip for the boss fight music in Desert-themed levels. Currently not used 
 ---
 
 <a id="boss-music-system-fields-bossfightclipfinal"></a>
-#### bossFightClipFinal
+#### `public AudioClip bossFightClipFinal`
 
 Audio clip for the final boss fight music. Selected in PlayBossFightMusic() when
  BossMusicType.Final is specified. Has special volume scaling in
@@ -1335,7 +1335,7 @@ Audio clip for the final boss fight music. Selected in PlayBossFightMusic() when
 ---
 
 <a id="boss-music-system-fields-bossfightclipforest"></a>
-#### bossFightClipForest
+#### `public AudioClip bossFightClipForest`
 
 The boss fight music AudioClip for forest-themed boss encounters. Explicitly
  selected when PlayBossFightMusic() is called with BossMusicType.Forest. Provides
@@ -1344,7 +1344,7 @@ The boss fight music AudioClip for forest-themed boss encounters. Explicitly
 ---
 
 <a id="boss-music-system-fields-bossfightcliphell"></a>
-#### bossFightClipHell
+#### `public AudioClip bossFightClipHell`
 
 Audio clip for the boss fight music in Hell-themed levels. Selected in
  PlayBossFightMusic() when the level theme is Hell or when BossMusicType.Hell is
@@ -1353,7 +1353,7 @@ Audio clip for the boss fight music in Hell-themed levels. Selected in
 ---
 
 <a id="boss-music-system-fields-bossfightclipjungle"></a>
-#### bossFightClipJungle
+#### `public AudioClip bossFightClipJungle`
 
 The boss fight music AudioClip specifically for jungle-themed boss encounters.
  Selected in PlayBossFightMusic() when the boss type is Default and the level theme
@@ -1363,7 +1363,7 @@ The boss fight music AudioClip specifically for jungle-themed boss encounters.
 ---
 
 <a id="boss-music-system-fields-bosspulsealien"></a>
-#### bossPulseAlien
+#### `public AudioClip bossPulseAlien`
 
 Boss pulse music for creepy alien encounters (BossPulseType.AlienCreepy). Played
  with looping enabled during battles with alien enemies that have a horror theme.
@@ -1371,7 +1371,7 @@ Boss pulse music for creepy alien encounters (BossPulseType.AlienCreepy). Played
 ---
 
 <a id="boss-music-system-fields-bosspulsealienepic"></a>
-#### bossPulseAlienEpic
+#### `public AudioClip bossPulseAlienEpic`
 
 Boss pulse music for epic alien encounters (BossPulseType.Alien). Played with
  looping enabled during major alien boss battles.
@@ -1379,7 +1379,7 @@ Boss pulse music for epic alien encounters (BossPulseType.Alien). Played with
 ---
 
 <a id="boss-music-system-fields-bosspulsechasehell"></a>
-#### bossPulseChaseHell
+#### `public AudioClip bossPulseChaseHell`
 
 Special music for hell chase sequences (BossPulseType.ChasedInHell). Played without
  boss pulse flag, indicating it's more atmospheric than combat music.
@@ -1387,7 +1387,7 @@ Special music for hell chase sequences (BossPulseType.ChasedInHell). Played with
 ---
 
 <a id="boss-music-system-fields-bosspulsedolf"></a>
-#### bossPulseDolf
+#### `public AudioClip bossPulseDolf`
 
 Boss pulse music for Soldier type boss encounters. Also used as the default boss
  music when type is unspecified. Played with looping enabled during
@@ -1396,7 +1396,7 @@ Boss pulse music for Soldier type boss encounters. Also used as the default boss
 ---
 
 <a id="boss-music-system-fields-bosspulseelevator"></a>
-#### bossPulseElevator
+#### `public AudioClip bossPulseElevator`
 
 Boss pulse music clip intended for elevator boss encounters. Currently unused in the
  codebase but available for future elevator sequences.
@@ -1404,7 +1404,7 @@ Boss pulse music clip intended for elevator boss encounters. Currently unused in
 ---
 
 <a id="boss-music-system-fields-bosspulsegoliath"></a>
-#### bossPulseGoliath
+#### `public AudioClip bossPulseGoliath`
 
 Boss pulse music for Mech type boss encounters (BossPulseType.Mech). Played with
  looping enabled during battles with mechanical boss enemies.
@@ -1412,7 +1412,7 @@ Boss pulse music for Mech type boss encounters (BossPulseType.Mech). Played with
 ---
 
 <a id="boss-music-system-fields-bosspulseheavy"></a>
-#### bossPulseHeavy
+#### `public AudioClip bossPulseHeavy`
 
 Boss pulse music for War type boss encounters (BossPulseType.War). Played with
  looping enabled during intense war-themed boss battles.
@@ -1420,7 +1420,7 @@ Boss pulse music for War type boss encounters (BossPulseType.War). Played with
 ---
 
 <a id="boss-music-system-fields-bosspulsehelicockter"></a>
-#### bossPulseHelicockter
+#### `public AudioClip bossPulseHelicockter`
 
 Boss pulse music for helicopter encounters (BossPulseType.Helicockter). Also reused
  for BossPulseType.SatanicChant encounters. Played with looping enabled.
@@ -1428,7 +1428,7 @@ Boss pulse music for helicopter encounters (BossPulseType.Helicockter). Also reu
 ---
 
 <a id="boss-music-system-fields-bosspulsemammoth"></a>
-#### bossPulseMammoth
+#### `public AudioClip bossPulseMammoth`
 
 Boss pulse music for Tank type boss encounters (BossPulseType.Tank). Played with
  looping enabled during battles with tank or mammoth boss enemies.
@@ -1436,7 +1436,7 @@ Boss pulse music for Tank type boss encounters (BossPulseType.Tank). Played with
 ---
 
 <a id="boss-music-system-fields-bosspulsemuscletemple"></a>
-#### bossPulseMuscleTemple
+#### `public AudioClip bossPulseMuscleTemple`
 
 Boss pulse music for Muscle Temple encounters (BossPulseType.MuscleTemple). Played
  with looping enabled during muscle-themed temple boss battles.
@@ -1444,7 +1444,7 @@ Boss pulse music for Muscle Temple encounters (BossPulseType.MuscleTemple). Play
 ---
 
 <a id="boss-music-system-fields-bosspulsesatan"></a>
-#### bossPulseSatan
+#### `public AudioClip bossPulseSatan`
 
 Boss pulse music for Hell type boss encounters (BossPulseType.Hell). Played with
  looping enabled during battles with demonic or hell-themed bosses.
@@ -1452,7 +1452,7 @@ Boss pulse music for Hell type boss encounters (BossPulseType.Hell). Played with
 ---
 
 <a id="boss-music-system-fields-bosspulsesupersatan"></a>
-#### bossPulseSuperSatan
+#### `public AudioClip bossPulseSuperSatan`
 
 Boss pulse music clip intended for super Satan boss encounters. Currently unused in
  the codebase but available for future boss types.
@@ -1460,7 +1460,7 @@ Boss pulse music clip intended for super Satan boss encounters. Currently unused
 ---
 
 <a id="boss-music-system-fields-bosspulseswissarmy"></a>
-#### bossPulseSwissArmy
+#### `public AudioClip bossPulseSwissArmy`
 
 Boss pulse music for BattleStation type encounters (BossPulseType.BattleStation).
  Played with looping enabled during complex multi-phase boss battles.
@@ -1468,7 +1468,7 @@ Boss pulse music for BattleStation type encounters (BossPulseType.BattleStation)
 ---
 
 <a id="boss-music-system-fields-bosspulseterrorkockter"></a>
-#### bossPulseTerrorkockter
+#### `public AudioClip bossPulseTerrorkockter`
 
 Boss pulse music for Military type boss encounters (BossPulseType.Miltary). Played
  with looping enabled during battles with military-themed boss enemies.
@@ -1476,7 +1476,7 @@ Boss pulse music for Military type boss encounters (BossPulseType.Miltary). Play
 ---
 
 <a id="boss-music-system-fields-bossvictoryclipalien"></a>
-#### bossVictoryClipAlien
+#### `public AudioClip bossVictoryClipAlien`
 
 Audio clip for the victory music played after defeating an alien boss. Used by
  GetVictorySting() when the current music is bossFightClipAlien.
@@ -1484,7 +1484,7 @@ Audio clip for the victory music played after defeating an alien boss. Used by
 ---
 
 <a id="boss-music-system-fields-bossvictoryclipcharlie"></a>
-#### bossVictoryClipCharlie
+#### `public AudioClip bossVictoryClipCharlie`
 
 Audio clip for the victory music played after defeating a Charlie/City boss. Used by
  GetVictorySting() when the current music is bossFightClipCharlie.
@@ -1492,7 +1492,7 @@ Audio clip for the victory music played after defeating a Charlie/City boss. Use
 ---
 
 <a id="boss-music-system-fields-bossvictoryclipdelta"></a>
-#### bossVictoryClipDelta
+#### `public AudioClip bossVictoryClipDelta`
 
 Audio clip for the victory music played after defeating a Delta boss. Used by
  GetVictorySting() when the current music is bossFightClipDelta.
@@ -1500,7 +1500,7 @@ Audio clip for the victory music played after defeating a Delta boss. Used by
 ---
 
 <a id="boss-music-system-fields-bossvictoryclipdesert"></a>
-#### bossVictoryClipDesert
+#### `public AudioClip bossVictoryClipDesert`
 
 Audio clip for the victory music played after defeating a Desert boss. Currently not
  used in the code but appears to be intended for desert boss victories.
@@ -1508,7 +1508,7 @@ Audio clip for the victory music played after defeating a Desert boss. Currently
 ---
 
 <a id="boss-music-system-fields-bossvictoryclipforest"></a>
-#### bossVictoryClipForest
+#### `public AudioClip bossVictoryClipForest`
 
 The victory music sting that plays after defeating a boss when bossFightClipForest
  was the active boss music. Used by GetVictorySting() to ensure the victory audio
@@ -1517,7 +1517,7 @@ The victory music sting that plays after defeating a boss when bossFightClipFore
 ---
 
 <a id="boss-music-system-fields-bossvictorycliphell"></a>
-#### bossVictoryClipHell
+#### `public AudioClip bossVictoryClipHell`
 
 Audio clip for the victory music played after defeating a Hell boss. Used by
  GetVictorySting() when the current music is bossFightClipHell.
@@ -1525,7 +1525,7 @@ Audio clip for the victory music played after defeating a Hell boss. Used by
 ---
 
 <a id="boss-music-system-fields-bossvictoryclipjungle"></a>
-#### bossVictoryClipJungle
+#### `public AudioClip bossVictoryClipJungle`
 
 The victory music sting that plays after defeating a boss when bossFightClipJungle
  was the active boss music. Retrieved by GetVictorySting() to provide
@@ -1534,7 +1534,7 @@ The victory music sting that plays after defeating a boss when bossFightClipJung
 ---
 
 <a id="boss-music-system-fields-playingbosspulse"></a>
-#### playingBossPulse
+#### `protected bool playingBossPulse`
 
 Indicates whether boss pulse music is currently playing. Boss pulse music is looping
  background music used during boss encounters or special sequences. When true, it
@@ -1543,7 +1543,7 @@ Indicates whether boss pulse music is currently playing. Boss pulse music is loo
 ---
 
 <a id="boss-music-system-fields-playingmusicloud"></a>
-#### playingMusicLoud
+#### `protected bool playingMusicLoud`
 
 Indicates whether music should be played at increased volume. When true, music
  volume is multiplied by 1.25f. Used for dramatic sequences like the Star Spangled
@@ -1559,46 +1559,46 @@ Indicates whether music should be played at increased volume. When true, music
 ### Methods
 
 <a id="sound-effects-playback-methods-playsoundeffect"></a>
-#### PlaySoundEffect
+#### `public void PlaySoundEffect(AudioClip clip, float v, float p)`
 
 Plays a random sound effect from an array at the Sound instance's position. Returns
  immediately if array is empty. Otherwise selects a random clip and calls the
  single-clip overload with default pitch of 1.0.
 
 **Parameters:**
-- **clips** (`AudioClip[]`): Array of AudioClips to randomly select from
-- **v** (`float`): Volume level for playback
+- **AudioClip[] clips**: Array of AudioClips to randomly select from
+- **float v**: Volume level for playback
 
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffect"></a>
-#### PlaySoundEffect
+#### `public void PlaySoundEffect(AudioClip clip, float v, float p)`
 
 Plays a random sound effect from an array at the Sound instance's position with
  specified pitch. Returns immediately if array is empty. Otherwise selects a random
  clip and calls the single-clip overload with the specified pitch.
 
 **Parameters:**
-- **clips** (`AudioClip[]`): Array of AudioClips to randomly select from
-- **v** (`float`): Volume level for playback
-- **p** (`float`): Pitch multiplier for playback
+- **AudioClip[] clips**: Array of AudioClips to randomly select from
+- **float v**: Volume level for playback
+- **float p**: Pitch multiplier for playback
 
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffect"></a>
-#### PlaySoundEffect
+#### `public void PlaySoundEffect(AudioClip clip, float v, float p)`
 
 Plays a sound effect at the Sound instance's position with default pitch. Simply
  calls the pitch-enabled overload with a pitch value of 1.0.
 
 **Parameters:**
-- **clip** (`AudioClip`): The AudioClip to play
-- **v** (`float`): Volume level for playback
+- **AudioClip clip**: The AudioClip to play
+- **float v**: Volume level for playback
 
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffect"></a>
-#### PlaySoundEffect
+#### `public void PlaySoundEffect(AudioClip clip, float v, float p)`
 
 Plays a sound effect at the Sound instance's position. Returns if clip is null or
  hasPlayedEffectSound is true. Creates the sound using PlayAudioClip with the Sound
@@ -1607,36 +1607,36 @@ Plays a sound effect at the Sound instance's position. Returns if clip is null o
  to prevent multiple plays in the same frame.
 
 **Parameters:**
-- **clip** (`AudioClip`): The AudioClip to play
-- **v** (`float`): Volume level for playback
-- **p** (`float`): Pitch multiplier for playback
+- **AudioClip clip**: The AudioClip to play
+- **float v**: Volume level for playback
+- **float p**: Pitch multiplier for playback
 
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffectat"></a>
-#### PlaySoundEffectAt
+#### `public AudioSource PlaySoundEffectAt(AudioClip clip, float v, Vector3 pos, float pitch = 1f, bool bypassReverb = true, bool bypassEffects = false, bool neverPool = false, float delay = 0f)`
 
 Plays a random sound effect from an array of clips at a specific 3D position.
  Returns null if clips array is null or empty. Otherwise selects a random clip from
  the array and calls the single-clip overload with all provided parameters.
 
 **Parameters:**
-- **clips** (`AudioClip[]`): Array of AudioClips to randomly select from
-- **v** (`float`): Volume level for playback
-- **pos** (`Vector3`): 3D position where the sound should originate
-- **pitch** (`float`): Pitch multiplier (default 1.0)
-- **bypassReverb** (`bool`): Whether to bypass reverb zones (default true)
-- **bypassEffects** (`bool`): Whether to bypass audio effects (default false)
-- **neverPool** (`bool`): Whether to prevent pooling this sound (default false)
-- **delay** (`float`): Delay in seconds before playing (default 0)
+- **AudioClip[] clips**: Array of AudioClips to randomly select from
+- **float v**: Volume level for playback
+- **Vector3 pos**: 3D position where the sound should originate
+- **float pitch**: Pitch multiplier (default 1.0)
+- **bool bypassReverb**: Whether to bypass reverb zones (default true)
+- **bool bypassEffects**: Whether to bypass audio effects (default false)
+- **bool neverPool**: Whether to prevent pooling this sound (default false)
+- **float delay**: Delay in seconds before playing (default 0)
 
 **Returns:**
-- The AudioSource playing the sound, or null if clips array was invalid
+- `AudioSource`: The AudioSource playing the sound, or null if clips array was invalid
 
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffectat"></a>
-#### PlaySoundEffectAt
+#### `public AudioSource PlaySoundEffectAt(AudioClip clip, float v, Vector3 pos, float pitch = 1f, bool bypassReverb = true, bool bypassEffects = false, bool neverPool = false, float delay = 0f)`
 
 Plays a sound effect at a specific 3D position. Returns null if clip is null or
  hasPlayedEffectSound is true (preventing multiple effect sounds in the same frame).
@@ -1644,22 +1644,22 @@ Plays a sound effect at a specific 3D position. Returns null if clip is null or
  sound effect.
 
 **Parameters:**
-- **clip** (`AudioClip`): The AudioClip to play
-- **v** (`float`): Volume level for playback
-- **pos** (`Vector3`): 3D position where the sound should originate
-- **pitch** (`float`): Pitch multiplier (default 1.0)
-- **bypassReverb** (`bool`): Whether to bypass reverb zones (default true)
-- **bypassEffects** (`bool`): Whether to bypass audio effects (default false)
-- **neverPool** (`bool`): Whether to prevent pooling this sound (default false)
-- **delay** (`float`): Delay in seconds before playing (default 0)
+- **AudioClip clip**: The AudioClip to play
+- **float v**: Volume level for playback
+- **Vector3 pos**: 3D position where the sound should originate
+- **float pitch**: Pitch multiplier (default 1.0)
+- **bool bypassReverb**: Whether to bypass reverb zones (default true)
+- **bool bypassEffects**: Whether to bypass audio effects (default false)
+- **bool neverPool**: Whether to prevent pooling this sound (default false)
+- **float delay**: Delay in seconds before playing (default 0)
 
 **Returns:**
-- The AudioSource playing the sound, or null if unable to play
+- `AudioSource`: The AudioSource playing the sound, or null if unable to play
 
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffectspecial"></a>
-#### PlaySoundEffectSpecial
+#### `public void PlaySoundEffectSpecial(AudioClip clip, float v)`
 
 Plays a special sound effect from an array, selecting randomly. Returns immediately
  if array is empty. This method appears to bypass the hasPlayedEffectSound check by
@@ -1667,13 +1667,13 @@ Plays a special sound effect from an array, selecting randomly. Returns immediat
  a regular effect has already played this frame.
 
 **Parameters:**
-- **clips** (`AudioClip[]`): Array of AudioClips to randomly select from
-- **v** (`float`): Volume level for playback
+- **AudioClip[] clips**: Array of AudioClips to randomly select from
+- **float v**: Volume level for playback
 
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffectspecial"></a>
-#### PlaySoundEffectSpecial
+#### `public void PlaySoundEffectSpecial(AudioClip clip, float v)`
 
 Plays a special sound effect that bypasses normal effect sound restrictions. Returns
  if clip is null. Creates the sound using PlayAudioClip at the Sound instance
@@ -1681,8 +1681,8 @@ Plays a special sound effect that bypasses normal effect sound restrictions. Ret
  Unlike regular PlaySoundEffect, this doesn't check or set hasPlayedEffectSound.
 
 **Parameters:**
-- **clip** (`AudioClip`): The AudioClip to play
-- **v** (`float`): Volume level for playback
+- **AudioClip clip**: The AudioClip to play
+- **float v**: Volume level for playback
 
 ---
 
@@ -1690,7 +1690,7 @@ Plays a special sound effect that bypasses normal effect sound restrictions. Ret
 ### Fields
 
 <a id="sound-effects-playback-fields-achievementsoundclip"></a>
-#### achievementSoundClip
+#### `public AudioClip achievementSoundClip`
 
 Audio clip intended for achievement unlock notifications. Currently not used in the
  codebase - appears to be a placeholder for an achievement system that was not
@@ -1699,7 +1699,7 @@ Audio clip intended for achievement unlock notifications. Currently not used in 
 ---
 
 <a id="sound-effects-playback-fields-brodownmusic"></a>
-#### brodownMusic
+#### `public AudioClip brodownMusic`
 
 Audio clip for the special music played during BroDown game mode. Used in SetMusic()
  when GameModeController.GameMode is BroDown, overriding normal level music.
@@ -1707,7 +1707,7 @@ Audio clip for the special music played during BroDown game mode. Used in SetMus
 ---
 
 <a id="sound-effects-playback-fields-chainjangles"></a>
-#### chainJangles
+#### `public AudioClip[] chainJangles`
 
 Array of chain jangling sound effect clips. Currently unused in Sound.cs but likely
  used by chain-related game objects for ambient metal chain sounds.
@@ -1715,7 +1715,7 @@ Array of chain jangling sound effect clips. Currently unused in Sound.cs but lik
 ---
 
 <a id="sound-effects-playback-fields-chainsnap"></a>
-#### chainSnap
+#### `public AudioClip chainSnap`
 
 Chain snapping/breaking sound effect clip. Currently unused in Sound.cs but likely
  triggered when chain objects break or snap in the game world.
@@ -1723,7 +1723,7 @@ Chain snapping/breaking sound effect clip. Currently unused in Sound.cs but like
 ---
 
 <a id="sound-effects-playback-fields-givehalo"></a>
-#### giveHalo
+#### `public AudioClip giveHalo`
 
 Halo giving sound effect clip. Currently unused in Sound.cs but may be triggered
  when players receive holy/angelic power-ups or halos.
@@ -1731,7 +1731,7 @@ Halo giving sound effect clip. Currently unused in Sound.cs but may be triggered
 ---
 
 <a id="sound-effects-playback-fields-hasplayedchargesound"></a>
-#### hasPlayedChargeSound
+#### `protected bool hasPlayedChargeSound`
 
 A per-frame flag preventing multiple charging/power-up sound effects from playing
  simultaneously. Reset to false at the end of each LateUpdate cycle. Likely used by
@@ -1741,7 +1741,7 @@ A per-frame flag preventing multiple charging/power-up sound effects from playin
 ---
 
 <a id="sound-effects-playback-fields-hasplayedcreaturesound"></a>
-#### hasPlayedCreatureSound
+#### `protected bool hasPlayedCreatureSound`
 
 A per-frame flag preventing multiple creature/enemy sound effects from playing
  simultaneously. Reset to false at the end of each LateUpdate cycle. While not used
@@ -1752,7 +1752,7 @@ A per-frame flag preventing multiple creature/enemy sound effects from playing
 ---
 
 <a id="sound-effects-playback-fields-hasplayedeffectsound"></a>
-#### hasPlayedEffectSound
+#### `protected bool hasPlayedEffectSound`
 
 A per-frame flag preventing multiple general sound effects from playing
  simultaneously. Set to true when PlaySoundEffect() or PlaySoundEffectAt()
@@ -1764,7 +1764,7 @@ A per-frame flag preventing multiple general sound effects from playing
 ---
 
 <a id="sound-effects-playback-fields-hasplayedexplosionsound"></a>
-#### hasPlayedExplosionSound
+#### `protected bool hasPlayedExplosionSound`
 
 A per-frame flag preventing multiple explosion sound effects from playing
  simultaneously. Reset to false at the end of each LateUpdate cycle. While not
@@ -1775,7 +1775,7 @@ A per-frame flag preventing multiple explosion sound effects from playing
 ---
 
 <a id="sound-effects-playback-fields-hasplayedherosound"></a>
-#### hasPlayedHeroSound
+#### `protected bool hasPlayedHeroSound`
 
 A per-frame flag preventing multiple hero/player character sound effects from
  playing simultaneously. Reset to false at the end of each LateUpdate cycle (note:
@@ -1786,7 +1786,7 @@ A per-frame flag preventing multiple hero/player character sound effects from
 ---
 
 <a id="sound-effects-playback-fields-hasplayedspeechsound"></a>
-#### hasPlayedSpeechSound
+#### `protected bool hasPlayedSpeechSound`
 
 A per-frame flag preventing multiple speech/dialogue sound effects from playing
  simultaneously. Reset to false at the end of each LateUpdate cycle. While not used
@@ -1797,7 +1797,7 @@ A per-frame flag preventing multiple speech/dialogue sound effects from playing
 ---
 
 <a id="sound-effects-playback-fields-resurrectholy"></a>
-#### resurrectHoly
+#### `public AudioClip resurrectHoly`
 
 Holy resurrection sound effect clip. Currently unused in Sound.cs but may be
  triggered by game events related to player resurrection or holy power-ups.
@@ -1805,7 +1805,7 @@ Holy resurrection sound effect clip. Currently unused in Sound.cs but may be
 ---
 
 <a id="sound-effects-playback-fields-rogueforcebombardmentsiren"></a>
-#### rogueforceBombardmentSiren
+#### `public AudioClip rogueforceBombardmentSiren`
 
 Audio clip for the bombardment warning siren. Note: This field references RogueForce
  content which is incomplete/unavailable in current game builds. The
@@ -1820,19 +1820,19 @@ Audio clip for the bombardment warning siren. Note: This field references RogueF
 ### Methods
 
 <a id="audio-source-pool-management-methods-getpoolclip"></a>
-#### GetPoolClip
+#### `private ReusableOneShotSound GetPoolClip()`
 
 Retrieves a reusable audio source from the object pool. Returns null if the pool is
  empty. Otherwise takes the last item from _oneShotBank, removes it from the list,
  activates its GameObject, enables the component, and returns it for use.
 
 **Returns:**
-- A ReusableOneShotSound from the pool, or null if pool is empty
+- `ReusableOneShotSound`: A ReusableOneShotSound from the pool, or null if pool is empty
 
 ---
 
 <a id="audio-source-pool-management-methods-playaudioclip"></a>
-#### PlayAudioClip
+#### `public AudioSource PlayAudioClip(AudioClip clip, Vector3 position, float volume, float pitch = 1f, bool bypassReverb = true, bool bypassEffects = false, float delay = 0f, bool announcerSound = false, bool neverPool = false)`
 
 Core method for playing audio clips with full control over positioning and effects.
  Creates or retrieves an AudioSource (from pool unless neverPool is true), configures
@@ -1844,29 +1844,29 @@ Core method for playing audio clips with full control over positioning and effec
  distance falloff and higher priority.
 
 **Parameters:**
-- **clip** (`AudioClip`): The AudioClip to play
-- **position** (`Vector3`): 3D position for the sound
-- **volume** (`float`): Base volume level
-- **pitch** (`float`): Pitch multiplier (adjusted by currentPitch)
-- **bypassReverb** (`bool`): Whether to bypass reverb zones
-- **bypassEffects** (`bool`): Whether to bypass audio effects
-- **delay** (`float`): Delay before playing in seconds
-- **announcerSound** (`bool`): Whether this is an announcer sound with special settings
-- **neverPool** (`bool`): Whether to prevent pooling this AudioSource
+- **AudioClip clip**: The AudioClip to play
+- **Vector3 position**: 3D position for the sound
+- **float volume**: Base volume level
+- **float pitch**: Pitch multiplier (adjusted by currentPitch)
+- **bool bypassReverb**: Whether to bypass reverb zones
+- **bool bypassEffects**: Whether to bypass audio effects
+- **float delay**: Delay before playing in seconds
+- **bool announcerSound**: Whether this is an announcer sound with special settings
+- **bool neverPool**: Whether to prevent pooling this AudioSource
 
 **Returns:**
-- The configured AudioSource, or null if unable to create
+- `AudioSource`: The configured AudioSource, or null if unable to create
 
 ---
 
 <a id="audio-source-pool-management-methods-repool"></a>
-#### Repool
+#### `public static void Repool(ReusableOneShotSound sound)`
 
 Static method that returns a ReusableOneShotSound to the object pool. Adds the sound
  back to the singleton instance's _oneShotBank list for future reuse.
 
 **Parameters:**
-- **sound** (`ReusableOneShotSound`): The ReusableOneShotSound to return to the pool
+- **ReusableOneShotSound sound**: The ReusableOneShotSound to return to the pool
 
 ---
 
@@ -1874,7 +1874,7 @@ Static method that returns a ReusableOneShotSound to the object pool. Adds the s
 ### Fields
 
 <a id="audio-source-pool-management-fields-oneshotbank"></a>
-#### _oneShotBank
+#### `private List<ReusableOneShotSound> _oneShotBank = new List<ReusableOneShotSound>(64)`
 
 A pool of reusable audio source components for efficient sound effect playback.
  Initialized with 64 ReusableOneShotSound objects during Awake() to avoid runtime
@@ -1886,7 +1886,7 @@ A pool of reusable audio source components for efficient sound effect playback.
 ---
 
 <a id="audio-source-pool-management-fields-oneshotpoolsize"></a>
-#### OneShotPoolSize
+#### `private const int OneShotPoolSize = 64`
 
 Defines the maximum number of pooled audio sources for one-shot sound effects. This
  constant sets the size of the reusable audio source pool at 64, though the actual
@@ -1903,7 +1903,7 @@ Defines the maximum number of pooled audio sources for one-shot sound effects. T
 ### Methods
 
 <a id="volume--settings-control-methods-dimmusic"></a>
-#### Dimmusic
+#### `public void Dimmusic(float p)`
 
 Temporarily dims the music volume for a specified duration. Sets the musicDimTime
  field which is used in Update to apply a volume reduction effect. The music volume
@@ -1911,12 +1911,12 @@ Temporarily dims the music volume for a specified duration. Sets the musicDimTim
  ducking effect for emphasis on other audio.
 
 **Parameters:**
-- **p** (`float`): The duration in seconds to keep the music dimmed
+- **float p**: The duration in seconds to keep the music dimmed
 
 ---
 
 <a id="volume--settings-control-methods-lowpassfilter"></a>
-#### LowPassFilter
+#### `public static void LowPassFilter(float m, float duration)`
 
 Applies a low-pass audio filter effect for a specified duration. Sets up the filter
  parameters and enables lowPassFading to create a muffled sound effect. The actual
@@ -1924,13 +1924,13 @@ Applies a low-pass audio filter effect for a specified duration. Sets up the fil
  Commonly used for underwater effects or emphasis moments.
 
 **Parameters:**
-- **m** (`float`): The filter intensity (0-1 range, where lower values create more muffling)
-- **duration** (`float`): How long in seconds to maintain the low-pass filter effect
+- **float m**: The filter intensity (0-1 range, where lower values create more muffling)
+- **float duration**: How long in seconds to maintain the low-pass filter effect
 
 ---
 
 <a id="volume--settings-control-methods-runlowpassfilter"></a>
-#### RunLowPassFilter
+#### `protected void RunLowPassFilter(float m)`
 
 Configures and enables the low-pass filter with a target cutoff frequency based on
  the intensity parameter. When m is 1.0 or higher, sets the target frequency to
@@ -1939,12 +1939,12 @@ Configures and enables the low-pass filter with a target cutoff frequency based 
  filter and sets lowPassFading to true to trigger gradual transitions.
 
 **Parameters:**
-- **m** (`float`): The filter intensity multiplier (1.0 = minimal effect, lower values = more muffling)
+- **float m**: The filter intensity multiplier (1.0 = minimal effect, lower values = more muffling)
 
 ---
 
 <a id="volume--settings-control-methods-runpitch"></a>
-#### RunPitch
+#### `protected void RunPitch()`
 
 Handles the gradual pitch shifting and low-pass filter effects over time. When
  shiftingPitch is active, smoothly transitions currentPitch toward desiredPitch at
@@ -1956,7 +1956,7 @@ Handles the gradual pitch shifting and low-pass filter effects over time. When
 ---
 
 <a id="volume--settings-control-methods-setmusicvolume"></a>
-#### SetMusicVolume
+#### `public void SetMusicVolume(float val)`
 
 Sets the volume of the currently playing music based on player options. Updates the
  music AudioSource volume to match the PlayerOptions.Instance.musicVolume setting,
@@ -1964,12 +1964,12 @@ Sets the volume of the currently playing music based on player options. Updates 
  currentIntensityMusicVolume field to track the gameplay music volume.
 
 **Parameters:**
-- **val** (`float`): The volume value parameter (currently unused - method always uses PlayerOptions.Instance.musicVolume instead)
+- **float val**: The volume value parameter (currently unused - method always uses PlayerOptions.Instance.musicVolume instead)
 
 ---
 
 <a id="volume--settings-control-methods-setpitch"></a>
-#### SetPitch
+#### `public static void SetPitch(float p)`
 
 Sets a target pitch value for gradual pitch shifting of all music tracks. Enables
  smooth pitch transitions by setting desiredPitch and activating the shiftingPitch
@@ -1977,12 +1977,12 @@ Sets a target pitch value for gradual pitch shifting of all music tracks. Enable
  time-slowing or time-speeding effect on the audio.
 
 **Parameters:**
-- **p** (`float`): The target pitch value (1.0 is normal speed, lower values slow down, higher values speed up)
+- **float p**: The target pitch value (1.0 is normal speed, lower values slow down, higher values speed up)
 
 ---
 
 <a id="volume--settings-control-methods-setpitchnearinstant"></a>
-#### SetPitchNearInstant
+#### `public static void SetPitchNearInstant(float p)`
 
 Sets the pitch with a faster transition than SetPitch. Immediately adjusts
  currentPitch to 75% of the target value before enabling gradual shifting to the
@@ -1990,12 +1990,12 @@ Sets the pitch with a faster transition than SetPitch. Immediately adjusts
  smoothness in the transition.
 
 **Parameters:**
-- **p** (`float`): The target pitch value to transition to
+- **float p**: The target pitch value to transition to
 
 ---
 
 <a id="volume--settings-control-methods-startdippingmusicvolume"></a>
-#### StartDippingMusicVolume
+#### `public void StartDippingMusicVolume(float m)`
 
 Begins temporarily reducing the music volume by setting a multiplier value. This
  creates a "ducking" effect where music volume is lowered (typically during important
@@ -2003,12 +2003,12 @@ Begins temporarily reducing the music volume by setting a multiplier value. This
  when multiplying with dippingMusicVolumeM.
 
 **Parameters:**
-- **m** (`float`): The volume multiplier to apply (0-1 range, where lower values reduce volume more)
+- **float m**: The volume multiplier to apply (0-1 range, where lower values reduce volume more)
 
 ---
 
 <a id="volume--settings-control-methods-stopdippingmusicvolume"></a>
-#### StopDippingMusicVolume
+#### `public void StopDippingMusicVolume()`
 
 Stops the music volume dipping effect by resetting the dippingMusicVolumeM
  multiplier back to 1.0. This restores the music to its normal volume level after a
@@ -2017,19 +2017,19 @@ Stops the music volume dipping effect by resetting the dippingMusicVolumeM
 ---
 
 <a id="volume--settings-control-methods-suddenlowpass"></a>
-#### SuddenLowPass
+#### `public static void SuddenLowPass(float m, Vector3 pos)`
 
 Applies an immediate low-pass filter effect at the Sound instance's position. This
  is a convenience overload that calls the position-based version using the Sound
  transform position. Creates an instant muffled effect without gradual transition.
 
 **Parameters:**
-- **m** (`float`): The filter intensity (0-1 range, where lower values create more muffling)
+- **float m**: The filter intensity (0-1 range, where lower values create more muffling)
 
 ---
 
 <a id="volume--settings-control-methods-suddenlowpass"></a>
-#### SuddenLowPass
+#### `public static void SuddenLowPass(float m, Vector3 pos)`
 
 Applies an immediate low-pass filter effect with distance-based attenuation. Only
  applies if useSuddenLowPass is enabled and not already fading. Calculates distance
@@ -2038,8 +2038,8 @@ Applies an immediate low-pass filter effect with distance-based attenuation. Onl
  frequency for an instant muffled effect, commonly used for explosions or impacts.
 
 **Parameters:**
-- **m** (`float`): The base filter intensity (0-1 range)
-- **pos** (`Vector3`): The world position where the effect originates (used for distance calculations)
+- **float m**: The base filter intensity (0-1 range)
+- **Vector3 pos**: The world position where the effect originates (used for distance calculations)
 
 ---
 
@@ -2047,7 +2047,7 @@ Applies an immediate low-pass filter effect with distance-based attenuation. Onl
 ### Fields
 
 <a id="volume--settings-control-fields-audiolowpass"></a>
-#### audioLowPass
+#### `public AudioLowPassFilter audioLowPass`
 
 Reference to the AudioLowPassFilter component used for muffled sound effects during
  explosions or dramatic moments. When enabled, this filter reduces high frequencies
@@ -2059,7 +2059,7 @@ Reference to the AudioLowPassFilter component used for muffled sound effects dur
 ---
 
 <a id="volume--settings-control-fields-currentpitch"></a>
-#### currentPitch
+#### `protected float currentPitch = 1f`
 
 Current pitch multiplier applied to music playback. Smoothly interpolates towards
  desiredPitch when shiftingPitch is true. Affects all music sources and some sound
@@ -2068,7 +2068,7 @@ Current pitch multiplier applied to music playback. Smoothly interpolates toward
 ---
 
 <a id="volume--settings-control-fields-desiredpitch"></a>
-#### desiredPitch
+#### `protected float desiredPitch = 1f`
 
 Target pitch value that currentPitch should transition to. Used for smooth pitch
  shifting effects on music and sound. Default is 1.0 (normal pitch). Values below 1
@@ -2077,7 +2077,7 @@ Target pitch value that currentPitch should transition to. Used for smooth pitch
 ---
 
 <a id="volume--settings-control-fields-dippingmusicvolumem"></a>
-#### dippingMusicVolumeM
+#### `private float dippingMusicVolumeM = 1f`
 
 Music volume multiplier for temporary volume reduction ("dipping"). Defaults to 1.0f
  (no reduction). Can be set via StartDippingMusicVolume() to reduce music during
@@ -2086,7 +2086,7 @@ Music volume multiplier for temporary volume reduction ("dipping"). Defaults to 
 ---
 
 <a id="volume--settings-control-fields-lowpassfading"></a>
-#### lowPassFading
+#### `protected bool lowPassFading`
 
 Whether the low-pass filter is currently transitioning between frequencies. When
  true, the Update method interpolates lowPassFreqCurrent towards lowPassFreqTarget
@@ -2095,7 +2095,7 @@ Whether the low-pass filter is currently transitioning between frequencies. When
 ---
 
 <a id="volume--settings-control-fields-lowpassfreqcurrent"></a>
-#### lowPassFreqCurrent
+#### `protected float lowPassFreqCurrent = 10000f`
 
 Current low-pass filter cutoff frequency in Hz. Smoothly interpolates towards
  lowPassFreqTarget during filter fading. Higher values mean less filtering (more
@@ -2104,7 +2104,7 @@ Current low-pass filter cutoff frequency in Hz. Smoothly interpolates towards
 ---
 
 <a id="volume--settings-control-fields-lowpassfreqloss"></a>
-#### lowPassFreqLoss
+#### `protected float lowPassFreqLoss`
 
 Amount of frequency reduction applied to the low-pass filter cutoff. Subtracted from
  lowPassFreqCurrent when setting the actual filter cutoff frequency. Used for sudden
@@ -2114,7 +2114,7 @@ Amount of frequency reduction applied to the low-pass filter cutoff. Subtracted 
 ---
 
 <a id="volume--settings-control-fields-lowpassfreqtarget"></a>
-#### lowPassFreqTarget
+#### `protected float lowPassFreqTarget = 10000f`
 
 The target cutoff frequency in Hz for the low-pass filter effect. Default is 10000Hz
  (minimal filtering). During filter effects, this is set to lower values like 12500Hz
@@ -2126,7 +2126,7 @@ The target cutoff frequency in Hz for the low-pass filter effect. Default is 100
 ---
 
 <a id="volume--settings-control-fields-lowpassfrequencyjitterdampening"></a>
-#### lowPassFrequencyJitterDampening
+#### `public float lowPassFrequencyJitterDampening = 12f`
 
 Dampening factor for reducing lowPassFreqLoss over time. Higher values cause the
  frequency loss to diminish more quickly, returning the audio to normal faster after
@@ -2135,7 +2135,7 @@ Dampening factor for reducing lowPassFreqLoss over time. Higher values cause the
 ---
 
 <a id="volume--settings-control-fields-lowpassm"></a>
-#### lowPassM
+#### `protected float lowPassM = 1f`
 
 Multiplier for low-pass filter effects during timeout periods. Values between 0 and
  1 control filter intensity (0 = maximum filtering, 1 = no filtering). Gradually
@@ -2144,7 +2144,7 @@ Multiplier for low-pass filter effects during timeout periods. Values between 0 
 ---
 
 <a id="volume--settings-control-fields-lowpassmaxrange"></a>
-#### lowPassMaxRange
+#### `public float lowPassMaxRange = 300f`
 
 Maximum effective range for sudden low-pass filter effects. Beyond this distance, no
  filtering is applied. Used with lowPassMinRange to create a gradual falloff zone
@@ -2153,7 +2153,7 @@ Maximum effective range for sudden low-pass filter effects. Beyond this distance
 ---
 
 <a id="volume--settings-control-fields-lowpassminrange"></a>
-#### lowPassMinRange
+#### `public float lowPassMinRange = 160f`
 
 Minimum distance in units before sudden low-pass effects begin to apply. Sounds
  within this range receive full filter effect. Used in conjunction with
@@ -2162,7 +2162,7 @@ Minimum distance in units before sudden low-pass effects begin to apply. Sounds
 ---
 
 <a id="volume--settings-control-fields-lowpasstimeout"></a>
-#### lowPassTimeOut
+#### `protected float lowPassTimeOut`
 
 Duration in seconds for temporary low-pass filter effects. When positive, maintains
  the low-pass filter with lowPassM multiplier. When reaching zero, the filter
@@ -2171,7 +2171,7 @@ Duration in seconds for temporary low-pass filter effects. When positive, mainta
 ---
 
 <a id="volume--settings-control-fields-musicdimtime"></a>
-#### musicDimTime
+#### `protected float musicDimTime`
 
 The remaining time in seconds for temporary music volume reduction (dimming). When
  greater than 0, music volume is reduced by a factor calculated as (1 -
@@ -2182,7 +2182,7 @@ The remaining time in seconds for temporary music volume reduction (dimming). Wh
 ---
 
 <a id="volume--settings-control-fields-shiftingpitch"></a>
-#### shiftingPitch
+#### `protected bool shiftingPitch`
 
 Whether pitch is currently transitioning between values. When true, RunPitch
  interpolates currentPitch towards desiredPitch at 0.5 units per second. Also
@@ -2191,7 +2191,7 @@ Whether pitch is currently transitioning between values. When true, RunPitch
 ---
 
 <a id="volume--settings-control-fields-usesuddenlowpass"></a>
-#### useSuddenLowPass
+#### `public bool useSuddenLowPass = true`
 
 Whether sudden low-pass filter effects (like explosions) are enabled. When true,
  allows SuddenLowPass method to apply immediate frequency reduction based on distance
@@ -2200,7 +2200,7 @@ Whether sudden low-pass filter effects (like explosions) are enabled. When true,
 ---
 
 <a id="volume--settings-control-fields-wordtime"></a>
-#### wordTime
+#### `protected float wordTime = 0.4f`
 
 A timing constant set to 0.4 seconds, though it appears to be unused in the current
  implementation. Based on the field name and value, this was likely intended to

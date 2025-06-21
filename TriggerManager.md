@@ -71,7 +71,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `private void Awake()`
 
 Unity Awake callback that initializes the TriggerManager singleton. Sets up the
  instance reference and initializes all collections including activeActions, triggers
@@ -80,7 +80,7 @@ Unity Awake callback that initializes the TriggerManager singleton. Sets up the
 ---
 
 <a id="unity-lifecycle--setup-methods-update"></a>
-#### Update
+#### `private void Update()`
 
 Main update loop for the trigger system. Evaluates all enabled triggers, processes
  active actions based on their time offsets, updates camera control states, and
@@ -93,7 +93,7 @@ Main update loop for the trigger system. Evaluates all enabled triggers, process
 ### Properties
 
 <a id="unity-lifecycle--setup-properties-instance"></a>
-#### Instance
+#### `public static TriggerManager Instance { get; set; }`
 
 Gets the singleton instance of the TriggerManager. Used to access the trigger system
  from anywhere in the game.
@@ -107,31 +107,31 @@ Gets the singleton instance of the TriggerManager. Used to access the trigger sy
 ### Methods
 
 <a id="trigger-system-core-methods-activatetrigger"></a>
-#### ActivateTrigger
+#### `internal static void ActivateTrigger(string p)`
 
 Activates a trigger by name, enabling it and resetting its state to allow it to be
  triggered again. Searches through all triggers in the system for a case-insensitive
  name match. Used by level scripts to dynamically enable triggers during gameplay.
 
 **Parameters:**
-- **p** (`string`): The name of the trigger to activate (case-insensitive)
+- **string p**: The name of the trigger to activate (case-insensitive)
 
 ---
 
 <a id="trigger-system-core-methods-checkandtriggerlevelendtriggers"></a>
-#### CheckAndTriggerLevelEndTriggers
+#### `internal static bool CheckAndTriggerLevelEndTriggers()`
 
 Checks for and executes any level completion triggers (success or failure) based on
  the current game state. Iterates through all enabled triggers looking for LevelFail
  or LevelSuccess types that match the current level result.
 
 **Returns:**
-- True if a level end trigger was found and executed, false otherwise
+- `bool`: True if a level end trigger was found and executed, false otherwise
 
 ---
 
 <a id="trigger-system-core-methods-clearalreadytriggeredtriggeroncetriggers"></a>
-#### ClearAlreadyTriggeredTriggerOnceTriggers
+#### `internal static void ClearAlreadyTriggeredTriggerOnceTriggers()`
 
 Clears the list of triggers that have been marked as "trigger once" and already
  fired. This allows one-time triggers to be reset, typically used when restarting
@@ -140,19 +140,19 @@ Clears the list of triggers that have been marked as "trigger once" and already
 ---
 
 <a id="trigger-system-core-methods-deactivatetrigger"></a>
-#### DeactivateTrigger
+#### `internal static void DeactivateTrigger(string p)`
 
 Deactivates a trigger by name, preventing it from being evaluated or executed.
  Searches through all triggers for a case-insensitive name match. Used to disable
  triggers that should no longer fire based on game state or player actions.
 
 **Parameters:**
-- **p** (`string`): The name of the trigger to deactivate (case-insensitive)
+- **string p**: The name of the trigger to deactivate (case-insensitive)
 
 ---
 
 <a id="trigger-system-core-methods-executetriggerlocal"></a>
-#### ExecuteTrigger_Local
+#### `private void ExecuteTrigger_Local(Trigger trigger)`
 
 Executes a trigger locally on this client, marking it as triggered and activating
  all its associated actions. For one-time triggers, adds them to the persistent
@@ -160,39 +160,39 @@ Executes a trigger locally on this client, marking it as triggered and activatin
  duplicate spawns.
 
 **Parameters:**
-- **trigger** (`Trigger`): The trigger to execute
+- **Trigger trigger**: The trigger to execute
 
 ---
 
 <a id="trigger-system-core-methods-executetriggernetworked"></a>
-#### ExecuteTrigger_Networked
+#### `public void ExecuteTrigger_Networked(Trigger trigger)`
 
 Executes a trigger across all connected clients by sending an RPC to execute the
  trigger locally on each client. This ensures synchronized trigger execution in
  multiplayer games.
 
 **Parameters:**
-- **trigger** (`Trigger`): The trigger to execute on all clients
+- **Trigger trigger**: The trigger to execute on all clients
 
 ---
 
 <a id="trigger-system-core-methods-getdeterministicuniquetriggername"></a>
-#### GetDeterministicUniqueTriggerName
+#### `private static string GetDeterministicUniqueTriggerName(TriggerInfo trig)`
 
 Generates a unique identifier string for a trigger based on its properties. Combines
  the trigger's name, type, and position data to create a deterministic key used for
  tracking one-time trigger execution across game sessions.
 
 **Parameters:**
-- **trig** (`TriggerInfo`): The trigger information to generate a unique name for
+- **TriggerInfo trig**: The trigger information to generate a unique name for
 
 **Returns:**
-- A unique string identifier combining trigger properties
+- `string`: A unique string identifier combining trigger properties
 
 ---
 
 <a id="trigger-system-core-methods-loadtriggers"></a>
-#### LoadTriggers
+#### `public static void LoadTriggers(List<TriggerInfo> triggerInfos)`
 
 Loads and initializes all triggers for the current level from trigger info data.
  Clears existing triggers, creates new trigger instances with deterministic IDs, and
@@ -200,27 +200,27 @@ Loads and initializes all triggers for the current level from trigger info data.
  PauseCameraMovements flag.
 
 **Parameters:**
-- **triggerInfos** (`List{TriggerInfo}`): List of trigger information objects defining the triggers to create for the level
+- **System.Collections.Generic.List{TriggerInfo} triggerInfos**: List of trigger information objects defining the triggers to create for the level
 
 ---
 
 <a id="trigger-system-core-methods-registerentitytrigger"></a>
-#### RegisterEntityTrigger
+#### `public static Trigger RegisterEntityTrigger(TriggerInfo info)`
 
 Registers a new entity-based trigger at runtime, typically used for dynamically
  spawned objects that need trigger functionality. Allocates a deterministic network
  ID and adds the trigger to the active triggers dictionary.
 
 **Parameters:**
-- **info** (`TriggerInfo`): The trigger information defining the trigger's properties and behavior
+- **TriggerInfo info**: The trigger information defining the trigger's properties and behavior
 
 **Returns:**
-- The newly created and registered Trigger instance, or null if TriggerManager instance doesn't exist
+- `Trigger`: The newly created and registered Trigger instance, or null if TriggerManager instance doesn't exist
 
 ---
 
 <a id="trigger-system-core-methods-reset"></a>
-#### Reset
+#### `public static void Reset()`
 
 Resets all triggers in the current level by iterating through the triggers
  dictionary and calling Reset() on each trigger. This prepares triggers to be
@@ -232,7 +232,7 @@ Resets all triggers in the current level by iterating through the triggers
 ### Fields
 
 <a id="trigger-system-core-fields-alreadytriggeredtriggeroncetriggers"></a>
-#### alreadyTriggeredTriggerOnceTriggers
+#### `private static readonly List<string> alreadyTriggeredTriggerOnceTriggers = new List<string>()`
 
 Static list tracking unique identifiers of one-time triggers that have already been
  executed. Persists across level loads to prevent one-time triggers from firing
@@ -241,7 +241,7 @@ Static list tracking unique identifiers of one-time triggers that have already b
 ---
 
 <a id="trigger-system-core-fields-instance"></a>
-#### instance
+#### `protected static TriggerManager instance`
 
 The singleton instance of TriggerManager. Set in Awake() and accessed through the
  Instance property to provide global access to the trigger system.
@@ -255,25 +255,25 @@ The singleton instance of TriggerManager. Set in Awake() and accessed through th
 ### Methods
 
 <a id="scripted-events-methods-addrepeatingbombardment"></a>
-#### AddRepeatingBombardment
+#### `public static BombardmentRepeat AddRepeatingBombardment(Vector3 pos, int seed, bool fireBallDiagonal, bool fireBallVertical)`
 
 Adds a repeating bombardment pattern that will continue firing projectiles at
  intervals. Used to create ongoing artillery barrages or environmental hazards in
  levels.
 
 **Parameters:**
-- **pos** (`Vector3`): Target position for the repeating bombardment
-- **seed** (`int`): Random seed for determining bombardment timing and spread
-- **fireBallDiagonal** (`bool`): True to use diagonal fireball projectiles
-- **fireBallVertical** (`bool`): True to use vertical fireball projectiles
+- **Vector3 pos**: Target position for the repeating bombardment
+- **int seed**: Random seed for determining bombardment timing and spread
+- **bool fireBallDiagonal**: True to use diagonal fireball projectiles
+- **bool fireBallVertical**: True to use vertical fireball projectiles
 
 **Returns:**
-- The BombardmentRepeat instance managing this repeating attack
+- `BombardmentRepeat`: The BombardmentRepeat instance managing this repeating attack
 
 ---
 
 <a id="scripted-events-methods-createalienspawnattack"></a>
-#### CreateAlienSpawnAttack
+#### `public static void CreateAlienSpawnAttack(GridPoint targetPoint, DirectionEnum direciton, bool faceHuggers, bool melters, bool xenomorphs, bool mosquitoes, int seed, bool spawnOffScreen)`
 
 Spawns alien enemies from a specified direction attacking a target point. Handles
  different alien types (facehuggers, melters, xenomorphs, mosquitoes) and spawn
@@ -281,84 +281,84 @@ Spawns alien enemies from a specified direction attacking a target point. Handle
  AI behaviors.
 
 **Parameters:**
-- **targetPoint** (`GridPoint`): The grid point that spawned aliens should move toward
-- **direciton** (`DirectionEnum`): Direction from which aliens spawn (Up, Down, Left, Right)
-- **faceHuggers** (`bool`): True to spawn facehugger aliens
-- **melters** (`bool`): True to spawn melter/baneling aliens
-- **xenomorphs** (`bool`): True to spawn xenomorph aliens
-- **mosquitoes** (`bool`): True to spawn mosquito aliens (default if others are false)
-- **seed** (`int`): Random seed for spawn patterns (currently unused in implementation)
-- **spawnOffScreen** (`bool`): True to spawn aliens outside the visible screen area
+- **GridPoint targetPoint**: The grid point that spawned aliens should move toward
+- **DirectionEnum direciton**: Direction from which aliens spawn (Up, Down, Left, Right)
+- **bool faceHuggers**: True to spawn facehugger aliens
+- **bool melters**: True to spawn melter/baneling aliens
+- **bool xenomorphs**: True to spawn xenomorph aliens
+- **bool mosquitoes**: True to spawn mosquito aliens (default if others are false)
+- **int seed**: Random seed for spawn patterns (currently unused in implementation)
+- **bool spawnOffScreen**: True to spawn aliens outside the visible screen area
 
 ---
 
 <a id="scripted-events-methods-createscriptedblock"></a>
-#### CreateScriptedBlock
+#### `public static Block CreateScriptedBlock(GridPoint gridPoint, GroundType groundType, bool disturbed, NID blockNID)`
 
 Creates a new block at runtime with specified properties, useful for dynamic level
  modifications. Can create the block in a disturbed state (falling/moving) and
  handles special cases like parachuting crates or cages.
 
 **Parameters:**
-- **gridPoint** (`GridPoint`): The grid position where the block should be placed
-- **groundType** (`GroundType`): The type of block to create (e.g., brick, metal, cage)
-- **disturbed** (`bool`): Whether the block should start in a disturbed/falling state
-- **blockNID** (`NID`): Network ID to assign to the block for multiplayer synchronization
+- **GridPoint gridPoint**: The grid position where the block should be placed
+- **GroundType groundType**: The type of block to create (e.g., brick, metal, cage)
+- **bool disturbed**: Whether the block should start in a disturbed/falling state
+- **NID blockNID**: Network ID to assign to the block for multiplayer synchronization
 
 **Returns:**
-- The created Block instance
+- `Block`: The created Block instance
 
 ---
 
 <a id="scripted-events-methods-createscriptedbombardment"></a>
-#### CreateScriptedBombardment
+#### `public static void CreateScriptedBombardment(Vector3 pos, bool repeat, bool fireBallDiagonal, bool fireBallVertical, int seed)`
 
 Creates a bombardment projectile attack at the specified position. Can create
  diagonal fireballs, vertical fireballs, or standard artillery shells. Optionally
  sets up repeating bombardment.
 
 **Parameters:**
-- **pos** (`Vector3`): Target position for the bombardment
-- **repeat** (`bool`): Whether this bombardment should repeat at intervals
-- **fireBallDiagonal** (`bool`): True to use diagonal fireball projectiles
-- **fireBallVertical** (`bool`): True to use vertical fireball projectiles
-- **seed** (`int`): Random seed for repeating bombardment patterns
+- **Vector3 pos**: Target position for the bombardment
+- **bool repeat**: Whether this bombardment should repeat at intervals
+- **bool fireBallDiagonal**: True to use diagonal fireball projectiles
+- **bool fireBallVertical**: True to use vertical fireball projectiles
+- **int seed**: Random seed for repeating bombardment patterns
 
 ---
 
 <a id="scripted-events-methods-createscriptedburn"></a>
-#### CreateScriptedBurn
+#### `public static void CreateScriptedBurn(Vector3 location)`
 
 Sets a block on fire at the specified location by sending a Fire damage message to
  the block. Used for scripted fire spreading or burning sequences in levels.
 
 **Parameters:**
-- **location** (`Vector3`): World position where the fire should start
+- **Vector3 location**: World position where the fire should start
 
 ---
 
 <a id="scripted-events-methods-createscriptedcollapse"></a>
-#### CreateScriptedCollapse
+#### `public static void CreateScriptedCollapse(Vector3 location)`
 
 Triggers a block collapse at the specified location by sending an InstaGib damage
  RPC to the block at that position. Used to create scripted terrain destruction
  sequences.
 
 **Parameters:**
-- **location** (`Vector3`): World position where the block collapse should occur
+- **Vector3 location**: World position where the block collapse should occur
 
 ---
 
 <a id="scripted-events-methods-createscriptedexplosion"></a>
-#### CreateScriptedExplosion
+#### `public static void CreateScriptedExplosion(Vector3 location, int damage)`
 
 Creates an explosion at the specified location with customizable damage.
  Instantiates a HiddenExplosives prefab and immediately triggers its explosion,
  useful for scripted explosive sequences in levels.
 
 **Parameters:**
-- **location** (`Vector3`): World position where the explosion should occur
-- **damage** (`int`): The damage value for the explosion
+- **Vector3 location**: World position where the explosion should occur
+- **int damage**: The damage value for the explosion
 
 ---
 
@@ -366,7 +366,7 @@ Creates an explosion at the specified location with customizable damage.
 ### Fields
 
 <a id="scripted-events-fields-bombardments"></a>
-#### bombardments
+#### `public static List<BombardmentRepeat> bombardments = new List<BombardmentRepeat>()`
 
 Static list of active repeating bombardment patterns. Each bombardment fires
  projectiles at timed intervals when visible on screen. Updated in Update() to
@@ -381,18 +381,18 @@ Static list of active repeating bombardment patterns. Each bombardment fires
 ### Methods
 
 <a id="trigger-actions-methods-addcountdownaction"></a>
-#### AddCountdownAction
+#### `public static void AddCountdownAction(float offset)`
 
 Adds a countdown timer action to the active actions queue. Creates a system action
  that will start the level countdown after the specified delay.
 
 **Parameters:**
-- **offset** (`float`): Time in seconds to wait before starting the countdown
+- **float offset**: Time in seconds to wait before starting the countdown
 
 ---
 
 <a id="trigger-actions-methods-addexplosionrunswoopaction"></a>
-#### AddExplosionRunSwoopAction
+#### `public static void AddExplosionRunSwoopAction()`
 
 Creates a dramatic camera sequence that starts at the nearest checkpoint then swoops
  to the starting position. Used for explosion run game modes to show the level before
@@ -401,20 +401,20 @@ Creates a dramatic camera sequence that starts at the nearest checkpoint then sw
 ---
 
 <a id="trigger-actions-methods-addplayerintroaction"></a>
-#### AddPlayerIntroAction
+#### `public static void AddPlayerIntroAction(Player player, float timeOffset)`
 
 Creates a player introduction sequence with camera movements and UI elements. Adds
  multiple timed actions including camera zoom/pan to the player, player highlighting,
  and hero name display. Each player gets staggered timing for multiplayer intros.
 
 **Parameters:**
-- **player** (`Player`): The player to introduce
-- **timeOffset** (`float`): Additional time offset to add to the introduction sequence timing
+- **Player player**: The player to introduce
+- **float timeOffset**: Additional time offset to add to the introduction sequence timing
 
 ---
 
 <a id="trigger-actions-methods-clearactions"></a>
-#### ClearActions
+#### `internal static void ClearActions()`
 
 Clears all active trigger actions and releases camera control back to normal
  gameplay. Called when actions need to be cancelled or when transitioning between
@@ -423,7 +423,7 @@ Clears all active trigger actions and releases camera control back to normal
 ---
 
 <a id="trigger-actions-methods-clearactivecameraactions"></a>
-#### ClearActiveCameraActions
+#### `internal static void ClearActiveCameraActions()`
 
 Marks all active camera movement actions as done without clearing other action
  types. Used when camera control needs to be returned to the player while other
@@ -432,39 +432,39 @@ Marks all active camera movement actions as done without clearing other action
 ---
 
 <a id="trigger-actions-methods-getactiveactions"></a>
-#### GetActiveActions
+#### `public List<TriggerAction> GetActiveActions(TriggerActionType type)`
 
 Retrieves all currently active trigger actions of a specific type. Used to query
  what actions are running, particularly for camera control and UI systems.
 
 **Parameters:**
-- **type** (`TriggerActionType`): The type of trigger actions to retrieve
+- **TriggerActionType type**: The type of trigger actions to retrieve
 
 **Returns:**
-- List of active actions matching the specified type, or null if no matches found
+- `List<TriggerAction>`: List of active actions matching the specified type, or null if no matches found
 
 ---
 
 <a id="trigger-actions-methods-startactionrpc"></a>
-#### StartActionRPC
+#### `protected void StartActionRPC(TriggerAction action)`
 
 Protected method that starts a trigger action if it's in the waiting state or set to
  repeat. Called via RPC to ensure synchronized action execution across clients.
 
 **Parameters:**
-- **action** (`TriggerAction`): The trigger action to start
+- **TriggerAction action**: The trigger action to start
 
 ---
 
 <a id="trigger-actions-methods-stoptriggeraction"></a>
-#### StopTriggerAction
+#### `internal static void StopTriggerAction(string action)`
 
 Stops all active trigger actions with the specified name by marking them as done.
  Only affects actions currently in the Busy state. Used to interrupt ongoing
  sequences based on game events.
 
 **Parameters:**
-- **action** (`string`): The name of the action(s) to stop
+- **string action**: The name of the action(s) to stop
 
 ---
 
@@ -472,7 +472,7 @@ Stops all active trigger actions with the specified name by marking them as done
 ### Fields
 
 <a id="trigger-actions-fields-activeactions"></a>
-#### activeActions
+#### `protected List<TriggerAction> activeActions`
 
 List of all currently active or pending trigger actions. Updated each frame in
  Update() to process waiting actions, execute busy actions, and remove completed
@@ -487,57 +487,57 @@ List of all currently active or pending trigger actions. Updated each frame in
 ### Methods
 
 <a id="trigger-variables-methods-getvariablevalue"></a>
-#### GetVariableValue
+#### `public static float GetVariableValue(string variableName)`
 
 Retrieves the current value of a named trigger variable used for level scripting
  logic. Variables can track counts, states, or other numeric values that triggers can
  evaluate.
 
 **Parameters:**
-- **variableName** (`string`): The name of the variable to retrieve
+- **string variableName**: The name of the variable to retrieve
 
 **Returns:**
-- The current value of the variable, or -1 if the variable doesn't exist
+- `float`: The current value of the variable, or -1 if the variable doesn't exist
 
 ---
 
 <a id="trigger-variables-methods-hasvariable"></a>
-#### HasVariable
+#### `internal static bool HasVariable(string variableName)`
 
 Checks whether a trigger variable exists in the system. Used by triggers and actions
  to verify variable existence before attempting to read or modify values.
 
 **Parameters:**
-- **variableName** (`string`): The name of the variable to check for
+- **string variableName**: The name of the variable to check for
 
 **Returns:**
-- True if the variable exists in the trigger variables dictionary
+- `bool`: True if the variable exists in the trigger variables dictionary
 
 ---
 
 <a id="trigger-variables-methods-incrementvariable"></a>
-#### IncrementVariable
+#### `public static void IncrementVariable(string variableName, float amount)`
 
 Increments a trigger variable by the specified amount, creating it if it doesn't
  exist. Fires the OnTriggerVariableChanged event after modification to notify
  listeners of the change.
 
 **Parameters:**
-- **variableName** (`string`): The name of the variable to increment
-- **amount** (`float`): The amount to add to the variable's current value (can be negative)
+- **string variableName**: The name of the variable to increment
+- **float amount**: The amount to add to the variable's current value (can be negative)
 
 ---
 
 <a id="trigger-variables-methods-setvariable"></a>
-#### SetVariable
+#### `public static void SetVariable(string variableName, float amount)`
 
 Sets a trigger variable to a specific value, creating it if it doesn't exist. Fires
  the OnTriggerVariableChanged event after modification to notify listeners of the
  change.
 
 **Parameters:**
-- **variableName** (`string`): The name of the variable to set
-- **amount** (`float`): The new value for the variable
+- **string variableName**: The name of the variable to set
+- **float amount**: The new value for the variable
 
 ---
 
@@ -545,7 +545,7 @@ Sets a trigger variable to a specific value, creating it if it doesn't exist. Fi
 ### Fields
 
 <a id="trigger-variables-fields-ontriggervariablechanged"></a>
-#### OnTriggerVariableChanged
+#### `public static TriggerManager.TriggerVariableChanged OnTriggerVariableChanged`
 
 Event delegate fired whenever a trigger variable is modified through SetVariable or
  IncrementVariable. Allows systems to react to variable changes for UI updates or
@@ -560,7 +560,7 @@ Event delegate fired whenever a trigger variable is modified through SetVariable
 ### Properties
 
 <a id="camera-control-properties-pausecameramovements"></a>
-#### PauseCameraMovements
+#### `public static bool PauseCameraMovements { get; set; }`
 
 Gets or sets whether camera movement actions should be paused. When true, prevents
  camera move trigger actions from executing, allowing manual camera control during
@@ -575,7 +575,7 @@ Gets or sets whether camera movement actions should be paused. When true, preven
 ### Properties
 
 <a id="player-management-properties-destroyoffscreenplayers"></a>
-#### DestroyOffscreenPlayers
+#### `public static bool DestroyOffscreenPlayers { get; set; }`
 
 Gets or sets whether players should be destroyed when they go offscreen. When set to
  true, initiates a 0.1 second delay before the setting automatically reverts to
@@ -588,7 +588,7 @@ Gets or sets whether players should be destroyed when they go offscreen. When se
 ### Fields
 
 <a id="player-management-fields-blockingunitmovement"></a>
-#### blockingUnitMovement
+#### `public static bool blockingUnitMovement`
 
 Flag that temporarily blocks all unit movement when set to true. Reset to false at
  the start of each Update() cycle. Used by trigger actions to freeze gameplay during
@@ -597,7 +597,7 @@ Flag that temporarily blocks all unit movement when set to true. Reset to false 
 ---
 
 <a id="player-management-fields-destroyoffscreenflipdelay"></a>
-#### destroyOffscreenFlipDelay
+#### `private static float destroyOffscreenFlipDelay`
 
 Countdown timer for the destroy offscreen players feature. When
  DestroyOffscreenPlayers is set to true, this timer counts down from 0.1 seconds
@@ -606,7 +606,7 @@ Countdown timer for the destroy offscreen players feature. When
 ---
 
 <a id="player-management-fields-destroyoffscreenplayers"></a>
-#### destroyOffscreenPlayers
+#### `private static bool destroyOffscreenPlayers`
 
 Static backing field for the DestroyOffscreenPlayers property. When true, causes
  offscreen players to be destroyed. Automatically reverts to false after the flip

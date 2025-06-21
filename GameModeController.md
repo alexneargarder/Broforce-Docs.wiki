@@ -118,7 +118,7 @@
 ### Methods
 
 <a id="unity-lifecycle-methods-awake"></a>
-#### Awake
+#### `private void Awake()`
 
 Unity Awake lifecycle method that initializes the GameModeController singleton, sets
  up player arrays, and configures initial game mode settings.
@@ -126,7 +126,7 @@ Unity Awake lifecycle method that initializes the GameModeController singleton, 
 ---
 
 <a id="unity-lifecycle-methods-start"></a>
-#### Start
+#### `private void Start()`
 
 Unity Start lifecycle method that resets level state, adds mode-specific components
  (like RaceModeController), and clears deathmatch statistics.
@@ -134,7 +134,7 @@ Unity Start lifecycle method that resets level state, adds mode-specific compone
 ---
 
 <a id="unity-lifecycle-methods-update"></a>
-#### Update
+#### `private void Update()`
 
 Unity Update lifecycle method that handles exhibition mode timeout, monitors level
  completion conditions, manages victory timers, and processes input for debug
@@ -146,7 +146,7 @@ Unity Update lifecycle method that handles exhibition mode timeout, monitors lev
 ### Fields
 
 <a id="unity-lifecycle-fields-forceplaylevel"></a>
-#### forcePlayLevel
+#### `public bool forcePlayLevel`
 
 Forces the level to play normally even if level editor is active. Used for testing
  levels in editor mode.
@@ -154,7 +154,7 @@ Forces the level to play normally even if level editor is active. Used for testi
 ---
 
 <a id="unity-lifecycle-fields-instance"></a>
-#### instance
+#### `private static GameModeController instance`
 
 Singleton instance of the GameModeController. Provides global access to game mode
  management.
@@ -162,7 +162,7 @@ Singleton instance of the GameModeController. Provides global access to game mod
 ---
 
 <a id="unity-lifecycle-fields-lastinputtimer"></a>
-#### lastInputTimer
+#### `private float lastInputTimer`
 
 Timer tracking seconds since last player input in exhibition mode. Increments each
  frame and resets on any key press. When exceeding 150 seconds, automatically returns
@@ -171,14 +171,14 @@ Timer tracking seconds since last player input in exhibition mode. Increments ea
 ---
 
 <a id="unity-lifecycle-fields-leveleditor"></a>
-#### levelEditor
+#### `public LevelEditorGUI levelEditor`
 
 Reference to the LevelEditorGUI component for managing level editing functionality.
 
 ---
 
 <a id="unity-lifecycle-fields-maxplayersjoined"></a>
-#### maxPlayersJoined
+#### `private int maxPlayersJoined`
 
 Tracks the maximum number of players that have joined the current level. Used to
  determine if match should end when all players are eliminated in death match modes.
@@ -193,55 +193,55 @@ Tracks the maximum number of players that have joined the current level. Used to
 ### Methods
 
 <a id="game-mode-management-methods-getlevelresult"></a>
-#### GetLevelResult
+#### `public static LevelResult GetLevelResult()`
 
 Gets the final result of the current level.
 
 **Returns:**
-- The level result (Success, Fail, ForcedFail, or Unknown if level is not finished or instance is null).
+- `LevelResult`: The level result (Success, Fail, ForcedFail, or Unknown if level is not finished or instance is null).
 
 ---
 
 <a id="game-mode-management-methods-ishelicoptervictory"></a>
-#### IsHelicopterVictory
+#### `public static bool IsHelicopterVictory()`
 
 Determines if the level ended with a helicopter victory (players successfully
  evacuated).
 
 **Returns:**
-- True if the level is finished and at least one player made it to the helicopter, false otherwise.
+- `bool`: True if the level is finished and at least one player made it to the helicopter, false otherwise.
 
 ---
 
 <a id="game-mode-management-methods-isinhardmode"></a>
-#### IsInHardMode
+#### `public static bool IsInHardMode()`
 
 Determines if the game is currently in Hard Mode based on campaign type and game
  state.
 
 **Returns:**
-- True if the game is in hard mode, false otherwise. Hard mode can be enabled through world map campaign settings, custom campaign options, or forced by map data.
+- `bool`: True if the game is in hard mode, false otherwise. Hard mode can be enabled through world map campaign settings, custom campaign options, or forced by map data.
 
 ---
 
 <a id="game-mode-management-methods-islevelfinished"></a>
-#### IsLevelFinished
+#### `public static bool IsLevelFinished()`
 
 Checks if the current level has been completed.
 
 **Returns:**
-- True if the level is finished (victory or defeat has been determined), false if the level is still in progress.
+- `bool`: True if the level is finished (victory or defeat has been determined), false if the level is still in progress.
 
 ---
 
 <a id="game-mode-management-methods-showstandardhuds"></a>
-#### ShowStandardHUDS
+#### `public static bool ShowStandardHUDS()`
 
 Determines whether standard HUD elements should be displayed based on the current
  game mode.
 
 **Returns:**
-- True if standard HUD should be shown (Campaign mode without brutality scoring), false for competitive modes or when showing brutality score.
+- `bool`: True if standard HUD should be shown (Campaign mode without brutality scoring), false for competitive modes or when showing brutality score.
 
 ---
 
@@ -249,49 +249,49 @@ Determines whether standard HUD elements should be displayed based on the curren
 ### Properties
 
 <a id="game-mode-management-properties-allowplayerdropin"></a>
-#### AllowPlayerDropIn
+#### `public static bool AllowPlayerDropIn { get; set; }`
 
 Indicates whether players can join mid-game in the current game mode and conditions.
 
 ---
 
 <a id="game-mode-management-properties-deathmatchlives"></a>
-#### deathMatchLives
+#### `public static int deathMatchLives { get; set; }`
 
 Gets the number of lives each player has in Deathmatch mode.
 
 ---
 
 <a id="game-mode-management-properties-gamemode"></a>
-#### GameMode
+#### `public static GameMode GameMode { get; set; }`
 
 Gets or sets the current game mode.
 
 ---
 
 <a id="game-mode-management-properties-instance"></a>
-#### Instance
+#### `public static GameModeController Instance { get; set; }`
 
 Gets the singleton instance of GameModeController.
 
 ---
 
 <a id="game-mode-management-properties-isdeathmatchmode"></a>
-#### IsDeathMatchMode
+#### `public static bool IsDeathMatchMode { get; set; }`
 
 Gets whether the current game mode is Deathmatch.
 
 ---
 
 <a id="game-mode-management-properties-ishardcoremode"></a>
-#### IsHardcoreMode
+#### `public static bool IsHardcoreMode { get; set; }`
 
 Gets whether the game is in Hardcore mode (permadeath campaign mode).
 
 ---
 
 <a id="game-mode-management-properties-spawnbeforecountdown"></a>
-#### SpawnBeforeCountdown
+#### `public static bool SpawnBeforeCountdown { get; set; }`
 
 Determines whether players should spawn before the countdown starts based on the
  current game mode.
@@ -302,7 +302,7 @@ Determines whether players should spawn before the countdown starts based on the
 ### Fields
 
 <a id="game-mode-management-fields-broplayer"></a>
-#### broPlayer
+#### `public static int broPlayer = -1`
 
 In Suicide Horde mode, indicates which player is currently playing as the Bro
  (cycles through players).
@@ -310,7 +310,7 @@ In Suicide Horde mode, indicates which player is currently playing as the Bro
 ---
 
 <a id="game-mode-management-fields-campaignbeforebrodown"></a>
-#### campaignBeforeBrodown
+#### `private static Campaign campaignBeforeBrodown = null`
 
 Stores the campaign reference that was active before entering a Bro-down, used to
  restore campaign context after tiebreaker.
@@ -318,7 +318,7 @@ Stores the campaign reference that was active before entering a Bro-down, used t
 ---
 
 <a id="game-mode-management-fields-cheatsenabled"></a>
-#### cheatsEnabled
+#### `protected static bool cheatsEnabled = false`
 
 Static flag indicating whether cheat functionality is enabled. When true, allows
  debug commands and special key combinations. Always returns true when running in
@@ -327,7 +327,7 @@ Static flag indicating whether cheat functionality is enabled. When true, allows
 ---
 
 <a id="game-mode-management-fields-deathmatchhero"></a>
-#### deathmatchHero
+#### `public static HeroType[] deathmatchHero = new HeroType[]`
 
 Stores the hero type selection for each player in Deathmatch mode. Initialized with
  HeroType.None for all 4 players.
@@ -335,7 +335,7 @@ Stores the hero type selection for each player in Deathmatch mode. Initialized w
 ---
 
 <a id="game-mode-management-fields-forcedraw"></a>
-#### forceDraw
+#### `private bool forceDraw`
 
 Forces a draw/tie outcome during match end determination. When true, forces the
  match to end in a tie regardless of actual player performance. Used for debugging or
@@ -344,7 +344,7 @@ Forces a draw/tie outcome during match end determination. When true, forces the
 ---
 
 <a id="game-mode-management-fields-forcerestartondeathinhardcorethislevel"></a>
-#### forceRestartOnDeathInHardcoreThisLevel
+#### `public static bool forceRestartOnDeathInHardcoreThisLevel = false`
 
 Forces a level restart on death in Hardcore mode for this specific level. Used by
  boss fights like Satan that require full restart.
@@ -352,7 +352,7 @@ Forces a level restart on death in Hardcore mode for this specific level. Used b
 ---
 
 <a id="game-mode-management-fields-gamemodebeforebrodown"></a>
-#### gameModeBeforeBrodown
+#### `private static GameMode gameModeBeforeBrodown = GameMode.NotSet`
 
 Stores the game mode that was active before entering a Bro-down tiebreaker, used to
  restore proper mode after tiebreaker.
@@ -360,7 +360,7 @@ Stores the game mode that was active before entering a Bro-down tiebreaker, used
 ---
 
 <a id="game-mode-management-fields-isplayerdoingbrodown"></a>
-#### isPlayerDoingBrodown
+#### `public static bool[] isPlayerDoingBrodown = new bool[4]`
 
 Tracks which players are participating in a Bro-down tiebreaker round. Used when
  matches end in a draw.
@@ -368,7 +368,7 @@ Tracks which players are participating in a Bro-down tiebreaker round. Used when
 ---
 
 <a id="game-mode-management-fields-levelnumbeforebrodown"></a>
-#### levelNumBeforeBrodown
+#### `private static int levelNumBeforeBrodown`
 
 Stores the level number that was active before entering a Bro-down, used to restore
  level progression after tiebreaker.
@@ -376,7 +376,7 @@ Stores the level number that was active before entering a Bro-down, used to rest
 ---
 
 <a id="game-mode-management-fields-publishrun"></a>
-#### publishRun
+#### `public static bool publishRun`
 
 Indicates whether the current campaign run is for publishing. When true, the game
  treats successful completion differently, redirecting back to level editor instead
@@ -385,7 +385,7 @@ Indicates whether the current campaign run is for publishing. When true, the gam
 ---
 
 <a id="game-mode-management-fields-switchsilently"></a>
-#### switchSilently
+#### `public bool switchSilently`
 
 Controls whether level transitions display the level over screen. When true,
  suppresses the normal level completion UI and switches levels immediately. Used for
@@ -400,92 +400,92 @@ Controls whether level transitions display the level over screen. When true,
 ### Methods
 
 <a id="level-flow--transitions-methods-finishcampaignfromcutscene"></a>
-#### FinishCampaignFromCutscene
+#### `public static string FinishCampaignFromCutscene(bool forceWorldMap)`
 
 Completes the current campaign from a cutscene, determining the appropriate next
  scene based on campaign type.
 
 **Parameters:**
-- **forceWorldMap** (`bool`): If true, forces return to world map regardless of campaign type
+- **bool forceWorldMap**: If true, forces return to world map regardless of campaign type
 
 **Returns:**
-- The name of the scene to load next
+- `string`: The name of the scene to load next
 
 ---
 
 <a id="level-flow--transitions-methods-haseverybodyvotedtoskip"></a>
-#### HasEveryBodyVotedToSkip
+#### `public static bool HasEveryBodyVotedToSkip()`
 
 Checks if all active players have voted to skip the current level.
 
 **Returns:**
-- True if all playing players have voted to skip, false if any active player hasn't voted or no players are active.
+- `bool`: True if all playing players have voted to skip, false if any active player hasn't voted or no players are active.
 
 ---
 
 <a id="level-flow--transitions-methods-inswitchingscenesphase"></a>
-#### InSwitchingScenesPhase
+#### `public static bool InSwitchingScenesPhase()`
 
 Checks if the game is currently in the process of switching between levels or
  scenes.
 
 **Returns:**
-- True if currently switching levels, false otherwise
+- `bool`: True if currently switching levels, false otherwise
 
 ---
 
 <a id="level-flow--transitions-methods-levelfinish"></a>
-#### LevelFinish
+#### `public static void LevelFinish(LevelResult result)`
 
 Initiates the level finish sequence with the specified result.
 
 **Parameters:**
-- **result** (`LevelResult`): The result of the level (Success, Fail, ForcedFail, or Unknown).
+- **LevelResult result**: The result of the level (Success, Fail, ForcedFail, or Unknown).
 
 ---
 
 <a id="level-flow--transitions-methods-levelfinishrpc"></a>
-#### LevelFinishRPC
+#### `public void LevelFinishRPC(int finishedLevelNum, LevelResult result)`
 
 RPC method that finalizes the level completion across all clients.
 
 **Parameters:**
-- **finishedLevelNum** (`int`): The level number that finished (used to verify synchronization).
-- **result** (`LevelResult`): The result of the level.
+- **int finishedLevelNum**: The level number that finished (used to verify synchronization).
+- **LevelResult result**: The result of the level.
 
 ---
 
 <a id="level-flow--transitions-methods-loadnextscene"></a>
-#### LoadNextScene
+#### `public static void LoadNextScene(GameState sceneAndGameState)`
 
 Loads the next scene immediately without transition effects. Used for quick scene
  changes.
 
 **Parameters:**
-- **sceneAndGameState** (`GameState`): The GameState object containing scene and game configuration to apply
+- **GameState sceneAndGameState**: The GameState object containing scene and game configuration to apply
 
 ---
 
 <a id="level-flow--transitions-methods-loadnextscenefade"></a>
-#### LoadNextSceneFade
+#### `public static void LoadNextSceneFade(GameState sceneAndGameState)`
 
 Loads the next scene with a fade transition effect. Used for smooth scene
  transitions.
 
 **Parameters:**
-- **sceneAndGameState** (`GameState`): The GameState object containing scene and game configuration to apply
+- **GameState sceneAndGameState**: The GameState object containing scene and game configuration to apply
 
 ---
 
 <a id="level-flow--transitions-methods-makefinishinstant"></a>
-#### MakeFinishInstant
+#### `public static void MakeFinishInstant()`
 
 Forces the level to finish immediately by setting the win timer to near zero.
 
 ---
 
 <a id="level-flow--transitions-methods-ondisable"></a>
-#### OnDisable
+#### `private void OnDisable()`
 
 Unity callback when the component is disabled. Currently empty but provides hook for
  cleanup operations.
@@ -493,7 +493,7 @@ Unity callback when the component is disabled. Currently empty but provides hook
 ---
 
 <a id="level-flow--transitions-methods-requesthostrestartlevel"></a>
-#### RequestHostRestartLevel
+#### `public void RequestHostRestartLevel()`
 
 Handles client requests to restart the level. Called via RPC when non-host players
  request a restart.
@@ -501,7 +501,7 @@ Handles client requests to restart the level. Called via RPC when non-host playe
 ---
 
 <a id="level-flow--transitions-methods-restartlevel"></a>
-#### RestartLevel
+#### `public static void RestartLevel()`
 
 Restarts the current level by reloading the active scene. Handles host/client logic
  for multiplayer compatibility.
@@ -509,7 +509,7 @@ Restarts the current level by reloading the active scene. Handles host/client lo
 ---
 
 <a id="level-flow--transitions-methods-returntoworldmap"></a>
-#### ReturnToWorldMap
+#### `public void ReturnToWorldMap()`
 
 Initiates a return to the world map scene, saving the scene transition in game
  state.
@@ -517,7 +517,7 @@ Initiates a return to the world map scene, saving the scene transition in game
 ---
 
 <a id="level-flow--transitions-methods-sendready"></a>
-#### SendReady
+#### `public static void SendReady()`
 
 Sends a ready signal from the local player to all other players, used for
  vote-to-skip functionality.
@@ -525,18 +525,18 @@ Sends a ready signal from the local player to all other players, used for
 ---
 
 <a id="level-flow--transitions-methods-setswitchdelay"></a>
-#### SetSwitchDelay
+#### `public static void SetSwitchDelay(float d)`
 
 Sets the delay before switching to the next level, allowing UI elements time to
  display.
 
 **Parameters:**
-- **d** (`float`): The delay in seconds before the level switch occurs
+- **float d**: The delay in seconds before the level switch occurs
 
 ---
 
 <a id="level-flow--transitions-methods-switchlevel"></a>
-#### SwitchLevel
+#### `public void SwitchLevel()`
 
 Switches to the next level or scene, handling all necessary game state updates and
  synchronization.
@@ -544,12 +544,12 @@ Switches to the next level or scene, handling all necessary game state updates a
 ---
 
 <a id="level-flow--transitions-methods-votetoskiprpc"></a>
-#### VoteToSkipRPC
+#### `private void VoteToSkipRPC(PID sender)`
 
 RPC method that registers a player's vote to skip the level.
 
 **Parameters:**
-- **sender** (`PID`): The PID of the player voting to skip.
+- **PID sender**: The PID of the player voting to skip.
 
 ---
 
@@ -557,7 +557,7 @@ RPC method that registers a player's vote to skip the level.
 ### Properties
 
 <a id="level-flow--transitions-properties-cheatsenabled"></a>
-#### CheatsEnabled
+#### `public static bool CheatsEnabled { get; set; }`
 
 Gets or sets whether cheat codes are enabled. Always returns true in the Unity
  editor.
@@ -565,7 +565,7 @@ Gets or sets whether cheat codes are enabled. Always returns true in the Unity
 ---
 
 <a id="level-flow--transitions-properties-levelfinished"></a>
-#### LevelFinished
+#### `public static bool LevelFinished { get; set; }`
 
 Gets or sets whether the current level has been completed. Used to track level
  completion state.
@@ -576,7 +576,7 @@ Gets or sets whether the current level has been completed. Used to track level
 ### Fields
 
 <a id="level-flow--transitions-fields-deathmatchrewardcounter"></a>
-#### deathMatchRewardCounter
+#### `protected float deathMatchRewardCounter`
 
 Timer controlling ammo box spawn frequency during death match reward phase.
  Increments each frame and spawns an ammo box every 2 seconds, then decrements by 3.5
@@ -585,7 +585,7 @@ Timer controlling ammo box spawn frequency during death match reward phase.
 ---
 
 <a id="level-flow--transitions-fields-deathmatchrewarded"></a>
-#### deathMatchRewarded
+#### `protected bool deathMatchRewarded`
 
 Indicates whether the death match winner is currently receiving reward ammo boxes.
  When true, periodically spawns ammo boxes from the top of the screen. Becomes false
@@ -594,7 +594,7 @@ Indicates whether the death match winner is currently receiving reward ammo boxe
 ---
 
 <a id="level-flow--transitions-fields-deathmatchwinnerplayernum"></a>
-#### deathMatchWinnerPlayerNum
+#### `protected int deathMatchWinnerPlayerNum = -1`
 
 Player number (0-3) of the death match winner during reward phase. Set to -1 when no
  winner is determined. Used to check if winner is still alive to continue receiving
@@ -603,7 +603,7 @@ Player number (0-3) of the death match winner during reward phase. Set to -1 whe
 ---
 
 <a id="level-flow--transitions-fields-nextscene"></a>
-#### nextScene
+#### `private string nextScene = string.Empty`
 
 The name of the next scene to load when transitioning levels. Empty string by
  default.
@@ -611,7 +611,7 @@ The name of the next scene to load when transitioning levels. Empty string by
 ---
 
 <a id="level-flow--transitions-fields-playersvotedtoskip"></a>
-#### playersVotedToSkip
+#### `public static bool[] playersVotedToSkip = new bool[4]`
 
 Tracks which players have voted to skip the current level results screen. Reset on
  each level.
@@ -619,7 +619,7 @@ Tracks which players have voted to skip the current level results screen. Reset 
 ---
 
 <a id="level-flow--transitions-fields-resetwinsonlevelswitch"></a>
-#### resetWinsOnLevelSwitch
+#### `private bool resetWinsOnLevelSwitch`
 
 Controls whether player round wins are reset when switching levels. When true, calls
  ResetPlayerRoundWins() before switching to the next level. Used to start fresh
@@ -628,7 +628,7 @@ Controls whether player round wins are reset when switching levels. When true, c
 ---
 
 <a id="level-flow--transitions-fields-stillneedtoready"></a>
-#### stillNeedToReady
+#### `public static bool[] stillNeedToReady = new bool[4]`
 
 Array tracking which players (0-3) still need to ready up before level transition.
  Set for all playing players when waiting for ready state. Players signal ready
@@ -637,21 +637,21 @@ Array tracking which players (0-3) still need to ready up before level transitio
 ---
 
 <a id="level-flow--transitions-fields-switchinglevel"></a>
-#### switchingLevel
+#### `private bool switchingLevel`
 
 Indicates whether the game is currently in the process of switching levels/scenes.
 
 ---
 
 <a id="level-flow--transitions-fields-switchleveldelay"></a>
-#### switchLevelDelay
+#### `private float switchLevelDelay = 1.5f`
 
 Time delay in seconds before switching to the next level. Defaults to 1.5 seconds.
 
 ---
 
 <a id="level-flow--transitions-fields-waitingforallplayerstoready"></a>
-#### waitingForAllPlayersToReady
+#### `private bool waitingForAllPlayersToReady`
 
 Indicates whether the game is waiting for all players to ready before switching
  levels. When true, level transition is delayed until all players in stillNeedToReady
@@ -666,136 +666,136 @@ Indicates whether the game is waiting for all players to ready before switching
 ### Methods
 
 <a id="player-score-management-methods-addpoint"></a>
-#### AddPoint
+#### `public static void AddPoint(int playernum)`
 
 Adds a round win point to the specified player's score.
 
 **Parameters:**
-- **playernum** (`int`): The player number (0-3) to award a point to
+- **int playernum**: The player number (0-3) to award a point to
 
 ---
 
 <a id="player-score-management-methods-doesplayernumdamage"></a>
-#### DoesPlayerNumDamage
+#### `public static bool DoesPlayerNumDamage(int fromNum, int toNum)`
 
 Determines if damage should be applied between two player numbers based on the
  current game mode.
 
 **Parameters:**
-- **fromNum** (`int`): The player number dealing damage (negative values for enemies/environment)
-- **toNum** (`int`): The player number receiving damage (negative values for enemies/environment)
+- **int fromNum**: The player number dealing damage (negative values for enemies/environment)
+- **int toNum**: The player number receiving damage (negative values for enemies/environment)
 
 **Returns:**
-- True if damage should be applied, false if it should be prevented
+- `bool`: True if damage should be applied, false if it should be prevented
 
 ---
 
 <a id="player-score-management-methods-getbrodownbrocount"></a>
-#### GetBrodownBroCount
+#### `public static int GetBrodownBroCount()`
 
 Gets the number of players currently participating in a Brodown tiebreaker round.
 
 **Returns:**
-- The count of players marked for Brodown participation
+- `int`: The count of players marked for Brodown participation
 
 ---
 
 <a id="player-score-management-methods-getexplosionrunfailm"></a>
-#### GetExplosionRunFailM
+#### `public static float GetExplosionRunFailM()`
 
 Calculates the failure rate in Explosion Run mode as a ratio of fails to total
  attempts.
 
 **Returns:**
-- The failure rate as a decimal (0.0 to 1.0), or 0 if no attempts
+- `float`: The failure rate as a decimal (0.0 to 1.0), or 0 if no attempts
 
 ---
 
 <a id="player-score-management-methods-getexplosionrunlevelfails"></a>
-#### GetExplosionRunLevelFails
+#### `public static float GetExplosionRunLevelFails()`
 
 Gets the number of consecutive failures in the current Explosion Run session.
 
 **Returns:**
-- The count of recent consecutive failures
+- `float`: The count of recent consecutive failures
 
 ---
 
 <a id="player-score-management-methods-getexplosionruntotalattempts"></a>
-#### GetExplosionRunTotalAttempts
+#### `public static int GetExplosionRunTotalAttempts()`
 
 Gets the total number of Explosion Run attempts in the current session.
 
 **Returns:**
-- The total attempt count as an integer
+- `int`: The total attempt count as an integer
 
 ---
 
 <a id="player-score-management-methods-getexplosionrunwinsinarow"></a>
-#### GetExplosionRunWinsInARow
+#### `public static float GetExplosionRunWinsInARow()`
 
 Gets the current win streak in Explosion Run mode.
 
 **Returns:**
-- The number of consecutive Explosion Run victories
+- `float`: The number of consecutive Explosion Run victories
 
 ---
 
 <a id="player-score-management-methods-getplayerroundwins"></a>
-#### GetPlayerRoundWins
+#### `public static int GetPlayerRoundWins(int playerNum)`
 
 Gets the number of round wins for a specific player.
 
 **Parameters:**
-- **playerNum** (`int`): The player number (0-3).
+- **int playerNum**: The player number (0-3).
 
 **Returns:**
-- The number of rounds won by the player, or 0 if invalid player number.
+- `int`: The number of rounds won by the player, or 0 if invalid player number.
 
 ---
 
 <a id="player-score-management-methods-getwinnernum"></a>
-#### GetWinnerNum
+#### `public static int GetWinnerNum()`
 
 Gets the player number of the current deathmatch round winner.
 
 **Returns:**
-- The winning player number (0-3), or -1 if no winner
+- `int`: The winning player number (0-3), or -1 if no winner
 
 ---
 
 <a id="player-score-management-methods-ismatchleader"></a>
-#### IsMatchLeader
+#### `public static bool IsMatchLeader(int playerNum)`
 
 Determines if a player is currently leading the match in round wins.
 
 **Parameters:**
-- **playerNum** (`int`): The player number (0-3) to check.
+- **int playerNum**: The player number (0-3) to check.
 
 **Returns:**
-- True if the player has the most round wins (or is tied for most), false otherwise.
+- `bool`: True if the player has the most round wins (or is tied for most), false otherwise.
 
 ---
 
 <a id="player-score-management-methods-resetplayerroundwins"></a>
-#### ResetPlayerRoundWins
+#### `public static void ResetPlayerRoundWins(int playerNum)`
 
 Resets all players' round win counts to zero.
 
 ---
 
 <a id="player-score-management-methods-resetplayerroundwins"></a>
-#### ResetPlayerRoundWins
+#### `public static void ResetPlayerRoundWins(int playerNum)`
 
 Resets a specific player's round win count to zero.
 
 **Parameters:**
-- **playerNum** (`int`): The player number (0-3) to reset.
+- **int playerNum**: The player number (0-3) to reset.
 
 ---
 
 <a id="player-score-management-methods-setupintroactions"></a>
-#### SetupIntroActions
+#### `public static void SetupIntroActions()`
 
 Sets up countdown timers and intro sequences based on the current game mode.
 
@@ -805,7 +805,7 @@ Sets up countdown timers and intro sequences based on the current game mode.
 ### Fields
 
 <a id="player-score-management-fields-campaignlevelfailcount"></a>
-#### campaignLevelFailCount
+#### `public static int campaignLevelFailCount = 0`
 
 Tracks consecutive failures on the current campaign level. Used to trigger
  celebration on eventual success after multiple failures.
@@ -813,7 +813,7 @@ Tracks consecutive failures on the current campaign level. Used to trigger
 ---
 
 <a id="player-score-management-fields-explosionrunfailcount"></a>
-#### explosionRunFailCount
+#### `private static int explosionRunFailCount = 0`
 
 Static counter tracking consecutive failures in Explosion Run mode for the current
  level. Increments on failure, resets to 0 on success. Used to calculate fail rate
@@ -822,7 +822,7 @@ Static counter tracking consecutive failures in Explosion Run mode for the curre
 ---
 
 <a id="player-score-management-fields-explosionrunfailtotalfails"></a>
-#### explosionRunFailTotalFails
+#### `private static float explosionRunFailTotalFails = 0f`
 
 Static counter tracking total Explosion Run failures across all sessions. Increments
  by 1 for each failure. Multiplied by 0.8 when attempts over 4 to decay old data.
@@ -831,7 +831,7 @@ Static counter tracking total Explosion Run failures across all sessions. Increm
 ---
 
 <a id="player-score-management-fields-explosionruntotalattempts"></a>
-#### explosionRunTotalAttempts
+#### `private static float explosionRunTotalAttempts = 0f`
 
 Static counter tracking total Explosion Run attempts across all sessions. Increments
  by 1 for each attempt. Multiplied by 0.8 when over 4 attempts to decay old data.
@@ -840,7 +840,7 @@ Static counter tracking total Explosion Run attempts across all sessions. Increm
 ---
 
 <a id="player-score-management-fields-explosionrunwinsinarow"></a>
-#### explosionRunWinsInARow
+#### `private static int explosionRunWinsInARow = 0`
 
 Static counter tracking consecutive Explosion Run victories. Increments on win,
  resets to 0 on failure. Displayed to players when reaching streaks of 3 or more
@@ -849,14 +849,14 @@ Static counter tracking consecutive Explosion Run victories. Increments on win,
 ---
 
 <a id="player-score-management-fields-lastplayertowin"></a>
-#### lastPlayerToWin
+#### `public static int lastPlayerToWin = -1`
 
 The player number (0-3) of the last player to win a round. -1 if no winner yet.
 
 ---
 
 <a id="player-score-management-fields-playerroundwins"></a>
-#### playerRoundWins
+#### `protected static int[] playerRoundWins`
 
 Array tracking the number of round wins for each player in multi-round game modes.
 
@@ -869,7 +869,7 @@ Array tracking the number of round wins for each player in multi-round game mode
 ### Methods
 
 <a id="internal-game-flow-methods-determineleveloutcome"></a>
-#### DetermineLevelOutcome
+#### `private void DetermineLevelOutcome()`
 
 Determines what happens after level completion based on game mode, player
  performance, and level results.
@@ -877,53 +877,53 @@ Determines what happens after level completion based on game mode, player
 ---
 
 <a id="internal-game-flow-methods-inrewardphase"></a>
-#### InRewardPhase
+#### `public static bool InRewardPhase()`
 
 Checks if the game is currently in the deathmatch reward phase where ammo boxes drop
  from the sky.
 
 **Returns:**
-- True if in the reward phase, false otherwise
+- `bool`: True if in the reward phase, false otherwise
 
 ---
 
 <a id="internal-game-flow-methods-loadscenecore"></a>
-#### LoadSceneCore
+#### `private static void LoadSceneCore(GameState sceneAndGameState)`
 
 Core scene loading logic shared by LoadNextScene and LoadNextSceneFade. Handles game
  state setup.
 
 **Parameters:**
-- **sceneAndGameState** (`GameState`): The GameState to apply before loading
+- **GameState sceneAndGameState**: The GameState to apply before loading
 
 ---
 
 <a id="internal-game-flow-methods-receivestatsfrommaster"></a>
-#### ReceiveStatsFromMaster
+#### `public void ReceiveStatsFromMaster(byte[] stats)`
 
 Receives and applies synchronized statistics data from the host player.
 
 **Parameters:**
-- **stats** (`Byte[]`): Serialized statistics data from the host
+- **byte[] stats**: Serialized statistics data from the host
 
 ---
 
 <a id="internal-game-flow-methods-resetfornextlevel"></a>
-#### ResetForNextLevel
+#### `private void ResetForNextLevel()`
 
 Resets internal timers and flags in preparation for the next level.
 
 ---
 
 <a id="internal-game-flow-methods-syncstats"></a>
-#### SyncStats
+#### `public void SyncStats()`
 
 Synchronizes statistics from the host to all other players in multiplayer sessions.
 
 ---
 
 <a id="internal-game-flow-methods-waitforallplayerstoreadybeforeswitch"></a>
-#### WaitForAllPlayersToReadyBeforeSwitch
+#### `private void WaitForAllPlayersToReadyBeforeSwitch()`
 
 Initiates waiting for all players to ready up before switching levels in multiplayer
  modes.
@@ -934,7 +934,7 @@ Initiates waiting for all players to ready up before switching levels in multipl
 ### Fields
 
 <a id="internal-game-flow-fields-lastdebuglivestime"></a>
-#### lastDebugLivesTime
+#### `protected float lastDebugLivesTime`
 
 Unused timer field likely intended for debug display of player lives. Currently not
  referenced anywhere in the codebase.
@@ -942,14 +942,14 @@ Unused timer field likely intended for debug display of player lives. Currently 
 ---
 
 <a id="internal-game-flow-fields-levelfinished"></a>
-#### levelFinished
+#### `protected bool levelFinished`
 
 Indicates whether the current level has been completed (win/loss determined).
 
 ---
 
 <a id="internal-game-flow-fields-levelhasstarted"></a>
-#### levelHasStarted
+#### `private bool levelHasStarted`
 
 Tracks whether the current level has officially started gameplay (after countdown
  and initial setup).
@@ -957,21 +957,21 @@ Tracks whether the current level has officially started gameplay (after countdow
 ---
 
 <a id="internal-game-flow-fields-levelresult"></a>
-#### levelResult
+#### `protected LevelResult levelResult`
 
 The outcome of the current level (Success, Fail, ForcedFail, or Unknown).
 
 ---
 
 <a id="internal-game-flow-fields-levelstartcounter"></a>
-#### levelStartCounter
+#### `protected float levelStartCounter = 2f`
 
 Countdown timer at level start before gameplay begins. Defaults to 2 seconds.
 
 ---
 
 <a id="internal-game-flow-fields-wintimer"></a>
-#### winTimer
+#### `protected float winTimer = 2f`
 
 Countdown timer after level completion before transitioning to next scene. Defaults
  to 2 seconds.

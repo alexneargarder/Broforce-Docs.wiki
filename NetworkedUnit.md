@@ -41,7 +41,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `protected virtual void Awake()`
 
 Initializes the unit by setting maxHealth to the current health value. Called once
  when the unit is first instantiated.
@@ -55,7 +55,7 @@ Initializes the unit by setting maxHealth to the current health value. Called on
 ### Properties
 
 <a id="position--physics-properties-direction"></a>
-#### Direction
+#### `public int Direction { get; set; }`
 
 Gets the facing direction of the unit as an integer. Returns -1 if facing left
  (negative X scale), 1 if facing right (positive X scale).
@@ -63,7 +63,7 @@ Gets the facing direction of the unit as an integer. Returns -1 if facing left
 ---
 
 <a id="position--physics-properties-directionsynced"></a>
-#### DirectionSynced
+#### `public virtual byte DirectionSynced { get; set; }`
 
 Gets or sets the synchronized direction as a byte value for network transmission.
  Uses byte value 2 for left direction (-1), 1 for right direction (1). When set,
@@ -73,7 +73,7 @@ Gets or sets the synchronized direction as a byte value for network transmission
 ---
 
 <a id="position--physics-properties-directionvec"></a>
-#### DirectionVec
+#### `public virtual Vector3 DirectionVec { get; set; }`
 
 Gets the full local scale vector of the unit's transform. Can be used to get both
  direction and scale information.
@@ -81,7 +81,7 @@ Gets the full local scale vector of the unit's transform. Can be used to get bot
 ---
 
 <a id="position--physics-properties-xy"></a>
-#### XY
+#### `public virtual Vector2 XY { get; set; }`
 
 Gets or sets the 2D position of the unit as a Vector2. This property is synchronized
  across the network. Getting returns the current X and Y position from BroforceObject
@@ -96,7 +96,7 @@ Gets or sets the 2D position of the unit as a Vector2. This property is synchron
 ### Properties
 
 <a id="character-state--effects-properties-isenemy"></a>
-#### IsEnemy
+#### `public bool IsEnemy { get; set; }`
 
 Gets whether this unit is an enemy. Calculated based on whether the unit is a hero
  or RescueBro. If not a hero and not a RescueBro, the unit is considered an enemy.
@@ -105,7 +105,7 @@ Gets whether this unit is an enemy. Calculated based on whether the unit is a he
 ---
 
 <a id="character-state--effects-properties-ishero"></a>
-#### IsHero
+#### `public bool IsHero { get; set; }`
 
 Gets whether this unit is a hero (player character). Based on the internal isHero
  field set by derived classes.
@@ -113,7 +113,7 @@ Gets whether this unit is a hero (player character). Based on the internal isHer
 ---
 
 <a id="character-state--effects-properties-ismook"></a>
-#### IsMook
+#### `public bool IsMook { get; set; }`
 
 Gets whether this unit is specifically a Mook enemy type. Returns true if the unit's
  type inherits from Mook class.
@@ -124,7 +124,7 @@ Gets whether this unit is specifically a Mook enemy type. Returns true if the un
 ### Fields
 
 <a id="character-state--effects-fields-ishero"></a>
-#### isHero
+#### `protected bool isHero`
 
 Protected field that determines if this unit is a hero (player character). Set to
  true by hero classes during initialization.
@@ -138,7 +138,7 @@ Protected field that determines if this unit is a hero (player character). Set t
 ### Properties
 
 <a id="unit-management-properties-playernum"></a>
-#### playerNum
+#### `public int playerNum { get; set; }`
 
 Gets or sets the player number that owns this unit. Default value is -1, indicating
  no player ownership. Used to associate units with specific players in multiplayer.
@@ -149,7 +149,7 @@ Gets or sets the player number that owns this unit. Default value is -1, indicat
 ### Fields
 
 <a id="unit-management-fields-playernum"></a>
-#### _playerNum
+#### `public int _playerNum = -1`
 
 Backing field for the playerNum property. Stores the player number that owns this
  unit. Default value is -1, indicating no player ownership.
@@ -163,7 +163,7 @@ Backing field for the playerNum property. Stores the player number that owns thi
 ### Properties
 
 <a id="ai-awareness-properties-islocalmook"></a>
-#### IsLocalMook
+#### `public virtual bool IsLocalMook { get; set; }`
 
 Gets whether this unit is a mook (enemy) that should be controlled locally. Returns
  true if the unit has an enemyAI or enemyAIOnChildOrParent component and is owned by
@@ -176,7 +176,7 @@ Gets whether this unit is a mook (enemy) that should be controlled locally. Retu
 ### Fields
 
 <a id="ai-awareness-fields-enemyai"></a>
-#### enemyAI
+#### `public PolymorphicAI enemyAI`
 
 Reference to the PolymorphicAI component that controls this unit's AI behavior. Used
  for enemy units that have their AI component on the same GameObject.
@@ -184,7 +184,7 @@ Reference to the PolymorphicAI component that controls this unit's AI behavior. 
 ---
 
 <a id="ai-awareness-fields-enemyaionchildorparent"></a>
-#### enemyAIOnChildOrParent
+#### `public PolymorphicAI enemyAIOnChildOrParent`
 
 Reference to a PolymorphicAI component that might be on a child or parent
  GameObject. Used for units where the AI component is not directly on this
@@ -199,14 +199,14 @@ Reference to a PolymorphicAI component that might be on a child or parent
 ### Methods
 
 <a id="networking--rpc-methods-readytobesynced"></a>
-#### ReadyTobeSynced
+#### `public override bool ReadyTobeSynced()`
 
 Determines if the unit is ready to be synchronized across the network. Returns true
  only if both X and Y position values are non-negative. This prevents synchronization
  of units that haven't been properly positioned yet.
 
 **Returns:**
-- True if the unit's position is valid (both X and Y >= 0), false otherwise
+- `bool`: True if the unit's position is valid (both X and Y >= 0), false otherwise
 
 ---
 
@@ -214,7 +214,7 @@ Determines if the unit is ready to be synchronized across the network. Returns t
 ### Fields
 
 <a id="networking--rpc-fields-synceddirection"></a>
-#### syncedDirection
+#### `protected int syncedDirection`
 
 Stores the synchronized direction value (-1 for left, 1 for right). Updated when
  DirectionSynced property is set from network synchronization.

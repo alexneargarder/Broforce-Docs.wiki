@@ -112,7 +112,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `protected virtual void Awake()`
 
 Initializes the doodad's rotation based on configuration settings. If rotate90 is
  enabled, rotates the doodad 90 degrees. If flipToClosestSurface is enabled, performs
@@ -122,7 +122,7 @@ Initializes the doodad's rotation based on configuration settings. If rotate90 i
 ---
 
 <a id="unity-lifecycle--setup-methods-flipxrandom"></a>
-#### FlipXRandom
+#### `protected virtual void FlipXRandom()`
 
 Applies alternating horizontal flipping to doodads for visual variety. Uses a static
  counter to ensure each doodad flips differently, creating a pattern where every
@@ -131,7 +131,7 @@ Applies alternating horizontal flipping to doodads for visual variety. Uses a st
 ---
 
 <a id="unity-lifecycle--setup-methods-ondestroy"></a>
-#### OnDestroy
+#### `protected override void OnDestroy()`
 
 Cleanup method called when the doodad is destroyed. When in edit mode, recursively
  destroys all connected doodads to ensure proper cleanup of multi-part doodad
@@ -140,7 +140,7 @@ Cleanup method called when the doodad is destroyed. When in edit mode, recursive
 ---
 
 <a id="unity-lifecycle--setup-methods-setupfirstframe"></a>
-#### SetupFirstFrame
+#### `protected virtual void SetupFirstFrame()`
 
 Called on the first Update frame to perform additional setup that requires the game
  to be running. Primarily handles terrain attachment by calling AttachDoodadToGround
@@ -149,7 +149,7 @@ Called on the first Update frame to perform additional setup that requires the g
 ---
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected virtual void Start()`
 
 Performs initial setup including unparenting from other doodads, setting map grid
  position, initializing sprite offsets, registering with various Map systems
@@ -159,7 +159,7 @@ Performs initial setup including unparenting from other doodads, setting map gri
 ---
 
 <a id="unity-lifecycle--setup-methods-update"></a>
-#### Update
+#### `protected virtual void Update()`
 
 Updates the doodad state each frame. Handles delayed collapse timing by counting
  down collapseDelay and triggering Collapse when it reaches zero. On the first frame
@@ -171,7 +171,7 @@ Updates the doodad state each frame. Handles delayed collapse timing by counting
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-firstframe"></a>
-#### firstFrame
+#### `protected bool firstFrame = true`
 
 Tracks whether the first frame setup has been completed. Used to delay
  initialization tasks like terrain attachment until after Start() has finished and
@@ -180,7 +180,7 @@ Tracks whether the first frame setup has been completed. Used to delay
 ---
 
 <a id="unity-lifecycle--setup-fields-flipcount"></a>
-#### flipCount
+#### `protected static int flipCount`
 
 Static counter used with flipXRandom to determine flip state. Incremented for each
  doodad that uses flipXRandom, with even values resulting in normal orientation and
@@ -189,7 +189,7 @@ Static counter used with flipXRandom to determine flip state. Incremented for ea
 ---
 
 <a id="unity-lifecycle--setup-fields-fliptoclosestsurface"></a>
-#### flipToClosestSurface
+#### `public bool flipToClosestSurface`
 
 Automatically orients the doodad to the nearest surface during Awake. Performs
  raycasts downward and if no ground is found within 16 units, flips 180 degrees and
@@ -198,7 +198,7 @@ Automatically orients the doodad to the nearest surface during Awake. Performs
 ---
 
 <a id="unity-lifecycle--setup-fields-flipxrandom"></a>
-#### flipXRandom
+#### `public bool flipXRandom`
 
 Randomly flips the doodad horizontally during Start initialization. Uses a static
  counter to alternate between normal and flipped states, providing visual variety by
@@ -207,7 +207,7 @@ Randomly flips the doodad horizontally during Start initialization. Uses a stati
 ---
 
 <a id="unity-lifecycle--setup-fields-initialxy"></a>
-#### initialXY
+#### `protected Vector2 initialXY = default(Vector2)`
 
 Stores the doodad's starting position set during Start initialization. Preserves the
  original X and Y coordinates before any movement or physics updates, useful for
@@ -216,7 +216,7 @@ Stores the doodad's starting position set during Start initialization. Preserves
 ---
 
 <a id="unity-lifecycle--setup-fields-rotate90"></a>
-#### rotate90
+#### `public bool rotate90`
 
 When enabled, rotates the doodad 90 degrees clockwise around the Z-axis during
  Awake. Applied before any flipToClosestSurface calculations, useful for objects that
@@ -225,7 +225,7 @@ When enabled, rotates the doodad 90 degrees clockwise around the Z-axis during
 ---
 
 <a id="unity-lifecycle--setup-fields-unparentself"></a>
-#### unparentSelf
+#### `public bool unparentSelf`
 
 Detaches this doodad from its parent during Start while maintaining connections.
  When the parent is also a Doodad, adds both to each other's otherConnectedDoodads
@@ -241,7 +241,7 @@ Detaches this doodad from its parent during Start while maintaining connections.
 ### Methods
 
 <a id="combat--damage-methods-collapse"></a>
-#### Collapse
+#### `public virtual void Collapse()`
 
 Triggers the collapse/destruction sequence for this doodad. Marks as collapsed,
  notifies connected systems, triggers chain anchor collapse if present, drops gibs,
@@ -252,34 +252,34 @@ Triggers the collapse/destruction sequence for this doodad. Marks as collapsed,
 ---
 
 <a id="combat--damage-methods-collapsedelayed"></a>
-#### CollapseDelayed
+#### `protected void CollapseDelayed(float delay)`
 
 Schedules this doodad to collapse after a specified delay. Sets the internal
  collapseDelay timer which is counted down in Update until collapse is triggered.
  Used for chain reaction collapses between connected doodads.
 
 **Parameters:**
-- **delay** (`float`): Time in seconds before the collapse occurs
+- **float delay**: Time in seconds before the collapse occurs
 
 ---
 
 <a id="combat--damage-methods-damage"></a>
-#### Damage
+#### `public virtual bool Damage(DamageObject damageObject)`
 
 Virtual method for applying damage to the doodad. Base implementation always returns
  false, indicating damage was not processed. Derived classes should override to
  implement specific damage behavior.
 
 **Parameters:**
-- **damageObject** (`DamageObject`): The damage information including force and damage amount
+- **DamageObject damageObject**: The damage information including force and damage amount
 
 **Returns:**
-- Always returns false in base implementation
+- `bool`: Always returns false in base implementation
 
 ---
 
 <a id="combat--damage-methods-damageeffects"></a>
-#### DamageEffects
+#### `protected void DamageEffects(float xForce, float yForce)`
 
 Creates visual and audio effects when the doodad takes damage. Plays defend sounds
  if available and creates leaf burst effects for tree/bush type doodads. The leaf
@@ -287,13 +287,13 @@ Creates visual and audio effects when the doodad takes damage. Plays defend soun
  movement.
 
 **Parameters:**
-- **xForce** (`float`): Horizontal force component from the damage source
-- **yForce** (`float`): Vertical force component from the damage source
+- **float xForce**: Horizontal force component from the damage source
+- **float yForce**: Vertical force component from the damage source
 
 ---
 
 <a id="combat--damage-methods-damageoptional"></a>
-#### DamageOptional
+#### `public virtual bool DamageOptional(DamageObject damageObject, ref bool showBulletHit)`
 
 Handles damage application with visual state changes based on health thresholds.
  Applies damage if sufficient time has passed since last damage, updates material to
@@ -302,16 +302,16 @@ Handles damage application with visual state changes based on health thresholds.
  parameter indicates whether bullet hit effects should be shown.
 
 **Parameters:**
-- **damageObject** (`DamageObject`): The damage information including force and damage amount
-- **showBulletHit** (`out bool`): Output parameter set to true when visual damage feedback should be shown
+- **DamageObject damageObject**: The damage information including force and damage amount
+- **out bool showBulletHit**: Output parameter set to true when visual damage feedback should be shown
 
 **Returns:**
-- True if the doodad was destroyed by this damage
+- `bool`: True if the doodad was destroyed by this damage
 
 ---
 
 <a id="combat--damage-methods-death"></a>
-#### Death
+#### `public virtual void Death()`
 
 Handles the complete destruction of the doodad. If skeleton material is available,
  changes to skeleton appearance and removes from destroyable list. Otherwise triggers
@@ -322,7 +322,7 @@ Handles the complete destruction of the doodad. If skeleton material is availabl
 ---
 
 <a id="combat--damage-methods-dropgibs"></a>
-#### DropGibs
+#### `protected virtual void DropGibs()`
 
 Spawns gib particles and debris when the doodad is destroyed. Activates
  pre-configured gib objects, creates dynamic gibs from gibHolderPrefab with physics
@@ -336,7 +336,7 @@ Spawns gib particles and debris when the doodad is destroyed. Activates
 ### Fields
 
 <a id="combat--damage-fields-alwaysdropgibs"></a>
-#### alwaysDropGibs
+#### `public bool alwaysDropGibs`
 
 Forces gibs to always spawn when the doodad dies, overriding the default behavior.
  When false, non-skeleton deaths prevent gib array elements from spawning by calling
@@ -345,7 +345,7 @@ Forces gibs to always spawn when the doodad dies, overriding the default behavio
 ---
 
 <a id="combat--damage-fields-canbedamagedbymooks"></a>
-#### CanBeDamagedByMooks
+#### `public bool CanBeDamagedByMooks`
 
 Controls whether enemy units (mooks) can damage this doodad. When false, only player
  attacks can damage it.
@@ -353,7 +353,7 @@ Controls whether enemy units (mooks) can damage this doodad. When false, only pl
 ---
 
 <a id="combat--damage-fields-collapsedelay"></a>
-#### collapseDelay
+#### `private float collapseDelay = -1f`
 
 Time in seconds before the doodad collapses after CollapseDelayed is called.
  Decremented each Update frame and triggers Collapse when it reaches zero. Default -1
@@ -362,7 +362,7 @@ Time in seconds before the doodad collapses after CollapseDelayed is called.
 ---
 
 <a id="combat--damage-fields-createwholegib"></a>
-#### createWholeGib
+#### `public bool createWholeGib`
 
 When true, spawns the entire gib holder prefab as a single entity rather than
  individual pieces. Used for doodads that should break into one large chunk.
@@ -370,7 +370,7 @@ When true, spawns the entire gib holder prefab as a single entity rather than
 ---
 
 <a id="combat--damage-fields-damagedelay"></a>
-#### damageDelay
+#### `public float damageDelay = 0.33f`
 
 Minimum time in seconds between damage applications. Prevents rapid damage from
  instantly destroying the doodad. Default is 0.33 seconds.
@@ -378,7 +378,7 @@ Minimum time in seconds between damage applications. Prevents rapid damage from
 ---
 
 <a id="combat--damage-fields-damagegreaterstatematerial"></a>
-#### damageGreaterStateMaterial
+#### `public Material damageGreaterStateMaterial`
 
 Material applied when health drops to 50% or below. Provides visual feedback for
  heavy damage. If null, damageStateMaterial is used for all damage levels.
@@ -386,7 +386,7 @@ Material applied when health drops to 50% or below. Provides visual feedback for
 ---
 
 <a id="combat--damage-fields-damagestatematerial"></a>
-#### damageStateMaterial
+#### `public Material damageStateMaterial`
 
 Material applied to the doodad when health drops below maximum but above 50%.
  Provides visual feedback for light damage.
@@ -394,7 +394,7 @@ Material applied to the doodad when health drops below maximum but above 50%.
 ---
 
 <a id="combat--damage-fields-damagestatespriteoffset"></a>
-#### damageStateSpriteOffset
+#### `public int damageStateSpriteOffset = -1`
 
 Sprite frame offset applied when the doodad enters a damaged state. Set to -1 to
  disable sprite-based damage visualization.
@@ -402,7 +402,7 @@ Sprite frame offset applied when the doodad enters a damaged state. Set to -1 to
 ---
 
 <a id="combat--damage-fields-disableondeath"></a>
-#### disableOnDeath
+#### `public bool disableOnDeath = true`
 
 Controls whether the GameObject is deactivated when the doodad collapses or dies.
  When true (default), the doodad's GameObject is set to inactive after collapse. Set
@@ -411,7 +411,7 @@ Controls whether the GameObject is deactivated when the doodad collapses or dies
 ---
 
 <a id="combat--damage-fields-explodegibsfromholder"></a>
-#### explodeGibsFromHolder
+#### `public bool explodeGibsFromHolder`
 
 When gibHolderIsChild is true, determines if gibs explode outward from the holder's
  position. Uses ExplodeFromPoint on the gibHolderPrefab with current velocities,
@@ -420,7 +420,7 @@ When gibHolderIsChild is true, determines if gibs explode outward from the holde
 ---
 
 <a id="combat--damage-fields-gibholderischild"></a>
-#### gibHolderIsChild
+#### `public bool gibHolderIsChild`
 
 Determines how gibHolderPrefab is spawned. When true, treats it as a nested child
  holder and either explodes from position or creates nested gibs. When false, uses
@@ -429,7 +429,7 @@ Determines how gibHolderPrefab is spawned. When true, treats it as a nested chil
 ---
 
 <a id="combat--damage-fields-gibholderprefab"></a>
-#### gibHolderPrefab
+#### `public GibHolder gibHolderPrefab`
 
 Prefab containing additional gib pieces to spawn when the doodad is destroyed.
  Spawned during DropGibs based on gibHolderIsChild and explodeGibsFromHolder
@@ -438,7 +438,7 @@ Prefab containing additional gib pieces to spawn when the doodad is destroyed.
 ---
 
 <a id="combat--damage-fields-gibs"></a>
-#### gibs
+#### `public DoodadPiece[] gibs`
 
 Array of doodad pieces that are spawned when this doodad is destroyed. These pieces
  become active and detach from the parent when the doodad collapses or dies.
@@ -446,7 +446,7 @@ Array of doodad pieces that are spawned when this doodad is destroyed. These pie
 ---
 
 <a id="combat--damage-fields-gibshavebeendropped"></a>
-#### GibsHaveBeenDropped
+#### `protected bool GibsHaveBeenDropped`
 
 Tracks whether gibs have already been spawned from this doodad to prevent duplicate
  gib creation. Set to true in DropGibs() to ensure gibs are only dropped once, even
@@ -455,7 +455,7 @@ Tracks whether gibs have already been spawned from this doodad to prevent duplic
 ---
 
 <a id="combat--damage-fields-gibstype"></a>
-#### gibsType
+#### `public DoodadGibsType gibsType`
 
 Defines the visual and audio type of gibs spawned when destroyed. Determines
  particle effects, sounds, and visual appearance of debris (e.g., wood splinters,
@@ -464,7 +464,7 @@ Defines the visual and audio type of gibs spawned when destroyed. Determines
 ---
 
 <a id="combat--damage-fields-immunetoherodamage"></a>
-#### immuneToHeroDamage
+#### `public bool immuneToHeroDamage`
 
 Makes the doodad immune to damage from player characters. Used for doodads that
  should only be damaged by specific sources or events.
@@ -472,7 +472,7 @@ Makes the doodad immune to damage from player characters. Used for doodads that
 ---
 
 <a id="combat--damage-fields-isdamageable"></a>
-#### isDamageable
+#### `public bool isDamageable`
 
 Determines if this doodad can take damage from attacks. When false, the doodad is
  indestructible and ignores all damage events.
@@ -480,7 +480,7 @@ Determines if this doodad can take damage from attacks. When false, the doodad i
 ---
 
 <a id="combat--damage-fields-isdead"></a>
-#### isDead
+#### `public bool isDead`
 
 Tracks whether this doodad has been killed. Set to true by the Death method and
  prevents multiple death processing. Also checked by SubMergesUnit to determine if
@@ -489,7 +489,7 @@ Tracks whether this doodad has been killed. Set to true by the Death method and
 ---
 
 <a id="combat--damage-fields-lastdamageobject"></a>
-#### lastDamageObject
+#### `public DamageObject lastDamageObject`
 
 Stores the most recent DamageObject that affected this doodad. Used to determine
  force direction and magnitude for gib spawning, damage effects, and death
@@ -498,7 +498,7 @@ Stores the most recent DamageObject that affected this doodad. Used to determine
 ---
 
 <a id="combat--damage-fields-lastdamagetime"></a>
-#### lastDamageTime
+#### `protected float lastDamageTime`
 
 Tracks the time of the last damage event for damage rate limiting. Compared against
  Time.time with damageDelay to prevent damage from being applied too frequently.
@@ -507,7 +507,7 @@ Tracks the time of the last damage event for damage rate limiting. Compared agai
 ---
 
 <a id="combat--damage-fields-skeletonmaterial"></a>
-#### skeletonMaterial
+#### `public Material skeletonMaterial`
 
 Material applied upon death to show a skeletal or destroyed state. When set, the
  doodad remains visible as a skeleton instead of collapsing.
@@ -521,7 +521,7 @@ Material applied upon death to show a skeletal or destroyed state. When set, the
 ### Properties
 
 <a id="position--physics-properties-centerx"></a>
-#### centerX
+#### `public float centerX { get; set; }`
 
 Gets the horizontal center position of this doodad in world coordinates. Calculated
  as the base X position plus the sprite offset, providing the actual visual center of
@@ -530,7 +530,7 @@ Gets the horizontal center position of this doodad in world coordinates. Calcula
 ---
 
 <a id="position--physics-properties-centery"></a>
-#### centerY
+#### `public float centerY { get; set; }`
 
 Gets the vertical center position of this doodad in world coordinates. Calculated as
  the base Y position plus the sprite offset, providing the actual visual center of
@@ -539,7 +539,7 @@ Gets the vertical center position of this doodad in world coordinates. Calculate
 ---
 
 <a id="position--physics-properties-groundlayer"></a>
-#### groundLayer
+#### `protected LayerMask groundLayer { get; set; }`
 
 Gets the ground layer mask used for terrain collision detection. This protected
  property provides access to Map.groundLayer, which is used for raycasting and
@@ -551,7 +551,7 @@ Gets the ground layer mask used for terrain collision detection. This protected
 ### Fields
 
 <a id="position--physics-fields-collumn"></a>
-#### collumn
+#### `public int collumn`
 
 Grid column position of the doodad in the map's terrain system. Set during
  initialization based on the doodad's world position.
@@ -559,7 +559,7 @@ Grid column position of the doodad in the map's terrain system. Set during
 ---
 
 <a id="position--physics-fields-height"></a>
-#### height
+#### `public float height = 16f`
 
 Height of the doodad in world units, used for collision detection and effect
  spawning. Default is 16 units (one grid cell).
@@ -567,7 +567,7 @@ Height of the doodad in world units, used for collision detection and effect
 ---
 
 <a id="position--physics-fields-isimpenetrable"></a>
-#### isImpenetrable
+#### `public bool isImpenetrable`
 
 Determines if units can pass through this doodad. When true, the doodad blocks
  movement like solid terrain.
@@ -575,7 +575,7 @@ Determines if units can pass through this doodad. When true, the doodad blocks
 ---
 
 <a id="position--physics-fields-offsetx"></a>
-#### offsetX
+#### `protected float offsetX`
 
 Horizontal offset applied to the doodad's visual position relative to its transform
  position. Used for precise visual alignment.
@@ -583,7 +583,7 @@ Horizontal offset applied to the doodad's visual position relative to its transf
 ---
 
 <a id="position--physics-fields-offsety"></a>
-#### offsetY
+#### `protected float offsetY`
 
 Vertical offset applied to the doodad's visual position relative to its transform
  position. Used for precise visual alignment.
@@ -591,7 +591,7 @@ Vertical offset applied to the doodad's visual position relative to its transfor
 ---
 
 <a id="position--physics-fields-row"></a>
-#### row
+#### `public int row`
 
 Grid row position of the doodad in the map's terrain system. Set during
  initialization based on the doodad's world position.
@@ -599,7 +599,7 @@ Grid row position of the doodad in the map's terrain system. Set during
 ---
 
 <a id="position--physics-fields-width"></a>
-#### width
+#### `public float width = 16f`
 
 Width of the doodad in world units, used for collision detection and effect
  spawning. Default is 16 units (one grid cell).
@@ -613,60 +613,60 @@ Width of the doodad in world units, used for collision detection and effect
 ### Methods
 
 <a id="environmental-interaction-methods-applyforce"></a>
-#### ApplyForce
+#### `public virtual void ApplyForce(float xI)`
 
 Applies force effects to the doodad from a specific position. Base implementation
  does nothing, allowing derived classes to implement custom force reactions.
 
 **Parameters:**
-- **_x** (`float`): X position where the force originates
-- **_y** (`float`): Y position where the force originates
-- **_xI** (`float`): Horizontal force intensity to apply
-- **_yI** (`float`): Vertical force intensity to apply
+- **float _x**: X position where the force originates
+- **float _y**: Y position where the force originates
+- **float _xI**: Horizontal force intensity to apply
+- **float _yI**: Vertical force intensity to apply
 
 ---
 
 <a id="environmental-interaction-methods-applyforce"></a>
-#### ApplyForce
+#### `public virtual void ApplyForce(float xI)`
 
 Applies force effects with interpolation between the force origin and doodad
  position. Used by grass doodads to create realistic force propagation effects.
 
 **Parameters:**
-- **_x** (`float`): X position where the force originates
-- **_y** (`float`): Y position where the force originates
-- **_xI** (`float`): Horizontal force intensity to apply
-- **_yI** (`float`): Vertical force intensity to apply
-- **forceM** (`float`): Force multiplier for interpolation between origin and doodad position (0-1)
+- **float _x**: X position where the force originates
+- **float _y**: Y position where the force originates
+- **float _xI**: Horizontal force intensity to apply
+- **float _yI**: Vertical force intensity to apply
+- **float forceM**: Force multiplier for interpolation between origin and doodad position (0-1)
 
 ---
 
 <a id="environmental-interaction-methods-applyforce"></a>
-#### ApplyForce
+#### `public virtual void ApplyForce(float xI)`
 
 Applies directional force with a specific intensity multiplier. Commonly used for
  wind and explosion effects on vegetation.
 
 **Parameters:**
-- **_xI** (`float`): Horizontal force direction component
-- **_yI** (`float`): Vertical force direction component
-- **force** (`float`): Force intensity multiplier applied to the direction vector
+- **float _xI**: Horizontal force direction component
+- **float _yI**: Vertical force direction component
+- **float force**: Force intensity multiplier applied to the direction vector
 
 ---
 
 <a id="environmental-interaction-methods-applyforce"></a>
-#### ApplyForce
+#### `public virtual void ApplyForce(float xI)`
 
 Applies horizontal-only force effects. Used for simple sideways force applications
  like wind effects.
 
 **Parameters:**
-- **xI** (`float`): Horizontal force intensity to apply
+- **float xI**: Horizontal force intensity to apply
 
 ---
 
 <a id="environmental-interaction-methods-attachdoodadtoground"></a>
-#### AttachDoodadToGround
+#### `protected virtual void AttachDoodadToGround()`
 
 Coordinates the attachment of this doodad to surrounding terrain. Based on
  configuration, calls AttachSideways if attachToSides is enabled, AttachUpwards if
@@ -676,7 +676,7 @@ Coordinates the attachment of this doodad to surrounding terrain. Based on
 ---
 
 <a id="environmental-interaction-methods-attachdownwards"></a>
-#### AttachDownwards
+#### `protected virtual void AttachDownwards()`
 
 Attempts to attach this doodad to terrain below it. Uses either 48 units or infinite
  distance based on attachToGroundNoMatterHowFarDownItIs setting. If a Block is found
@@ -686,7 +686,7 @@ Attempts to attach this doodad to terrain below it. Uses either 48 units or infi
 ---
 
 <a id="environmental-interaction-methods-attachsideways"></a>
-#### AttachSideways
+#### `protected virtual void AttachSideways()`
 
 Attempts to attach this doodad to terrain on either side. Performs raycasts left and
  right to find blocks within 14 units. If a Block component is found, directly calls
@@ -696,7 +696,7 @@ Attempts to attach this doodad to terrain on either side. Performs raycasts left
 ---
 
 <a id="environmental-interaction-methods-attachupwards"></a>
-#### AttachUpwards
+#### `protected virtual void AttachUpwards()`
 
 Attempts to attach this doodad to terrain above it. Performs an upward raycast to
  find ground within 14 units and sends an "AttachMe" message to any collider found,
@@ -705,7 +705,7 @@ Attempts to attach this doodad to terrain above it. Performs an upward raycast t
 ---
 
 <a id="environmental-interaction-methods-ispointinrange"></a>
-#### IsPointInRange
+#### `public bool IsPointInRange(float x, float y, float range)`
 
 Checks if a given point is within range of this doodad's bounds. Uses fast absolute
  value comparisons to determine if the point falls within the doodad's width and
@@ -713,35 +713,35 @@ Checks if a given point is within range of this doodad's bounds. Uses fast absol
  queries.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the point to check
-- **y** (`float`): The Y coordinate of the point to check
-- **range** (`float`): Additional range to extend the doodad's bounds for the check
+- **float x**: The X coordinate of the point to check
+- **float y**: The Y coordinate of the point to check
+- **float range**: Additional range to extend the doodad's bounds for the check
 
 **Returns:**
-- True if the point is within the extended bounds of the doodad
+- `bool`: True if the point is within the extended bounds of the doodad
 
 ---
 
 <a id="environmental-interaction-methods-shakeeffects"></a>
-#### ShakeEffects
+#### `public virtual void ShakeEffects(float xI, float yI)`
 
 Creates shake-based visual effects without applying actual physics forces. Used by
  grass doodads to spawn leaf particles during earthquakes or impacts.
 
 **Parameters:**
-- **xI** (`float`): Horizontal shake intensity for effect generation
-- **yI** (`float`): Vertical shake intensity for effect generation
+- **float xI**: Horizontal shake intensity for effect generation
+- **float yI**: Vertical shake intensity for effect generation
 
 ---
 
 <a id="environmental-interaction-methods-touchgrass"></a>
-#### TouchGrass
+#### `public virtual void TouchGrass(int playerNum)`
 
 Handles interaction when a player touches grass-type doodads. Base implementation
  does nothing, allowing grass doodads to implement custom reactions.
 
 **Parameters:**
-- **playerNum** (`int`): Player number (0-3) that touched the grass
+- **int playerNum**: Player number (0-3) that touched the grass
 
 ---
 
@@ -749,7 +749,7 @@ Handles interaction when a player touches grass-type doodads. Base implementatio
 ### Fields
 
 <a id="environmental-interaction-fields-attachedtoblock"></a>
-#### attachedToBlock
+#### `public Block attachedToBlock`
 
 Reference to the terrain Block this doodad is attached to below. Set during the
  AttachDownwards process when a ground block is found via raycasting. Used to
@@ -759,7 +759,7 @@ Reference to the terrain Block this doodad is attached to below. Set during the
 ---
 
 <a id="environmental-interaction-fields-attachedtosideblock"></a>
-#### attachedToSideBlock
+#### `public Block attachedToSideBlock`
 
 Reference to the terrain Block this doodad is attached to on either side. Set during
  the AttachSideways process when a side block is found via left or right raycasting.
@@ -768,7 +768,7 @@ Reference to the terrain Block this doodad is attached to on either side. Set du
 ---
 
 <a id="environmental-interaction-fields-attachtogroundnomatterhowfardownitis"></a>
-#### attachToGroundNoMatterHowFarDownItIs
+#### `public bool attachToGroundNoMatterHowFarDownItIs`
 
 When true, removes the maximum distance limit for downward terrain attachment
  raycasts. Normal attachment is limited to 48 units, but this flag allows attachment
@@ -778,7 +778,7 @@ When true, removes the maximum distance limit for downward terrain attachment
 ---
 
 <a id="environmental-interaction-fields-attachtosides"></a>
-#### attachToSides
+#### `public bool attachToSides`
 
 When true, the doodad will attempt to attach to terrain blocks on its left and right
  sides during first frame setup. Used in conjunction with attatchToTerrain to create
@@ -788,7 +788,7 @@ When true, the doodad will attempt to attach to terrain blocks on its left and r
 ---
 
 <a id="environmental-interaction-fields-attachtotopaswell"></a>
-#### attachToTopAsWell
+#### `public bool attachToTopAsWell`
 
 When enabled along with attatchToTerrain, allows the doodad to attach to terrain
  above it as well as below. Uses raycasting upward to find and attach to overhead
@@ -797,7 +797,7 @@ When enabled along with attatchToTerrain, allows the doodad to attach to terrain
 ---
 
 <a id="environmental-interaction-fields-attatchtoterrain"></a>
-#### attatchToTerrain
+#### `public bool attatchToTerrain = true`
 
 Enables automatic terrain attachment during first frame setup. When true, the doodad
  will attach itself to nearby terrain blocks in multiple directions based on other
@@ -807,7 +807,7 @@ Enables automatic terrain attachment during first frame setup. When true, the do
 ---
 
 <a id="environmental-interaction-fields-destroyattachedblockoncollapse"></a>
-#### destroyAttachedBlockOnCollapse
+#### `public bool destroyAttachedBlockOnCollapse`
 
 When enabled, causes the attached terrain block to collapse when this doodad
  collapses. If attachedToBlock is set, calls CollapseForced() on it during the
@@ -816,7 +816,7 @@ When enabled, causes the attached terrain block to collapse when this doodad
 ---
 
 <a id="environmental-interaction-fields-groundhit"></a>
-#### groundHit
+#### `protected RaycastHit groundHit`
 
 Stores the RaycastHit result from terrain attachment raycasts. Used by attachment
  methods (AttachUpwards, AttachSideways, AttachDownwards) to get collision
@@ -825,7 +825,7 @@ Stores the RaycastHit result from terrain attachment raycasts. Used by attachmen
 ---
 
 <a id="environmental-interaction-fields-otherconnecteddoodads"></a>
-#### otherConnectedDoodads
+#### `public List<Doodad> otherConnectedDoodads = new List<Doodad>()`
 
 List of other doodads that are connected to this one. When this doodad collapses or
  is destroyed, connected doodads will also collapse after a delay, creating chain
@@ -841,7 +841,7 @@ List of other doodads that are connected to this one. When this doodad collapses
 ### Methods
 
 <a id="status-effects-methods-bloody"></a>
-#### Bloody
+#### `public virtual void Bloody(DecalInfo decal)`
 
 Applies blood effects to the doodad if it's configured to show blood and hasn't
  already been bloodied. Changes the material to bloodyMaterial, removes the doodad
@@ -851,7 +851,7 @@ Applies blood effects to the doodad if it's configured to show blood and hasn't
 ---
 
 <a id="status-effects-methods-bloody"></a>
-#### Bloody
+#### `public virtual void Bloody(DecalInfo decal)`
 
 Applies blood effects based on ground decal information. Only processes blood if
  onlyBloodyFromGround is true and the decal position falls within the doodad's
@@ -859,12 +859,12 @@ Applies blood effects based on ground decal information. Only processes blood if
  parameterless Bloody method.
 
 **Parameters:**
-- **decal** (`DecalInfo`): Information about the ground decal including its position
+- **DecalInfo decal**: Information about the ground decal including its position
 
 ---
 
 <a id="status-effects-methods-forcebloody"></a>
-#### ForceBloody
+#### `public void ForceBloody()`
 
 Immediately applies blood effects to the doodad by changing its material to the
  configured bloodyMaterial. Unlike Bloody(), this method bypasses all checks and
@@ -876,7 +876,7 @@ Immediately applies blood effects to the doodad by changing its material to the
 ### Fields
 
 <a id="status-effects-fields-bloodymaterial"></a>
-#### bloodyMaterial
+#### `public Material bloodyMaterial`
 
 The material to apply when the doodad becomes bloodied. This material replaces the
  current renderer's material when blood effects are applied through either the
@@ -885,7 +885,7 @@ The material to apply when the doodad becomes bloodied. This material replaces t
 ---
 
 <a id="status-effects-fields-canbloody"></a>
-#### canBloody
+#### `public bool canBloody`
 
 Controls whether blood effects can be applied to this doodad. When true, the doodad
  can display blood splatter when units are killed nearby.
@@ -893,7 +893,7 @@ Controls whether blood effects can be applied to this doodad. When true, the doo
 ---
 
 <a id="status-effects-fields-isscorched"></a>
-#### isScorched
+#### `protected bool isScorched`
 
 Indicates whether the doodad has been scorched or burned. When true, prevents gib
  spawning from gibHolderPrefab for DoodadGrass types in the DropGibs method,
@@ -902,7 +902,7 @@ Indicates whether the doodad has been scorched or burned. When true, prevents gi
 ---
 
 <a id="status-effects-fields-onlybloodyfromground"></a>
-#### onlyBloodyFromGround
+#### `public bool onlyBloodyFromGround`
 
 Determines if blood effects can only be applied from ground-based decals. When true,
  the doodad will only become bloody if a DecalInfo ground blood effect overlaps with
@@ -918,7 +918,7 @@ Determines if blood effects can only be applied from ground-based decals. When t
 ### Fields
 
 <a id="audio-system-fields-soundholder"></a>
-#### soundHolder
+#### `public SoundHolder soundHolder`
 
 Reference to a SoundHolder component containing audio clips for various doodad
  events. Used to play defendSounds during damage effects and deathSounds when the
@@ -933,14 +933,14 @@ Reference to a SoundHolder component containing audio clips for various doodad
 ### Methods
 
 <a id="helper--utility-methods-submergesunit"></a>
-#### SubMergesUnit
+#### `public virtual bool SubMergesUnit()`
 
 Determines whether this doodad should submerge or obscure units that overlap with
  it. Returns true if the doodad is not dead, allowing alive doodads to provide visual
  cover or submersion effects for units.
 
 **Returns:**
-- True if units can be submerged/obscured by this doodad, false if the doodad is dead
+- `bool`: True if units can be submerged/obscured by this doodad, false if the doodad is dead
 
 ---
 
@@ -948,7 +948,7 @@ Determines whether this doodad should submerge or obscure units that overlap wit
 ### Fields
 
 <a id="helper--utility-fields-doodadtype"></a>
-#### doodadType
+#### `public DoodadType doodadType`
 
 Categorizes this doodad using the DoodadType enumeration. Used for type-specific
  behavior like spawning leaf effects for Tree and TreeBushes types during damage and
@@ -957,7 +957,7 @@ Categorizes this doodad using the DoodadType enumeration. Used for type-specific
 ---
 
 <a id="helper--utility-fields-isjiggly"></a>
-#### isJiggly
+#### `public bool isJiggly`
 
 Marks this doodad as a jiggly object (typically grass or vegetation) that responds
  to forces and movements. When true, the doodad is registered with
@@ -967,7 +967,7 @@ Marks this doodad as a jiggly object (typically grass or vegetation) that respon
 ---
 
 <a id="helper--utility-fields-unitscanhidebehind"></a>
-#### unitsCanHideBehind
+#### `public bool unitsCanHideBehind`
 
 Indicates whether units can use this doodad for cover or hiding. While not actively
  used in the codebase, this flag is intended to mark doodads that provide visual or

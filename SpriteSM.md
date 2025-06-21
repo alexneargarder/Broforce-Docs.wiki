@@ -77,7 +77,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `public override void Awake()`
 
 Unity Awake callback that initializes the sprite system. Creates normals, gets the
  mesh renderer component, initializes the animations array if null, builds all UV
@@ -87,7 +87,7 @@ Unity Awake callback that initializes the sprite system. Creates normals, gets t
 ---
 
 <a id="unity-lifecycle--setup-methods-ondrawgizmos"></a>
-#### OnDrawGizmos
+#### `public void OnDrawGizmos()`
 
 Unity editor callback that monitors sprite changes during edit mode. Creates and
  maintains a SpriteMirror instance to detect property changes, automatically
@@ -97,7 +97,7 @@ Unity editor callback that monitors sprite changes during edit mode. Creates and
 ---
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected override void Start()`
 
 Unity Start callback that plays the default animation if configured. Checks if
  playAnimOnStart is true, defaultAnim is within the animations array bounds, and the
@@ -113,7 +113,7 @@ Unity Start callback that plays the default animation if configured. Checks if
 ### Methods
 
 <a id="sprite-management-methods-clear"></a>
-#### Clear
+#### `public override void Clear()`
 
 Clears the sprite state by calling base clear functionality and stopping any current
  animation. If an animation is playing, it pauses the animation and sets the current
@@ -123,7 +123,7 @@ Clears the sprite state by calling base clear functionality and stopping any cur
 ---
 
 <a id="sprite-management-methods-copy"></a>
-#### Copy
+#### `public override void Copy(SpriteBase s)`
 
 Copies all settings from another SpriteSM instance. Copies base sprite properties,
  lower left pixel, pixel dimensions, bleed compensation, and size settings. Also
@@ -132,12 +132,12 @@ Copies all settings from another SpriteSM instance. Copies base sprite propertie
  configuration.
 
 **Parameters:**
-- **s** (`SpriteBase`): The source sprite to copy settings from. Must be a SpriteSM instance.
+- **SpriteBase s**: The source sprite to copy settings from. Must be a SpriteSM instance.
 
 ---
 
 <a id="sprite-management-methods-settexturedefaults"></a>
-#### SetTextureDefaults
+#### `public void SetTextureDefaults()`
 
 Sets the sprite to use the full texture dimensions as defaults. Recalculates the
  texture reference, sets the lower left pixel to (0, texture.height), sets the sprite
@@ -151,7 +151,7 @@ Sets the sprite to use the full texture dimensions as defaults. Recalculates the
 ### Fields
 
 <a id="sprite-management-fields-lockwidthandheight"></a>
-#### lockWidthAndHeight
+#### `public bool lockWidthAndHeight`
 
 When true, forces the sprite's world size to exactly match its pixel dimensions.
  Overrides autoResize behavior and ensures 1:1 pixel-to-unit scaling regardless of
@@ -160,7 +160,7 @@ When true, forces the sprite's world size to exactly match its pixel dimensions.
 ---
 
 <a id="sprite-management-fields-meshrender"></a>
-#### meshRender
+#### `public Renderer meshRender`
 
 Cached reference to the Renderer component on this GameObject. Used for accessing
  the material and texture during trim operations and pixel sampling. Initialized
@@ -169,7 +169,7 @@ Cached reference to the Renderer component on this GameObject. Used for accessin
 ---
 
 <a id="sprite-management-fields-mirror"></a>
-#### mirror
+#### `private SpriteMirror mirror`
 
 SpriteMirror instance used exclusively in the editor to detect property changes.
  Stores a snapshot of sprite properties and compares them each frame to automatically
@@ -178,7 +178,7 @@ SpriteMirror instance used exclusively in the editor to detect property changes.
 ---
 
 <a id="sprite-management-fields-refreshmeshnow"></a>
-#### refreshMeshNow
+#### `public bool refreshMeshNow`
 
 Editor flag that forces an immediate mesh update when set to true. Used in editor
  scripts to trigger sprite recreation after property changes without waiting for the
@@ -193,7 +193,7 @@ Editor flag that forces an immediate mesh update when set to true. Used in edito
 ### Methods
 
 <a id="uv-coordinate-system-methods-calcuvs"></a>
-#### CalcUVs
+#### `public override void CalcUVs()`
 
 Calculates the UV coordinates for the sprite based on pixel coordinates. Converts
  the lower left pixel position to UV space and sets the UV rect's position. Then
@@ -203,7 +203,7 @@ Calculates the UV coordinates for the sprite based on pixel coordinates. Convert
 ---
 
 <a id="uv-coordinate-system-methods-setlowerleftpixel"></a>
-#### SetLowerLeftPixel
+#### `public void SetLowerLeftPixel(float x, float y)`
 
 Sets the lower left pixel coordinate of the sprite on the texture and recalculates
  all UV mappings. Updates the UV rect position and size based on the new pixel
@@ -211,50 +211,50 @@ Sets the lower left pixel coordinate of the sprite on the texture and recalculat
  if auto-resize or pixel-perfect mode is enabled.
 
 **Parameters:**
-- **lowerLeft** (`Vector2`): The pixel coordinates of the lower left corner on the texture.
+- **Vector2 lowerLeft**: The pixel coordinates of the lower left corner on the texture.
 
 ---
 
 <a id="uv-coordinate-system-methods-setlowerleftpixel"></a>
-#### SetLowerLeftPixel
+#### `public void SetLowerLeftPixel(float x, float y)`
 
 Sets the lower-left corner position of the sprite within the texture in pixel
  coordinates. Recalculates UV coordinates, applies bleed compensation, and optionally
  resizes the sprite based on autoResize or pixelPerfect settings.
 
 **Parameters:**
-- **lowerLeft** (`Vector2`): The pixel coordinates of the lower-left corner in texture space.
+- **Vector2 lowerLeft**: The pixel coordinates of the lower-left corner in texture space.
 
 ---
 
 <a id="uv-coordinate-system-methods-setlowerleftpixel"></a>
-#### SetLowerLeftPixel
+#### `public void SetLowerLeftPixel(float x, float y)`
 
 Sets the lower left pixel coordinate of the sprite on the texture using individual X
  and Y values. This is a convenience overload that creates a Vector2 and calls the
  main SetLowerLeftPixel method.
 
 **Parameters:**
-- **x** (`float`): The X pixel coordinate on the texture.
-- **y** (`float`): The Y pixel coordinate on the texture.
+- **float x**: The X pixel coordinate on the texture.
+- **float y**: The Y pixel coordinate on the texture.
 
 ---
 
 <a id="uv-coordinate-system-methods-setlowerleftpixel"></a>
-#### SetLowerLeftPixel
+#### `public void SetLowerLeftPixel(float x, float y)`
 
 Sets the lower-left corner position of the sprite within the texture using
  individual x and y pixel coordinates. Wrapper method that creates a Vector2 and
  calls the main SetLowerLeftPixel method.
 
 **Parameters:**
-- **x** (`float`): The x pixel coordinate of the lower-left corner.
-- **y** (`float`): The y pixel coordinate of the lower-left corner.
+- **float x**: The x pixel coordinate of the lower-left corner.
+- **float y**: The y pixel coordinate of the lower-left corner.
 
 ---
 
 <a id="uv-coordinate-system-methods-setpixeldimensions"></a>
-#### SetPixelDimensions
+#### `public void SetPixelDimensions(int x, int y)`
 
 Sets the pixel dimensions of the sprite on the texture and updates UV coordinates
  accordingly. Converts pixel space to UV space, updates the UV rect size, applies
@@ -263,12 +263,12 @@ Sets the pixel dimensions of the sprite on the texture and updates UV coordinate
  size to match pixel dimensions.
 
 **Parameters:**
-- **size** (`Vector2`): The width and height in pixels on the texture.
+- **Vector2 size**: The width and height in pixels on the texture.
 
 ---
 
 <a id="uv-coordinate-system-methods-setpixeldimensions"></a>
-#### SetPixelDimensions
+#### `public void SetPixelDimensions(int x, int y)`
 
 Sets the pixel dimensions of the sprite region within the texture. Updates UV
  coordinates to match the new dimensions, applies bleed compensation, and optionally
@@ -276,33 +276,33 @@ Sets the pixel dimensions of the sprite region within the texture. Updates UV
  pixelPerfect settings.
 
 **Parameters:**
-- **size** (`Vector2`): The width and height in pixels of the sprite region.
+- **Vector2 size**: The width and height in pixels of the sprite region.
 
 ---
 
 <a id="uv-coordinate-system-methods-setpixeldimensions"></a>
-#### SetPixelDimensions
+#### `public void SetPixelDimensions(int x, int y)`
 
 Sets the pixel dimensions of the sprite on the texture using individual width and
  height values. This is a convenience overload that creates a Vector2 and calls the
  main SetPixelDimensions method.
 
 **Parameters:**
-- **x** (`int`): The width in pixels on the texture.
-- **y** (`int`): The height in pixels on the texture.
+- **int x**: The width in pixels on the texture.
+- **int y**: The height in pixels on the texture.
 
 ---
 
 <a id="uv-coordinate-system-methods-setpixeldimensions"></a>
-#### SetPixelDimensions
+#### `public void SetPixelDimensions(int x, int y)`
 
 Sets the pixel dimensions of the sprite region within the texture using integer
  width and height values. Wrapper method that creates a Vector2 and calls the main
  SetPixelDimensions method.
 
 **Parameters:**
-- **x** (`int`): The width in pixels of the sprite region.
-- **y** (`int`): The height in pixels of the sprite region.
+- **int x**: The width in pixels of the sprite region.
+- **int y**: The height in pixels of the sprite region.
 
 ---
 
@@ -310,7 +310,7 @@ Sets the pixel dimensions of the sprite region within the texture using integer
 ### Fields
 
 <a id="uv-coordinate-system-fields-lowerleftpixel"></a>
-#### lowerLeftPixel
+#### `public Vector2 lowerLeftPixel`
 
 The pixel coordinates of the lower-left corner of this sprite's region within the
  texture. Used as the starting point for UV coordinate calculations and determines
@@ -319,7 +319,7 @@ The pixel coordinates of the lower-left corner of this sprite's region within th
 ---
 
 <a id="uv-coordinate-system-fields-pixeldimensions"></a>
-#### pixelDimensions
+#### `public Vector2 pixelDimensions`
 
 The width and height in pixels of this sprite's region within the texture. Combined
  with lowerLeftPixel to define the complete rectangular area of the texture that this
@@ -334,7 +334,7 @@ The width and height in pixels of this sprite's region within the texture. Combi
 ### Methods
 
 <a id="trim-operations-methods-expanddown"></a>
-#### ExpandDown
+#### `private void ExpandDown()`
 
 Expands the sprite area downward until no more non-transparent pixels are found.
  Checks each row below the current area, testing all pixels in that row. If any pixel
@@ -344,7 +344,7 @@ Expands the sprite area downward until no more non-transparent pixels are found.
 ---
 
 <a id="trim-operations-methods-expandleft"></a>
-#### ExpandLeft
+#### `private void ExpandLeft()`
 
 Expands the sprite area to the left until no more non-transparent pixels are found.
  Checks each column to the left of the current area, testing all pixels in that
@@ -355,7 +355,7 @@ Expands the sprite area to the left until no more non-transparent pixels are fou
 ---
 
 <a id="trim-operations-methods-expandright"></a>
-#### ExpandRight
+#### `private void ExpandRight()`
 
 Expands the sprite area to the right until no more non-transparent pixels are found.
  Checks each column to the right of the current area, testing all pixels in that
@@ -365,7 +365,7 @@ Expands the sprite area to the right until no more non-transparent pixels are fo
 ---
 
 <a id="trim-operations-methods-expandup"></a>
-#### ExpandUp
+#### `private void ExpandUp()`
 
 Expands the sprite area upward until no more non-transparent pixels are found.
  Checks each row above the current area, testing all pixels in that row. If any pixel
@@ -375,7 +375,7 @@ Expands the sprite area upward until no more non-transparent pixels are found.
 ---
 
 <a id="trim-operations-methods-trim"></a>
-#### Trim
+#### `public void Trim()`
 
 Automatically trims transparent pixels from all sides of the sprite to create a
  tight bounding box. Snaps the sprite position to 0.5 unit intervals, reduces the
@@ -386,7 +386,7 @@ Automatically trims transparent pixels from all sides of the sprite to create a
 ---
 
 <a id="trim-operations-methods-trimbottom"></a>
-#### TrimBottom
+#### `private void TrimBottom()`
 
 Trims transparent pixels from the bottom of the sprite. Iterates through rows from
  bottom to top, checking all pixels in each row. Stops when a row contains any pixel
@@ -396,7 +396,7 @@ Trims transparent pixels from the bottom of the sprite. Iterates through rows fr
 ---
 
 <a id="trim-operations-methods-trimleft"></a>
-#### Trimleft
+#### `private void Trimleft()`
 
 Trims transparent pixels from the left side of the sprite. Iterates through columns
  from left to right, checking all pixels in each column. Stops when a column contains
@@ -406,7 +406,7 @@ Trims transparent pixels from the left side of the sprite. Iterates through colu
 ---
 
 <a id="trim-operations-methods-trimright"></a>
-#### TrimRight
+#### `private void TrimRight()`
 
 Trims transparent pixels from the right side of the sprite. Iterates through columns
  from right to left, checking all pixels in each column. Stops when a column contains
@@ -416,7 +416,7 @@ Trims transparent pixels from the right side of the sprite. Iterates through col
 ---
 
 <a id="trim-operations-methods-trimtop"></a>
-#### TrimTop
+#### `private void TrimTop()`
 
 Trims transparent pixels from the top of the sprite. Iterates through rows from top
  to bottom, checking all pixels in each row. Stops when a row contains any pixel with
@@ -429,7 +429,7 @@ Trims transparent pixels from the top of the sprite. Iterates through rows from 
 ### Fields
 
 <a id="trim-operations-fields-alphabias"></a>
-#### alphaBias
+#### `private float alphaBias = 0.2f`
 
 Alpha threshold value (0.2) used during trim operations. Pixels with alpha values
  below this threshold are considered transparent and will be trimmed. Higher values
@@ -438,7 +438,7 @@ Alpha threshold value (0.2) used during trim operations. Pixels with alpha value
 ---
 
 <a id="trim-operations-fields-trim"></a>
-#### trim
+#### `public bool trim`
 
 Editor flag that enables automatic transparent pixel trimming. When true, the sprite
  boundaries are automatically adjusted to exclude fully transparent edges, optimizing
@@ -453,44 +453,44 @@ Editor flag that enables automatic transparent pixel trimming. When true, the sp
 ### Methods
 
 <a id="animation--sprite-systems-methods-addanimation"></a>
-#### AddAnimation
+#### `public void AddAnimation(UVAnimation_Multi anim)`
 
 Adds a new UV animation to the sprite's animation collection. Creates a new array
  with one additional slot, copies all existing animations, and adds the new animation
  at the end. This allows dynamic addition of animations at runtime.
 
 **Parameters:**
-- **anim** (`UVAnimation_Multi`): The UV animation to add to the sprite.
+- **UVAnimation_Multi anim**: The UV animation to add to the sprite.
 
 ---
 
 <a id="animation--sprite-systems-methods-getanim"></a>
-#### GetAnim
+#### `public UVAnimation_Multi GetAnim(string name)`
 
 Retrieves an animation by name from the animations array. Searches through all
  configured animations and returns the first match found.
 
 **Parameters:**
-- **name** (`string`): The name of the animation to retrieve.
+- **string name**: The name of the animation to retrieve.
 
 **Returns:**
-- The UVAnimation_Multi with the specified name, or null if not found.
+- `UVAnimation_Multi`: The UVAnimation_Multi with the specified name, or null if not found.
 
 ---
 
 <a id="animation--sprite-systems-methods-getcuranim"></a>
-#### GetCurAnim
+#### `public UVAnimation_Multi GetCurAnim()`
 
 Returns the currently playing animation. Used to check animation state or access
  animation properties during playback.
 
 **Returns:**
-- The current UVAnimation_Multi instance, or null if no animation is playing.
+- `UVAnimation_Multi`: The current UVAnimation_Multi instance, or null if no animation is playing.
 
 ---
 
 <a id="animation--sprite-systems-methods-playanim"></a>
-#### PlayAnim
+#### `public void PlayAnim(string name)`
 
 Starts playing the specified UV animation from the beginning. Resets the animation,
  calculates frame timing based on the animation's framerate, and begins stepping
@@ -499,35 +499,35 @@ Starts playing the specified UV animation from the beginning. Resets the animati
  already animating.
 
 **Parameters:**
-- **anim** (`UVAnimation_Multi`): The animation to play.
+- **UVAnimation_Multi anim**: The animation to play.
 
 ---
 
 <a id="animation--sprite-systems-methods-playanim"></a>
-#### PlayAnim
+#### `public void PlayAnim(string name)`
 
 Plays an animation by its index in the animations array. Validates the index is
  within bounds before playing the animation at that position.
 
 **Parameters:**
-- **index** (`int`): The zero-based index of the animation to play.
+- **int index**: The zero-based index of the animation to play.
 
 ---
 
 <a id="animation--sprite-systems-methods-playanim"></a>
-#### PlayAnim
+#### `public void PlayAnim(string name)`
 
 Plays an animation by its name. Searches through all animations to find one with a
  matching name and plays the first match found. Does nothing if no animation with the
  specified name exists.
 
 **Parameters:**
-- **name** (`string`): The name of the animation to play.
+- **string name**: The name of the animation to play.
 
 ---
 
 <a id="animation--sprite-systems-methods-playaniminreverse"></a>
-#### PlayAnimInReverse
+#### `public void PlayAnimInReverse(string name)`
 
 Starts playing the specified UV animation in reverse from the end. Resets the
  animation, sets it to play in reverse mode, calculates frame timing, and begins
@@ -535,35 +535,35 @@ Starts playing the specified UV animation in reverse from the end. Resets the
  list management the same as forward playback.
 
 **Parameters:**
-- **anim** (`UVAnimation_Multi`): The animation to play in reverse.
+- **UVAnimation_Multi anim**: The animation to play in reverse.
 
 ---
 
 <a id="animation--sprite-systems-methods-playaniminreverse"></a>
-#### PlayAnimInReverse
+#### `public void PlayAnimInReverse(string name)`
 
 Plays an animation in reverse by its index in the animations array. Validates the
  index is within bounds before playing the animation at that position in reverse.
 
 **Parameters:**
-- **index** (`int`): The zero-based index of the animation to play in reverse.
+- **int index**: The zero-based index of the animation to play in reverse.
 
 ---
 
 <a id="animation--sprite-systems-methods-playaniminreverse"></a>
-#### PlayAnimInReverse
+#### `public void PlayAnimInReverse(string name)`
 
 Plays the animation with the specified name in reverse direction. Searches through
  all animations in the animations array to find a match by name, then configures it
  to play backwards with the same framerate and animation settings as normal playback.
 
 **Parameters:**
-- **name** (`string`): The name of the animation to play in reverse.
+- **string name**: The name of the animation to play in reverse.
 
 ---
 
 <a id="animation--sprite-systems-methods-stepanim"></a>
-#### StepAnim
+#### `public override bool StepAnim(float time)`
 
 Advances the current animation by the specified time and updates the sprite's UV
  coordinates. Calculates frames to advance based on elapsed time and frame rate.
@@ -573,15 +573,15 @@ Advances the current animation by the specified time and updates the sprite's UV
  pixel-perfect mode.
 
 **Parameters:**
-- **time** (`float`): The time in seconds to advance the animation.
+- **float time**: The time in seconds to advance the animation.
 
 **Returns:**
-- True if the animation is still playing, false if it has completed.
+- `bool`: True if the animation is still playing, false if it has completed.
 
 ---
 
 <a id="animation--sprite-systems-methods-stopanim"></a>
-#### StopAnim
+#### `public override void StopAnim()`
 
 Stops the currently playing animation and reverts the sprite to its static state.
  Removes the sprite from the animation update list, resets the current animation's
@@ -590,7 +590,7 @@ Stops the currently playing animation and reverts the sprite to its static state
 ---
 
 <a id="animation--sprite-systems-methods-unpauseanim"></a>
-#### UnpauseAnim
+#### `public void UnpauseAnim()`
 
 Resumes playback of a previously paused animation. If a current animation exists,
  re-adds the sprite to the animated update list to continue frame stepping.
@@ -601,7 +601,7 @@ Resumes playback of a previously paused animation. If a current animation exists
 ### Fields
 
 <a id="animation--sprite-systems-fields-animations"></a>
-#### animations
+#### `public UVAnimation_Multi[] animations`
 
 Array of all UV animations configured for this sprite. Each animation contains frame
  data, timing, and playback settings. Animations are identified by name and can be
@@ -610,7 +610,7 @@ Array of all UV animations configured for this sprite. Each animation contains f
 ---
 
 <a id="animation--sprite-systems-fields-curanim"></a>
-#### curAnim
+#### `protected UVAnimation_Multi curAnim`
 
 The currently playing animation instance. Null when no animation is active. Used by
  the animation system to track frame progression, handle animation events, and
@@ -625,7 +625,7 @@ The currently playing animation instance. Null when no animation is active. Used
 ### Methods
 
 <a id="helper--utility-methods-checkreadbility"></a>
-#### CheckReadbility
+#### `private void CheckReadbility()`
 
 Placeholder method for checking texture readability. Currently has no implementation
  but is called before pixel read operations. This may have been intended for runtime
@@ -634,7 +634,7 @@ Placeholder method for checking texture readability. Currently has no implementa
 ---
 
 <a id="helper--utility-methods-getpixel"></a>
-#### GetPixel
+#### `private Color GetPixel(float x, float y)`
 
 Gets the color of a pixel at the specified texture coordinates. Returns transparent
  black if the material, texture, or coordinates are invalid. Checks texture
@@ -643,26 +643,26 @@ Gets the color of a pixel at the specified texture coordinates. Returns transpar
  bottom-left.
 
 **Parameters:**
-- **x** (`float`): The X coordinate on the texture in pixels.
-- **y** (`float`): The Y coordinate on the texture in pixels (bottom-left origin).
+- **float x**: The X coordinate on the texture in pixels.
+- **float y**: The Y coordinate on the texture in pixels (bottom-left origin).
 
 **Returns:**
-- The color of the pixel at the specified coordinates, or transparent black if invalid.
+- `Color`: The color of the pixel at the specified coordinates, or transparent black if invalid.
 
 ---
 
 <a id="helper--utility-methods-snap"></a>
-#### Snap
+#### `private float Snap(float value)`
 
 Snaps a value to the nearest interval as defined by roundInterval. Divides the value
  by the interval, rounds to the nearest integer, then multiplies back by the
  interval. This is used for pixel-perfect positioning and sizing.
 
 **Parameters:**
-- **value** (`float`): The value to snap to the grid.
+- **float value**: The value to snap to the grid.
 
 **Returns:**
-- The value snapped to the nearest interval.
+- `float`: The value snapped to the nearest interval.
 
 ---
 
@@ -670,7 +670,7 @@ Snaps a value to the nearest interval as defined by roundInterval. Divides the v
 ### Fields
 
 <a id="helper--utility-fields-round"></a>
-#### round
+#### `public bool round`
 
 Enables position rounding for pixel-perfect alignment. When true, sprite positions
  are snapped to intervals defined by roundInterval to prevent sub-pixel rendering
@@ -679,7 +679,7 @@ Enables position rounding for pixel-perfect alignment. When true, sprite positio
 ---
 
 <a id="helper--utility-fields-roundinterval"></a>
-#### roundInterval
+#### `public int roundInterval = 1`
 
 The rounding interval in pixels used when round is enabled. Positions are snapped to
  multiples of this value. Default value of 1 provides standard pixel-perfect

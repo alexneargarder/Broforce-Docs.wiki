@@ -42,7 +42,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected override void Start()`
 
 Initializes the alien unit with enhanced mobility settings for wall climbing and
  jumping
@@ -50,7 +50,7 @@ Initializes the alien unit with enhanced mobility settings for wall climbing and
 ---
 
 <a id="unity-lifecycle--setup-methods-update"></a>
-#### Update
+#### `protected override void Update()`
 
 Updates the alien's behavior including panic-inducing presence that affects nearby
  enemy units
@@ -64,7 +64,7 @@ Updates the alien's behavior including panic-inducing presence that affects near
 ### Methods
 
 <a id="position--physics-methods-animateactualjumpingframes"></a>
-#### AnimateActualJumpingFrames
+#### `protected override void AnimateActualJumpingFrames()`
 
 Animates jumping frames while maintaining proper vertical scale during acrobatic
  movements
@@ -72,7 +72,7 @@ Animates jumping frames while maintaining proper vertical scale during acrobatic
 ---
 
 <a id="position--physics-methods-getenemymovement"></a>
-#### GetEnemyMovement
+#### `protected override void GetEnemyMovement()`
 
 Processes enemy AI movement unless the alien is performing tumbling or somersault
  maneuvers
@@ -80,7 +80,7 @@ Processes enemy AI movement unless the alien is performing tumbling or somersaul
 ---
 
 <a id="position--physics-methods-notpressingjump"></a>
-#### NotPressingJump
+#### `protected override void NotPressingJump()`
 
 Handles wall climbing state transitions based on directional input when not jumping
 
@@ -90,7 +90,7 @@ Handles wall climbing state transitions based on directional input when not jump
 ### Properties
 
 <a id="position--physics-properties-walldrag"></a>
-#### WallDrag
+#### `protected override bool WallDrag { get; set; }`
 
 Gets or sets wall dragging state with automatic wall climbing activation based on
  input
@@ -104,24 +104,24 @@ Gets or sets wall dragging state with automatic wall climbing activation based o
 ### Methods
 
 <a id="combat--damage-methods-death"></a>
-#### Death
+#### `public override void Death(float xI, float yI, DamageObject damage)`
 
 Handles alien death while ensuring proper sprite scaling is maintained
 
 **Parameters:**
-- **xI** (`float`): Horizontal force applied to the corpse
-- **yI** (`float`): Vertical force applied to the corpse
-- **damage** (`DamageObject`): The damage object that caused death
+- **float xI**: Horizontal force applied to the corpse
+- **float yI**: Vertical force applied to the corpse
+- **DamageObject damage**: The damage object that caused death
 
 ---
 
 <a id="combat--damage-methods-falldamage"></a>
-#### FallDamage
+#### `protected override void FallDamage(float yI)`
 
 Applies fall damage effects based on fall speed and current acrobatic state
 
 **Parameters:**
-- **yI** (`float`): The vertical impact velocity (negative values indicate downward motion)
+- **float yI**: The vertical impact velocity (negative values indicate downward motion)
 
 ---
 
@@ -132,27 +132,27 @@ Applies fall damage effects based on fall speed and current acrobatic state
 ### Methods
 
 <a id="special-abilities-methods-canpassthroughbarriers"></a>
-#### CanPassThroughBarriers
+#### `protected override bool CanPassThroughBarriers()`
 
 Determines that aliens can always pass through barrier blocks
 
 **Returns:**
-- Always returns true, granting aliens unrestricted barrier passage
+- `bool`: Always returns true, granting aliens unrestricted barrier passage
 
 ---
 
 <a id="special-abilities-methods-inseminate"></a>
-#### Inseminate
+#### `public override bool Inseminate(AlienFaceHugger unit, float xForce, float yForce)`
 
 Prevents face hugger insemination of alien units
 
 **Parameters:**
-- **unit** (`AlienFaceHugger`): The AlienFaceHugger attempting insemination
-- **xForce** (`float`): Horizontal force component (unused)
-- **yForce** (`float`): Vertical force component (unused)
+- **AlienFaceHugger unit**: The AlienFaceHugger attempting insemination
+- **float xForce**: Horizontal force component (unused)
+- **float yForce**: Vertical force component (unused)
 
 **Returns:**
-- Always returns false, making aliens immune to face hugger attacks
+- `bool`: Always returns false, making aliens immune to face hugger attacks
 
 ---
 
@@ -163,40 +163,40 @@ Prevents face hugger insemination of alien units
 ### Methods
 
 <a id="environmental-interaction-methods-isaboveladder"></a>
-#### IsAboveLadder
+#### `protected override bool IsAboveLadder()`
 
 Determines that aliens never detect ladders below them
 
 **Returns:**
-- Always returns false, preventing downward ladder detection
+- `bool`: Always returns false, preventing downward ladder detection
 
 ---
 
 <a id="environmental-interaction-methods-isnearbyladder"></a>
-#### IsNearbyLadder
+#### `protected override bool IsNearbyLadder(float xOffset, float yOffset)`
 
 Determines that aliens never detect nearby ladders regardless of position
 
 **Parameters:**
-- **xOffset** (`float`): Horizontal offset for proximity check (unused)
-- **yOffset** (`float`): Vertical offset for proximity check (unused)
+- **float xOffset**: Horizontal offset for proximity check (unused)
+- **float yOffset**: Vertical offset for proximity check (unused)
 
 **Returns:**
-- Always returns false, preventing all ladder proximity detection
+- `bool`: Always returns false, preventing all ladder proximity detection
 
 ---
 
 <a id="environmental-interaction-methods-isoverladder"></a>
-#### IsOverLadder
+#### `protected override bool IsOverLadder(float xOffset, ref float ladderXPos)`
 
 Determines that aliens never interact with ladders when checking overhead positions
 
 **Parameters:**
-- **xOffset** (`float`): Horizontal offset for ladder detection (unused)
-- **ladderXPos** (`out float`): Output parameter for ladder X position (not set)
+- **float xOffset**: Horizontal offset for ladder detection (unused)
+- **out float ladderXPos**: Output parameter for ladder X position (not set)
 
 **Returns:**
-- Always returns false, preventing overhead ladder detection
+- `bool`: Always returns false, preventing overhead ladder detection
 
 ---
 
@@ -207,15 +207,15 @@ Determines that aliens never interact with ladders when checking overhead positi
 ### Methods
 
 <a id="networking--rpc-methods-unpackstate"></a>
-#### UnpackState
+#### `public override UnityStream UnpackState(UnityStream stream)`
 
 Deserializes network state and applies death state if the unit was dead
 
 **Parameters:**
-- **stream** (`UnityStream`): The network stream containing serialized state data
+- **UnityStream stream**: The network stream containing serialized state data
 
 **Returns:**
-- The stream after unpacking for potential further processing
+- `UnityStream`: The stream after unpacking for potential further processing
 
 ---
 
@@ -226,28 +226,28 @@ Deserializes network state and applies death state if the unit was dead
 ### Fields
 
 <a id="helper--utility-fields-lastactionstate"></a>
-#### lastActionState
+#### `protected ActionState lastActionState`
 
 Stores the previous action state for state transition detection
 
 ---
 
 <a id="helper--utility-fields-lastwallclimbing"></a>
-#### lastWallClimbing
+#### `protected bool lastWallClimbing`
 
 Tracks the previous frame's wall climbing state for transition detection
 
 ---
 
 <a id="helper--utility-fields-lastwalldragging"></a>
-#### lastWallDragging
+#### `protected bool lastWallDragging`
 
 Tracks the previous frame's wall dragging state for transition detection
 
 ---
 
 <a id="helper--utility-fields-panicsurroundingmooksdelay"></a>
-#### panicSurroundingMooksDelay
+#### `private float panicSurroundingMooksDelay`
 
 Countdown timer controlling the panic aura effect frequency in seconds
 

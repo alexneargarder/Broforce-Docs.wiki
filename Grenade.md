@@ -115,7 +115,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `protected override void Awake()`
 
 Initializes the grenade when the GameObject is created. Sets up the fragile
  collision layer for detecting breakable objects and initializes the bounce tracking
@@ -124,7 +124,7 @@ Initializes the grenade when the GameObject is created. Sets up the fragile
 ---
 
 <a id="unity-lifecycle--setup-methods-registergrenade"></a>
-#### RegisterGrenade
+#### `protected virtual void RegisterGrenade()`
 
 Registers this grenade with the Map's tracking systems. If the grenade is marked as
  shootable, it's added to the shootable grenades list for AI targeting. All grenades
@@ -133,18 +133,18 @@ Registers this grenade with the Map's tracking systems. If the grenade is marked
 ---
 
 <a id="unity-lifecycle--setup-methods-settodisable"></a>
-#### SetToDisable
+#### `public void SetToDisable(bool disabledAtStart)`
 
 Sets whether this grenade should start in a disabled state. Used for pre-placed
  grenades in levels that shouldn't be active immediately.
 
 **Parameters:**
-- **disabledAtStart** (`bool`): True to start disabled, false for normal behavior
+- **bool disabledAtStart**: True to start disabled, false for normal behavior
 
 ---
 
 <a id="unity-lifecycle--setup-methods-setupgrenade"></a>
-#### SetupGrenade
+#### `public void SetupGrenade(int newSeed, int pNum, MonoBehaviour _FiredBy)`
 
 Initializes grenade ownership and visual properties. Sets the player number, random
  seed, and who fired the grenade. Configures trail renderer colors based on the
@@ -152,14 +152,14 @@ Initializes grenade ownership and visual properties. Sets the player number, ran
  others.
 
 **Parameters:**
-- **newSeed** (`int`): Random seed for consistent behavior
-- **pNum** (`int`): Player number who owns this grenade
-- **_FiredBy** (`MonoBehaviour`): The unit that launched this grenade
+- **int newSeed**: Random seed for consistent behavior
+- **int pNum**: Player number who owns this grenade
+- **MonoBehaviour _FiredBy**: The unit that launched this grenade
 
 ---
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected override void Start()`
 
 Completes grenade initialization after all Awake calls. Caches the main material,
  sets up the ground collision layer, registers the grenade with game systems, and
@@ -171,7 +171,7 @@ Completes grenade initialization after all Awake calls. Caches the main material
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-disabledatstart"></a>
-#### disabledAtStart
+#### `protected bool disabledAtStart`
 
 When true, the grenade starts in a disabled state. Used for pre-placed grenades in
  levels that shouldn't be active until triggered. Set via SetToDisable method.
@@ -185,7 +185,7 @@ When true, the grenade starts in a disabled state. Used for pre-placed grenades 
 ### Methods
 
 <a id="combat--damage-methods-death"></a>
-#### Death
+#### `public override void Death()`
 
 Handles the grenade explosion. Damages terrain, creates visual effects, and damages
  units within the blast radius. Only the local player's grenades calculate unit
@@ -195,7 +195,7 @@ Handles the grenade explosion. Damages terrain, creates visual effects, and dama
 ---
 
 <a id="combat--damage-methods-destroygrenade"></a>
-#### DestroyGrenade
+#### `protected virtual void DestroyGrenade()`
 
 Removes the grenade from all tracking systems and destroys the GameObject. Called
  after the explosion effects have been created.
@@ -203,17 +203,17 @@ Removes the grenade from all tracking systems and destroys the GameObject. Calle
 ---
 
 <a id="combat--damage-methods-knock"></a>
-#### Knock
+#### `public virtual void Knock(float xDiff, float yDiff, float xI, float yI)`
 
 Applies knockback force to the grenade from explosions or other impacts. Adjusts
  velocity based on the impact force and grenade weight, adds rotational spin, and
  plays a defend sound.
 
 **Parameters:**
-- **xDiff** (`float`): Horizontal position difference from impact source
-- **yDiff** (`float`): Vertical position difference from impact source
-- **xI** (`float`): Incoming horizontal velocity of the impact
-- **yI** (`float`): Incoming vertical velocity of the impact
+- **float xDiff**: Horizontal position difference from impact source
+- **float yDiff**: Vertical position difference from impact source
+- **float xI**: Incoming horizontal velocity of the impact
+- **float yI**: Incoming vertical velocity of the impact
 
 ---
 
@@ -221,7 +221,7 @@ Applies knockback force to the grenade from explosions or other impacts. Adjusts
 ### Fields
 
 <a id="combat--damage-fields-blastforce"></a>
-#### blastForce
+#### `public float blastForce = 50f`
 
 Physics knockback force applied to units caught in the explosion. Determines how far
  units are pushed away from the blast center. Defaults to 50 force units.
@@ -229,7 +229,7 @@ Physics knockback force applied to units caught in the explosion. Determines how
 ---
 
 <a id="combat--damage-fields-damage"></a>
-#### damage
+#### `public int damage = 5`
 
 Base explosion damage dealt to units, terrain, and destructibles. Applied through
  various multipliers for different explosion zones. Defaults to 5 damage.
@@ -237,7 +237,7 @@ Base explosion damage dealt to units, terrain, and destructibles. Applied throug
 ---
 
 <a id="combat--damage-fields-damagetype"></a>
-#### damageType
+#### `public DamageType damageType`
 
 Type of damage this grenade inflicts, determining how units resist or react to the
  explosion. Also used when damaging fragile objects during flight.
@@ -245,7 +245,7 @@ Type of damage this grenade inflicts, determining how units resist or react to t
 ---
 
 <a id="combat--damage-fields-firedby"></a>
-#### firedBy
+#### `public MonoBehaviour firedBy`
 
 Reference to the unit that launched this grenade. Used for damage attribution,
  achievement tracking, and determining local ownership for networking. Set during
@@ -254,7 +254,7 @@ Reference to the unit that launched this grenade. Used for damage attribution,
 ---
 
 <a id="combat--damage-fields-friendlyfire"></a>
-#### friendlyFire
+#### `public bool friendlyFire = true`
 
 Determines if this grenade damages units on the same team as the thrower. When true,
  explosion damages all units. When false, only damages enemies. Defaults to true.
@@ -262,7 +262,7 @@ Determines if this grenade damages units on the same team as the thrower. When t
 ---
 
 <a id="combat--damage-fields-paniccounter"></a>
-#### panicCounter
+#### `protected float panicCounter`
 
 Timer controlling when to trigger panic in nearby AI units. Decrements each frame
  when life is below 0.5 seconds, triggering Map.PanicUnits every 0.045 seconds to
@@ -271,7 +271,7 @@ Timer controlling when to trigger panic in nearby AI units. Decrements each fram
 ---
 
 <a id="combat--damage-fields-playernum"></a>
-#### playerNum
+#### `public int playerNum = -1`
 
 Identifies which player threw this grenade for damage attribution and scoring. Also
  determines trail color for players 0-3. Defaults to -1 for non-player grenades.
@@ -279,7 +279,7 @@ Identifies which player threw this grenade for damage attribution and scoring. A
 ---
 
 <a id="combat--damage-fields-range"></a>
-#### range
+#### `public float range = 48f`
 
 Explosion radius in world units. Controls the area of effect for damage to units,
  terrain, and doodads. Also scales visual explosion effects. Defaults to 48 units.
@@ -287,7 +287,7 @@ Explosion radius in world units. Controls the area of effect for damage to units
 ---
 
 <a id="combat--damage-fields-shootable"></a>
-#### shootable
+#### `public bool shootable`
 
 When true, this grenade can be targeted and detonated by projectiles. Registers with
  Map.RegisterShootableGrenade for AI targeting systems.
@@ -301,7 +301,7 @@ When true, this grenade can be targeted and detonated by projectiles. Registers 
 ### Methods
 
 <a id="special-abilities-methods-givebrotatoachievementonkill"></a>
-#### GiveBrotatoAchievementOnKill
+#### `internal void GiveBrotatoAchievementOnKill()`
 
 Marks this grenade to award the Hot Brotato achievement if it kills a mook. Called
  by special abilities or power-ups that enable achievement-granting grenades.
@@ -312,7 +312,7 @@ Marks this grenade to award the Hot Brotato achievement if it kills a mook. Call
 ### Fields
 
 <a id="special-abilities-fields-givebrotatoawardifikillamook"></a>
-#### giveBrotatoAwardIfIKillAMook
+#### `protected bool giveBrotatoAwardIfIKillAMook`
 
 When true, awards the Hot Brotato achievement if this grenade kills a mook enemy.
  Checked during explosion damage and enemy bounce kills. Set via
@@ -321,7 +321,7 @@ When true, awards the Hot Brotato achievement if this grenade kills a mook enemy
 ---
 
 <a id="special-abilities-fields-givemartiniachievement"></a>
-#### giveMartiniAchievement
+#### `protected bool giveMartiniAchievement`
 
 When true, awards the Martini achievement when this grenade kills enemies by
  bouncing off them. Only triggers during successful enemy bounce kills, not regular
@@ -336,20 +336,20 @@ When true, awards the Martini achievement when this grenade kills enemies by
 ### Methods
 
 <a id="position--physics-methods-bounce"></a>
-#### Bounce
+#### `protected override void Bounce(bool bounceX, bool bounceY)`
 
 Handles physics response when the grenade hits surfaces. Reduces velocities, applies
  angular friction for realistic rolling, interacts with doors, triggers ground
  effects like mines, and plays impact sounds based on collision force.
 
 **Parameters:**
-- **bounceX** (`bool`): True if bouncing on the X axis (hit vertical surface)
-- **bounceY** (`bool`): True if bouncing on the Y axis (hit horizontal surface)
+- **bool bounceX**: True if bouncing on the X axis (hit vertical surface)
+- **bool bounceY**: True if bouncing on the Y axis (hit horizontal surface)
 
 ---
 
 <a id="position--physics-methods-bounceoffenemies"></a>
-#### BounceOffEnemies
+#### `protected virtual void BounceOffEnemies()`
 
 Processes bouncing off enemy units when the grenade hits them from above. Checks if
  the grenade has sufficient downward velocity, then attempts to hit units below.
@@ -359,18 +359,18 @@ Processes bouncing off enemy units when the grenade hits them from above. Checks
 ---
 
 <a id="position--physics-methods-canbounceonenemies"></a>
-#### CanBounceOnEnemies
+#### `protected virtual bool CanBounceOnEnemies()`
 
 Determines if the grenade has sufficient downward velocity to bounce off enemies.
  Prevents slow-moving grenades from triggering enemy bounces.
 
 **Returns:**
-- True if downward velocity exceeds 120 units/second
+- `bool`: True if downward velocity exceeds 120 units/second
 
 ---
 
 <a id="position--physics-methods-hitfragile"></a>
-#### HitFragile
+#### `protected virtual void HitFragile()`
 
 Detects and damages fragile objects in the grenade's path during flight. Uses
  velocity direction to check ahead for breakable objects on the fragile layer.
@@ -380,34 +380,34 @@ Detects and damages fragile objects in the grenade's path during flight. Uses
 ---
 
 <a id="position--physics-methods-launch"></a>
-#### Launch
+#### `public override void Launch(float newX, float newY, float xI, float yI)`
 
 Primary method for spawning and launching grenades into the world. Handles complex
  wall collision detection to prevent grenades from spawning inside terrain. Registers
  the grenade as a fetchable object for AI awareness and initializes trail tracking.
 
 **Parameters:**
-- **newX** (`float`): Initial X position
-- **newY** (`float`): Initial Y position
-- **xI** (`float`): Initial horizontal velocity
-- **yI** (`float`): Initial vertical velocity
+- **float newX**: Initial X position
+- **float newY**: Initial Y position
+- **float xI**: Initial horizontal velocity
+- **float yI**: Initial vertical velocity
 
 ---
 
 <a id="position--physics-methods-reducelife"></a>
-#### ReduceLife
+#### `public void ReduceLife(float launchLifeM)`
 
 Multiplies the grenade's remaining fuse time by the specified factor. Used to create
  shorter fuses for special grenade types or launch methods. Ensures a minimum life of
  0.01 seconds to prevent instant detonation.
 
 **Parameters:**
-- **launchLifeM** (`float`): Multiplier for the remaining life (0-1 reduces, >1 extends)
+- **float launchLifeM**: Multiplier for the remaining life (0-1 reduces, >1 extends)
 
 ---
 
 <a id="position--physics-methods-runmovement"></a>
-#### RunMovement
+#### `protected override void RunMovement()`
 
 Updates grenade physics each frame. Checks for collisions with fragile objects,
  handles bouncing off enemies if enabled, and processes base movement physics.
@@ -415,18 +415,18 @@ Updates grenade physics each frame. Checks for collisions with fragile objects,
 ---
 
 <a id="position--physics-methods-setminlife"></a>
-#### SetMinLife
+#### `public void SetMinLife(float amount)`
 
 Ensures the grenade has at least the specified fuse time remaining. Used to prevent
  instant explosions when grenades are thrown or knocked.
 
 **Parameters:**
-- **amount** (`float`): Minimum life time in seconds
+- **float amount**: Minimum life time in seconds
 
 ---
 
 <a id="position--physics-methods-setposition"></a>
-#### SetPosition
+#### `public override void SetPosition()`
 
 Updates the grenade's transform position. Simple override that calls the base
  implementation to maintain position synchronization.
@@ -434,18 +434,18 @@ Updates the grenade's transform position. Simple override that calls the base
 ---
 
 <a id="position--physics-methods-throwgrenade"></a>
-#### ThrowGrenade
+#### `public virtual void ThrowGrenade(float XI, float YI, float newX, float newY, int _playerNum)`
 
 Launches a grenade that was previously held by a unit. Unparents the grenade, sets
  its position and velocity, resets visual effects, and ensures a minimum fuse time of
  0.7 seconds.
 
 **Parameters:**
-- **XI** (`float`): Horizontal throw velocity
-- **YI** (`float`): Vertical throw velocity
-- **newX** (`float`): Release X position
-- **newY** (`float`): Release Y position
-- **_playerNum** (`int`): Player number who threw the grenade
+- **float XI**: Horizontal throw velocity
+- **float YI**: Vertical throw velocity
+- **float newX**: Release X position
+- **float newY**: Release Y position
+- **int _playerNum**: Player number who threw the grenade
 
 ---
 
@@ -453,7 +453,7 @@ Launches a grenade that was previously held by a unit. Unparents the grenade, se
 ### Properties
 
 <a id="position--physics-properties-shouldtimeslice"></a>
-#### ShouldTimeslice
+#### `public override bool ShouldTimeslice { get; set; }`
 
 Indicates that grenades should not participate in time-slicing optimization. Always
  returns false to ensure grenades update every frame for accurate physics and timing.
@@ -464,7 +464,7 @@ Indicates that grenades should not participate in time-slicing optimization. Alw
 ### Fields
 
 <a id="position--physics-fields-alreadybouncedoffunits"></a>
-#### alreadyBouncedOffUnits
+#### `protected List<Unit> alreadyBouncedOffUnits`
 
 Tracks units this grenade has bounced off when bounceOffEnemiesMultiple is false.
  Prevents the same unit from being hit multiple times. List is populated during
@@ -473,7 +473,7 @@ Tracks units this grenade has bounced off when bounceOffEnemiesMultiple is false
 ---
 
 <a id="position--physics-fields-angularfrictionm"></a>
-#### angularFrictionM
+#### `public float angularFrictionM = 1f`
 
 Multiplier for angular velocity calculations when useAngularFriction is enabled.
  Higher values create more spin from movement and impacts. Defaults to 1.0.
@@ -481,7 +481,7 @@ Multiplier for angular velocity calculations when useAngularFriction is enabled.
 ---
 
 <a id="position--physics-fields-bounceoffenemies"></a>
-#### bounceOffEnemies
+#### `public bool bounceOffEnemies`
 
 Enables the grenade to bounce off enemy units when falling from above. Checked each
  frame during movement updates to trigger bounce detection.
@@ -489,7 +489,7 @@ Enables the grenade to bounce off enemy units when falling from above. Checked e
 ---
 
 <a id="position--physics-fields-bounceoffenemiesmultiple"></a>
-#### bounceOffEnemiesMultiple
+#### `public bool bounceOffEnemiesMultiple`
 
 When true, allows bouncing off the same enemy multiple times. When false, uses
  alreadyBouncedOffUnits list to track and prevent repeated bounces.
@@ -497,7 +497,7 @@ When true, allows bouncing off the same enemy multiple times. When false, uses
 ---
 
 <a id="position--physics-fields-bounceyoffset"></a>
-#### bounceYOffset
+#### `protected float bounceYOffset = 2f`
 
 Vertical offset applied during enemy bounce detection. Adjusts the collision check
  position relative to the grenade center. Defaults to 2 units upward.
@@ -505,7 +505,7 @@ Vertical offset applied during enemy bounce detection. Adjusts the collision che
 ---
 
 <a id="position--physics-fields-fragilelayer"></a>
-#### fragileLayer
+#### `protected LayerMask fragileLayer`
 
 Layer mask for detecting breakable objects like glass during flight. Set to
  "DirtyHippie" layer during initialization. Used by HitFragile method for collision
@@ -514,7 +514,7 @@ Layer mask for detecting breakable objects like glass during flight. Set to
 ---
 
 <a id="position--physics-fields-useangularfriction"></a>
-#### useAngularFriction
+#### `public bool useAngularFriction`
 
 Enables realistic rotation physics when bouncing. When true, horizontal movement
  creates rotation and impacts affect spin based on the angularFrictionM multiplier.
@@ -522,7 +522,7 @@ Enables realistic rotation physics when bouncing. When true, horizontal movement
 ---
 
 <a id="position--physics-fields-weight"></a>
-#### weight
+#### `public float weight = 1f`
 
 Mass factor affecting physics calculations. Higher weight reduces knockback effects
  and bounce height. Used in velocity calculations for both throwing and impact
@@ -537,7 +537,7 @@ Mass factor affecting physics calculations. Higher weight reduces knockback effe
 ### Methods
 
 <a id="animation--sprite-systems-methods-createwarningeffect"></a>
-#### CreateWarningEffect
+#### `private void CreateWarningEffect()`
 
 Spawns a red warning diamond effect at the grenade's position. Creates either a
  normal or large warning indicator based on the largeWarning flag setting.
@@ -545,7 +545,7 @@ Spawns a red warning diamond effect at the grenade's position. Creates either a
 ---
 
 <a id="animation--sprite-systems-methods-makeeffects"></a>
-#### MakeEffects
+#### `protected virtual void MakeEffects()`
 
 Creates explosion visual and audio effects when the grenade detonates. Spawns either
  a huge or normal explosion based on the hugeExplosion flag, plays the death sound,
@@ -554,7 +554,7 @@ Creates explosion visual and audio effects when the grenade detonates. Spawns ei
 ---
 
 <a id="animation--sprite-systems-methods-resettrail"></a>
-#### ResetTrail
+#### `public void ResetTrail()`
 
 Resets trail effect tracking to the current position. Prevents visual artifacts when
  the grenade is teleported or initially thrown by clearing the trail history.
@@ -562,7 +562,7 @@ Resets trail effect tracking to the current position. Prevents visual artifacts 
 ---
 
 <a id="animation--sprite-systems-methods-runtrail"></a>
-#### RunTrail
+#### `protected virtual void RunTrail()`
 
 Updates the grenade's visual trail effect each frame. Supports two trail types:
  FireTrail creates spark particles along the path, while ColorTrail creates a colored
@@ -572,7 +572,7 @@ Updates the grenade's visual trail effect each frame. Supports two trail types:
 ---
 
 <a id="animation--sprite-systems-methods-runwarnings"></a>
-#### RunWarnings
+#### `protected virtual void RunWarnings()`
 
 Creates visual and audio warnings before explosion. Increases warning intensity as
  the fuse burns down, with faster flickering and higher pitch beeps when life drops
@@ -585,7 +585,7 @@ Creates visual and audio warnings before explosion. Increases warning intensity 
 ### Fields
 
 <a id="animation--sprite-systems-fields-createdtrail"></a>
-#### createdTrail
+#### `protected ProjectileTrail createdTrail`
 
 Reference to the active ProjectileTrail effect instance. Created when the grenade
  has sufficient velocity and destroyed when velocity drops too low. Used for
@@ -594,7 +594,7 @@ Reference to the active ProjectileTrail effect instance. Created when the grenad
 ---
 
 <a id="animation--sprite-systems-fields-dontmakeeffects"></a>
-#### dontMakeEffects
+#### `public bool dontMakeEffects`
 
 When true, skips creating visual explosion effects in the Death method. Used for
  silent explosions or when effects are handled externally.
@@ -602,7 +602,7 @@ When true, skips creating visual explosion effects in the Death method. Used for
 ---
 
 <a id="animation--sprite-systems-fields-explosion"></a>
-#### explosion
+#### `public Puff explosion`
 
 Standard explosion visual effect component. Assigned in Unity Inspector and likely
  triggered during the Death method for normal-sized explosions.
@@ -610,7 +610,7 @@ Standard explosion visual effect component. Assigned in Unity Inspector and like
 ---
 
 <a id="animation--sprite-systems-fields-explosionbig"></a>
-#### explosionBig
+#### `public Puff explosionBig`
 
 Large explosion visual effect component. Assigned in Unity Inspector and likely
  triggered for grenades with enhanced explosion visuals.
@@ -618,7 +618,7 @@ Large explosion visual effect component. Assigned in Unity Inspector and likely
 ---
 
 <a id="animation--sprite-systems-fields-fire1"></a>
-#### fire1
+#### `public FlickerFader fire1`
 
 Visual fire effect component slot 1. Assigned in Unity Inspector for grenades with
  burning or fire trail effects. Controlled by FlickerFader component behavior.
@@ -626,7 +626,7 @@ Visual fire effect component slot 1. Assigned in Unity Inspector for grenades wi
 ---
 
 <a id="animation--sprite-systems-fields-fire2"></a>
-#### fire2
+#### `public FlickerFader fire2`
 
 Visual fire effect component slot 2. Assigned in Unity Inspector for grenades with
  burning or fire trail effects. Controlled by FlickerFader component behavior.
@@ -634,7 +634,7 @@ Visual fire effect component slot 2. Assigned in Unity Inspector for grenades wi
 ---
 
 <a id="animation--sprite-systems-fields-fire3"></a>
-#### fire3
+#### `public FlickerFader fire3`
 
 Visual fire effect component slot 3. Assigned in Unity Inspector for grenades with
  burning or fire trail effects. Controlled by FlickerFader component behavior.
@@ -642,7 +642,7 @@ Visual fire effect component slot 3. Assigned in Unity Inspector for grenades wi
 ---
 
 <a id="animation--sprite-systems-fields-flickercounter"></a>
-#### flickerCounter
+#### `protected float flickerCounter`
 
 Timer controlling the material swap rate for warning flashes. Increments each frame
  and triggers flashes at 0.0667 second intervals when life is below 0.5 seconds, or
@@ -651,7 +651,7 @@ Timer controlling the material swap rate for warning flashes. Increments each fr
 ---
 
 <a id="animation--sprite-systems-fields-hasherotrail"></a>
-#### hasHeroTrail
+#### `public bool hasHeroTrail`
 
 Flag indicating this grenade should display a hero-colored trail. Currently unused
  in base class but available for derived grenade types.
@@ -659,7 +659,7 @@ Flag indicating this grenade should display a hero-colored trail. Currently unus
 ---
 
 <a id="animation--sprite-systems-fields-hugeexplosion"></a>
-#### hugeExplosion
+#### `public bool hugeExplosion`
 
 When true, creates an enhanced explosion effect with additional visual elements and
  low-pass audio filtering. Used for special high-powered grenades.
@@ -667,7 +667,7 @@ When true, creates an enhanced explosion effect with additional visual elements 
 ---
 
 <a id="animation--sprite-systems-fields-hugeexplosionlowpassm"></a>
-#### hugeExplosionLowPassM
+#### `public float hugeExplosionLowPassM = 0.1f`
 
 Audio low-pass filter multiplier applied to huge explosion sound effects. Lower
  values create more muffled, bass-heavy explosion sounds. Used when hugeExplosion is
@@ -676,7 +676,7 @@ Audio low-pass filter multiplier applied to huge explosion sound effects. Lower
 ---
 
 <a id="animation--sprite-systems-fields-largewarning"></a>
-#### largeWarning
+#### `public bool largeWarning`
 
 When true, displays a larger warning diamond effect during countdown. Used for
  grenades with larger blast radius or special importance. Standard grenades use the
@@ -685,7 +685,7 @@ When true, displays a larger warning diamond effect during countdown. Used for
 ---
 
 <a id="animation--sprite-systems-fields-lasttrailalpham"></a>
-#### lastTrailAlphaM
+#### `protected float lastTrailAlphaM = 0.1f`
 
 Alpha transparency multiplier for trail effects. Set to 0.5 when trail is reset,
  though current implementation doesn't actively use this value. Defaults to 0.1.
@@ -694,7 +694,7 @@ Alpha transparency multiplier for trail effects. Set to 0.5 when trail is reset,
 ---
 
 <a id="animation--sprite-systems-fields-lasttrailx"></a>
-#### lastTrailX
+#### `protected float lastTrailX`
 
 Stores the X coordinate where the last trail segment was drawn. Used to calculate
  distance between trail points and prevent excessive trail length. Updated
@@ -703,7 +703,7 @@ Stores the X coordinate where the last trail segment was drawn. Used to calculat
 ---
 
 <a id="animation--sprite-systems-fields-lasttraily"></a>
-#### lastTrailY
+#### `protected float lastTrailY`
 
 Stores the Y coordinate where the last trail segment was drawn. Works with
  lastTrailX to track trail continuity and calculate segment distances for
@@ -712,7 +712,7 @@ Stores the Y coordinate where the last trail segment was drawn. Works with
 ---
 
 <a id="animation--sprite-systems-fields-mainmaterial"></a>
-#### mainMaterial
+#### `protected Material mainMaterial`
 
 The grenade's default visual material cached from the renderer at startup. Used for
  material swapping during warning flashes before explosion.
@@ -720,7 +720,7 @@ The grenade's default visual material cached from the renderer at startup. Used 
 ---
 
 <a id="animation--sprite-systems-fields-mainmaterialshowing"></a>
-#### mainMaterialShowing
+#### `protected bool mainMaterialShowing = true`
 
 Tracks which material is currently displayed during warning flashes. Toggles between
  true (main material) and false (other material) to create the flickering countdown
@@ -729,7 +729,7 @@ Tracks which material is currently displayed during warning flashes. Toggles bet
 ---
 
 <a id="animation--sprite-systems-fields-othermaterial"></a>
-#### otherMaterial
+#### `public Material otherMaterial`
 
 Alternate material for visual warning effects. Swapped with mainMaterial during the
  countdown phase to create a flashing warning effect before detonation.
@@ -737,7 +737,7 @@ Alternate material for visual warning effects. Swapped with mainMaterial during 
 ---
 
 <a id="animation--sprite-systems-fields-pulsecount"></a>
-#### pulseCount
+#### `protected int pulseCount`
 
 Counts the number of warning flashes during countdown. Used to trigger warning
  effects and beep sounds on odd-numbered pulses, creating a rhythmic warning pattern.
@@ -745,7 +745,7 @@ Counts the number of warning flashes during countdown. Used to trigger warning
 ---
 
 <a id="animation--sprite-systems-fields-shrapnel"></a>
-#### shrapnel
+#### `public Shrapnel shrapnel`
 
 Reference to shrapnel projectile prefab. Assigned in Unity Inspector for grenades
  that spawn shrapnel on explosion. Used by derived grenade types.
@@ -753,7 +753,7 @@ Reference to shrapnel projectile prefab. Assigned in Unity Inspector for grenade
 ---
 
 <a id="animation--sprite-systems-fields-smoke1"></a>
-#### smoke1
+#### `public Puff smoke1`
 
 Smoke visual effect component slot 1. Assigned in Unity Inspector for smoke trails
  or explosion smoke. Likely triggered on explosion or during flight.
@@ -761,7 +761,7 @@ Smoke visual effect component slot 1. Assigned in Unity Inspector for smoke trai
 ---
 
 <a id="animation--sprite-systems-fields-smoke2"></a>
-#### smoke2
+#### `public Puff smoke2`
 
 Smoke visual effect component slot 2. Assigned in Unity Inspector for smoke trails
  or explosion smoke. Likely triggered on explosion or during flight.
@@ -769,7 +769,7 @@ Smoke visual effect component slot 2. Assigned in Unity Inspector for smoke trai
 ---
 
 <a id="animation--sprite-systems-fields-traildrawdelay"></a>
-#### trailDrawDelay
+#### `private int trailDrawDelay`
 
 Frame counter that delays trail drawing after launch. Set to 2 frames on launch to
  prevent trail artifacts at spawn point. Decrements each frame until reaching 0.
@@ -777,7 +777,7 @@ Frame counter that delays trail drawing after launch. Set to 2 frames on launch 
 ---
 
 <a id="animation--sprite-systems-fields-trailrenderer"></a>
-#### trailRenderer
+#### `public CustomLineRenderer trailRenderer`
 
 Line renderer component for drawing colored trails. Configured in SetupGrenade to
  match the throwing player's color. Null for grenades without colored trails.
@@ -785,7 +785,7 @@ Line renderer component for drawing colored trails. Configured in SetupGrenade t
 ---
 
 <a id="animation--sprite-systems-fields-trailtype"></a>
-#### trailType
+#### `public TrailType trailType`
 
 Determines the visual trail style for this grenade. FireTrail creates spark
  particles along the flight path, while ColorTrail creates a colored line based on
@@ -800,30 +800,30 @@ Determines the visual trail style for this grenade. FireTrail creates spark
 ### Methods
 
 <a id="audio-system-methods-playdeathsound"></a>
-#### PlayDeathSound
+#### `protected virtual void PlayDeathSound(float v)`
 
 Plays the grenade explosion sound effect at the default volume of 0.7.
 
 ---
 
 <a id="audio-system-methods-playdeathsound"></a>
-#### PlayDeathSound
+#### `protected virtual void PlayDeathSound(float v)`
 
 Plays the grenade explosion sound effect at the specified volume level.
 
 **Parameters:**
-- **v** (`float`): Volume level for the explosion sound (0.0 to 1.0)
+- **float v**: Volume level for the explosion sound (0.0 to 1.0)
 
 ---
 
 <a id="audio-system-methods-playspecialsound"></a>
-#### PlaySpecialSound
+#### `protected virtual void PlaySpecialSound(float v)`
 
 Plays special grenade sound effects positioned between the grenade and camera for
  better audibility. Used for unique grenade effects like cluster bomb separations.
 
 **Parameters:**
-- **v** (`float`): Volume level for the special sound (0.0 to 1.0)
+- **float v**: Volume level for the special sound (0.0 to 1.0)
 
 ---
 
@@ -831,7 +831,7 @@ Plays special grenade sound effects positioned between the grenade and camera fo
 ### Fields
 
 <a id="audio-system-fields-maxvelocitybouncevolume"></a>
-#### maxVelocityBounceVolume
+#### `public float maxVelocityBounceVolume = 210f`
 
 Impact velocity at which bounce sounds reach maximum volume. Used to scale volume
  between minimum and maximum based on impact force. Defaults to 210 units per second.
@@ -839,7 +839,7 @@ Impact velocity at which bounce sounds reach maximum volume. Used to scale volum
 ---
 
 <a id="audio-system-fields-minvelocitybouncesound"></a>
-#### minVelocityBounceSound
+#### `public float minVelocityBounceSound = 33f`
 
 Minimum impact velocity required to play bounce sound effects. Prevents sounds from
  playing on gentle contacts. Defaults to 33 units per second.
@@ -847,7 +847,7 @@ Minimum impact velocity required to play bounce sound effects. Prevents sounds f
 ---
 
 <a id="audio-system-fields-sound"></a>
-#### sound
+#### `protected Sound sound`
 
 Cached reference to the global Sound instance. Lazily initialized when first playing
  death sounds to avoid repeated GetInstance() calls. Used for performance
@@ -856,7 +856,7 @@ Cached reference to the global Sound instance. Lazily initialized when first pla
 ---
 
 <a id="audio-system-fields-soundholder"></a>
-#### soundHolder
+#### `public SoundHolder soundHolder`
 
 Container for all grenade-related sound effects including defend sounds (knockback),
  hit sounds (bouncing), death sounds (explosion), special sounds, and greeting sounds
@@ -871,30 +871,30 @@ Container for all grenade-related sound effects including defend sounds (knockba
 ### Methods
 
 <a id="networking--rpc-methods-packstate"></a>
-#### PackState
+#### `public override UnityStream PackState(UnityStream stream)`
 
 Serializes the grenade's network state for synchronization. Packs the X/Y position
  and enabled state into the stream, then calls base packing for additional data.
 
 **Parameters:**
-- **stream** (`UnityStream`): The network stream to write state data to
+- **UnityStream stream**: The network stream to write state data to
 
 **Returns:**
-- The stream with serialized grenade state
+- `UnityStream`: The stream with serialized grenade state
 
 ---
 
 <a id="networking--rpc-methods-unpackstate"></a>
-#### UnpackState
+#### `public override UnityStream UnpackState(UnityStream stream)`
 
 Deserializes the grenade's network state from a stream. Reads position and enabled
  state, applies them to the grenade, then calls base unpacking for additional data.
 
 **Parameters:**
-- **stream** (`UnityStream`): The network stream to read state data from
+- **UnityStream stream**: The network stream to read state data from
 
 **Returns:**
-- The stream after reading grenade state
+- `UnityStream`: The stream after reading grenade state
 
 ---
 
@@ -902,7 +902,7 @@ Deserializes the grenade's network state from a stream. Reads position and enabl
 ### Properties
 
 <a id="networking--rpc-properties-firedlocally"></a>
-#### FiredLocally
+#### `public bool FiredLocally { get; set; }`
 
 Determines if this grenade was fired by the local player rather than a remote
  networked player. Uses lazy evaluation to check if the firedBy unit is owned
@@ -918,7 +918,7 @@ Determines if this grenade was fired by the local player rather than a remote
 ### Methods
 
 <a id="helper--utility-methods-runupdate"></a>
-#### RunUpdate
+#### `public void RunUpdate()`
 
 Allows external code to force an immediate update cycle. Simply calls the Update
  method to process physics and effects outside the normal update loop.
@@ -926,12 +926,12 @@ Allows external code to force an immediate update cycle. Simply calls the Update
 ---
 
 <a id="helper--utility-methods-update"></a>
-#### Update
+#### `protected override bool Update()`
 
 Main update loop called each frame. Processes base physics updates, runs warning
  effects when the fuse is below 1 second, and updates the visual trail.
 
 **Returns:**
-- Always returns true to continue updating
+- `bool`: Always returns true to continue updating
 
 ---

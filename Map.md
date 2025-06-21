@@ -568,89 +568,89 @@
 ### Methods
 
 <a id="combat--damage-methods-blindunits"></a>
-#### BlindUnits
+#### `public static void BlindUnits(int playerNum, float x, float y, float range, float blindTime = 9f)`
 
 Blinds all enemy units within range of a position. Blinded units have impaired
  vision and targeting abilities.
 
 **Parameters:**
-- **playerNum** (`int`): Player number performing the blind effect
-- **x** (`float`): X position of the blind effect center
-- **y** (`float`): Y position of the blind effect center
-- **range** (`float`): Radius of the blind effect
-- **blindTime** (`float`): Duration of the blindness in seconds (default 9)
+- **int playerNum**: Player number performing the blind effect
+- **float x**: X position of the blind effect center
+- **float y**: Y position of the blind effect center
+- **float range**: Radius of the blind effect
+- **float blindTime**: Duration of the blindness in seconds (default 9)
 
 ---
 
 <a id="combat--damage-methods-burnblocksaround"></a>
-#### BurnBlocksAround
+#### `public static int BurnBlocksAround(int damage, int collumn, int row, bool forced, GameObject ignoreGameObject = null)`
 
 Burns blocks in the four cardinal directions (up, down, left, right) from a center
  position using raycasting. Can force burn non-oily blocks or only burn oily blocks
  based on the forced parameter.
 
 **Parameters:**
-- **damage** (`int`): Amount of fire damage to apply
-- **collumn** (`int`): Grid column position of the center
-- **row** (`int`): Grid row position of the center
-- **forced** (`bool`): If true, burns all blocks; if false, only burns oily blocks
-- **ignoreGameObject** (`GameObject`): Optional GameObject to ignore during raycasting
+- **int damage**: Amount of fire damage to apply
+- **int collumn**: Grid column position of the center
+- **int row**: Grid row position of the center
+- **bool forced**: If true, burns all blocks; if false, only burns oily blocks
+- **GameObject ignoreGameObject**: Optional GameObject to ignore during raycasting
 
 **Returns:**
-- Number of blocks that were burned
+- `int`: Number of blocks that were burned
 
 ---
 
 <a id="combat--damage-methods-burndamageblock"></a>
-#### BurnDamageBlock
+#### `public static void BurnDamageBlock(int damage, int collumn, int row)`
 
 Burns and damages a block at the specified grid position, sending both Damage and
  ForceBurn messages to all objects within a 6 unit radius. Used for guaranteed fire
  spreading to blocks.
 
 **Parameters:**
-- **damage** (`int`): Amount of fire damage to apply
-- **collumn** (`int`): Grid column position
-- **row** (`int`): Grid row position
+- **int damage**: Amount of fire damage to apply
+- **int collumn**: Grid column position
+- **int row**: Grid row position
 
 ---
 
 <a id="combat--damage-methods-burnlargeobjects"></a>
-#### BurnLargeObjects
+#### `public static bool BurnLargeObjects(int damage, float x, float y)`
 
 Burns large objects at a specific grid position by sending fire damage messages to
  all objects within a 7 unit radius sphere. Commonly used for spreading fire to
  destructible scenery.
 
 **Parameters:**
-- **damage** (`int`): Amount of fire damage to apply
-- **collumn** (`int`): Grid column position
-- **row** (`int`): Grid row position
+- **int damage**: Amount of fire damage to apply
+- **int collumn**: Grid column position
+- **int row**: Grid row position
 
 **Returns:**
-- True if any objects were found and damaged, false otherwise
+- `bool`: True if any objects were found and damaged, false otherwise
 
 ---
 
 <a id="combat--damage-methods-burnlargeobjects"></a>
-#### BurnLargeObjects
+#### `public static bool BurnLargeObjects(int damage, float x, float y)`
 
 Burns large objects at a specific world position by sending fire damage messages to
  all objects within a 7 unit radius sphere. Overload that accepts world coordinates
  instead of grid coordinates.
 
 **Parameters:**
-- **damage** (`int`): Amount of fire damage to apply
-- **x** (`float`): World X position
-- **y** (`float`): World Y position
+- **int damage**: Amount of fire damage to apply
+- **float x**: World X position
+- **float y**: World Y position
 
 **Returns:**
-- True if any objects were found and damaged, false otherwise
+- `bool`: True if any objects were found and damaged, false otherwise
 
 ---
 
 <a id="combat--damage-methods-burnunitsaroundlocal"></a>
-#### BurnUnitsAround_Local
+#### `public static void BurnUnitsAround_Local(MonoBehaviour firedBy, int playerNum, int damage, float range, float x, float y, bool penetrates, bool setGroundAlight)`
 
 Sets units on fire within a specified range from a position. Only affects units when
  the Demonstration.enemiesSetOnFire flag is enabled. Damage can be blocked by
@@ -658,251 +658,251 @@ Sets units on fire within a specified range from a position. Only affects units 
  setGroundAlight is true.
 
 **Parameters:**
-- **firedBy** (`MonoBehaviour`): The object that caused the fire
-- **playerNum** (`int`): Player number of the fire source
-- **damage** (`int`): Burn damage to apply
-- **range** (`float`): Radius of the fire effect
-- **x** (`float`): X position of the fire center
-- **y** (`float`): Y position of the fire center
-- **penetrates** (`bool`): Whether fire goes through units or is blocked by the first unit hit
-- **setGroundAlight** (`bool`): Whether to also set nearby ground blocks on fire
+- **MonoBehaviour firedBy**: The object that caused the fire
+- **int playerNum**: Player number of the fire source
+- **int damage**: Burn damage to apply
+- **float range**: Radius of the fire effect
+- **float x**: X position of the fire center
+- **float y**: Y position of the fire center
+- **bool penetrates**: Whether fire goes through units or is blocked by the first unit hit
+- **bool setGroundAlight**: Whether to also set nearby ground blocks on fire
 
 ---
 
 <a id="combat--damage-methods-canrollontounits"></a>
-#### CanRollOntoUnits
+#### `public static bool CanRollOntoUnits(int collumn, int row, int direction)`
 
 Checks if a rolling object at the specified grid position can roll onto units in
  that location. Returns false if any heavy units are present that would block the
  roll.
 
 **Parameters:**
-- **collumn** (`int`): Grid column position
-- **row** (`int`): Grid row position
-- **direction** (`int`): Direction of the roll (not used in current implementation)
+- **int collumn**: Grid column position
+- **int row**: Grid row position
+- **int direction**: Direction of the roll (not used in current implementation)
 
 **Returns:**
-- True if the object can roll onto units at this position, false if blocked by heavy units
+- `bool`: True if the object can roll onto units at this position, false if blocked by heavy units
 
 ---
 
 <a id="combat--damage-methods-checkforcorpse"></a>
-#### CheckForCorpse
+#### `public static Unit CheckForCorpse(float x, float y, float xRange, float yRange, ref float corpseX)`
 
 Searches for the nearest corpse within the specified area. Performs line-of-sight
  checks to ensure the corpse is accessible. Used for abilities that interact with
  dead units, such as resurrection or corpse manipulation.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to search from.
-- **y** (`float`): The Y coordinate to search from.
-- **xRange** (`float`): The maximum horizontal search distance.
-- **yRange** (`float`): The maximum vertical search distance.
-- **corpseX** (`out float`): Output parameter that returns the X coordinate of the found corpse.
+- **float x**: The X coordinate to search from.
+- **float y**: The Y coordinate to search from.
+- **float xRange**: The maximum horizontal search distance.
+- **float yRange**: The maximum vertical search distance.
+- **out float corpseX**: Output parameter that returns the X coordinate of the found corpse.
 
 **Returns:**
-- The nearest accessible corpse unit, or null if none found.
+- `Unit`: The nearest accessible corpse unit, or null if none found.
 
 ---
 
 <a id="combat--damage-methods-collectunits"></a>
-#### CollectUnits
+#### `public static bool CollectUnits(MonoBehaviour damageSender, int playerNum, float range, float x, float y, bool penetrates, bool onlyLiving, List<Unit> alreadyHitUnits)`
 
 Collects all units within range that match the specified criteria into a list. Used
  for area effects that need to process multiple units, such as chain lightning or
  area scans.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object collecting units (used for team checks).
-- **playerNum** (`int`): The player number performing the collection, used for team filtering.
-- **range** (`float`): The square radius from the center point for detection.
-- **x** (`float`): The X coordinate of the collection center point.
-- **y** (`float`): The Y coordinate of the collection center point.
-- **penetrates** (`bool`): If true, continues collecting all units; if false, stops at the first unit.
-- **onlyLiving** (`bool`): If true, only collects living units; if false, includes dead units.
-- **alreadyHitUnits** (`List{Unit}`): List to populate with collected units, also excludes units already in the list.
+- **MonoBehaviour damageSender**: The object collecting units (used for team checks).
+- **int playerNum**: The player number performing the collection, used for team filtering.
+- **float range**: The square radius from the center point for detection.
+- **float x**: The X coordinate of the collection center point.
+- **float y**: The Y coordinate of the collection center point.
+- **bool penetrates**: If true, continues collecting all units; if false, stops at the first unit.
+- **bool onlyLiving**: If true, only collects living units; if false, includes dead units.
+- **System.Collections.Generic.List{Unit} alreadyHitUnits**: List to populate with collected units, also excludes units already in the list.
 
 **Returns:**
-- True if at least one unit was collected, false otherwise.
+- `bool`: True if at least one unit was collected, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-constraintoblocks"></a>
-#### ConstrainToBlocks
+#### `public static bool ConstrainToBlocks(float x, float y, float size)`
 
 Checks if a sphere at the specified position overlaps with any solid blocks on the
  ground layer.
 
 **Parameters:**
-- **x** (`float`): The x-coordinate of the sphere center
-- **y** (`float`): The y-coordinate of the sphere center
-- **size** (`float`): The radius of the sphere to check
+- **float x**: The x-coordinate of the sphere center
+- **float y**: The y-coordinate of the sphere center
+- **float size**: The radius of the sphere to check
 
 **Returns:**
-- True if the sphere overlaps with any blocks on the ground layer; false otherwise
+- `bool`: True if the sphere overlaps with any blocks on the ground layer; false otherwise
 
 ---
 
 <a id="combat--damage-methods-crushunitsagainstwalls"></a>
-#### CrushUnitsAgainstWalls
+#### `public static void CrushUnitsAgainstWalls(MonoBehaviour damageSender, float x, float y, float range, int xDirection, int yDirection)`
 
 Checks units within range of a crushing force and either damages them if they're
  against a wall or pushes them away from the crusher position. Used for environmental
  crushers and moving walls.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the crushing damage
-- **x** (`float`): X position of the crusher
-- **y** (`float`): Y position of the crusher
-- **range** (`float`): Range of the crushing effect
-- **xDirection** (`int`): Horizontal direction of crushing force (1 for right, -1 for left, 0 for none)
-- **yDirection** (`int`): Vertical direction of crushing force (1 for up, -1 for down, 0 for none)
+- **MonoBehaviour damageSender**: The object causing the crushing damage
+- **float x**: X position of the crusher
+- **float y**: Y position of the crusher
+- **float range**: Range of the crushing effect
+- **int xDirection**: Horizontal direction of crushing force (1 for right, -1 for left, 0 for none)
+- **int yDirection**: Vertical direction of crushing force (1 for up, -1 for down, 0 for none)
 
 ---
 
 <a id="combat--damage-methods-crushunitsagainstwallshorizontal"></a>
-#### CrushUnitsAgainstWallsHorizontal
+#### `public static void CrushUnitsAgainstWallsHorizontal(MonoBehaviour damageSender, float x, float y, float crusherSize, int direction)`
 
 Crushes units horizontally against walls within a specified size range. Uses
  raycasting to detect if there's a solid wall in the crush direction before applying
  damage.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the crushing damage
-- **x** (`float`): X position of the crusher
-- **y** (`float`): Y position of the crusher
-- **crusherSize** (`float`): Half-height of the crushing area
-- **direction** (`int`): Horizontal crushing direction (1 for right, -1 for left)
+- **MonoBehaviour damageSender**: The object causing the crushing damage
+- **float x**: X position of the crusher
+- **float y**: Y position of the crusher
+- **float crusherSize**: Half-height of the crushing area
+- **int direction**: Horizontal crushing direction (1 for right, -1 for left)
 
 ---
 
 <a id="combat--damage-methods-crushunitsagainstwallsvertical"></a>
-#### CrushUnitsAgainstWallsVertical
+#### `public static void CrushUnitsAgainstWallsVertical(MonoBehaviour damageSender, float x, float y, float crusherSize, int direction)`
 
 Crushes units vertically against walls within a specified size range. Checks if
  units are positioned correctly relative to the crusher and uses raycasting to verify
  wall presence before applying crush damage.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the crushing damage
-- **x** (`float`): X position of the crusher
-- **y** (`float`): Y position of the crusher
-- **crusherSize** (`float`): Half-width of the crushing area
-- **direction** (`int`): Vertical crushing direction (1 for up, -1 for down)
+- **MonoBehaviour damageSender**: The object causing the crushing damage
+- **float x**: X position of the crusher
+- **float y**: Y position of the crusher
+- **float crusherSize**: Half-width of the crushing area
+- **int direction**: Vertical crushing direction (1 for up, -1 for down)
 
 ---
 
 <a id="combat--damage-methods-damagebackground"></a>
-#### DamageBackground
+#### `public static void DamageBackground(MonoBehaviour damageSender, int damage, float radius, float x, float y)`
 
 Applies damage to both foreground and background blocks within a circular radius.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The entity causing the damage (used for damage attribution).
-- **damage** (`int`): The amount of damage to apply to affected blocks.
-- **radius** (`float`): The radius of the damage area in world units.
-- **x** (`float`): The X coordinate of the damage center.
-- **y** (`float`): The Y coordinate of the damage center.
+- **MonoBehaviour damageSender**: The entity causing the damage (used for damage attribution).
+- **int damage**: The amount of damage to apply to affected blocks.
+- **float radius**: The radius of the damage area in world units.
+- **float x**: The X coordinate of the damage center.
+- **float y**: The Y coordinate of the damage center.
 
 ---
 
 <a id="combat--damage-methods-damagebackground"></a>
-#### DamageBackground
+#### `public static void DamageBackground(MonoBehaviour damageSender, int damage, float radius, float x, float y)`
 
 Damages background and foreground blocks within a circular radius. This method is
  used for explosive damage that affects the destructible terrain behind the main play
  area.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The MonoBehaviour that is causing the damage (used for damage attribution)
-- **damage** (`int`): The amount of damage to apply to blocks
-- **radius** (`float`): The radius of the damage effect in world units
-- **x** (`float`): The X coordinate of the damage center
-- **y** (`float`): The Y coordinate of the damage center
+- **MonoBehaviour damageSender**: The MonoBehaviour that is causing the damage (used for damage attribution)
+- **int damage**: The amount of damage to apply to blocks
+- **float radius**: The radius of the damage effect in world units
+- **float x**: The X coordinate of the damage center
+- **float y**: The Y coordinate of the damage center
 
 ---
 
 <a id="combat--damage-methods-damagebackground"></a>
-#### DamageBackground
+#### `public static void DamageBackground(MonoBehaviour damageSender, int damage, float radius, float x, float y)`
 
 Damages background and foreground blocks within a circular radius. This method is
  used for explosive damage that affects the destructible terrain behind the main play
  area.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The MonoBehaviour that is causing the damage (used for damage attribution)
-- **damage** (`int`): The amount of damage to apply to blocks
-- **radius** (`float`): The radius of the damage effect in world units
-- **x** (`float`): The X coordinate of the damage center
-- **y** (`float`): The Y coordinate of the damage center
+- **MonoBehaviour damageSender**: The MonoBehaviour that is causing the damage (used for damage attribution)
+- **int damage**: The amount of damage to apply to blocks
+- **float radius**: The radius of the damage effect in world units
+- **float x**: The X coordinate of the damage center
+- **float y**: The Y coordinate of the damage center
 
 ---
 
 <a id="combat--damage-methods-decapitateunits"></a>
-#### DecapitateUnits
+#### `public static Unit DecapitateUnits(MonoBehaviour damageSender, int playerNum, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool knock)`
 
 Attempts to decapitate the first eligible unit found within the specified area.
  Prioritizes headshot-capable units and applies decapitation effects, used for
  special finishing moves or precision attacks.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that initiated the decapitation attempt.
-- **playerNum** (`int`): The player number who caused the damage, used for team damage rules.
-- **damage** (`int`): The amount of damage to inflict if decapitation occurs.
-- **damageType** (`DamageType`): The type of damage being inflicted.
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the attack center point.
-- **y** (`float`): The Y coordinate of the attack center point.
-- **xI** (`float`): The horizontal impulse force to apply.
-- **yI** (`float`): The vertical impulse force to apply.
-- **knock** (`bool`): Whether to apply knockback force.
+- **MonoBehaviour damageSender**: The object that initiated the decapitation attempt.
+- **int playerNum**: The player number who caused the damage, used for team damage rules.
+- **int damage**: The amount of damage to inflict if decapitation occurs.
+- **DamageType damageType**: The type of damage being inflicted.
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the attack center point.
+- **float y**: The Y coordinate of the attack center point.
+- **float xI**: The horizontal impulse force to apply.
+- **float yI**: The vertical impulse force to apply.
+- **bool knock**: Whether to apply knockback force.
 
 **Returns:**
-- The unit that was decapitated, or null if no eligible unit was found.
+- `Unit`: The unit that was decapitated, or null if no eligible unit was found.
 
 ---
 
 <a id="combat--damage-methods-dolevelendexplosions"></a>
-#### DoLevelEndExplosions
+#### `protected IEnumerator DoLevelEndExplosions()`
 
 Coroutine that continuously generates random explosions across the visible screen
  area.
 
 **Returns:**
-- An IEnumerator for the coroutine execution
+- `IEnumerator`: An IEnumerator for the coroutine execution
 
 ---
 
 <a id="combat--damage-methods-explodeunits"></a>
-#### ExplodeUnits
+#### `public static int ExplodeUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float range, float killRange, float x, float y, float force, float yI, int playerNum, bool forceTumble, bool knockSelf, bool knockFriendlies = true)`
 
 Creates an explosion that damages and knocks back units within range. Units within
  killRange take full damage, while units between killRange and range are only knocked
  back. Also handles oil ignition and worm deaths.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the explosion
-- **damage** (`int`): Base damage amount
-- **damageType** (`DamageType`): Type of damage to apply
-- **range** (`float`): Maximum range of the explosion effect
-- **killRange** (`float`): Range within which units take damage (units beyond this but within range are only knocked back)
-- **x** (`float`): X position of explosion center
-- **y** (`float`): Y position of explosion center
-- **force** (`float`): Knockback force multiplier
-- **yI** (`float`): Additional upward impulse for knockback
-- **playerNum** (`int`): Player number for damage ownership
-- **forceTumble** (`bool`): Whether to force units to tumble when knocked back
-- **knockSelf** (`bool`): Whether the damage sender can knock itself back
-- **knockFriendlies** (`bool`): Whether to knock back friendly units
+- **MonoBehaviour damageSender**: The object causing the explosion
+- **int damage**: Base damage amount
+- **DamageType damageType**: Type of damage to apply
+- **float range**: Maximum range of the explosion effect
+- **float killRange**: Range within which units take damage (units beyond this but within range are only knocked back)
+- **float x**: X position of explosion center
+- **float y**: Y position of explosion center
+- **float force**: Knockback force multiplier
+- **float yI**: Additional upward impulse for knockback
+- **int playerNum**: Player number for damage ownership
+- **bool forceTumble**: Whether to force units to tumble when knocked back
+- **bool knockSelf**: Whether the damage sender can knock itself back
+- **bool knockFriendlies**: Whether to knock back friendly units
 
 **Returns:**
-- Number of units killed by the explosion
+- `int`: Number of units killed by the explosion
 
 ---
 
 <a id="combat--damage-methods-fivepointpalmexplodinghearttechnique"></a>
-#### FivePointPalmExplodingHeartTechnique
+#### `public static bool FivePointPalmExplodingHeartTechnique(NetworkedUnit damageSender, int playerNum, int damage, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock)`
 
 Applies the legendary Five Point Palm Exploding Heart Technique to units and certain
  destructible objects. This martial arts move plants a delayed explosion effect that
@@ -910,45 +910,45 @@ Applies the legendary Five Point Palm Exploding Heart Technique to units and cer
  BossBlockPieces, and BossBlockRocketBatteries.
 
 **Parameters:**
-- **damageSender** (`NetworkedUnit`): The networked unit performing the technique (must be networked for proper synchronization).
-- **playerNum** (`int`): The player number who performed the technique.
-- **damage** (`int`): The initial damage dealt by the palm strike.
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the palm strike center point.
-- **y** (`float`): The Y coordinate of the palm strike center point.
-- **xI** (`float`): The horizontal impulse force to apply.
-- **yI** (`float`): The vertical impulse force to apply.
-- **penetrates** (`bool`): If true, the technique continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
+- **NetworkedUnit damageSender**: The networked unit performing the technique (must be networked for proper synchronization).
+- **int playerNum**: The player number who performed the technique.
+- **int damage**: The initial damage dealt by the palm strike.
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the palm strike center point.
+- **float y**: The Y coordinate of the palm strike center point.
+- **float xI**: The horizontal impulse force to apply.
+- **float yI**: The vertical impulse force to apply.
+- **bool penetrates**: If true, the technique continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
 
 **Returns:**
-- True if at least one unit or object was affected, false otherwise.
+- `bool`: True if at least one unit or object was affected, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-freezeunits"></a>
-#### FreezeUnits
+#### `public static bool FreezeUnits(MonoBehaviour firedBy, int playerNum, float x, float y, float range, float freezeTime)`
 
 Freezes units within range of a position. Units that can be frozen will be frozen
  for the specified duration. Units that cannot be frozen will take 8 freeze damage
  instead. Returns true if any units were affected.
 
 **Parameters:**
-- **firedBy** (`MonoBehaviour`): The object causing the freeze effect
-- **playerNum** (`int`): Player number performing the freeze
-- **x** (`float`): X position of the freeze center
-- **y** (`float`): Y position of the freeze center
-- **range** (`float`): Radius of the freeze effect
-- **freezeTime** (`float`): Duration of the freeze in seconds
+- **MonoBehaviour firedBy**: The object causing the freeze effect
+- **int playerNum**: Player number performing the freeze
+- **float x**: X position of the freeze center
+- **float y**: Y position of the freeze center
+- **float range**: Radius of the freeze effect
+- **float freezeTime**: Duration of the freeze in seconds
 
 **Returns:**
-- True if at least one unit was frozen or damaged, false otherwise
+- `bool`: True if at least one unit was frozen or damaged, false otherwise
 
 ---
 
 <a id="combat--damage-methods-gelivingtunit"></a>
-#### GeLivingtUnit
+#### `public static Unit GeLivingtUnit(int playerNum, float xRange, float yRange, float x, float y)`
 
 Gets the first living, non-stealthed unit within the specified rectangular area. The
  method name contains a typo (should be GetLivingUnit) but is preserved for
@@ -956,396 +956,396 @@ Gets the first living, non-stealthed unit within the specified rectangular area.
  forgiving targeting.
 
 **Parameters:**
-- **playerNum** (`int`): The player number searching for units, used for team filtering.
-- **xRange** (`float`): The horizontal radius from the center point for detection.
-- **yRange** (`float`): The vertical radius from the center point for detection.
-- **x** (`float`): The X coordinate of the search center point.
-- **y** (`float`): The Y coordinate of the search center point.
+- **int playerNum**: The player number searching for units, used for team filtering.
+- **float xRange**: The horizontal radius from the center point for detection.
+- **float yRange**: The vertical radius from the center point for detection.
+- **float x**: The X coordinate of the search center point.
+- **float y**: The Y coordinate of the search center point.
 
 **Returns:**
-- The first eligible living unit found, or null if none found.
+- `Unit`: The first eligible living unit found, or null if none found.
 
 ---
 
 <a id="combat--damage-methods-getfirstunit"></a>
-#### GetFirstUnit
+#### `public static Unit GetFirstUnit(MonoBehaviour damageSender, int playerNum, float range, float x, float y, bool onlyLiving, bool includeSuicide, List<Unit> alreadyHitUnits)`
 
 Finds the first unit within range that matches the specified criteria. Used for
  targeted abilities that need to select a single unit, such as grappling hooks or
  homing projectiles.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object searching for a unit (used for team checks).
-- **playerNum** (`int`): The player number performing the search, used for team filtering.
-- **range** (`float`): The square radius from the center point for detection.
-- **x** (`float`): The X coordinate of the search center point.
-- **y** (`float`): The Y coordinate of the search center point.
-- **onlyLiving** (`bool`): If true, only finds living units; if false, includes dead units.
-- **includeSuicide** (`bool`): If true, includes suicide bomber units even if dead.
-- **alreadyHitUnits** (`List{Unit}`): List of units to exclude from the search.
+- **MonoBehaviour damageSender**: The object searching for a unit (used for team checks).
+- **int playerNum**: The player number performing the search, used for team filtering.
+- **float range**: The square radius from the center point for detection.
+- **float x**: The X coordinate of the search center point.
+- **float y**: The Y coordinate of the search center point.
+- **bool onlyLiving**: If true, only finds living units; if false, includes dead units.
+- **bool includeSuicide**: If true, includes suicide bomber units even if dead.
+- **System.Collections.Generic.List{Unit} alreadyHitUnits**: List of units to exclude from the search.
 
 **Returns:**
-- The first eligible unit found, or null if none found.
+- `Unit`: The first eligible unit found, or null if none found.
 
 ---
 
 <a id="combat--damage-methods-getnearbymook"></a>
-#### GetNearbyMook
+#### `public static Mook GetNearbyMook(float xRange, float yRange, float x, float y, int direction, bool canBeDead = true)`
 
 Finds the nearest enemy mook in a specified horizontal direction. Uses Manhattan
  distance and filters by direction, health status, and unit type.
 
 **Parameters:**
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **x** (`float`): The X coordinate to search from
-- **y** (`float`): The Y coordinate to search from
-- **direction** (`int`): The horizontal direction to search (1 for right, -1 for left)
-- **canBeDead** (`bool`): Whether to include dead mooks in the search
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **float x**: The X coordinate to search from
+- **float y**: The Y coordinate to search from
+- **int direction**: The horizontal direction to search (1 for right, -1 for left)
+- **bool canBeDead**: Whether to include dead mooks in the search
 
 **Returns:**
-- The nearest mook matching criteria, or null if none found
+- `Mook`: The nearest mook matching criteria, or null if none found
 
 ---
 
 <a id="combat--damage-methods-getnearbymookvertical"></a>
-#### GetNearbyMookVertical
+#### `public static Mook GetNearbyMookVertical(float xRange, float yRange, float x, float y, int direction, bool canBeDead = true)`
 
 Finds the nearest enemy mook in a specified vertical direction. Uses Manhattan
  distance and filters by direction, health status, and unit type.
 
 **Parameters:**
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **x** (`float`): The X coordinate to search from
-- **y** (`float`): The Y coordinate to search from
-- **direction** (`int`): The vertical direction to search (1 for up, -1 for down)
-- **canBeDead** (`bool`): Whether to include dead mooks in the search
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **float x**: The X coordinate to search from
+- **float y**: The Y coordinate to search from
+- **int direction**: The vertical direction to search (1 for up, -1 for down)
+- **bool canBeDead**: Whether to include dead mooks in the search
 
 **Returns:**
-- The nearest mook matching criteria, or null if none found
+- `Mook`: The nearest mook matching criteria, or null if none found
 
 ---
 
 <a id="combat--damage-methods-headshotunit"></a>
-#### HeadShotUnit
+#### `public static void HeadShotUnit(MonoBehaviour damageSender, Unit unit, int damage, DamageType damageType, float xI, float yI, int direction, bool knock, float xHit, float yHit)`
 
 Applies headshot damage to a unit with special headshot mechanics. Checks damage
  policies before applying damage and handles knockback separately.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that caused the headshot
-- **unit** (`Unit`): The unit to headshot
-- **damage** (`int`): The amount of damage to deal
-- **damageType** (`DamageType`): The type of damage being dealt
-- **xI** (`float`): The horizontal knockback force
-- **yI** (`float`): The vertical knockback force
-- **direction** (`int`): The direction of the hit (-1 for left, 1 for right)
-- **knock** (`bool`): Whether to apply knockback to the unit
-- **xHit** (`float`): The X position where the headshot hit
-- **yHit** (`float`): The Y position where the headshot hit
+- **MonoBehaviour damageSender**: The object that caused the headshot
+- **Unit unit**: The unit to headshot
+- **int damage**: The amount of damage to deal
+- **DamageType damageType**: The type of damage being dealt
+- **float xI**: The horizontal knockback force
+- **float yI**: The vertical knockback force
+- **int direction**: The direction of the hit (-1 for left, 1 for right)
+- **bool knock**: Whether to apply knockback to the unit
+- **float xHit**: The X position where the headshot hit
+- **float yHit**: The Y position where the headshot hit
 
 ---
 
 <a id="combat--damage-methods-hitalllivingunits"></a>
-#### HitAllLivingUnits
+#### `public static bool HitAllLivingUnits(MonoBehaviour damageSender, int playerNum, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, List<Unit> alreadyHit)`
 
 Damages all living units regardless of team within a rectangular area. Used for
  environmental hazards or attacks that damage everyone, including allies, except the
  damage sender's own player number.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage..
-- **playerNum** (`int`): The player number who caused the damage (units with this playerNum are immune).
-- **damage** (`int`): The amount of damage to inflict on each hit unit.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
+- **MonoBehaviour damageSender**: The object that is causing the damage..
+- **int playerNum**: The player number who caused the damage (units with this playerNum are immune).
+- **int damage**: The amount of damage to inflict on each hit unit.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitalllivingunits"></a>
-#### HitAllLivingUnits
+#### `public static bool HitAllLivingUnits(MonoBehaviour damageSender, int playerNum, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, List<Unit> alreadyHit)`
 
 Damages all living units regardless of team, tracking which units have been hit.
  Allows for damage effects that need to avoid hitting the same unit multiple times
  across multiple calls.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage..
-- **playerNum** (`int`): The player number who caused the damage (units with this playerNum are immune).
-- **damage** (`int`): The amount of damage to inflict on each hit unit.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **alreadyHit** (`List{Unit}`): List of units to skip and to add newly hit units to.
+- **MonoBehaviour damageSender**: The object that is causing the damage..
+- **int playerNum**: The player number who caused the damage (units with this playerNum are immune).
+- **int damage**: The amount of damage to inflict on each hit unit.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **System.Collections.Generic.List{Unit} alreadyHit**: List of units to skip and to add newly hit units to.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitclosestunit"></a>
-#### HitClosestUnit
+#### `public static Unit HitClosestUnit(MonoBehaviour damageSender, int playerNum, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool knock, bool canGib, bool firedLocally, bool checkIfUnitIsLocallyOwned, bool hitDead = true)`
 
 Finds and damages the closest unit within range, checking line of sight. Prioritizes
  living units over dead ones but can optionally hit dead units if no living targets
  exist.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage.
-- **playerNum** (`int`): The player number of the attacker (determines which units are enemies)
-- **damage** (`int`): The amount of damage to deal
-- **damageType** (`DamageType`): The type of damage being dealt
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **xI** (`float`): The horizontal knockback force
-- **yI** (`float`): The vertical knockback force
-- **knock** (`bool`): Whether to apply knockback
-- **canGib** (`bool`): If false, dead units receive 0 damage (prevents gibbing)
-- **firedLocally** (`bool`): Whether this damage was initiated locally (unused in this method)
-- **checkIfUnitIsLocallyOwned** (`bool`): Whether to check unit ownership (unused in this method)
-- **hitDead** (`bool`): Whether dead units can be targeted (default true)
+- **MonoBehaviour damageSender**: The object that is causing the damage.
+- **int playerNum**: The player number of the attacker (determines which units are enemies)
+- **int damage**: The amount of damage to deal
+- **DamageType damageType**: The type of damage being dealt
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **float xI**: The horizontal knockback force
+- **float yI**: The vertical knockback force
+- **bool knock**: Whether to apply knockback
+- **bool canGib**: If false, dead units receive 0 damage (prevents gibbing)
+- **bool firedLocally**: Whether this damage was initiated locally (unused in this method)
+- **bool checkIfUnitIsLocallyOwned**: Whether to check unit ownership (unused in this method)
+- **bool hitDead**: Whether dead units can be targeted (default true)
 
 **Returns:**
-- The unit that was hit, or null if no valid target was found
+- `Unit`: The unit that was hit, or null if no valid target was found
 
 ---
 
 <a id="combat--damage-methods-hitdeadunits"></a>
-#### HitDeadUnits
+#### `public static bool HitDeadUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float range, float x, float y, float xI, float yI, bool penetrates, bool knock)`
 
 Damages only dead units (corpses) within a square area. Used for attacks that can
  destroy or further damage corpses, such as explosives that gib bodies or effects
  that prevent resurrection.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage..
-- **damage** (`int`): The amount of damage to inflict on each corpse.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects corpse reactions).
-- **range** (`float`): The square radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to corpses.
-- **yI** (`float`): The vertical impulse force to apply to corpses.
-- **penetrates** (`bool`): If true, damage continues through corpses; if false, stops at the first corpse hit.
-- **knock** (`bool`): Whether to apply knockback force to corpses.
+- **MonoBehaviour damageSender**: The object that is causing the damage..
+- **int damage**: The amount of damage to inflict on each corpse.
+- **DamageType damageType**: The type of damage being inflicted (affects corpse reactions).
+- **float range**: The square radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to corpses.
+- **float yI**: The vertical impulse force to apply to corpses.
+- **bool penetrates**: If true, damage continues through corpses; if false, stops at the first corpse hit.
+- **bool knock**: Whether to apply knockback force to corpses.
 
 **Returns:**
-- True if at least one corpse was hit, false otherwise.
+- `bool`: True if at least one corpse was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hithellunits"></a>
-#### HitHellUnits
+#### `public static bool HitHellUnits(MonoBehaviour damageSender, int playerNum, int damage, DamageType damageType, float range, float x, float y, float xI, float yI, bool penetrates, bool knock, bool ignoreDeadUnits, bool onlyGroundUnits = false, bool canHeadshot = true)`
 
 Damages only hell-type enemy units within a square area. Used for attacks that
  specifically target demonic enemies while ignoring regular units, with options to
  filter by unit state and position.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage..
-- **playerNum** (`int`): The player number who caused the damage, used for team damage rules.
-- **damage** (`int`): The amount of damage to inflict on each hit unit.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **range** (`float`): The square radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **ignoreDeadUnits** (`bool`): If true, only damages living units.
-- **onlyGroundUnits** (`bool`): If true, only hits units that are on the ground. Default is false.
-- **canHeadshot** (`bool`): Whether this damage can trigger headshots. Default is true.
+- **MonoBehaviour damageSender**: The object that is causing the damage..
+- **int playerNum**: The player number who caused the damage, used for team damage rules.
+- **int damage**: The amount of damage to inflict on each hit unit.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float range**: The square radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool ignoreDeadUnits**: If true, only damages living units.
+- **bool onlyGroundUnits**: If true, only hits units that are on the ground. Default is false.
+- **bool canHeadshot**: Whether this damage can trigger headshots. Default is true.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitlivingheroes"></a>
-#### HitLivingHeroes
+#### `public static bool HitLivingHeroes(MonoBehaviour damageSender, int playerNum, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, bool hitHeroes)`
 
 Selectively damages either heroes or non-hero units based on the hitHeroes
  parameter. Used for attacks that need to differentiate between player characters and
  enemies, such as mind control effects or faction-specific attacks.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the damage.
-- **playerNum** (`int`): The player number who caused the damage, used for team damage rules.
-- **damage** (`int`): The amount of damage to inflict on each hit unit.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **hitHeroes** (`bool`): If true, only damages hero units; if false, only damages non-hero units.
+- **MonoBehaviour damageSender**: The object causing the damage.
+- **int playerNum**: The player number who caused the damage, used for team damage rules.
+- **int damage**: The amount of damage to inflict on each hit unit.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool hitHeroes**: If true, only damages hero units; if false, only damages non-hero units.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitlivingunits"></a>
-#### HitLivingUnits
+#### `public static bool HitLivingUnits(MonoBehaviour damageSender, int playerNum, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, bool canHeadshot = true, bool onlyGroundUnits = false)`
 
 Damages only living units within a square area. This overload uses equal horizontal
  and vertical range for a square hit area, commonly used for explosions and
  area-of-effect attacks.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the damage.
-- **playerNum** (`int`): The player number who caused the damage, used for team damage rules.
-- **damage** (`int`): The amount of damage to inflict on each hit unit.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **range** (`float`): The square radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **canHeadshot** (`bool`): Whether this damage can trigger headshots. Default is true.
-- **onlyGroundUnits** (`bool`): If true, only hits units that are on the ground. Default is false.
+- **MonoBehaviour damageSender**: The object causing the damage.
+- **int playerNum**: The player number who caused the damage, used for team damage rules.
+- **int damage**: The amount of damage to inflict on each hit unit.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float range**: The square radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool canHeadshot**: Whether this damage can trigger headshots. Default is true.
+- **bool onlyGroundUnits**: If true, only hits units that are on the ground. Default is false.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitlivingunits"></a>
-#### HitLivingUnits
+#### `public static bool HitLivingUnits(MonoBehaviour damageSender, int playerNum, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, bool canHeadshot = true, bool onlyGroundUnits = false)`
 
 Damages only living units within a rectangular area. Provides separate control over
  horizontal and vertical hit ranges, useful for attacks with non-square areas of
  effect.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the damage.
-- **playerNum** (`int`): The player number who caused the damage, used for team damage rules.
-- **damage** (`int`): The amount of damage to inflict on each hit unit.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **canHeadshot** (`bool`): Whether this damage can trigger headshots. Default is true.
-- **onlyGroundUnits** (`bool`): If true, only hits units that are on the ground. Default is false.
+- **MonoBehaviour damageSender**: The object causing the damage.
+- **int playerNum**: The player number who caused the damage, used for team damage rules.
+- **int damage**: The amount of damage to inflict on each hit unit.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool canHeadshot**: Whether this damage can trigger headshots. Default is true.
+- **bool onlyGroundUnits**: If true, only hits units that are on the ground. Default is false.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages units within a square range using basic hit detection. Convenience overload
  that delegates to the canGib version with gibbing enabled by default.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the damage.
-- **avoidID** (`MonoBehaviour`): Unit to avoid damaging (unless it catches friendly bullets)
-- **playerNum** (`int`): The player number dealing damage (used for team damage rules)
-- **damage** (`int`): The amount of damage to inflict on each hit unit
-- **damageType** (`DamageType`): The type of damage being dealt (affects unit reactions and effects)
-- **range** (`float`): The hit detection range (used for both horizontal and vertical axes)
-- **x** (`float`): The X coordinate of the damage center point
-- **y** (`float`): The Y coordinate of the damage center point
-- **xI** (`float`): The horizontal knockback force
-- **yI** (`float`): The vertical knockback force
-- **penetrates** (`bool`): Whether damage penetrates through units
-- **knock** (`bool`): Whether to apply knockback
+- **MonoBehaviour damageSender**: The object causing the damage.
+- **MonoBehaviour avoidID**: Unit to avoid damaging (unless it catches friendly bullets)
+- **int playerNum**: The player number dealing damage (used for team damage rules)
+- **int damage**: The amount of damage to inflict on each hit unit
+- **DamageType damageType**: The type of damage being dealt (affects unit reactions and effects)
+- **float range**: The hit detection range (used for both horizontal and vertical axes)
+- **float x**: The X coordinate of the damage center point
+- **float y**: The Y coordinate of the damage center point
+- **float xI**: The horizontal knockback force
+- **float yI**: The vertical knockback force
+- **bool penetrates**: Whether damage penetrates through units
+- **bool knock**: Whether to apply knockback
 
 **Returns:**
-- True if any units were hit, false otherwise
+- `bool`: True if any units were hit, false otherwise
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages units within a square range with gibbing control. Convenience overload that
  delegates to the rectangular version with equal x/y ranges and headshots enabled by
  default.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the damage.
-- **avoidID** (`MonoBehaviour`): Unit to avoid damaging (unless it catches friendly bullets)
-- **playerNum** (`int`): The player number dealing damage (used for team damage rules)
-- **damage** (`int`): The base damage amount
-- **damageType** (`DamageType`): The type of damage being dealt (affects unit reactions and effects)
-- **range** (`float`): The damage range (used for both axes)
-- **x** (`float`): The X coordinate of the damage source
-- **y** (`float`): The Y coordinate of the damage source
-- **xI** (`float`): The horizontal knockback force
-- **yI** (`float`): The vertical knockback force
-- **penetrates** (`bool`): Whether damage penetrates through units
-- **knock** (`bool`): Whether to apply knockback
-- **canGib** (`bool`): Whether units can be gibbed when killed
+- **MonoBehaviour damageSender**: The object causing the damage.
+- **MonoBehaviour avoidID**: Unit to avoid damaging (unless it catches friendly bullets)
+- **int playerNum**: The player number dealing damage (used for team damage rules)
+- **int damage**: The base damage amount
+- **DamageType damageType**: The type of damage being dealt (affects unit reactions and effects)
+- **float range**: The damage range (used for both axes)
+- **float x**: The X coordinate of the damage source
+- **float y**: The Y coordinate of the damage source
+- **float xI**: The horizontal knockback force
+- **float yI**: The vertical knockback force
+- **bool penetrates**: Whether damage penetrates through units
+- **bool knock**: Whether to apply knockback
+- **bool canGib**: Whether units can be gibbed when killed
 
 **Returns:**
-- True if any units were hit, false otherwise
+- `bool`: True if any units were hit, false otherwise
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages units within a rectangular area with separate x/y ranges and headshot
  control. Convenience overload that delegates to the full implementation with default
  blood color tracking and no hit unit list.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the damage.
-- **avoidID** (`MonoBehaviour`): Unit to avoid damaging (unless it catches friendly bullets)
-- **playerNum** (`int`): The player number dealing damage (used for team damage rules)
-- **damage** (`int`): The amount of damage to inflict on each hit unit.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **canGib** (`bool`): Whether dead units can be gibbed (blown apart) by this damage.
-- **canHeadShot** (`bool`): Whether this damage can trigger headshots for increased damage (default: true)
+- **MonoBehaviour damageSender**: The object causing the damage.
+- **MonoBehaviour avoidID**: Unit to avoid damaging (unless it catches friendly bullets)
+- **int playerNum**: The player number dealing damage (used for team damage rules)
+- **int damage**: The amount of damage to inflict on each hit unit.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool canGib**: Whether dead units can be gibbed (blown apart) by this damage.
+- **bool canHeadShot**: Whether this damage can trigger headshots for increased damage (default: true)
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Core implementation of HitUnits with full parameter control. This is the main
  implementation that handles all unit damage logic, with options for blood color
@@ -1353,339 +1353,339 @@ Core implementation of HitUnits with full parameter control. This is the main
  HitUnits overloads delegate to this method.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage..
-- **avoidID** (`MonoBehaviour`): Optional unit to exclude from damage, unless they have CatchFriendlyBullets enabled.
-- **playerNum** (`int`): The player number dealing damage (used for team damage rules)
-- **damage** (`int`): The amount of damage to inflict on each hit unit.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **canGib** (`bool`): Whether dead units can be gibbed (blown apart) by this damage.
-- **canHeadShot** (`bool`): Whether this damage can trigger headshots for increased damage.
-- **bloodColor** (`out BloodColor`): Output parameter that returns the blood color of the last unit hit.
-- **hitUnits** (`List{Unit}`): Optional list to populate with all units that were hit by this damage.
-- **onlyDamageInRadius** (`bool`): If true, applies damage only to units within a circular radius instead of rectangular area.
+- **MonoBehaviour damageSender**: The object that is causing the damage..
+- **MonoBehaviour avoidID**: Optional unit to exclude from damage, unless they have CatchFriendlyBullets enabled.
+- **int playerNum**: The player number dealing damage (used for team damage rules)
+- **int damage**: The amount of damage to inflict on each hit unit.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool canGib**: Whether dead units can be gibbed (blown apart) by this damage.
+- **bool canHeadShot**: Whether this damage can trigger headshots for increased damage.
+- **out BloodColor bloodColor**: Output parameter that returns the blood color of the last unit hit.
+- **System.Collections.Generic.List{Unit} hitUnits**: Optional list to populate with all units that were hit by this damage.
+- **bool onlyDamageInRadius**: If true, applies damage only to units within a circular radius instead of rectangular area.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages units along a line segment between two points. Standalone implementation for
  line-based damage detection, useful for beam weapons, laser attacks, or linear area
  effects. Always applies upward knockback.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage..
-- **avoidID** (`MonoBehaviour`): Unit to avoid damaging (currently not implemented in this overload)
-- **playerNum** (`int`): The player number dealing damage (used for team damage rules)
-- **damage** (`int`): The amount of damage to inflict on each hit unit.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **startPos** (`Vector3`): The starting position of the line segment
-- **endPos** (`Vector3`): The ending position of the line segment
-- **width** (`float`): The width of the line for hit detection (perpendicular distance from line)
+- **MonoBehaviour damageSender**: The object that is causing the damage..
+- **MonoBehaviour avoidID**: Unit to avoid damaging (currently not implemented in this overload)
+- **int playerNum**: The player number dealing damage (used for team damage rules)
+- **int damage**: The amount of damage to inflict on each hit unit.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **Vector3 startPos**: The starting position of the line segment
+- **Vector3 endPos**: The ending position of the line segment
+- **float width**: The width of the line for hit detection (perpendicular distance from line)
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages units within a square range with hit tracking and corpse filtering.
  Convenience overload that delegates to the corpse damage version with equal damage
  values for living and dead units.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage..
-- **playerNum** (`int`): The player number dealing damage (used for team damage rules)
-- **damage** (`int`): The amount of damage to inflict on each hit unit.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **range** (`float`): The square radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **canGib** (`bool`): Whether dead units can be gibbed (blown apart) by this damage.
-- **alreadyHitUnits** (`List{Unit}`): List of units to skip and to add newly hit units to.
-- **ignoreDeadUnits** (`bool`): If true, only damages living units.
-- **canHeadshot** (`bool`): Whether this damage can trigger headshots.
+- **MonoBehaviour damageSender**: The object that is causing the damage..
+- **int playerNum**: The player number dealing damage (used for team damage rules)
+- **int damage**: The amount of damage to inflict on each hit unit.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float range**: The square radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool canGib**: Whether dead units can be gibbed (blown apart) by this damage.
+- **System.Collections.Generic.List{Unit} alreadyHitUnits**: List of units to skip and to add newly hit units to.
+- **bool ignoreDeadUnits**: If true, only damages living units.
+- **bool canHeadshot**: Whether this damage can trigger headshots.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages units with separate damage values for living and dead units. Convenience
  overload that delegates to the rectangular version with equal x/y ranges. Useful for
  explosions that need different corpse damage.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage..
-- **playerNum** (`int`): The player number dealing damage (used for team damage rules)
-- **damage** (`int`): The amount of damage to inflict on living units
-- **corpseDamage** (`int`): The amount of damage to inflict on dead units (corpses)
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **range** (`float`): The square radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **canGib** (`bool`): Whether dead units can be gibbed (blown apart) by this damage.
-- **alreadyHitUnits** (`List{Unit}`): List of units to skip and to add newly hit units to.
-- **canHeadshot** (`bool`): Whether this damage can trigger headshots (default: false)
+- **MonoBehaviour damageSender**: The object that is causing the damage..
+- **int playerNum**: The player number dealing damage (used for team damage rules)
+- **int damage**: The amount of damage to inflict on living units
+- **int corpseDamage**: The amount of damage to inflict on dead units (corpses)
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float range**: The square radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool canGib**: Whether dead units can be gibbed (blown apart) by this damage.
+- **System.Collections.Generic.List{Unit} alreadyHitUnits**: List of units to skip and to add newly hit units to.
+- **bool canHeadshot**: Whether this damage can trigger headshots (default: false)
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Core implementation for damage with separate corpse damage values and rectangular
  areas. This is a standalone implementation (not a delegation) that handles all the
  damage logic for cases where living and dead units need different damage amounts.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage..
-- **playerNum** (`int`): The player number dealing damage (used for team damage rules)
-- **damage** (`int`): The amount of damage to inflict on living units.
-- **corpseDamage** (`int`): The amount of damage to inflict on dead units (corpses).
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **canGib** (`bool`): Whether dead units can be gibbed (blown apart) by this damage.
-- **alreadyHitUnits** (`List{Unit}`): List of units to skip and to add newly hit units to.
-- **ignoreDeadUnits** (`bool`): If true, only damages living units.
-- **canHeadshot** (`bool`): Whether this damage can trigger headshots.
+- **MonoBehaviour damageSender**: The object that is causing the damage..
+- **int playerNum**: The player number dealing damage (used for team damage rules)
+- **int damage**: The amount of damage to inflict on living units.
+- **int corpseDamage**: The amount of damage to inflict on dead units (corpses).
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool canGib**: Whether dead units can be gibbed (blown apart) by this damage.
+- **System.Collections.Generic.List{Unit} alreadyHitUnits**: List of units to skip and to add newly hit units to.
+- **bool ignoreDeadUnits**: If true, only damages living units.
+- **bool canHeadshot**: Whether this damage can trigger headshots.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages units with BroforceObject list tracking for mixed object types. Standalone
  implementation that tracks hit objects as BroforceObject instead of Unit, allowing
  for more flexible hit tracking across different game object types.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage..
-- **playerNum** (`int`): The player number dealing damage (used for team damage rules)
-- **damage** (`int`): The amount of damage to inflict on living units.
-- **corpseDamage** (`int`): The amount of damage to inflict on dead units (corpses).
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the damage center point.
-- **y** (`float`): The Y coordinate of the damage center point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **canGib** (`bool`): Whether dead units can be gibbed (blown apart) by this damage.
-- **alreadyHitObjects** (`List{BroforceObject}`): List of BroforceObjects to skip and to add newly hit units to.
-- **canHeadshot** (`bool`): Whether this damage can trigger headshots. Default is false.
+- **MonoBehaviour damageSender**: The object that is causing the damage..
+- **int playerNum**: The player number dealing damage (used for team damage rules)
+- **int damage**: The amount of damage to inflict on living units.
+- **int corpseDamage**: The amount of damage to inflict on dead units (corpses).
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the damage center point.
+- **float y**: The Y coordinate of the damage center point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool canGib**: Whether dead units can be gibbed (blown apart) by this damage.
+- **System.Collections.Generic.List{BroforceObject} alreadyHitObjects**: List of BroforceObjects to skip and to add newly hit units to.
+- **bool canHeadshot**: Whether this damage can trigger headshots. Default is false.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages all units within a square range regardless of team. Convenience overload
  that delegates to the rectangular version with equal x/y ranges. No avoidID
  parameter means all units can be damaged.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage.
-- **damage** (`int`): The amount of damage to inflict on each hit unit
-- **damageType** (`DamageType`): The type of damage being dealt (affects unit reactions and effects)
-- **range** (`float`): The hit detection range (used for both horizontal and vertical axes)
-- **x** (`float`): The X coordinate of the damage center point
-- **y** (`float`): The Y coordinate of the damage center point
-- **xI** (`float`): The horizontal knockback force
-- **yI** (`float`): The vertical knockback force
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at first non-dead unit
-- **knock** (`bool`): Whether to apply knockback to damaged units
+- **MonoBehaviour damageSender**: The object that is causing the damage.
+- **int damage**: The amount of damage to inflict on each hit unit
+- **DamageType damageType**: The type of damage being dealt (affects unit reactions and effects)
+- **float range**: The hit detection range (used for both horizontal and vertical axes)
+- **float x**: The X coordinate of the damage center point
+- **float y**: The Y coordinate of the damage center point
+- **float xI**: The horizontal knockback force
+- **float yI**: The vertical knockback force
+- **bool penetrates**: If true, damage continues through units; if false, stops at first non-dead unit
+- **bool knock**: Whether to apply knockback to damaged units
 
 **Returns:**
-- True if at least one unit was hit, false otherwise
+- `bool`: True if at least one unit was hit, false otherwise
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages all units within a rectangular area regardless of team. Standalone
  implementation without avoidID that hits all units in range. Includes special
  penetration logic that reduces penetration chance based on unit mass.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage.
-- **damage** (`int`): The amount of damage to inflict on each hit unit
-- **damageType** (`DamageType`): The type of damage being dealt (affects unit reactions and effects)
-- **xRange** (`float`): The horizontal range of the damage area
-- **yRange** (`float`): The vertical range of the damage area
-- **x** (`float`): The X coordinate of the damage center point
-- **y** (`float`): The Y coordinate of the damage center point
-- **xI** (`float`): The horizontal knockback force
-- **yI** (`float`): The vertical knockback force
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at first non-dead unit
-- **knock** (`bool`): Whether to apply knockback to damaged units
+- **MonoBehaviour damageSender**: The object that is causing the damage.
+- **int damage**: The amount of damage to inflict on each hit unit
+- **DamageType damageType**: The type of damage being dealt (affects unit reactions and effects)
+- **float xRange**: The horizontal range of the damage area
+- **float yRange**: The vertical range of the damage area
+- **float x**: The X coordinate of the damage center point
+- **float y**: The Y coordinate of the damage center point
+- **float xI**: The horizontal knockback force
+- **float yI**: The vertical knockback force
+- **bool penetrates**: If true, damage continues through units; if false, stops at first non-dead unit
+- **bool knock**: Whether to apply knockback to damaged units
 
 **Returns:**
-- True if at least one unit was hit, false otherwise
+- `bool`: True if at least one unit was hit, false otherwise
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages all units within a square range and tracks blood color. Convenience overload
  that delegates to the rectangular version with equal x/y ranges. Used when visual
  blood effects are needed.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage.
-- **damage** (`int`): The amount of damage to inflict on each hit unit
-- **damageType** (`DamageType`): The type of damage being dealt (affects unit reactions and effects)
-- **range** (`float`): The range in both X and Y directions
-- **x** (`float`): The X coordinate of the damage center point
-- **y** (`float`): The Y coordinate of the damage center point
-- **xI** (`float`): The horizontal knockback force
-- **yI** (`float`): The vertical knockback force
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at first non-dead unit
-- **knock** (`bool`): Whether to apply knockback to damaged units
-- **bloodColor** (`out BloodColor`): Output parameter that returns the blood color of the last unit hit
+- **MonoBehaviour damageSender**: The object that is causing the damage.
+- **int damage**: The amount of damage to inflict on each hit unit
+- **DamageType damageType**: The type of damage being dealt (affects unit reactions and effects)
+- **float range**: The range in both X and Y directions
+- **float x**: The X coordinate of the damage center point
+- **float y**: The Y coordinate of the damage center point
+- **float xI**: The horizontal knockback force
+- **float yI**: The vertical knockback force
+- **bool penetrates**: If true, damage continues through units; if false, stops at first non-dead unit
+- **bool knock**: Whether to apply knockback to damaged units
+- **out BloodColor bloodColor**: Output parameter that returns the blood color of the last unit hit
 
 **Returns:**
-- True if at least one unit was hit, false otherwise
+- `bool`: True if at least one unit was hit, false otherwise
 
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `public static bool HitUnits(MonoBehaviour damageSender, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool knock, ref BloodColor bloodColor)`
 
 Damages all units within a rectangular area and tracks blood color. Standalone
  implementation without team filtering that includes blood color tracking for visual
  effects and special penetration reduction based on unit mass.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage.
-- **damage** (`int`): The amount of damage to inflict on each hit unit
-- **damageType** (`DamageType`): The type of damage being dealt (affects unit reactions and effects)
-- **xRange** (`float`): The horizontal range of the damage area
-- **yRange** (`float`): The vertical range of the damage area
-- **x** (`float`): The X coordinate of the damage center point
-- **y** (`float`): The Y coordinate of the damage center point
-- **xI** (`float`): The horizontal knockback force
-- **yI** (`float`): The vertical knockback force
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at first non-dead unit
-- **knock** (`bool`): Whether to apply knockback to damaged units
-- **bloodColor** (`out BloodColor`): Output parameter that will contain the blood color of the last hit unit
+- **MonoBehaviour damageSender**: The object that is causing the damage.
+- **int damage**: The amount of damage to inflict on each hit unit
+- **DamageType damageType**: The type of damage being dealt (affects unit reactions and effects)
+- **float xRange**: The horizontal range of the damage area
+- **float yRange**: The vertical range of the damage area
+- **float x**: The X coordinate of the damage center point
+- **float y**: The Y coordinate of the damage center point
+- **float xI**: The horizontal knockback force
+- **float yI**: The vertical knockback force
+- **bool penetrates**: If true, damage continues through units; if false, stops at first non-dead unit
+- **bool knock**: Whether to apply knockback to damaged units
+- **out BloodColor bloodColor**: Output parameter that will contain the blood color of the last hit unit
 
 **Returns:**
-- True if at least one unit was hit, false otherwise
+- `bool`: True if at least one unit was hit, false otherwise
 
 ---
 
 <a id="combat--damage-methods-hitunitswitharrow"></a>
-#### HitUnitsWithArrow
+#### `public static bool HitUnitsWithArrow(MonoBehaviour damageSender, Arrow arrow, int playerNum, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool knock)`
 
 Specialized hit detection for arrow projectiles that destroys the arrow on impact.
  Handles headshot detection and applies appropriate damage based on hit location,
  simulating realistic arrow physics where the projectile stops on impact.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage. (typically the bow or crossbow).
-- **arrow** (`Arrow`): The arrow projectile instance that will be destroyed on hit.
-- **playerNum** (`int`): The player number who shot the arrow, used for team damage rules.
-- **damage** (`int`): The amount of damage to inflict on hit.
-- **damageType** (`DamageType`): The type of damage being inflicted (typically Bullet for arrows).
-- **xRange** (`float`): The horizontal hit detection range from the arrow's position.
-- **yRange** (`float`): The vertical hit detection range from the arrow's position.
-- **x** (`float`): The X coordinate of the arrow.
-- **y** (`float`): The Y coordinate of the arrow.
-- **xI** (`float`): The horizontal velocity/force of the arrow for knockback.
-- **yI** (`float`): The vertical velocity/force of the arrow for knockback.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
+- **MonoBehaviour damageSender**: The object that is causing the damage. (typically the bow or crossbow).
+- **Arrow arrow**: The arrow projectile instance that will be destroyed on hit.
+- **int playerNum**: The player number who shot the arrow, used for team damage rules.
+- **int damage**: The amount of damage to inflict on hit.
+- **DamageType damageType**: The type of damage being inflicted (typically Bullet for arrows).
+- **float xRange**: The horizontal hit detection range from the arrow's position.
+- **float yRange**: The vertical hit detection range from the arrow's position.
+- **float x**: The X coordinate of the arrow.
+- **float y**: The Y coordinate of the arrow.
+- **float xI**: The horizontal velocity/force of the arrow for knockback.
+- **float yI**: The vertical velocity/force of the arrow for knockback.
+- **bool knock**: Whether to apply knockback force to hit units.
 
 **Returns:**
-- Always returns false after processing hits (arrow is destroyed on impact).
+- `bool`: Always returns false after processing hits (arrow is destroyed on impact).
 
 ---
 
 <a id="combat--damage-methods-inseminateunits"></a>
-#### InseminateUnits
+#### `public static bool InseminateUnits(AlienFaceHugger inseminator, int playerNum, float xRange, float yRange, float x, float y, float xI, float yI)`
 
 Attempts to implant alien parasites into eligible units within range. Used by
  AlienFaceHugger enemies to infect heroes with chest-bursting aliens. Only affects
  non-replicant heroes that can be inseminated.
 
 **Parameters:**
-- **inseminator** (`AlienFaceHugger`): The AlienFaceHugger performing the insemination.
-- **playerNum** (`int`): The player number of the face hugger, used for team damage rules.
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the insemination attempt center point.
-- **y** (`float`): The Y coordinate of the insemination attempt center point.
-- **xI** (`float`): The horizontal velocity of the face hugger (affects insemination angle).
-- **yI** (`float`): The vertical velocity of the face hugger (affects insemination angle).
+- **AlienFaceHugger inseminator**: The AlienFaceHugger performing the insemination.
+- **int playerNum**: The player number of the face hugger, used for team damage rules.
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the insemination attempt center point.
+- **float y**: The Y coordinate of the insemination attempt center point.
+- **float xI**: The horizontal velocity of the face hugger (affects insemination angle).
+- **float yI**: The vertical velocity of the face hugger (affects insemination angle).
 
 **Returns:**
-- True if a unit was successfully inseminated, false otherwise.
+- `bool`: True if a unit was successfully inseminated, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-knockanddamageunit"></a>
-#### KnockAndDamageUnit
+#### `public static void KnockAndDamageUnit(MonoBehaviour damageSender, Unit unit, int damage, DamageType damageType, float xI, float yI, int direction, bool knock, float hitX, float hitY, bool sendPosAndVelocityAcrossNetwork = false)`
 
 Applies knockback and damage to a unit. This is a convenience overload that calls
  the more detailed version with default hit position parameters (-100, -100).
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the damage
-- **unit** (`Unit`): The unit to knock and damage
-- **damage** (`int`): Amount of damage to apply
-- **damageType** (`DamageType`): Type of damage being applied
-- **xI** (`float`): Horizontal knockback velocity
-- **yI** (`float`): Vertical knockback velocity
-- **direction** (`int`): Direction of the attack (-1 for left, 1 for right, 0 for no specific direction)
-- **knock** (`bool`): Whether to apply knockback to the unit
+- **MonoBehaviour damageSender**: The object causing the damage
+- **Unit unit**: The unit to knock and damage
+- **int damage**: Amount of damage to apply
+- **DamageType damageType**: Type of damage being applied
+- **float xI**: Horizontal knockback velocity
+- **float yI**: Vertical knockback velocity
+- **int direction**: Direction of the attack (-1 for left, 1 for right, 0 for no specific direction)
+- **bool knock**: Whether to apply knockback to the unit
 
 ---
 
 <a id="combat--damage-methods-knockanddamageunit"></a>
-#### KnockAndDamageUnit
+#### `public static void KnockAndDamageUnit(MonoBehaviour damageSender, Unit unit, int damage, DamageType damageType, float xI, float yI, int direction, bool knock, float hitX, float hitY, bool sendPosAndVelocityAcrossNetwork = false)`
 
 Applies knockback and damage to a unit with full control over hit position. Handles
  damage policy validation to determine if damage should be applied based on the
@@ -1693,72 +1693,72 @@ Applies knockback and damage to a unit with full control over hit position. Hand
  prevent NaN issues.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object causing the damage
-- **unit** (`Unit`): The unit to knock and damage
-- **damage** (`int`): Amount of damage to apply
-- **damageType** (`DamageType`): Type of damage being applied
-- **xI** (`float`): Horizontal knockback velocity (will be set to 0 if NaN)
-- **yI** (`float`): Vertical knockback velocity (will be set to 0 if NaN)
-- **direction** (`int`): Direction of the attack (-1 for left, 1 for right, 0 for no specific direction)
-- **knock** (`bool`): Whether to apply knockback to the unit
-- **hitX** (`float`): X position where the hit occurred
-- **hitY** (`float`): Y position where the hit occurred
-- **sendPosAndVelocityAcrossNetwork** (`bool`): Whether to synchronize position and velocity (networking functionality excluded for modding)
+- **MonoBehaviour damageSender**: The object causing the damage
+- **Unit unit**: The unit to knock and damage
+- **int damage**: Amount of damage to apply
+- **DamageType damageType**: Type of damage being applied
+- **float xI**: Horizontal knockback velocity (will be set to 0 if NaN)
+- **float yI**: Vertical knockback velocity (will be set to 0 if NaN)
+- **int direction**: Direction of the attack (-1 for left, 1 for right, 0 for no specific direction)
+- **bool knock**: Whether to apply knockback to the unit
+- **float hitX**: X position where the hit occurred
+- **float hitY**: Y position where the hit occurred
+- **bool sendPosAndVelocityAcrossNetwork**: Whether to synchronize position and velocity (networking functionality excluded for modding)
 
 ---
 
 <a id="combat--damage-methods-knockmooks"></a>
-#### KnockMooks
+#### `public static bool KnockMooks(MonoBehaviour damageSender, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool livingUnits, bool onlyGroundUnits = true)`
 
 Applies knockback to enemy units (mooks) without dealing damage. Used for crowd
  control effects that push enemies away without harming them, such as sonic booms or
  force pushes.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that initiated the knockback.
-- **damageType** (`DamageType`): The type of force being applied (affects knockback behavior).
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the knockback center point.
-- **y** (`float`): The Y coordinate of the knockback center point.
-- **xI** (`float`): The horizontal impulse force to apply.
-- **yI** (`float`): The vertical impulse force to apply.
-- **penetrates** (`bool`): If true, knockback continues through units; if false, stops at the first unit hit.
-- **livingUnits** (`bool`): If true, only affects living units; if false, affects all units.
-- **onlyGroundUnits** (`bool`): If true, only affects units on the ground. Default is true.
+- **MonoBehaviour damageSender**: The object that initiated the knockback.
+- **DamageType damageType**: The type of force being applied (affects knockback behavior).
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the knockback center point.
+- **float y**: The Y coordinate of the knockback center point.
+- **float xI**: The horizontal impulse force to apply.
+- **float yI**: The vertical impulse force to apply.
+- **bool penetrates**: If true, knockback continues through units; if false, stops at the first unit hit.
+- **bool livingUnits**: If true, only affects living units; if false, affects all units.
+- **bool onlyGroundUnits**: If true, only affects units on the ground. Default is true.
 
 **Returns:**
-- True if at least one unit was knocked back, false otherwise.
+- `bool`: True if at least one unit was knocked back, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-knockunits"></a>
-#### KnockUnits
+#### `public static bool KnockUnits(MonoBehaviour damageSender, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, bool penetrates, bool livingUnits, bool onlyGroundUnits = true)`
 
 Applies knockback to all units (not just enemies) without dealing damage. More
  general version of KnockMooks that affects any unit regardless of allegiance, used
  for universal force effects.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that initiated the knockback.
-- **damageType** (`DamageType`): The type of force being applied (affects knockback behavior).
-- **xRange** (`float`): The horizontal radius from the center point for hit detection.
-- **yRange** (`float`): The vertical radius from the center point for hit detection.
-- **x** (`float`): The X coordinate of the knockback center point.
-- **y** (`float`): The Y coordinate of the knockback center point.
-- **xI** (`float`): The horizontal impulse force to apply.
-- **yI** (`float`): The vertical impulse force to apply.
-- **penetrates** (`bool`): If true, knockback continues through units; if false, stops at the first unit hit.
-- **livingUnits** (`bool`): If true, only affects living units; if false, affects all units.
-- **onlyGroundUnits** (`bool`): If true, only affects units on the ground. Default is true.
+- **MonoBehaviour damageSender**: The object that initiated the knockback.
+- **DamageType damageType**: The type of force being applied (affects knockback behavior).
+- **float xRange**: The horizontal radius from the center point for hit detection.
+- **float yRange**: The vertical radius from the center point for hit detection.
+- **float x**: The X coordinate of the knockback center point.
+- **float y**: The Y coordinate of the knockback center point.
+- **float xI**: The horizontal impulse force to apply.
+- **float yI**: The vertical impulse force to apply.
+- **bool penetrates**: If true, knockback continues through units; if false, stops at the first unit hit.
+- **bool livingUnits**: If true, only affects living units; if false, affects all units.
+- **bool onlyGroundUnits**: If true, only affects units on the ground. Default is true.
 
 **Returns:**
-- True if at least one unit was knocked back, false otherwise.
+- `bool`: True if at least one unit was knocked back, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-makeallblocksultratough"></a>
-#### MakeAllBlocksUltraTough
+#### `public static void MakeAllBlocksUltraTough()`
 
 Sets all blocks in the map to have extremely high health, making them virtually
  indestructible.
@@ -1766,18 +1766,18 @@ Sets all blocks in the map to have extremely high health, making them virtually
 ---
 
 <a id="combat--damage-methods-makelevelendexplosion"></a>
-#### MakeLevelEndExplosion
+#### `private void MakeLevelEndExplosion(Vector3 pos)`
 
 Creates a single explosion at the specified position using a pooled explosive
  object.
 
 **Parameters:**
-- **pos** (`Vector3`): The world position where the explosion should occur
+- **Vector3 pos**: The world position where the explosion should occur
 
 ---
 
 <a id="combat--damage-methods-populatelevelendexplosionbank"></a>
-#### PopulateLevelEndExplosionBank
+#### `private void PopulateLevelEndExplosionBank()`
 
 Pre-allocates a pool of hidden explosive objects for use in the level-ending
  explosion sequence.
@@ -1785,134 +1785,134 @@ Pre-allocates a pool of hidden explosive objects for use in the level-ending
 ---
 
 <a id="combat--damage-methods-registertargetableobject"></a>
-#### RegisterTargetableObject
+#### `public static void RegisterTargetableObject(TargetableObject target)`
 
 Registers an object that can be targeted by AI units, homing projectiles, or
  auto-aim systems. Targetable objects include enemies, destructible props, or any
  gameplay element that can be selected as a valid target for attacks.
 
 **Parameters:**
-- **target** (`TargetableObject`): The TargetableObject to register for targeting systems.
+- **TargetableObject target**: The TargetableObject to register for targeting systems.
 
 ---
 
 <a id="combat--damage-methods-removetargetableobject"></a>
-#### RemoveTargetableObject
+#### `public static void RemoveTargetableObject(TargetableObject target)`
 
 Removes an object from the targetable tracking system, typically when it is
  destroyed or should no longer be considered a valid target. This prevents AI and
  homing projectiles from continuing to target defunct objects.
 
 **Parameters:**
-- **target** (`TargetableObject`): The TargetableObject to remove from targeting consideration.
+- **TargetableObject target**: The TargetableObject to remove from targeting consideration.
 
 ---
 
 <a id="combat--damage-methods-revivedeadunits"></a>
-#### ReviveDeadUnits
+#### `public static bool ReviveDeadUnits(float x, float y, float range, int playerNum, int maxReviveCount, bool isPlayerControlled, TestVanDammeAnim reviveSource, bool reviveBros = true)`
 
 Attempts to revive dead units or remove acid from acid-covered units within a
  circular range. Returns true if any units were successfully revived.
 
 **Parameters:**
-- **x** (`float`): X position of the revival center
-- **y** (`float`): Y position of the revival center
-- **range** (`float`): Radius within which to revive units
-- **playerNum** (`int`): Player number to assign to revived units
-- **maxReviveCount** (`int`): Maximum number of units to revive
-- **isPlayerControlled** (`bool`): Whether revived units should be player-controlled
-- **reviveSource** (`TestVanDammeAnim`): The source object performing the revival
-- **reviveBros** (`bool`): Whether hero units (Bros) can be revived (default true)
+- **float x**: X position of the revival center
+- **float y**: Y position of the revival center
+- **float range**: Radius within which to revive units
+- **int playerNum**: Player number to assign to revived units
+- **int maxReviveCount**: Maximum number of units to revive
+- **bool isPlayerControlled**: Whether revived units should be player-controlled
+- **TestVanDammeAnim reviveSource**: The source object performing the revival
+- **bool reviveBros**: Whether hero units (Bros) can be revived (default true)
 
 **Returns:**
-- True if at least one unit was successfully revived, false otherwise
+- `bool`: True if at least one unit was successfully revived, false otherwise
 
 ---
 
 <a id="combat--damage-methods-rollontounits"></a>
-#### RollOntoUnits
+#### `public static void RollOntoUnits(int collumn, int row, int direction)`
 
 Causes units at the specified grid position to be rolled onto, applying the RollOnto
  effect to all non-heavy units in the area.
 
 **Parameters:**
-- **collumn** (`int`): Grid column position
-- **row** (`int`): Grid row position
-- **direction** (`int`): Direction of the roll to apply to affected units
+- **int collumn**: Grid column position
+- **int row**: Grid row position
+- **int direction**: Direction of the roll to apply to affected units
 
 ---
 
 <a id="combat--damage-methods-startlevelendexplosions"></a>
-#### StartLevelEndExplosions
+#### `private void StartLevelEndExplosions()`
 
 Begins the local level-ending explosion sequence on this client.
 
 ---
 
 <a id="combat--damage-methods-startlevelendexplosionsovernetwork"></a>
-#### StartLevelEndExplosionsOverNetwork
+#### `public static void StartLevelEndExplosionsOverNetwork()`
 
 Initiates the level-ending explosion sequence across all networked clients.
 
 ---
 
 <a id="combat--damage-methods-stununits"></a>
-#### StunUnits
+#### `public static void StunUnits(int playerNum, float x, float y, float range, float stunTime)`
 
 Stuns all enemy units within range of a position. Only affects units that are
  enemies of the specified player number.
 
 **Parameters:**
-- **playerNum** (`int`): Player number performing the stun
-- **x** (`float`): X position of the stun center
-- **y** (`float`): Y position of the stun center
-- **range** (`float`): Radius of the stun effect
-- **stunTime** (`float`): Duration of the stun in seconds
+- **int playerNum**: Player number performing the stun
+- **float x**: X position of the stun center
+- **float y**: Y position of the stun center
+- **float range**: Radius of the stun effect
+- **float stunTime**: Duration of the stun in seconds
 
 ---
 
 <a id="combat--damage-methods-teargasunits"></a>
-#### TearGasUnits
+#### `public static void TearGasUnits(int playerNum, float x, float y, float range, float tearGasTime = 9f)`
 
 Applies tear gas effect to all enemy units within range. Tear gas causes units to be
  temporarily incapacitated.
 
 **Parameters:**
-- **playerNum** (`int`): Player number applying the tear gas
-- **x** (`float`): X position of the tear gas center
-- **y** (`float`): Y position of the tear gas center
-- **range** (`float`): Radius of the tear gas effect
-- **tearGasTime** (`float`): Duration of the tear gas effect in seconds (default 9)
+- **int playerNum**: Player number applying the tear gas
+- **float x**: X position of the tear gas center
+- **float y**: Y position of the tear gas center
+- **float range**: Radius of the tear gas effect
+- **float tearGasTime**: Duration of the tear gas effect in seconds (default 9)
 
 ---
 
 <a id="combat--damage-methods-whipunits"></a>
-#### WhipUnits
+#### `public static bool WhipUnits(MonoBehaviour damageSender, MonoBehaviour avoidID, int playerNum, int damage, DamageType damageType, float xRange, float yRange, int whipDirection, float x, float y, float xI, float yI, bool penetrates, bool knock, bool canGib, ref float maxDamageM)`
 
 Specialized damage method for whip-like attacks that deal variable damage based on
  distance. Creates visual effects and applies damage that scales with the unit's
  position relative to the whip's reach, simulating the physics of a whip strike.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The object that is causing the damage. (typically the whip weapon).
-- **avoidID** (`MonoBehaviour`): Optional unit to exclude from damage.
-- **playerNum** (`int`): The player number who caused the damage, used for team damage rules.
-- **damage** (`int`): The base damage amount, which will be scaled by distance.
-- **damageType** (`DamageType`): The type of damage being inflicted (affects unit reactions and effects).
-- **xRange** (`float`): The horizontal reach of the whip attack.
-- **yRange** (`float`): The vertical reach of the whip attack.
-- **whipDirection** (`int`): The direction of the whip strike (1 for right, -1 for left).
-- **x** (`float`): The X coordinate of the whip's origin point.
-- **y** (`float`): The Y coordinate of the whip's origin point.
-- **xI** (`float`): The horizontal impulse force to apply to hit units.
-- **yI** (`float`): The vertical impulse force to apply to hit units.
-- **penetrates** (`bool`): If true, damage continues through units; if false, stops at the first unit hit.
-- **knock** (`bool`): Whether to apply knockback force to hit units.
-- **canGib** (`bool`): Whether dead units can be gibbed (blown apart) by this damage.
-- **maxDamageM** (`out float`): Output parameter that returns the maximum damage multiplier achieved during the whip strike.
+- **MonoBehaviour damageSender**: The object that is causing the damage. (typically the whip weapon).
+- **MonoBehaviour avoidID**: Optional unit to exclude from damage.
+- **int playerNum**: The player number who caused the damage, used for team damage rules.
+- **int damage**: The base damage amount, which will be scaled by distance.
+- **DamageType damageType**: The type of damage being inflicted (affects unit reactions and effects).
+- **float xRange**: The horizontal reach of the whip attack.
+- **float yRange**: The vertical reach of the whip attack.
+- **int whipDirection**: The direction of the whip strike (1 for right, -1 for left).
+- **float x**: The X coordinate of the whip's origin point.
+- **float y**: The Y coordinate of the whip's origin point.
+- **float xI**: The horizontal impulse force to apply to hit units.
+- **float yI**: The vertical impulse force to apply to hit units.
+- **bool penetrates**: If true, damage continues through units; if false, stops at the first unit hit.
+- **bool knock**: Whether to apply knockback force to hit units.
+- **bool canGib**: Whether dead units can be gibbed (blown apart) by this damage.
+- **out float maxDamageM**: Output parameter that returns the maximum damage multiplier achieved during the whip strike.
 
 **Returns:**
-- True if at least one unit was hit, false otherwise.
+- `bool`: True if at least one unit was hit, false otherwise.
 
 ---
 
@@ -1920,7 +1920,7 @@ Specialized damage method for whip-like attacks that deal variable damage based 
 ### Fields
 
 <a id="combat--damage-fields-enemydeathlisteners"></a>
-#### enemyDeathListeners
+#### `public static List<Trigger> enemyDeathListeners`
 
 List of triggers that respond to enemy deaths. Listeners are registered via
  RegisterEnemyDeathListener and removed via RemoveEnemyDeathListener. Used for
@@ -1930,7 +1930,7 @@ List of triggers that respond to enemy deaths. Listeners are registered via
 ---
 
 <a id="combat--damage-fields-explosionshavestarted"></a>
-#### explosionsHaveStarted
+#### `private bool explosionsHaveStarted`
 
 Tracks whether level end explosions have been initiated. Set to true when
  StartLevelEndExplosions is called to prevent multiple coroutines from running the
@@ -1940,7 +1940,7 @@ Tracks whether level end explosions have been initiated. Set to true when
 ---
 
 <a id="combat--damage-fields-nearestdist"></a>
-#### nearestDist
+#### `private static float nearestDist`
 
 Temporary storage for the nearest distance found during proximity searches. Used by
  various nearest entity search methods (GetNearestUnit, GetNearestCheckpoint, etc.)
@@ -1950,7 +1950,7 @@ Temporary storage for the nearest distance found during proximity searches. Used
 ---
 
 <a id="combat--damage-fields-targetableobjects"></a>
-#### targetableObjects
+#### `public static List<TargetableObject> targetableObjects`
 
 List of objects that can be targeted by AI and auto-aim systems. Objects are
  registered via RegisterTargetableObject and removed via RemoveTargetableObject. Used
@@ -1967,93 +1967,93 @@ List of objects that can be targeted by AI and auto-aim systems. Objects are
 ### Methods
 
 <a id="position--physics-methods-addslime"></a>
-#### AddSlime
+#### `public static bool AddSlime(SlimeGroundCover slimePrefab, int slimeAmount, int collumn, int row, DirectionEnum direction)`
 
 Adds slime to a block surface in the specified direction if the block is solid, has
  an open face, and isn't immune to slime. Creates new slime or adds to existing slime
  coverage.
 
 **Parameters:**
-- **slimePrefab** (`SlimeGroundCover`): The SlimeGroundCover prefab to instantiate if no slime exists on the surface.
-- **slimeAmount** (`int`): The amount of slime damage/thickness to add to the surface.
-- **collumn** (`int`): The column index of the block to add slime to.
-- **row** (`int`): The row index of the block to add slime to.
-- **direction** (`DirectionEnum`): The direction face of the block where slime should be added (Up, Down, Left, or Right).
+- **SlimeGroundCover slimePrefab**: The SlimeGroundCover prefab to instantiate if no slime exists on the surface.
+- **int slimeAmount**: The amount of slime damage/thickness to add to the surface.
+- **int collumn**: The column index of the block to add slime to.
+- **int row**: The row index of the block to add slime to.
+- **DirectionEnum direction**: The direction face of the block where slime should be added (Up, Down, Left, or Right).
 
 **Returns:**
-- True if slime was successfully added; false if the block is invalid, immune to slime, or doesn't have an open face.
+- `bool`: True if slime was successfully added; false if the block is invalid, immune to slime, or doesn't have an open face.
 
 ---
 
 <a id="position--physics-methods-addtaggedobject"></a>
-#### AddTaggedObject
+#### `public static void AddTaggedObject(GameObject obj, string tag)`
 
 Registers a GameObject with a string tag for later retrieval. Tags are
  case-insensitive and stored in uppercase for consistent lookup.
 
 **Parameters:**
-- **obj** (`GameObject`): The GameObject to register with the specified tag.
-- **tag** (`string`): The string identifier to associate with the object. Must not be null or empty.
+- **GameObject obj**: The GameObject to register with the specified tag.
+- **string tag**: The string identifier to associate with the object. Must not be null or empty.
 
 ---
 
 <a id="position--physics-methods-callfakehelicopter"></a>
-#### CallFakeHelicopter
+#### `public static void CallFakeHelicopter(Vector2 position, float delay)`
 
 Summons a fake helicopter to the specified position after a delay. The fake
  helicopter is a visual-only helicopter used for cinematic sequences that doesn't
  interact with gameplay.
 
 **Parameters:**
-- **position** (`Vector2`): The target position for the helicopter
-- **delay** (`float`): The delay in seconds before the helicopter appears
+- **Vector2 position**: The target position for the helicopter
+- **float delay**: The delay in seconds before the helicopter appears
 
 ---
 
 <a id="position--physics-methods-callfakehelicopter"></a>
-#### CallFakeHelicopter
+#### `public static void CallFakeHelicopter(Vector2 position, float delay)`
 
 Summons a fake helicopter to the specified position after a delay. The fake
  helicopter is a visual-only helicopter used for cinematic sequences that doesn't
  interact with gameplay.
 
 **Parameters:**
-- **position** (`Vector2`): The target position for the helicopter
-- **delay** (`float`): The delay in seconds before the helicopter appears
+- **Vector2 position**: The target position for the helicopter
+- **float delay**: The delay in seconds before the helicopter appears
 
 ---
 
 <a id="position--physics-methods-callfakehelicopter"></a>
-#### CallFakeHelicopter
+#### `public static void CallFakeHelicopter(Vector2 position, float delay)`
 
 Summons a fake helicopter to enter the scene at the specified position after a
  delay.
 
 **Parameters:**
-- **position** (`Vector2`): The target position where the helicopter should appear.
-- **delay** (`float`): The delay in seconds before the helicopter enters.
+- **Vector2 position**: The target position where the helicopter should appear.
+- **float delay**: The delay in seconds before the helicopter enters.
 
 ---
 
 <a id="position--physics-methods-checkcheckpoint"></a>
-#### CheckCheckPoint
+#### `public static bool CheckCheckPoint(float xI, float x, float y, TestVanDammeAnim activatingCharacter)`
 
 Checks and activates checkpoints near a moving character. Considers character
  velocity for predictive checkpoint activation, triggers perks and time bonuses.
 
 **Parameters:**
-- **xI** (`float`): The character's horizontal velocity
-- **x** (`float`): The character's X coordinate
-- **y** (`float`): The character's Y coordinate
-- **activatingCharacter** (`TestVanDammeAnim`): The character activating the checkpoint
+- **float xI**: The character's horizontal velocity
+- **float x**: The character's X coordinate
+- **float y**: The character's Y coordinate
+- **TestVanDammeAnim activatingCharacter**: The character activating the checkpoint
 
 **Returns:**
-- True if a visible checkpoint was newly activated, false otherwise
+- `bool`: True if a visible checkpoint was newly activated, false otherwise
 
 ---
 
 <a id="position--physics-methods-checkpersistblockspastlevelload"></a>
-#### CheckPersistBlocksPastLevelLoad
+#### `public static void CheckPersistBlocksPastLevelLoad()`
 
 Checks whether blocks should be persisted after a level load and either maintains or
  destroys them accordingly. This method is called after level transitions to handle
@@ -2062,7 +2062,7 @@ Checks whether blocks should be persisted after a level load and either maintain
 ---
 
 <a id="position--physics-methods-checkpersistblockspastlevelload"></a>
-#### CheckPersistBlocksPastLevelLoad
+#### `public static void CheckPersistBlocksPastLevelLoad()`
 
 Checks whether blocks should be persisted after a level load and either maintains or
  destroys them accordingly. This method is called after level transitions to handle
@@ -2071,14 +2071,14 @@ Checks whether blocks should be persisted after a level load and either maintain
 ---
 
 <a id="position--physics-methods-checkpersistblockspastlevelload"></a>
-#### CheckPersistBlocksPastLevelLoad
+#### `public static void CheckPersistBlocksPastLevelLoad()`
 
 Checks and applies block persistence settings after a level load.
 
 ---
 
 <a id="position--physics-methods-clearpersistenblocksinstant"></a>
-#### ClearPersistenBlocksInstant
+#### `public static void ClearPersistenBlocksInstant()`
 
 Immediately clears all persisted blocks without waiting for a level transition. This
  provides a way to force-clear persistence state during gameplay.
@@ -2086,7 +2086,7 @@ Immediately clears all persisted blocks without waiting for a level transition. 
 ---
 
 <a id="position--physics-methods-clearpersistenblocksinstant"></a>
-#### ClearPersistenBlocksInstant
+#### `public static void ClearPersistenBlocksInstant()`
 
 Immediately clears all persisted blocks without waiting for a level transition. This
  provides a way to force-clear persistence state during gameplay.
@@ -2094,159 +2094,159 @@ Immediately clears all persisted blocks without waiting for a level transition. 
 ---
 
 <a id="position--physics-methods-clearpersistenblocksinstant"></a>
-#### ClearPersistenBlocksInstant
+#### `public static void ClearPersistenBlocksInstant()`
 
 Immediately clears all persistent blocks without waiting for level transition.
 
 ---
 
 <a id="position--physics-methods-constraintoblocks"></a>
-#### ConstrainToBlocks
+#### `public static bool ConstrainToBlocks(float x, float y, float size)`
 
 Constrains movement to prevent objects from passing through solid blocks,
  calculating collision responses and bounce directions. Handles multi-frame movements
  by breaking them into smaller steps.
 
 **Parameters:**
-- **obj** (`MonoBehaviour`): The MonoBehaviour object being constrained (used for special handling of grenades).
-- **x** (`float`): The current X position of the object.
-- **y** (`float`): The current Y position of the object.
-- **size** (`float`): The collision radius of the object.
-- **xIT** (`out float`): Input/Output: The attempted X movement. Modified to valid movement amount on collision.
-- **yIT** (`out float`): Input/Output: The attempted Y movement. Modified to valid movement amount on collision.
-- **bounceX** (`out bool`): Output: Set to true if horizontal movement should be reversed (bounce).
-- **bounceY** (`out bool`): Output: Set to true if vertical movement should be reversed (bounce).
-- **strictlyGround** (`bool`): If true, only collides with ground layer; if false, includes other collision layers.
+- **MonoBehaviour obj**: The MonoBehaviour object being constrained (used for special handling of grenades).
+- **float x**: The current X position of the object.
+- **float y**: The current Y position of the object.
+- **float size**: The collision radius of the object.
+- **out float xIT**: Input/Output: The attempted X movement. Modified to valid movement amount on collision.
+- **out float yIT**: Input/Output: The attempted Y movement. Modified to valid movement amount on collision.
+- **out bool bounceX**: Output: Set to true if horizontal movement should be reversed (bounce).
+- **out bool bounceY**: Output: Set to true if vertical movement should be reversed (bounce).
+- **bool strictlyGround**: If true, only collides with ground layer; if false, includes other collision layers.
 
 **Returns:**
-- True if a collision occurred and movement was constrained; false if movement is unobstructed.
+- `bool`: True if a collision occurred and movement was constrained; false if movement is unobstructed.
 
 ---
 
 <a id="position--physics-methods-create4ammoandrevives"></a>
-#### Create4AmmoAndRevives
+#### `private void Create4AmmoAndRevives(Vector3 pos, int collumn, int row, bool setupBlocks)`
 
 Creates a 2x2 arrangement of ammunition and revival crates at the specified
  position. The arrangement includes two ammo crates (top), one revive crate
  (bottom-left), and one damage crate (bottom-right).
 
 **Parameters:**
-- **pos** (`Vector3`): The position for the top-left crate
-- **collumn** (`int`): The column index for block array placement
-- **row** (`int`): The row index for block array placement
-- **setupBlocks** (`bool`): Whether to run block setup logic (connections to adjacent blocks)
+- **Vector3 pos**: The position for the top-left crate
+- **int collumn**: The column index for block array placement
+- **int row**: The row index for block array placement
+- **bool setupBlocks**: Whether to run block setup logic (connections to adjacent blocks)
 
 ---
 
 <a id="position--physics-methods-create4ammoandrevives"></a>
-#### Create4AmmoAndRevives
+#### `private void Create4AmmoAndRevives(Vector3 pos, int collumn, int row, bool setupBlocks)`
 
 Creates a 2x2 arrangement of ammunition and revival crates at the specified
  position. The arrangement includes two ammo crates (top), one revive crate
  (bottom-left), and one damage crate (bottom-right).
 
 **Parameters:**
-- **pos** (`Vector3`): The position for the top-left crate
-- **collumn** (`int`): The column index for block array placement
-- **row** (`int`): The row index for block array placement
-- **setupBlocks** (`bool`): Whether to run block setup logic (connections to adjacent blocks)
+- **Vector3 pos**: The position for the top-left crate
+- **int collumn**: The column index for block array placement
+- **int row**: The row index for block array placement
+- **bool setupBlocks**: Whether to run block setup logic (connections to adjacent blocks)
 
 ---
 
 <a id="position--physics-methods-create4ammoandrevives"></a>
-#### Create4AmmoAndRevives
+#### `private void Create4AmmoAndRevives(Vector3 pos, int collumn, int row, bool setupBlocks)`
 
 Creates a 2x2 arrangement of power-up crates at the specified position.
 
 **Parameters:**
-- **pos** (`Vector3`): The base position for the crate arrangement.
-- **collumn** (`int`): The column coordinate for block registration.
-- **row** (`int`): The row coordinate for block registration.
-- **setupBlocks** (`bool`): Whether to perform block setup and initialization.
+- **Vector3 pos**: The base position for the crate arrangement.
+- **int collumn**: The column coordinate for block registration.
+- **int row**: The row coordinate for block registration.
+- **bool setupBlocks**: Whether to perform block setup and initialization.
 
 ---
 
 <a id="position--physics-methods-createexitportal"></a>
-#### CreateExitPortal
+#### `public static void CreateExitPortal(Vector2 position)`
 
 Creates a hero level exit portal at the specified position, typically used for level
  completion.
 
 **Parameters:**
-- **position** (`Vector2`): The base position where the portal should be created.
+- **Vector2 position**: The base position where the portal should be created.
 
 ---
 
 <a id="position--physics-methods-createexitportal"></a>
-#### CreateExitPortal
+#### `public static void CreateExitPortal(Vector2 position)`
 
 Creates a hero level exit portal at the specified position. The portal is positioned
  with a vertical offset of 112 units and a horizontal offset of 16 units from the
  provided coordinates.
 
 **Parameters:**
-- **position** (`Vector2`): The base position where the portal should be created
+- **Vector2 position**: The base position where the portal should be created
 
 ---
 
 <a id="position--physics-methods-createexitportal"></a>
-#### CreateExitPortal
+#### `public static void CreateExitPortal(Vector2 position)`
 
 Creates a hero level exit portal at the specified position. The portal is positioned
  with a vertical offset of 112 units and a horizontal offset of 16 units from the
  provided coordinates.
 
 **Parameters:**
-- **position** (`Vector2`): The base position where the portal should be created
+- **Vector2 position**: The base position where the portal should be created
 
 ---
 
 <a id="position--physics-methods-createremotecontrolcar"></a>
-#### CreateRemoteControlCar
+#### `public static RemoteControlExplosiveCar CreateRemoteControlCar(float x, float y)`
 
 Creates and networks a remote control explosive car at the specified position.
 
 **Parameters:**
-- **x** (`float`): The x-coordinate for spawning the car
-- **y** (`float`): The y-coordinate for spawning the car
+- **float x**: The x-coordinate for spawning the car
+- **float y**: The y-coordinate for spawning the car
 
 **Returns:**
-- The created RemoteControlExplosiveCar instance
+- `RemoteControlExplosiveCar`: The created RemoteControlExplosiveCar instance
 
 ---
 
 <a id="position--physics-methods-crossproduct"></a>
-#### CrossProduct
+#### `private static float CrossProduct(Vector2 pointA, Vector2 pointB, Vector2 pointC)`
 
 Calculates the 2D cross product (scalar) of vectors formed by three points.
 
 **Parameters:**
-- **pointA** (`Vector2`): The origin point for both vectors
-- **pointB** (`Vector2`): The end point of the first vector
-- **pointC** (`Vector2`): The end point of the second vector
+- **Vector2 pointA**: The origin point for both vectors
+- **Vector2 pointB**: The end point of the first vector
+- **Vector2 pointC**: The end point of the second vector
 
 **Returns:**
-- The scalar cross product of vectors AB and AC
+- `float`: The scalar cross product of vectors AB and AC
 
 ---
 
 <a id="position--physics-methods-damagedoodadbytag"></a>
-#### DamageDoodadByTag
+#### `public static bool DamageDoodadByTag(string tag, int damage)`
 
 Damages all doodads (environmental objects) with the specified tag. Handles both
  Unit components and generic damage message receivers.
 
 **Parameters:**
-- **tag** (`string`): The tag identifying which doodads to damage (case-insensitive).
-- **damage** (`int`): The amount of damage to apply to each matching doodad.
+- **string tag**: The tag identifying which doodads to damage (case-insensitive).
+- **int damage**: The amount of damage to apply to each matching doodad.
 
 **Returns:**
-- True if at least one doodad with the tag was found (even if it couldn't be damaged); false if no matching doodads exist.
+- `bool`: True if at least one doodad with the tag was found (even if it couldn't be damaged); false if no matching doodads exist.
 
 ---
 
 <a id="position--physics-methods-destroypersistantblocks"></a>
-#### DestroyPersistantBlocks
+#### `public static void DestroyPersistantBlocks()`
 
 Destroys all persisted blocks and clears the persistence system. This removes both
  foreground and background persistent blocks and their container GameObject.
@@ -2254,7 +2254,7 @@ Destroys all persisted blocks and clears the persistence system. This removes bo
 ---
 
 <a id="position--physics-methods-destroypersistantblocks"></a>
-#### DestroyPersistantBlocks
+#### `public static void DestroyPersistantBlocks()`
 
 Destroys all persisted blocks and clears the persistence system. This removes both
  foreground and background persistent blocks and their container GameObject.
@@ -2262,90 +2262,90 @@ Destroys all persisted blocks and clears the persistence system. This removes bo
 ---
 
 <a id="position--physics-methods-destroypersistantblocks"></a>
-#### DestroyPersistantBlocks
+#### `public static void DestroyPersistantBlocks()`
 
 Destroys all persistent blocks and cleans up persistence-related data structures.
 
 ---
 
 <a id="position--physics-methods-distance"></a>
-#### Distance
+#### `private static float Distance(Vector2 pointA, Vector2 pointB)`
 
 Calculates the Euclidean distance between two 2D points using manual calculation.
  This method provides a basic distance calculation used internally for geometric
  operations.
 
 **Parameters:**
-- **pointA** (`Vector2`): The first point in 2D space
-- **pointB** (`Vector2`): The second point in 2D space
+- **Vector2 pointA**: The first point in 2D space
+- **Vector2 pointB**: The second point in 2D space
 
 **Returns:**
-- The Euclidean distance between the two points
+- `float`: The Euclidean distance between the two points
 
 ---
 
 <a id="position--physics-methods-distance"></a>
-#### Distance
+#### `private static float Distance(Vector2 pointA, Vector2 pointB)`
 
 Calculates the Euclidean distance between two 2D points using the standard distance
  formula.
 
 **Parameters:**
-- **pointA** (`Vector2`): The first point in 2D space.
-- **pointB** (`Vector2`): The second point in 2D space.
+- **Vector2 pointA**: The first point in 2D space.
+- **Vector2 pointB**: The second point in 2D space.
 
 **Returns:**
-- The distance between the two points as a float value.
+- `float`: The distance between the two points as a float value.
 
 ---
 
 <a id="position--physics-methods-distance"></a>
-#### Distance
+#### `private static float Distance(Vector2 pointA, Vector2 pointB)`
 
 Calculates the Euclidean distance between two 2D points using manual calculation.
  This method provides a basic distance calculation used internally for geometric
  operations.
 
 **Parameters:**
-- **pointA** (`Vector2`): The first point in 2D space
-- **pointB** (`Vector2`): The second point in 2D space
+- **Vector2 pointA**: The first point in 2D space
+- **Vector2 pointB**: The second point in 2D space
 
 **Returns:**
-- The Euclidean distance between the two points
+- `float`: The Euclidean distance between the two points
 
 ---
 
 <a id="position--physics-methods-doesforegroundblockhavebackground"></a>
-#### DoesForegroundBlockHaveBackground
+#### `public static bool DoesForegroundBlockHaveBackground(TerrainType foregroundType)`
 
 Determines if a foreground block type should have a background layer rendered behind
  it. Most solid blocks have backgrounds, while bridges, ladders, and decorative
  elements do not.
 
 **Parameters:**
-- **foregroundType** (`GroundType`): The ground type to check.
+- **GroundType foregroundType**: The ground type to check.
 
 **Returns:**
-- True if this ground type should have a background; false for transparent or pass-through blocks like ladders, bridges, and decorative elements.
+- `bool`: True if this ground type should have a background; false for transparent or pass-through blocks like ladders, bridges, and decorative elements.
 
 ---
 
 <a id="position--physics-methods-doesforegroundblockhavebackground"></a>
-#### DoesForegroundBlockHaveBackground
+#### `public static bool DoesForegroundBlockHaveBackground(TerrainType foregroundType)`
 
 Determines if a foreground terrain type should have a background layer rendered
  behind it. Used during map generation to determine background placement.
 
 **Parameters:**
-- **foregroundType** (`TerrainType`): The terrain type to check.
+- **TerrainType foregroundType**: The terrain type to check.
 
 **Returns:**
-- True if this terrain type should have a background; false for transparent or pass-through terrain like ladders, bridges, and air.
+- `bool`: True if this terrain type should have a background; false for transparent or pass-through terrain like ladders, bridges, and air.
 
 ---
 
 <a id="position--physics-methods-dontpersistblocks"></a>
-#### DontPersistBlocks
+#### `public static void DontPersistBlocks()`
 
 Disables block persistence for the next level load. This prevents blocks from being
  maintained between level transitions, ensuring a fresh map state.
@@ -2353,7 +2353,7 @@ Disables block persistence for the next level load. This prevents blocks from be
 ---
 
 <a id="position--physics-methods-dontpersistblocks"></a>
-#### DontPersistBlocks
+#### `public static void DontPersistBlocks()`
 
 Disables block persistence for the next level load. This prevents blocks from being
  maintained between level transitions, ensuring a fresh map state.
@@ -2361,1097 +2361,1096 @@ Disables block persistence for the next level load. This prevents blocks from be
 ---
 
 <a id="position--physics-methods-dontpersistblocks"></a>
-#### DontPersistBlocks
+#### `public static void DontPersistBlocks()`
 
 Disables block persistence for the current level transition.
 
 ---
 
 <a id="position--physics-methods-dotproduct"></a>
-#### DotProduct
+#### `private static float DotProduct(Vector2 pointA, Vector2 pointB, Vector2 pointC)`
 
 Calculates the dot product of vectors formed by three points, used for angle
  calculations.
 
 **Parameters:**
-- **pointA** (`Vector2`): The first point defining the start of the first vector
-- **pointB** (`Vector2`): The second point, end of first vector and start of second vector
-- **pointC** (`Vector2`): The third point defining the end of the second vector
+- **Vector2 pointA**: The first point defining the start of the first vector
+- **Vector2 pointB**: The second point, end of first vector and start of second vector
+- **Vector2 pointC**: The third point defining the end of the second vector
 
 **Returns:**
-- The dot product of vectors AB and BC
+- `float`: The dot product of vectors AB and BC
 
 ---
 
 <a id="position--physics-methods-findholetojumpthroughandappear"></a>
-#### FindHoleToJumpThroughAndAppear
+#### `public static bool FindHoleToJumpThroughAndAppear(float xPos, float yPos, ref float characterX, ref float characterY, ref int jumpDirection)`
 
 Searches for a suitable floor opening where a character can jump through and appear
  from below. Used for dramatic entrance animations and spawn mechanics.
 
 **Parameters:**
-- **xPos** (`float`): The X coordinate around which to search for jump-through points.
-- **yPos** (`float`): The Y coordinate around which to search for jump-through points.
-- **characterX** (`out float`): When successful, contains the X coordinate where the character should appear (centered in the empty column).
-- **characterY** (`out float`): When successful, contains the Y coordinate where the character should appear (one block below the floor).
-- **jumpDirection** (`out int`): When successful, contains the horizontal direction to jump: 1 for right, -1 for left.
+- **float xPos**: The X coordinate around which to search for jump-through points.
+- **float yPos**: The Y coordinate around which to search for jump-through points.
+- **out float characterX**: When successful, contains the X coordinate where the character should appear (centered in the empty column).
+- **out float characterY**: When successful, contains the Y coordinate where the character should appear (one block below the floor).
+- **out int jumpDirection**: When successful, contains the horizontal direction to jump: 1 for right, -1 for left.
 
 **Returns:**
-- True if a suitable jump-through location was found; false otherwise.
+- `bool`: True if a suitable jump-through location was found; false otherwise.
 
 ---
 
 <a id="position--physics-methods-findladdernearposition"></a>
-#### FindLadderNearPosition
+#### `public static bool FindLadderNearPosition(float xPos, float yPos, int range, ref float characterX, ref float characterY)`
 
 Searches for a ladder block near the specified position and returns the optimal
  climbing position. Uses a default search range of 8 units, prioritizing ladders to
  the right of the position.
 
 **Parameters:**
-- **xPos** (`float`): The X coordinate of the search origin position.
-- **yPos** (`float`): The Y coordinate of the search origin position.
-- **characterX** (`out float`): When successful, contains the X coordinate where the character should be positioned to climb the ladder (centered on the ladder at blockX + 8).
-- **characterY** (`out float`): When successful, contains the Y coordinate where the character should be positioned (same as yPos).
+- **float xPos**: The X coordinate of the search origin position.
+- **float yPos**: The Y coordinate of the search origin position.
+- **out float characterX**: When successful, contains the X coordinate where the character should be positioned to climb the ladder (centered on the ladder at blockX + 8).
+- **out float characterY**: When successful, contains the Y coordinate where the character should be positioned (same as yPos).
 
 **Returns:**
-- True if a ladder was found within range; false if no ladder exists or the position is out of bounds.
+- `bool`: True if a ladder was found within range; false if no ladder exists or the position is out of bounds.
 
 ---
 
 <a id="position--physics-methods-findladdernearposition"></a>
-#### FindLadderNearPosition
+#### `public static bool FindLadderNearPosition(float xPos, float yPos, int range, ref float characterX, ref float characterY)`
 
 Searches for a ladder block near the specified position within a custom range and
  returns the optimal climbing position. Prioritizes ladders in front of the search
  position.
 
 **Parameters:**
-- **xPos** (`float`): The X coordinate of the search origin position.
-- **yPos** (`float`): The Y coordinate of the search origin position.
-- **range** (`int`): The horizontal search range in grid units. The method searches from -range/4 to +range columns.
-- **characterX** (`out float`): When successful, contains the X coordinate where the character should be positioned to climb the ladder.
-- **characterY** (`out float`): When successful, contains the Y coordinate where the character should be positioned (same as yPos).
+- **float xPos**: The X coordinate of the search origin position.
+- **float yPos**: The Y coordinate of the search origin position.
+- **int range**: The horizontal search range in grid units. The method searches from -range/4 to +range columns.
+- **out float characterX**: When successful, contains the X coordinate where the character should be positioned to climb the ladder.
+- **out float characterY**: When successful, contains the Y coordinate where the character should be positioned (same as yPos).
 
 **Returns:**
-- True if a ladder was found within range; false if no ladder exists or the position is out of bounds.
+- `bool`: True if a ladder was found within range; false if no ladder exists or the position is out of bounds.
 
 ---
 
 <a id="position--physics-methods-findlargeblockdimensions"></a>
-#### FindLargeBlockDimensions
+#### `protected void FindLargeBlockDimensions(int x, int y, ref int firstCollumn, ref int firstRow, ref int collumns, ref int rows, TerrainType currentTerrain, TerrainType[,] terrainTypes)`
 
 Analyzes a terrain region to find the dimensions of a contiguous area of the same
  terrain type. Used for optimizing terrain mesh generation by combining adjacent
  blocks.
 
 **Parameters:**
-- **x** (`int`): The starting column position to analyze.
-- **y** (`int`): The starting row position to analyze.
-- **firstCollumn** (`out int`): Output parameter containing the leftmost column of the contiguous area.
-- **firstRow** (`out int`): Output parameter containing the bottom row of the contiguous area.
-- **collumns** (`out int`): Output parameter containing the width of the contiguous area in columns.
-- **rows** (`out int`): Output parameter containing the height of the contiguous area in rows.
-- **currentTerrain** (`TerrainType`): The terrain type to match when finding contiguous blocks.
-- **terrainTypes** (`TerrainType[`): The 2D array of terrain types to analyze.
-- **param1** (`]`): Parameter description not available
+- **int x**: The starting column position to analyze.
+- **int y**: The starting row position to analyze.
+- **out int firstCollumn**: Output parameter containing the leftmost column of the contiguous area.
+- **out int firstRow**: Output parameter containing the bottom row of the contiguous area.
+- **out int collumns**: Output parameter containing the width of the contiguous area in columns.
+- **out int rows**: Output parameter containing the height of the contiguous area in rows.
+- **TerrainType currentTerrain**: The terrain type to match when finding contiguous blocks.
+- **TerrainType[ terrainTypes**: The 2D array of terrain types to analyze.
 
 ---
 
 <a id="position--physics-methods-findstartlocation"></a>
-#### FindStartLocation
+#### `public static Vector3 FindStartLocation()`
 
 Determines the starting location for the level based on game mode and spawn point
  configuration. Handles different spawn strategies for various game modes.
 
 **Returns:**
-- A Vector3 representing the world position where gameplay should begin.
+- `Vector3`: A Vector3 representing the world position where gameplay should begin.
 
 ---
 
 <a id="position--physics-methods-getammocratefrequency"></a>
-#### GetAmmoCrateFrequency
+#### `private static float GetAmmoCrateFrequency()`
 
 Calculates the spawn frequency for ammunition crates based on game mode and player
  progression. Higher values mean less frequent spawns.
 
 **Returns:**
-- A float representing the spawn frequency multiplier for ammo crates.
+- `float`: A float representing the spawn frequency multiplier for ammo crates.
 
 ---
 
 <a id="position--physics-methods-getblockcenter"></a>
-#### GetBlockCenter
+#### `public static Vector3 GetBlockCenter(GridPoint gridPoint)`
 
 Converts a grid point to its world position center coordinates.
 
 **Parameters:**
-- **gridPoint** (`GridPoint`): The grid point containing column and row indices
+- **GridPoint gridPoint**: The grid point containing column and row indices
 
 **Returns:**
-- The world position at the center of the specified grid cell
+- `Vector3`: The world position at the center of the specified grid cell
 
 ---
 
 <a id="position--physics-methods-getblocksxy"></a>
-#### GetBlocksXY
+#### `public static void GetBlocksXY(ref float x, ref float y, int row, int collumn)`
 
 Converts grid coordinates to world position using reference parameters. More
  efficient version for when you need both x and y coordinates.
 
 **Parameters:**
-- **x** (`out float`): Reference parameter that will contain the world x coordinate
-- **y** (`out float`): Reference parameter that will contain the world y coordinate
-- **row** (`int`): The row index in the grid
-- **collumn** (`int`): The column index in the grid
+- **out float x**: Reference parameter that will contain the world x coordinate
+- **out float y**: Reference parameter that will contain the world y coordinate
+- **int row**: The row index in the grid
+- **int collumn**: The column index in the grid
 
 ---
 
 <a id="position--physics-methods-getblocksxyposition"></a>
-#### GetBlocksXYPosition
+#### `public static Vector3 GetBlocksXYPosition(int collumn, int row)`
 
 Converts grid coordinates (column, row) to world position. Used for positioning
  objects on the map grid.
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- A Vector3 representing the world position of the grid cell
+- `Vector3`: A Vector3 representing the world position of the grid cell
 
 ---
 
 <a id="position--physics-methods-getcheckpoint"></a>
-#### GetCheckPoint
+#### `public static CheckPoint GetCheckPoint(int id)`
 
 Retrieves a checkpoint by its ID number. Performs bounds checking to ensure the
  requested ID is valid.
 
 **Parameters:**
-- **id** (`int`): The checkpoint ID to retrieve (0-based index).
+- **int id**: The checkpoint ID to retrieve (0-based index).
 
 **Returns:**
-- The CheckPoint object with the specified ID, or null if the ID is out of bounds.
+- `CheckPoint`: The CheckPoint object with the specified ID, or null if the ID is out of bounds.
 
 ---
 
 <a id="position--physics-methods-getcheckpointairheight"></a>
-#### GetCheckPointAirHeight
+#### `public static float GetCheckPointAirHeight(int id)`
 
 Retrieves the extra height offset for airdrop spawning at a specific checkpoint.
  This value is added to the default spawn height for airdrop checkpoints.
 
 **Parameters:**
-- **id** (`int`): The checkpoint ID to query.
+- **int id**: The checkpoint ID to query.
 
 **Returns:**
-- The airDropExtraHeight value from the checkpoint if it exists, or 16f as the default height if the ID is invalid.
+- `float`: The airDropExtraHeight value from the checkpoint if it exists, or 16f as the default height if the ID is invalid.
 
 ---
 
 <a id="position--physics-methods-getcollumn"></a>
-#### GetCollumn
+#### `public static int GetCollumn(float x)`
 
 Converts a world x coordinate to a grid column index. Each grid cell is 16 units
  wide.
 
 **Parameters:**
-- **x** (`float`): The world x coordinate
+- **float x**: The world x coordinate
 
 **Returns:**
-- The column index in the grid
+- `int`: The column index in the grid
 
 ---
 
 <a id="position--physics-methods-getdoodadbytag"></a>
-#### GetDoodadByTag
+#### `public static GameObject GetDoodadByTag(string tag)`
 
 Retrieves a single GameObject by its tag, searching both the persistent doodad list
  and dynamically tagged objects. Returns the first match found.
 
 **Parameters:**
-- **tag** (`string`): The tag to search for (case-insensitive).
+- **string tag**: The tag to search for (case-insensitive).
 
 **Returns:**
-- The first GameObject found with the specified tag, or null if no object has that tag.
+- `GameObject`: The first GameObject found with the specified tag, or null if no object has that tag.
 
 ---
 
 <a id="position--physics-methods-getdoodadsbytag"></a>
-#### GetDoodadsByTag
+#### `public static List<GameObject> GetDoodadsByTag(string tag)`
 
 Retrieves all GameObjects with the specified tag, including both persistent doodads
  and dynamically tagged objects.
 
 **Parameters:**
-- **tag** (`string`): The tag to search for (case-insensitive).
+- **string tag**: The tag to search for (case-insensitive).
 
 **Returns:**
-- A List containing all GameObjects with the specified tag. Returns an empty list if no matches are found.
+- `List<GameObject>`: A List containing all GameObjects with the specified tag. Returns an empty list if no matches are found.
 
 ---
 
 <a id="position--physics-methods-getgroundheight"></a>
-#### GetGroundHeight
+#### `public static float GetGroundHeight(float x, float y)`
 
 Finds the height of the ground directly below the specified position using
  raycasting. Performs multiple raycasts to ensure accurate ground detection even near
  edges.
 
 **Parameters:**
-- **x** (`float`): The X coordinate from which to cast rays downward.
-- **y** (`float`): The Y coordinate from which to start the raycast.
+- **float x**: The X coordinate from which to cast rays downward.
+- **float y**: The Y coordinate from which to start the raycast.
 
 **Returns:**
-- The Y coordinate of the ground surface if found; 0 if no ground is detected below the position.
+- `float`: The Y coordinate of the ground surface if found; 0 if no ground is detected below the position.
 
 ---
 
 <a id="position--physics-methods-getleafcolor"></a>
-#### GetLeafColor
+#### `public static Color GetLeafColor()`
 
 Gets the leaf color defined by the current map theme.
 
 **Returns:**
-- The Color value for leaves in the active theme
+- `Color`: The Color value for leaves in the active theme
 
 ---
 
 <a id="position--physics-methods-getmaxcollumns"></a>
-#### GetMaxCollumns
+#### `public static int GetMaxCollumns()`
 
 Gets the maximum number of columns in the current map, representing the map's width
  in grid units.
 
 **Returns:**
-- The total number of columns in the map grid (Map.Width).
+- `int`: The total number of columns in the map grid (Map.Width).
 
 ---
 
 <a id="position--physics-methods-getmaxrows"></a>
-#### GetMaxRows
+#### `public static int GetMaxRows()`
 
 Gets the maximum number of rows in the current map, representing the map's height in
  grid units.
 
 **Returns:**
-- The total number of rows in the map grid (Map.Height).
+- `int`: The total number of rows in the map grid (Map.Height).
 
 ---
 
 <a id="position--physics-methods-getnearbycheckpoint"></a>
-#### GetNearbyCheckPoint
+#### `public static CheckPoint GetNearbyCheckPoint(float radius, float x, float y)`
 
 Finds the nearest checkpoint within range that isn't blocked by a unit. Used for
  spawn point determination and checkpoint activation checks.
 
 **Parameters:**
-- **radius** (`float`): The search radius
-- **x** (`float`): The X coordinate to search from
-- **y** (`float`): The Y coordinate to search from
+- **float radius**: The search radius
+- **float x**: The X coordinate to search from
+- **float y**: The Y coordinate to search from
 
 **Returns:**
-- The nearest unblocked checkpoint within range, or null if none found
+- `CheckPoint`: The nearest unblocked checkpoint within range, or null if none found
 
 ---
 
 <a id="position--physics-methods-getnearestcheckpoint"></a>
-#### GetNearestCheckPoint
+#### `public static CheckPoint GetNearestCheckPoint(int range, float x, float y)`
 
 Finds the nearest checkpoint within range of a position using Manhattan distance.
  Searches through all registered checkpoints regardless of activation state.
 
 **Parameters:**
-- **range** (`int`): Maximum search range
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
+- **int range**: Maximum search range
+- **float x**: X position to search from
+- **float y**: Y position to search from
 
 **Returns:**
-- The nearest checkpoint, or null if none found within range
+- `CheckPoint`: The nearest checkpoint, or null if none found within range
 
 ---
 
 <a id="position--physics-methods-getnearestcheckpointtoright"></a>
-#### GetNearestCheckPointToRight
+#### `public static CheckPoint GetNearestCheckPointToRight(float x, float y, bool onlyUnactivatedCheckpoints)`
 
 Finds the nearest checkpoint that is to the right of the specified position. Used
  for checkpoint discovery and progression tracking.
 
 **Parameters:**
-- **x** (`float`): The x coordinate of the starting position
-- **y** (`float`): The y coordinate of the starting position
-- **onlyUnactivatedCheckpoints** (`bool`): Whether to only consider checkpoints that haven't been activated yet
+- **float x**: The x coordinate of the starting position
+- **float y**: The y coordinate of the starting position
+- **bool onlyUnactivatedCheckpoints**: Whether to only consider checkpoints that haven't been activated yet
 
 **Returns:**
-- The nearest checkpoint to the right, or null if none found
+- `CheckPoint`: The nearest checkpoint to the right, or null if none found
 
 ---
 
 <a id="position--physics-methods-getnearestrescuebro"></a>
-#### GetNearestRescueBro
+#### `public static RescueBro GetNearestRescueBro(float x, float y)`
 
 Finds the nearest rescue bro (caged prisoner) to the specified position. Used for
  locating prisoners that can be freed to gain extra lives.
 
 **Parameters:**
-- **x** (`float`): The x coordinate of the search position
-- **y** (`float`): The y coordinate of the search position
+- **float x**: The x coordinate of the search position
+- **float y**: The y coordinate of the search position
 
 **Returns:**
-- The nearest RescueBro object, or null if none found or HeroController is not available
+- `RescueBro`: The nearest RescueBro object, or null if none found or HeroController is not available
 
 ---
 
 <a id="position--physics-methods-getrow"></a>
-#### GetRow
+#### `public static int GetRow(float y)`
 
 Converts a world y coordinate to a grid row index. Each grid cell is 16 units tall.
 
 **Parameters:**
-- **y** (`float`): The world y coordinate
+- **float y**: The world y coordinate
 
 **Returns:**
-- The row index in the grid
+- `int`: The row index in the grid
 
 ---
 
 <a id="position--physics-methods-getrowcollumn"></a>
-#### GetRowCollumn
+#### `public static void GetRowCollumn(float x, float y, ref int row, ref int collumn)`
 
 Converts world position to grid coordinates using reference parameters. Used to find
  which grid cell contains a given world position.
 
 **Parameters:**
-- **x** (`float`): The world x coordinate
-- **y** (`float`): The world y coordinate
-- **row** (`out int`): Reference parameter that will contain the row index
-- **collumn** (`out int`): Reference parameter that will contain the column index
+- **float x**: The world x coordinate
+- **float y**: The world y coordinate
+- **out int row**: Reference parameter that will contain the row index
+- **out int collumn**: Reference parameter that will contain the column index
 
 ---
 
 <a id="position--physics-methods-getspawnpoint"></a>
-#### GetSpawnPoint
+#### `public static SpawnPoint GetSpawnPoint(int playerNum)`
 
 Retrieves the SpawnPoint object for the specified player number. Uses modulo
  arithmetic with spawnPointOffset to cycle through available spawn points if there
  are fewer spawn points than players.
 
 **Parameters:**
-- **playerNum** (`int`): The player number (0-based) requesting a spawn point.
+- **int playerNum**: The player number (0-based) requesting a spawn point.
 
 **Returns:**
-- The SpawnPoint object for the player, or null if no valid spawn points exist or playerNum is negative.
+- `SpawnPoint`: The SpawnPoint object for the player, or null if no valid spawn points exist or playerNum is negative.
 
 ---
 
 <a id="position--physics-methods-getspawnpointposition"></a>
-#### GetSpawnPointPosition
+#### `public static Vector3 GetSpawnPointPosition(int playerNum)`
 
 Retrieves the world position of a spawn point for the specified player number. Uses
  modulo arithmetic with spawnPointOffset to cycle through available spawn points if
  there are fewer spawn points than players.
 
 **Parameters:**
-- **playerNum** (`int`): The player number (0-based) requesting a spawn position.
+- **int playerNum**: The player number (0-based) requesting a spawn position.
 
 **Returns:**
-- The Vector3 position of the spawn point, or (-1000, -1000, -1000) if no valid spawn points exist or playerNum is negative.
+- `Vector3`: The Vector3 position of the spawn point, or (-1000, -1000, -1000) if no valid spawn points exist or playerNum is negative.
 
 ---
 
 <a id="position--physics-methods-getunitxoffset"></a>
-#### GetUnitXOffset
+#### `public static float GetUnitXOffset()`
 
 Generates a pseudo-random horizontal offset for unit positioning.
 
 **Returns:**
-- A horizontal offset value between -5 and +5 units with complex distribution
+- `float`: A horizontal offset value between -5 and +5 units with complex distribution
 
 ---
 
 <a id="position--physics-methods-hassandstormtrigger"></a>
-#### HasSandStormTrigger
+#### `public static bool HasSandStormTrigger()`
 
 Checks whether the current map contains any sandstorm or sandworm trigger actions.
  This is used to determine if desert-specific environmental effects should be
  prepared.
 
 **Returns:**
-- True if the map contains sandstorm or sandworm triggers, false otherwise
+- `bool`: True if the map contains sandstorm or sandworm triggers, false otherwise
 
 ---
 
 <a id="position--physics-methods-hassandstormtrigger"></a>
-#### HasSandStormTrigger
+#### `public static bool HasSandStormTrigger()`
 
 Checks whether the current map contains any sandstorm or sandworm trigger actions.
  This is used to determine if desert-specific environmental effects should be
  prepared.
 
 **Returns:**
-- True if the map contains sandstorm or sandworm triggers, false otherwise
+- `bool`: True if the map contains sandstorm or sandworm triggers, false otherwise
 
 ---
 
 <a id="position--physics-methods-hassandstormtrigger"></a>
-#### HasSandStormTrigger
+#### `public static bool HasSandStormTrigger()`
 
 Checks if the current map contains any sandstorm or sandworm trigger actions.
 
 **Returns:**
-- True if sandstorm or sandworm triggers exist; false otherwise.
+- `bool`: True if sandstorm or sandworm triggers exist; false otherwise.
 
 ---
 
 <a id="position--physics-methods-hasthismapgotaliens"></a>
-#### HasThisMapGotAliens
+#### `public static bool HasThisMapGotAliens()`
 
 Checks whether the current map contains alien enemies. This is used to determine if
  alien-specific gameplay mechanics should be enabled.
 
 **Returns:**
-- True if the map contains aliens, false otherwise
+- `bool`: True if the map contains aliens, false otherwise
 
 ---
 
 <a id="position--physics-methods-hasthismapgotaliens"></a>
-#### HasThisMapGotAliens
+#### `public static bool HasThisMapGotAliens()`
 
 Checks whether the current map contains alien enemies. This is used to determine if
  alien-specific gameplay mechanics should be enabled.
 
 **Returns:**
-- True if the map contains aliens, false otherwise
+- `bool`: True if the map contains aliens, false otherwise
 
 ---
 
 <a id="position--physics-methods-hasthismapgotaliens"></a>
-#### HasThisMapGotAliens
+#### `public static bool HasThisMapGotAliens()`
 
 Checks if the current map contains alien enemies.
 
 **Returns:**
-- True if aliens are present in the map; false otherwise.
+- `bool`: True if aliens are present in the map; false otherwise.
 
 ---
 
 <a id="position--physics-methods-insidewall"></a>
-#### InsideWall
+#### `public static bool InsideWall(float x, float y, float size, bool strictlyGround = false)`
 
 Checks if a position is inside a wall or solid terrain using a reduced radius
  collision check.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the position to check.
-- **y** (`float`): The Y coordinate of the position to check.
-- **size** (`float`): The size of the object. The actual check uses size/2 as the radius.
-- **strictlyGround** (`bool`): If true, only checks ground layers; if false, includes additional collision layers.
+- **float x**: The X coordinate of the position to check.
+- **float y**: The Y coordinate of the position to check.
+- **float size**: The size of the object. The actual check uses size/2 as the radius.
+- **bool strictlyGround**: If true, only checks ground layers; if false, includes additional collision layers.
 
 **Returns:**
-- True if the position overlaps solid terrain; false if the position is clear.
+- `bool`: True if the position overlaps solid terrain; false if the position is clear.
 
 ---
 
 <a id="position--physics-methods-isbackgroundblock"></a>
-#### IsBackgroundBlock
+#### `public static bool IsBackgroundBlock(int collumn, int row)`
 
 Checks if a background block exists at the specified grid position. Background
  blocks are visual elements rendered behind the main terrain.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if a background block exists at this position; false if the position is out of bounds or no background block exists.
+- `bool`: True if a background block exists at this position; false if the position is out of bounds or no background block exists.
 
 ---
 
 <a id="position--physics-methods-isblockcompatible"></a>
-#### IsBlockCompatible
+#### `public static bool IsBlockCompatible(GroundType compareGroundType, int collumn, int row)`
 
 Checks if the terrain at the specified position is compatible with the given ground
  type for blending. Combines boundary checking with terrain compatibility rules.
 
 **Parameters:**
-- **compareGroundType** (`GroundType`): The ground type to check compatibility with.
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **GroundType compareGroundType**: The ground type to check compatibility with.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if the position is out of bounds or the terrain is compatible; false if incompatible terrain exists.
+- `bool`: True if the position is out of bounds or the terrain is compatible; false if incompatible terrain exists.
 
 ---
 
 <a id="position--physics-methods-isblockdestroyed"></a>
-#### IsBlockDestroyed
+#### `public static bool IsBlockDestroyed(int collumn, int row)`
 
 Checks if the block at the specified position has been destroyed. Destroyed blocks
  no longer provide collision or visual representation.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if the position is out of bounds, empty, or the block is marked as destroyed; false if an intact block exists.
+- `bool`: True if the position is out of bounds, empty, or the block is marked as destroyed; false if an intact block exists.
 
 ---
 
 <a id="position--physics-methods-isblockempty"></a>
-#### IsBlockEmpty
+#### `public static bool IsBlockEmpty(int collumn, int row)`
 
 Checks if the specified grid position has no block. Empty positions allow free
  movement and projectile passage.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if the position is empty (no block) or out of bounds; false if a block exists.
+- `bool`: True if the position is empty (no block) or out of bounds; false if a block exists.
 
 ---
 
 <a id="position--physics-methods-isblockfacingopen"></a>
-#### IsBlockFacingOpen
+#### `protected static bool IsBlockFacingOpen(int c, int r, DirectionEnum direction)`
 
 Checks if a solid block has an open (non-solid) adjacent block in the specified
  direction. Used for determining valid surfaces for slime attachment and other
  directional mechanics.
 
 **Parameters:**
-- **c** (`int`): The column index of the block to check.
-- **r** (`int`): The row index of the block to check.
-- **direction** (`DirectionEnum`): The direction to check for an open adjacent block (Up, Down, Left, or Right).
+- **int c**: The column index of the block to check.
+- **int r**: The row index of the block to check.
+- **DirectionEnum direction**: The direction to check for an open adjacent block (Up, Down, Left, or Right).
 
 **Returns:**
-- True if the block at (c,r) is solid and has a non-solid block in the specified direction; false otherwise.
+- `bool`: True if the block at (c,r) is solid and has a non-solid block in the specified direction; false otherwise.
 
 ---
 
 <a id="position--physics-methods-isblockfloor"></a>
-#### IsBlockFloor
+#### `protected static bool IsBlockFloor(int c, int r)`
 
 Determines if a block position represents a floor tile by checking if it's solid
  with at least two empty blocks above it. Used for pathfinding and spawn placement.
 
 **Parameters:**
-- **c** (`int`): The column index of the block to check.
-- **r** (`int`): The row index of the block to check.
+- **int c**: The column index of the block to check.
+- **int r**: The row index of the block to check.
 
 **Returns:**
-- True if the block is solid and has two empty blocks directly above it; false otherwise.
+- `bool`: True if the block is solid and has two empty blocks directly above it; false otherwise.
 
 ---
 
 <a id="position--physics-methods-isblockladder"></a>
-#### IsBlockLadder
+#### `public static bool IsBlockLadder(float x, float y)`
 
 Checks if the block at the specified position is a ladder that units can climb.
  Checks the original map data for any ladder terrain type.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if the position contains any type of climbable ladder; false otherwise.
+- `bool`: True if the position contains any type of climbable ladder; false otherwise.
 
 ---
 
 <a id="position--physics-methods-isblockladder"></a>
-#### IsBlockLadder
+#### `public static bool IsBlockLadder(float x, float y)`
 
 Checks if the position contains a ladder that units can climb. Convenience overload
  that converts world coordinates to grid position.
 
 **Parameters:**
-- **x** (`float`): The world X coordinate to check.
-- **y** (`float`): The world Y coordinate to check.
+- **float x**: The world X coordinate to check.
+- **float y**: The world Y coordinate to check.
 
 **Returns:**
-- True if the position contains any type of climbable ladder; false otherwise.
+- `bool`: True if the position contains any type of climbable ladder; false otherwise.
 
 ---
 
 <a id="position--physics-methods-isblockquicksand"></a>
-#### IsBlockQuicksand
+#### `public static bool IsBlockQuicksand(float x, float y)`
 
 Checks if the block at the specified position is quicksand. Quicksand blocks slow
  movement and can trap units that stay too long.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if the position contains an intact quicksand block; false if out of bounds, empty, or destroyed.
+- `bool`: True if the position contains an intact quicksand block; false if out of bounds, empty, or destroyed.
 
 ---
 
 <a id="position--physics-methods-isblockquicksand"></a>
-#### IsBlockQuicksand
+#### `public static bool IsBlockQuicksand(float x, float y)`
 
 Checks if the position contains quicksand. Convenience overload that converts world
  coordinates to grid position.
 
 **Parameters:**
-- **x** (`float`): The world X coordinate to check.
-- **y** (`float`): The world Y coordinate to check.
+- **float x**: The world X coordinate to check.
+- **float y**: The world Y coordinate to check.
 
 **Returns:**
-- True if the position contains an intact quicksand block; false otherwise.
+- `bool`: True if the position contains an intact quicksand block; false otherwise.
 
 ---
 
 <a id="position--physics-methods-isblocksandbag"></a>
-#### IsBlockSandbag
+#### `public static bool IsBlockSandbag(int collumn, int row)`
 
 Checks if the block at the specified position is a sandbag. Sandbags provide cover
  and can be destroyed by explosions.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check (relative to current map offset).
-- **row** (`int`): The row index to check (relative to current map offset).
+- **int collumn**: The column index to check (relative to current map offset).
+- **int row**: The row index to check (relative to current map offset).
 
 **Returns:**
-- True if the position contains a sandbag block; false otherwise.
+- `bool`: True if the position contains a sandbag block; false otherwise.
 
 ---
 
 <a id="position--physics-methods-isblocksolid"></a>
-#### IsBlockSolid
+#### `public static bool IsBlockSolid(int collumn, int row)`
 
 Checks if the block at a grid point position is solid and blocks movement.
  Convenience overload that accepts a GridPoint structure.
 
 **Parameters:**
-- **gp** (`GridPoint`): The grid point containing column and row coordinates.
+- **GridPoint gp**: The grid point containing column and row coordinates.
 
 **Returns:**
-- True if the block is solid and blocks movement; false if empty or passable.
+- `bool`: True if the block is solid and blocks movement; false if empty or passable.
 
 ---
 
 <a id="position--physics-methods-isblocksolid"></a>
-#### IsBlockSolid
+#### `public static bool IsBlockSolid(int collumn, int row)`
 
 Checks if the block at the specified grid position is solid and blocks movement.
  Solid blocks prevent units from passing through, except for ladder types which are
  climbable.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if the block is solid and blocks movement (including out-of-bounds positions); false if empty, destroyed, or a climbable ladder type.
+- `bool`: True if the block is solid and blocks movement (including out-of-bounds positions); false if empty, destroyed, or a climbable ladder type.
 
 ---
 
 <a id="position--physics-methods-isblocksolidterrain"></a>
-#### IsBlockSolidTerrain
+#### `public static bool IsBlockSolidTerrain(GroundType groundType, int collumn, int row)`
 
 Checks if the block at the specified position is solid terrain (earth, rock, metal,
  etc). Used to distinguish terrain blocks from other solid objects.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if the block is solid terrain or position is out of bounds; false if empty, destroyed, or non-terrain block type.
+- `bool`: True if the block is solid terrain or position is out of bounds; false if empty, destroyed, or non-terrain block type.
 
 ---
 
 <a id="position--physics-methods-isblocksolidterrain"></a>
-#### IsBlockSolidTerrain
+#### `public static bool IsBlockSolidTerrain(GroundType groundType, int collumn, int row)`
 
 Checks if the block at the specified position is solid according to the ground type
  rules. Overload that accepts a ground type parameter (though it's not used in the
  implementation).
 
 **Parameters:**
-- **groundType** (`GroundType`): The ground type parameter (unused in current implementation).
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **GroundType groundType**: The ground type parameter (unused in current implementation).
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if the position is out of bounds or contains a solid ground type; false if empty or non-solid.
+- `bool`: True if the position is out of bounds or contains a solid ground type; false if empty or non-solid.
 
 ---
 
 <a id="position--physics-methods-isblocksolidtowater"></a>
-#### IsBlockSolidToWater
+#### `public static bool IsBlockSolidToWater(int collumn, int row)`
 
 Checks if the block at the specified position blocks water flow. Bridges and ladders
  allow water to pass through, while solid blocks contain it.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if the block prevents water flow (including out-of-bounds); false if water can pass through or no block exists.
+- `bool`: True if the block prevents water flow (including out-of-bounds); false if water can pass through or no block exists.
 
 ---
 
 <a id="position--physics-methods-ischeckpointanairdrop"></a>
-#### IsCheckPointAnAirdrop
+#### `public static bool IsCheckPointAnAirdrop(int id)`
 
 Determines whether a checkpoint with the specified ID is configured as an airdrop
  checkpoint. Airdrop checkpoints spawn players from above rather than on the ground.
 
 **Parameters:**
-- **id** (`int`): The checkpoint ID to check.
+- **int id**: The checkpoint ID to check.
 
 **Returns:**
-- True if the checkpoint exists and has its airDropCheckPoint flag set, false otherwise.
+- `bool`: True if the checkpoint exists and has its airDropCheckPoint flag set, false otherwise.
 
 ---
 
 <a id="position--physics-methods-iscitizennearby"></a>
-#### IsCitizenNearby
+#### `public static bool IsCitizenNearby(float x, float y, int xRange, int yRange)`
 
 Checks if any citizen (civilian NPC) is within a rectangular range of the specified
  position. Used for AI decisions and player actions that need to consider nearby
  civilians.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to check from
-- **y** (`float`): The Y coordinate to check from
-- **xRange** (`int`): The horizontal search range in world units
-- **yRange** (`int`): The vertical search range in world units
+- **float x**: The X coordinate to check from
+- **float y**: The Y coordinate to check from
+- **int xRange**: The horizontal search range in world units
+- **int yRange**: The vertical search range in world units
 
 **Returns:**
-- True if at least one citizen is within the specified range, false otherwise
+- `bool`: True if at least one citizen is within the specified range, false otherwise
 
 ---
 
 <a id="position--physics-methods-iscitizennearby"></a>
-#### IsCitizenNearby
+#### `public static bool IsCitizenNearby(float x, float y, int xRange, int yRange)`
 
 Checks if any citizen (civilian NPC) is within a rectangular range of the specified
  position. Used for AI decisions and player actions that need to consider nearby
  civilians.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to check from
-- **y** (`float`): The Y coordinate to check from
-- **xRange** (`int`): The horizontal search range in world units
-- **yRange** (`int`): The vertical search range in world units
+- **float x**: The X coordinate to check from
+- **float y**: The Y coordinate to check from
+- **int xRange**: The horizontal search range in world units
+- **int yRange**: The vertical search range in world units
 
 **Returns:**
-- True if at least one citizen is within the specified range, false otherwise
+- `bool`: True if at least one citizen is within the specified range, false otherwise
 
 ---
 
 <a id="position--physics-methods-iscitizennearby"></a>
-#### IsCitizenNearby
+#### `public static bool IsCitizenNearby(float x, float y, int xRange, int yRange)`
 
 Checks if any citizen (civilian NPC) is within the specified rectangular range.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the search center.
-- **y** (`float`): The Y coordinate of the search center.
-- **xRange** (`int`): The horizontal search range in world units.
-- **yRange** (`int`): The vertical search range in world units.
+- **float x**: The X coordinate of the search center.
+- **float y**: The Y coordinate of the search center.
+- **int xRange**: The horizontal search range in world units.
+- **int yRange**: The vertical search range in world units.
 
 **Returns:**
-- True if at least one citizen is found within range; false otherwise.
+- `bool`: True if at least one citizen is found within range; false otherwise.
 
 ---
 
 <a id="position--physics-methods-iscollumnempty"></a>
-#### IsCollumnEmpty
+#### `protected static bool IsCollumnEmpty(int c, int r, int rowSpan)`
 
 Checks if a vertical column of blocks is completely empty (non-solid) within the
  specified row span. Supports both upward and downward checking based on rowSpan
  sign.
 
 **Parameters:**
-- **c** (`int`): The column index to check.
-- **r** (`int`): The starting row index.
-- **rowSpan** (`int`): The number of rows to check. Negative values check downward, positive values check upward.
+- **int c**: The column index to check.
+- **int r**: The starting row index.
+- **int rowSpan**: The number of rows to check. Negative values check downward, positive values check upward.
 
 **Returns:**
-- True if all blocks in the specified column range are non-solid or out of bounds; false if any solid block exists.
+- `bool`: True if all blocks in the specified column range are non-solid or out of bounds; false if any solid block exists.
 
 ---
 
 <a id="position--physics-methods-isforegroundblock"></a>
-#### IsForegroundBlock
+#### `public static bool IsForegroundBlock(int collumn, int row)`
 
 Checks if a foreground block exists at the specified grid position. Foreground
  blocks are the main terrain elements that units interact with.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if a foreground block exists at this position; false if the position is out of bounds or no foreground block exists.
+- `bool`: True if a foreground block exists at this position; false if the position is out of bounds or no foreground block exists.
 
 ---
 
 <a id="position--physics-methods-isground"></a>
-#### IsGround
+#### `public static bool IsGround(int collumn, int row, bool strictlyGround = false)`
 
 Checks if a grid position contains solid ground by testing for colliders at the
  block's center position.
 
 **Parameters:**
-- **collumn** (`int`): The column index of the grid position to check.
-- **row** (`int`): The row index of the grid position to check.
-- **strictlyGround** (`bool`): If true, only checks ground layers; if false, includes additional collision layers.
+- **int collumn**: The column index of the grid position to check.
+- **int row**: The row index of the grid position to check.
+- **bool strictlyGround**: If true, only checks ground layers; if false, includes additional collision layers.
 
 **Returns:**
-- True if ground exists at the specified grid position; false otherwise.
+- `bool`: True if ground exists at the specified grid position; false otherwise.
 
 ---
 
 <a id="position--physics-methods-isgroundempty"></a>
-#### IsGroundEmpty
+#### `protected bool IsGroundEmpty(Texture2D tex, int x, int y)`
 
 Checks if a pixel in a terrain texture represents empty space based on its alpha
  channel. Used during map generation from image data.
 
 **Parameters:**
-- **tex** (`Texture2D`): The texture to sample.
-- **x** (`int`): The X coordinate of the pixel to check.
-- **y** (`int`): The Y coordinate of the pixel to check.
+- **Texture2D tex**: The texture to sample.
+- **int x**: The X coordinate of the pixel to check.
+- **int y**: The Y coordinate of the pixel to check.
 
 **Returns:**
-- True if the pixel's alpha value is less than 0.94 (mostly transparent); false if opaque.
+- `bool`: True if the pixel's alpha value is less than 0.94 (mostly transparent); false if opaque.
 
 ---
 
 <a id="position--physics-methods-isgroundtypesolid"></a>
-#### IsGroundTypeSolid
+#### `public static bool IsGroundTypeSolid(GroundType groundType)`
 
 Determines if a ground type represents solid terrain that blocks movement. Central
  method for defining which terrain types are considered solid obstacles.
 
 **Parameters:**
-- **groundType** (`GroundType`): The ground type to check.
+- **GroundType groundType**: The ground type to check.
 
 **Returns:**
-- True if the ground type is solid and blocks movement; false for passable types like ladders, bridges, and decorative elements.
+- `bool`: True if the ground type is solid and blocks movement; false for passable types like ladders, bridges, and decorative elements.
 
 ---
 
 <a id="position--physics-methods-ismapopenabovecrate"></a>
-#### IsMapOpenAboveCrate
+#### `public static bool IsMapOpenAboveCrate(int collumn, int row)`
 
 Checks if the map area above a crate position is sufficiently open for gameplay
  purposes.
 
 **Parameters:**
-- **collumn** (`int`): The column coordinate of the crate.
-- **row** (`int`): The row coordinate of the crate.
+- **int collumn**: The column coordinate of the crate.
+- **int row**: The row coordinate of the crate.
 
 **Returns:**
-- True if the area above is open enough; false if too many solid blocks are present.
+- `bool`: True if the area above is open enough; false if too many solid blocks are present.
 
 ---
 
 <a id="position--physics-methods-ismapopenabovecrate"></a>
-#### IsMapOpenAboveCrate
+#### `public static bool IsMapOpenAboveCrate(int collumn, int row)`
 
 Determines if the map area above a crate position is sufficiently open for spawn
  mechanics. Checks if there are fewer than 5 solid blocks in the upper portion of the
  map above the specified position.
 
 **Parameters:**
-- **collumn** (`int`): The column index of the crate position
-- **row** (`int`): The row index of the crate position
+- **int collumn**: The column index of the crate position
+- **int row**: The row index of the crate position
 
 **Returns:**
-- True if the area above is considered open (less than 5 solid blocks), false if it's too enclosed
+- `bool`: True if the area above is considered open (less than 5 solid blocks), false if it's too enclosed
 
 ---
 
 <a id="position--physics-methods-ismapopenabovecrate"></a>
-#### IsMapOpenAboveCrate
+#### `public static bool IsMapOpenAboveCrate(int collumn, int row)`
 
 Determines if the map area above a crate position is sufficiently open for spawn
  mechanics. Checks if there are fewer than 5 solid blocks in the upper portion of the
  map above the specified position.
 
 **Parameters:**
-- **collumn** (`int`): The column index of the crate position
-- **row** (`int`): The row index of the crate position
+- **int collumn**: The column index of the crate position
+- **int row**: The row index of the crate position
 
 **Returns:**
-- True if the area above is considered open (less than 5 solid blocks), false if it's too enclosed
+- `bool`: True if the area above is considered open (less than 5 solid blocks), false if it's too enclosed
 
 ---
 
 <a id="position--physics-methods-isnearactivatedcheckpoint"></a>
-#### IsNearActivatedCheckPoint
+#### `public static bool IsNearActivatedCheckPoint(float x, float y, ref bool spawnViaAirdrop)`
 
 Checks if a position is near the current active checkpoint. Returns checkpoint
  position and airdrop status for spawn determination.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to check
-- **y** (`float`): The Y coordinate to check
-- **checkPointPos** (`out Vector2`): Output parameter for the checkpoint position
-- **spawnViaAirdrop** (`out bool`): Output parameter indicating if spawn should be via airdrop
+- **float x**: The X coordinate to check
+- **float y**: The Y coordinate to check
+- **out Vector2 checkPointPos**: Output parameter for the checkpoint position
+- **out bool spawnViaAirdrop**: Output parameter indicating if spawn should be via airdrop
 
 **Returns:**
-- True if near the current active checkpoint, false otherwise
+- `bool`: True if near the current active checkpoint, false otherwise
 
 ---
 
 <a id="position--physics-methods-isnearactivatedcheckpoint"></a>
-#### IsNearActivatedCheckPoint
+#### `public static bool IsNearActivatedCheckPoint(float x, float y, ref bool spawnViaAirdrop)`
 
 Checks if a position is near the current active checkpoint. Simplified overload that
  doesn't return checkpoint details.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to check
-- **y** (`float`): The Y coordinate to check
+- **float x**: The X coordinate to check
+- **float y**: The Y coordinate to check
 
 **Returns:**
-- True if near the current active checkpoint, false otherwise
+- `bool`: True if near the current active checkpoint, false otherwise
 
 ---
 
 <a id="position--physics-methods-isnearactivatedcheckpoint"></a>
-#### IsNearActivatedCheckPoint
+#### `public static bool IsNearActivatedCheckPoint(float x, float y, ref bool spawnViaAirdrop)`
 
 Checks if a position is near any activated checkpoint. Returns airdrop status but
  checks all activated checkpoints, not just the current one.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to check
-- **y** (`float`): The Y coordinate to check
-- **spawnViaAirdrop** (`out bool`): Output parameter indicating if spawn should be via airdrop
+- **float x**: The X coordinate to check
+- **float y**: The Y coordinate to check
+- **out bool spawnViaAirdrop**: Output parameter indicating if spawn should be via airdrop
 
 **Returns:**
-- True if near any activated checkpoint, false otherwise
+- `bool`: True if near any activated checkpoint, false otherwise
 
 ---
 
 <a id="position--physics-methods-isoverbackground"></a>
-#### IsOverBackground
+#### `public static bool IsOverBackground(float x, float y)`
 
 Checks if a world position has a background block at its grid location. Note:
  parameters are named incorrectly in implementation.
 
 **Parameters:**
-- **x** (`float`): The X coordinate in world units (despite being used as Y in GetCollumn).
-- **y** (`float`): The Y coordinate in world units (despite being used as Y in second GetCollumn).
+- **float x**: The X coordinate in world units (despite being used as Y in GetCollumn).
+- **float y**: The Y coordinate in world units (despite being used as Y in second GetCollumn).
 
 **Returns:**
-- True if a background block exists at the calculated grid position; false otherwise.
+- `bool`: True if a background block exists at the calculated grid position; false otherwise.
 
 ---
 
 <a id="position--physics-methods-isoverground"></a>
-#### IsOverGround
+#### `public static bool IsOverGround(float x, float y, float size, bool strictlyGround = false)`
 
 Checks if a position with the specified radius overlaps any ground blocks. Used for
  collision detection and grounding checks.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the center position to check.
-- **y** (`float`): The Y coordinate of the center position to check.
-- **size** (`float`): The radius of the sphere to check for ground overlap.
-- **strictlyGround** (`bool`): If true, only checks against ground layers; if false, includes additional collision layers.
+- **float x**: The X coordinate of the center position to check.
+- **float y**: The Y coordinate of the center position to check.
+- **float size**: The radius of the sphere to check for ground overlap.
+- **bool strictlyGround**: If true, only checks against ground layers; if false, includes additional collision layers.
 
 **Returns:**
-- True if the sphere at the specified position overlaps any ground; false otherwise.
+- `bool`: True if the sphere at the specified position overlaps any ground; false otherwise.
 
 ---
 
 <a id="position--physics-methods-isterraincompatible"></a>
-#### IsTerrainCompatible
+#### `protected static bool IsTerrainCompatible(GroundType sourceGroundType, GroundType otherGroundType)`
 
 Determines if two ground types are compatible for terrain blending or connection.
  Compatible terrains can connect seamlessly without visual breaks.
 
 **Parameters:**
-- **sourceGroundType** (`GroundType`): The first ground type to compare.
-- **otherGroundType** (`GroundType`): The second ground type to compare.
+- **GroundType sourceGroundType**: The first ground type to compare.
+- **GroundType otherGroundType**: The second ground type to compare.
 
 **Returns:**
-- True if the ground types are compatible and can blend together; false if they should remain separate.
+- `bool`: True if the ground types are compatible and can blend together; false if they should remain separate.
 
 ---
 
 <a id="position--physics-methods-isterrainthesame"></a>
-#### IsTerrainTheSame
+#### `public static bool IsTerrainTheSame(GroundType sourceGroundType, int collumn, int row)`
 
 Checks if the terrain at the specified position matches the given ground type. Used
  for terrain consistency checks during modifications.
 
 **Parameters:**
-- **sourceGroundType** (`GroundType`): The ground type to compare against.
-- **collumn** (`int`): The column index to check.
-- **row** (`int`): The row index to check.
+- **GroundType sourceGroundType**: The ground type to compare against.
+- **int collumn**: The column index to check.
+- **int row**: The row index to check.
 
 **Returns:**
-- True if the terrain at the position matches the source ground type; false if different or out of bounds.
+- `bool`: True if the terrain at the position matches the source ground type; false if different or out of bounds.
 
 ---
 
 <a id="position--physics-methods-linetopointdistance2d"></a>
-#### LineToPointDistance2D
+#### `private static float LineToPointDistance2D(Vector2 pointA, Vector2 pointB, Vector2 pointC, bool isSegment)`
 
 Calculates the minimum distance from a point to a line or line segment in 2D space.
  This method supports both infinite lines and finite line segments.
 
 **Parameters:**
-- **pointA** (`Vector2`): The first point defining the line
-- **pointB** (`Vector2`): The second point defining the line
-- **pointC** (`Vector2`): The point to measure distance from
-- **isSegment** (`bool`): If true, treats the line as a finite segment; if false, treats it as an infinite line
+- **Vector2 pointA**: The first point defining the line
+- **Vector2 pointB**: The second point defining the line
+- **Vector2 pointC**: The point to measure distance from
+- **bool isSegment**: If true, treats the line as a finite segment; if false, treats it as an infinite line
 
 **Returns:**
-- The minimum distance from pointC to the line/segment defined by pointA and pointB
+- `float`: The minimum distance from pointC to the line/segment defined by pointA and pointB
 
 ---
 
 <a id="position--physics-methods-linetopointdistance2d"></a>
-#### LineToPointDistance2D
+#### `private static float LineToPointDistance2D(Vector2 pointA, Vector2 pointB, Vector2 pointC, bool isSegment)`
 
 Calculates the shortest distance from a point to a line or line segment in 2D space.
 
 **Parameters:**
-- **pointA** (`Vector2`): The starting point of the line or line segment.
-- **pointB** (`Vector2`): The ending point of the line or line segment.
-- **pointC** (`Vector2`): The point to calculate the distance from.
-- **isSegment** (`bool`): If true, treats the line as a finite segment; if false, treats it as an infinite line.
+- **Vector2 pointA**: The starting point of the line or line segment.
+- **Vector2 pointB**: The ending point of the line or line segment.
+- **Vector2 pointC**: The point to calculate the distance from.
+- **bool isSegment**: If true, treats the line as a finite segment; if false, treats it as an infinite line.
 
 **Returns:**
-- The shortest distance from pointC to the line or line segment.
+- `float`: The shortest distance from pointC to the line or line segment.
 
 ---
 
 <a id="position--physics-methods-linetopointdistance2d"></a>
-#### LineToPointDistance2D
+#### `private static float LineToPointDistance2D(Vector2 pointA, Vector2 pointB, Vector2 pointC, bool isSegment)`
 
 Calculates the minimum distance from a point to a line or line segment in 2D space.
  This method supports both infinite lines and finite line segments.
 
 **Parameters:**
-- **pointA** (`Vector2`): The first point defining the line
-- **pointB** (`Vector2`): The second point defining the line
-- **pointC** (`Vector2`): The point to measure distance from
-- **isSegment** (`bool`): If true, treats the line as a finite segment; if false, treats it as an infinite line
+- **Vector2 pointA**: The first point defining the line
+- **Vector2 pointB**: The second point defining the line
+- **Vector2 pointC**: The point to measure distance from
+- **bool isSegment**: If true, treats the line as a finite segment; if false, treats it as an infinite line
 
 **Returns:**
-- The minimum distance from pointC to the line/segment defined by pointA and pointB
+- `float`: The minimum distance from pointC to the line/segment defined by pointA and pointB
 
 ---
 
 <a id="position--physics-methods-loadarea"></a>
-#### LoadArea
+#### `protected void LoadArea()`
 
 Handles the loading and offset management for map areas during level transitions.
  Updates the load offset values based on whether the map is in editing mode.
@@ -3459,73 +3458,73 @@ Handles the loading and offset management for map areas during level transitions
 ---
 
 <a id="position--physics-methods-makeblockpersist"></a>
-#### MakeBlockPersist
+#### `private static void MakeBlockPersist(Block block)`
 
 Marks a specific block for persistence by transferring it to the persistent blocks
  container. This is a helper method used by PersistBlocks to process individual
  blocks.
 
 **Parameters:**
-- **block** (`Block`): The block to make persistent
+- **Block block**: The block to make persistent
 
 ---
 
 <a id="position--physics-methods-makeblockpersist"></a>
-#### MakeBlockPersist
+#### `private static void MakeBlockPersist(Block block)`
 
 Marks a specific block for persistence by transferring it to the persistent blocks
  container. This is a helper method used by PersistBlocks to process individual
  blocks.
 
 **Parameters:**
-- **block** (`Block`): The block to make persistent
+- **Block block**: The block to make persistent
 
 ---
 
 <a id="position--physics-methods-makeblockpersist"></a>
-#### MakeBlockPersist
+#### `private static void MakeBlockPersist(Block block)`
 
 Marks a single block to persist across level transitions.
 
 **Parameters:**
-- **block** (`Block`): The block to make persistent.
+- **Block block**: The block to make persistent.
 
 ---
 
 <a id="position--physics-methods-persist"></a>
-#### Persist
+#### `private static void Persist(GameObject go)`
 
 Transfers a GameObject to the persistent blocks container by changing its parent.
  This ensures the object survives scene transitions when persistence is enabled.
 
 **Parameters:**
-- **go** (`GameObject`): The GameObject to make persistent
+- **GameObject go**: The GameObject to make persistent
 
 ---
 
 <a id="position--physics-methods-persist"></a>
-#### Persist
+#### `private static void Persist(GameObject go)`
 
 Transfers a GameObject to the persistent blocks container by changing its parent.
  This ensures the object survives scene transitions when persistence is enabled.
 
 **Parameters:**
-- **go** (`GameObject`): The GameObject to make persistent
+- **GameObject go**: The GameObject to make persistent
 
 ---
 
 <a id="position--physics-methods-persist"></a>
-#### Persist
+#### `private static void Persist(GameObject go)`
 
 Moves a game object to the persistent blocks container to survive level transitions.
 
 **Parameters:**
-- **go** (`GameObject`): The game object to make persistent.
+- **GameObject go**: The game object to make persistent.
 
 ---
 
 <a id="position--physics-methods-persistblocks"></a>
-#### PersistBlocks
+#### `public static void PersistBlocks()`
 
 Enables block persistence and transfers all current foreground and background blocks
  to the persistent storage system. This allows blocks to survive level transitions
@@ -3534,7 +3533,7 @@ Enables block persistence and transfers all current foreground and background bl
 ---
 
 <a id="position--physics-methods-persistblocks"></a>
-#### PersistBlocks
+#### `public static void PersistBlocks()`
 
 Enables block persistence and transfers all current foreground and background blocks
  to the persistent storage system. This allows blocks to survive level transitions
@@ -3543,67 +3542,66 @@ Enables block persistence and transfers all current foreground and background bl
 ---
 
 <a id="position--physics-methods-persistblocks"></a>
-#### PersistBlocks
+#### `public static void PersistBlocks()`
 
 Enables block persistence and prepares blocks to survive the next level transition.
 
 ---
 
 <a id="position--physics-methods-placeground"></a>
-#### PlaceGround
+#### `public Block PlaceGround(GroundType placeGroundType, int x, int y, ref Block[,] newBlocks, bool addToRegistry = true)`
 
 Places a ground block of the specified type at the given grid position. Handles
  block instantiation, theme application, and map state updates.
 
 **Parameters:**
-- **placeGroundType** (`GroundType`): The type of ground block to place (Earth, Metal, Wood, etc.).
-- **x** (`int`): The column index where the block should be placed.
-- **y** (`int`): The row index where the block should be placed.
-- **newBlocks** (`Block[`): Reference to the 2D array of blocks being built/modified.
-- **addToRegistry** (`out ]`): Whether to add the block to the global block registry (default true).
-- **param1** (`bool`): Parameter description not available
+- **GroundType placeGroundType**: The type of ground block to place (Earth, Metal, Wood, etc.).
+- **int x**: The column index where the block should be placed.
+- **int y**: The row index where the block should be placed.
+- **Block[ newBlocks**: Reference to the 2D array of blocks being built/modified.
+- **out ] addToRegistry**: Whether to add the block to the global block registry (default true).
 
 **Returns:**
-- The newly created Block instance, or null if placing an empty block type.
+- `Block`: The newly created Block instance, or null if placing an empty block type.
 
 ---
 
 <a id="position--physics-methods-pushblock"></a>
-#### PushBlock
+#### `public static bool PushBlock(float x, float y, float xI, float distance)`
 
 Attempts to push a block at the specified grid position with the given horizontal
  force. Blocks can only be pushed if editing mode is disabled and the block supports
  push mechanics.
 
 **Parameters:**
-- **collumn** (`int`): The column index of the block to push.
-- **row** (`int`): The row index of the block to push.
-- **xI** (`float`): The horizontal force to apply. Positive values push right, negative values push left.
+- **int collumn**: The column index of the block to push.
+- **int row**: The row index of the block to push.
+- **float xI**: The horizontal force to apply. Positive values push right, negative values push left.
 
 **Returns:**
-- True if the block was successfully pushed; false if the block can't be pushed, is already broken, or editing mode is active.
+- `bool`: True if the block was successfully pushed; false if the block can't be pushed, is already broken, or editing mode is active.
 
 ---
 
 <a id="position--physics-methods-pushblock"></a>
-#### PushBlock
+#### `public static bool PushBlock(float x, float y, float xI, float distance)`
 
 Attempts to push a block by raycasting from a position in the specified direction.
  Uses physics raycasting to find pushable blocks along the ray.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to start the raycast from.
-- **y** (`float`): The Y coordinate to start the raycast from.
-- **xI** (`float`): The horizontal force to apply. Positive values raycast right, negative values raycast left.
-- **distance** (`float`): The maximum distance to check for pushable blocks.
+- **float x**: The X coordinate to start the raycast from.
+- **float y**: The Y coordinate to start the raycast from.
+- **float xI**: The horizontal force to apply. Positive values raycast right, negative values raycast left.
+- **float distance**: The maximum distance to check for pushable blocks.
 
 **Returns:**
-- True if a block was found and successfully pushed; false if no pushable block was found or editing mode is active.
+- `bool`: True if a block was found and successfully pushed; false if no pushable block was found or editing mode is active.
 
 ---
 
 <a id="position--physics-methods-registercheckpoint"></a>
-#### RegisterCheckPoint
+#### `public static void RegisterCheckPoint(CheckPoint checkPoint)`
 
 Registers a checkpoint with the map's checkpoint system and assigns it a sequential
  ID based on the current count of checkpoints. Checkpoints serve as respawn locations
@@ -3611,35 +3609,35 @@ Registers a checkpoint with the map's checkpoint system and assigns it a sequent
  doesn't exist.
 
 **Parameters:**
-- **checkPoint** (`CheckPoint`): The CheckPoint object to register, which will have its checkPointID set to the current checkpoint count.
+- **CheckPoint checkPoint**: The CheckPoint object to register, which will have its checkPointID set to the current checkpoint count.
 
 ---
 
 <a id="position--physics-methods-registerspawnpoint"></a>
-#### RegisterSpawnPoint
+#### `public static void RegisterSpawnPoint(SpawnPoint spawnPoint)`
 
 Registers a spawn point with the map's spawn system. Spawn points determine where
  players respawn after death or at the start of a level. Initializes the spawn points
  list if it doesn't exist.
 
 **Parameters:**
-- **spawnPoint** (`SpawnPoint`): The SpawnPoint object to register.
+- **SpawnPoint spawnPoint**: The SpawnPoint object to register.
 
 ---
 
 <a id="position--physics-methods-removecheckpoint"></a>
-#### RemoveCheckPoint
+#### `public static void RemoveCheckPoint(CheckPoint checkPoint)`
 
 Removes a checkpoint from the map's checkpoint tracking system. Note that this may
  invalidate checkpoint IDs for checkpoints registered after the removed one.
 
 **Parameters:**
-- **checkPoint** (`CheckPoint`): The CheckPoint object to remove.
+- **CheckPoint checkPoint**: The CheckPoint object to remove.
 
 ---
 
 <a id="position--physics-methods-replacecageswithammoandrevives"></a>
-#### ReplaceCagesWithAmmoAndRevives
+#### `public void ReplaceCagesWithAmmoAndRevives()`
 
 Replaces all cages in the current map with ammunition and revival crates. This is
  typically used in specific game modes or when transitioning to different gameplay
@@ -3648,7 +3646,7 @@ Replaces all cages in the current map with ammunition and revival crates. This i
 ---
 
 <a id="position--physics-methods-replacecageswithammoandrevives"></a>
-#### ReplaceCagesWithAmmoAndRevives
+#### `public void ReplaceCagesWithAmmoAndRevives()`
 
 Replaces all cages in the current map with ammunition and revival crates. This is
  typically used in specific game modes or when transitioning to different gameplay
@@ -3657,88 +3655,88 @@ Replaces all cages in the current map with ammunition and revival crates. This i
 ---
 
 <a id="position--physics-methods-replacecageswithammoandrevives"></a>
-#### ReplaceCagesWithAmmoAndRevives
+#### `public void ReplaceCagesWithAmmoAndRevives()`
 
 Replaces all existing cages in the level with ammunition and revival crates.
 
 ---
 
 <a id="position--physics-methods-replacecagewithammoandrevives"></a>
-#### ReplaceCageWithAmmoAndRevives
+#### `private void ReplaceCageWithAmmoAndRevives(Cage cage)`
 
 Replaces a single cage with ammunition and revival crates at the same position. This
  helper method handles the transformation of individual cages.
 
 **Parameters:**
-- **cage** (`Cage`): The cage to replace with crates
+- **Cage cage**: The cage to replace with crates
 
 ---
 
 <a id="position--physics-methods-replacecagewithammoandrevives"></a>
-#### ReplaceCageWithAmmoAndRevives
+#### `private void ReplaceCageWithAmmoAndRevives(Cage cage)`
 
 Replaces a single cage with ammunition and revival crates at the same position. This
  helper method handles the transformation of individual cages.
 
 **Parameters:**
-- **cage** (`Cage`): The cage to replace with crates
+- **Cage cage**: The cage to replace with crates
 
 ---
 
 <a id="position--physics-methods-replacecagewithammoandrevives"></a>
-#### ReplaceCageWithAmmoAndRevives
+#### `private void ReplaceCageWithAmmoAndRevives(Cage cage)`
 
 Replaces a single cage with a 2x2 arrangement of ammunition and revival crates.
 
 **Parameters:**
-- **cage** (`Cage`): The cage to replace with power-up crates.
+- **Cage cage**: The cage to replace with power-up crates.
 
 ---
 
 <a id="position--physics-methods-setstartfromhorizontalsupercheckpoint"></a>
-#### SetStartFromHorizontalSuperCheckPoint
+#### `public static void SetStartFromHorizontalSuperCheckPoint(int xLoadOffset)`
 
 Configures the map to start from a horizontal super checkpoint with a specific
  X-axis offset.
 
 **Parameters:**
-- **xLoadOffset** (`int`): The horizontal offset in grid units for loading the level.
+- **int xLoadOffset**: The horizontal offset in grid units for loading the level.
 
 ---
 
 <a id="position--physics-methods-setstartfromhorizontalsupercheckpoint"></a>
-#### SetStartFromHorizontalSuperCheckPoint
+#### `public static void SetStartFromHorizontalSuperCheckPoint(int xLoadOffset)`
 
 Sets up a horizontal super checkpoint with a specific X-axis load offset. This is
  used for horizontal level transitions where the map needs to load at a specific
  horizontal position.
 
 **Parameters:**
-- **xLoadOffset** (`int`): The horizontal offset for loading the level, clamped to non-negative values
+- **int xLoadOffset**: The horizontal offset for loading the level, clamped to non-negative values
 
 ---
 
 <a id="position--physics-methods-setstartfromhorizontalsupercheckpoint"></a>
-#### SetStartFromHorizontalSuperCheckPoint
+#### `public static void SetStartFromHorizontalSuperCheckPoint(int xLoadOffset)`
 
 Sets up a horizontal super checkpoint with a specific X-axis load offset. This is
  used for horizontal level transitions where the map needs to load at a specific
  horizontal position.
 
 **Parameters:**
-- **xLoadOffset** (`int`): The horizontal offset for loading the level, clamped to non-negative values
+- **int xLoadOffset**: The horizontal offset for loading the level, clamped to non-negative values
 
 ---
 
 <a id="position--physics-methods-setstartfromsupercheckpoint"></a>
-#### SetStartFromSuperCheckPoint
+#### `public static void SetStartFromSuperCheckPoint()`
 
 Configures the map to start from a super checkpoint on the next level load.
 
 ---
 
 <a id="position--physics-methods-setstartfromsupercheckpoint"></a>
-#### SetStartFromSuperCheckPoint
+#### `public static void SetStartFromSuperCheckPoint()`
 
 Marks that the next level load should start from a super checkpoint. This affects
  spawn positioning and level initialization.
@@ -3746,7 +3744,7 @@ Marks that the next level load should start from a super checkpoint. This affect
 ---
 
 <a id="position--physics-methods-setstartfromsupercheckpoint"></a>
-#### SetStartFromSuperCheckPoint
+#### `public static void SetStartFromSuperCheckPoint()`
 
 Marks that the next level load should start from a super checkpoint. This affects
  spawn positioning and level initialization.
@@ -3754,149 +3752,149 @@ Marks that the next level load should start from a super checkpoint. This affect
 ---
 
 <a id="position--physics-methods-setstartfromverticalsupercheckpoint"></a>
-#### SetStartFromVerticalSuperCheckPoint
+#### `public static void SetStartFromVerticalSuperCheckPoint(int yLoadOffset)`
 
 Configures the map to start from a vertical super checkpoint with a specific Y-axis
  offset.
 
 **Parameters:**
-- **yLoadOffset** (`int`): The vertical offset in grid units for loading the level.
+- **int yLoadOffset**: The vertical offset in grid units for loading the level.
 
 ---
 
 <a id="position--physics-methods-setstartfromverticalsupercheckpoint"></a>
-#### SetStartFromVerticalSuperCheckPoint
+#### `public static void SetStartFromVerticalSuperCheckPoint(int yLoadOffset)`
 
 Sets up a vertical super checkpoint with a specific Y-axis load offset. This is used
  for vertical level transitions where the map needs to load at a specific vertical
  position.
 
 **Parameters:**
-- **yLoadOffset** (`int`): The vertical offset for loading the level, clamped to non-negative values
+- **int yLoadOffset**: The vertical offset for loading the level, clamped to non-negative values
 
 ---
 
 <a id="position--physics-methods-setstartfromverticalsupercheckpoint"></a>
-#### SetStartFromVerticalSuperCheckPoint
+#### `public static void SetStartFromVerticalSuperCheckPoint(int yLoadOffset)`
 
 Sets up a vertical super checkpoint with a specific Y-axis load offset. This is used
  for vertical level transitions where the map needs to load at a specific vertical
  position.
 
 **Parameters:**
-- **yLoadOffset** (`int`): The vertical offset for loading the level, clamped to non-negative values
+- **int yLoadOffset**: The vertical offset for loading the level, clamped to non-negative values
 
 ---
 
 <a id="position--physics-methods-settryreduceloadingtimes"></a>
-#### SetTryReduceLoadingTimes
+#### `public static void SetTryReduceLoadingTimes(bool actuallyTry)`
 
 Enables or disables the loading time optimization system. When enabled, the map will
  attempt to persist certain blocks between level loads to reduce loading times.
 
 **Parameters:**
-- **actuallyTry** (`bool`): True to enable loading time optimizations, false to disable them
+- **bool actuallyTry**: True to enable loading time optimizations, false to disable them
 
 ---
 
 <a id="position--physics-methods-settryreduceloadingtimes"></a>
-#### SetTryReduceLoadingTimes
+#### `public static void SetTryReduceLoadingTimes(bool actuallyTry)`
 
 Enables or disables the loading time optimization system. When enabled, the map will
  attempt to persist certain blocks between level loads to reduce loading times.
 
 **Parameters:**
-- **actuallyTry** (`bool`): True to enable loading time optimizations, false to disable them
+- **bool actuallyTry**: True to enable loading time optimizations, false to disable them
 
 ---
 
 <a id="position--physics-methods-settryreduceloadingtimes"></a>
-#### SetTryReduceLoadingTimes
+#### `public static void SetTryReduceLoadingTimes(bool actuallyTry)`
 
 Enables or disables the loading time reduction optimization system.
 
 **Parameters:**
-- **actuallyTry** (`bool`): True to enable optimization; false to disable.
+- **bool actuallyTry**: True to enable optimization; false to disable.
 
 ---
 
 <a id="position--physics-methods-tryingtoreduceloadingtimes"></a>
-#### TryingToReduceLoadingTimes
+#### `public static bool TryingToReduceLoadingTimes()`
 
 Checks whether the loading time optimization system is currently active. Returns
  true only if optimizations are enabled, the level editor is not active, and the
  asset pool is not disabled.
 
 **Returns:**
-- True if loading time optimizations are active and available, false otherwise
+- `bool`: True if loading time optimizations are active and available, false otherwise
 
 ---
 
 <a id="position--physics-methods-tryingtoreduceloadingtimes"></a>
-#### TryingToReduceLoadingTimes
+#### `public static bool TryingToReduceLoadingTimes()`
 
 Checks whether the loading time optimization system is currently active. Returns
  true only if optimizations are enabled, the level editor is not active, and the
  asset pool is not disabled.
 
 **Returns:**
-- True if loading time optimizations are active and available, false otherwise
+- `bool`: True if loading time optimizations are active and available, false otherwise
 
 ---
 
 <a id="position--physics-methods-tryingtoreduceloadingtimes"></a>
-#### TryingToReduceLoadingTimes
+#### `public static bool TryingToReduceLoadingTimes()`
 
 Checks if the loading time reduction optimization is currently active.
 
 **Returns:**
-- True if optimization is enabled and conditions are met; false otherwise.
+- `bool`: True if optimization is enabled and conditions are met; false otherwise.
 
 ---
 
 <a id="position--physics-methods-wasblockearth"></a>
-#### WasBlockEarth
+#### `public static bool WasBlockEarth(int collumn, int row)`
 
 Checks if the original map data at the specified position contained earth-like
  terrain. Uses map load offsets to check the original terrain type before any
  modifications.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check (relative to current map offset).
-- **row** (`int`): The row index to check (relative to current map offset).
+- **int collumn**: The column index to check (relative to current map offset).
+- **int row**: The row index to check (relative to current map offset).
 
 **Returns:**
-- True if the original terrain was earth-like (including various earth, stone, and background types); false otherwise.
+- `bool`: True if the original terrain was earth-like (including various earth, stone, and background types); false otherwise.
 
 ---
 
 <a id="position--physics-methods-wasblockoriginallyair"></a>
-#### WasBlockOriginallyAir
+#### `public static bool WasBlockOriginallyAir(int collumn, int row)`
 
 Checks if the original map data at the specified position was air or empty. Used to
  determine if a position was originally passable before modifications.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check (relative to current map offset).
-- **row** (`int`): The row index to check (relative to current map offset).
+- **int collumn**: The column index to check (relative to current map offset).
+- **int row**: The row index to check (relative to current map offset).
 
 **Returns:**
-- True if the original terrain was air or empty; true for out-of-bounds positions.
+- `bool`: True if the original terrain was air or empty; true for out-of-bounds positions.
 
 ---
 
 <a id="position--physics-methods-wasblockoriginallysolid"></a>
-#### WasBlockOriginallySolid
+#### `public static bool WasBlockOriginallySolid(int collumn, int row)`
 
 Checks if the original map data at the specified position contained solid terrain.
  Comprehensive check for all solid terrain types in the original map data.
 
 **Parameters:**
-- **collumn** (`int`): The column index to check (relative to current map offset).
-- **row** (`int`): The row index to check (relative to current map offset).
+- **int collumn**: The column index to check (relative to current map offset).
+- **int row**: The row index to check (relative to current map offset).
 
 **Returns:**
-- True if the original terrain was any solid type or position is out of bounds; false if originally empty or air.
+- `bool`: True if the original terrain was any solid type or position is out of bounds; false if originally empty or air.
 
 ---
 
@@ -3904,7 +3902,7 @@ Checks if the original map data at the specified position contained solid terrai
 ### Fields
 
 <a id="position--physics-fields-barrierlayer"></a>
-#### barrierLayer
+#### `public static LayerMask barrierLayer`
 
 LayerMask for the MobileBarriers layer. Used to detect movable barriers and
  obstacles that can block movement or projectiles but may be pushable or
@@ -3913,7 +3911,7 @@ LayerMask for the MobileBarriers layer. Used to detect movable barriers and
 ---
 
 <a id="position--physics-fields-camerablockers"></a>
-#### cameraBlockers
+#### `public static List<CameraBlockers> cameraBlockers`
 
 List of objects that block or influence camera movement. Camera blockers are
  registered via RegisterCameraBlocker and removed via RemoveCameraBlocker. Used by
@@ -3923,7 +3921,7 @@ List of objects that block or influence camera movement. Camera blockers are
 ---
 
 <a id="position--physics-fields-checkpoints"></a>
-#### checkPoints
+#### `public static List<CheckPoint> checkPoints`
 
 Static list tracking all checkpoint objects in the current map. Checkpoints are
  added via RegisterCheckPoint() and removed via DeregisterCheckPoint(). Used for
@@ -3932,7 +3930,7 @@ Static list tracking all checkpoint objects in the current map. Checkpoints are
 ---
 
 <a id="position--physics-fields-defaultlayer"></a>
-#### defaultLayer
+#### `public static LayerMask defaultLayer`
 
 LayerMask for Unity's Default layer. Used for general-purpose collision detection
  with objects that haven't been assigned to a specific gameplay layer.
@@ -3940,7 +3938,7 @@ LayerMask for Unity's Default layer. Used for general-purpose collision detectio
 ---
 
 <a id="position--physics-fields-exitportalprefabreference"></a>
-#### exitPortalPrefabReference
+#### `public HeroLevelExitPortalReference exitPortalPrefabReference`
 
 Reference to the level exit portal prefab. Used by CreateExitPortal() to instantiate
  exit portals at specified positions. The portal is placed 112 units above the given
@@ -3949,7 +3947,7 @@ Reference to the level exit portal prefab. Used by CreateExitPortal() to instant
 ---
 
 <a id="position--physics-fields-fragilelayer"></a>
-#### fragileLayer
+#### `public static LayerMask fragileLayer`
 
 LayerMask for the DirtyHippie layer. Despite the unusual name, this layer is used
  for fragile or easily breakable objects in the game world that can be destroyed by
@@ -3958,7 +3956,7 @@ LayerMask for the DirtyHippie layer. Despite the unusual name, this layer is use
 ---
 
 <a id="position--physics-fields-groundanddamageableobjects"></a>
-#### groundAndDamageableObjects
+#### `public static LayerMask groundAndDamageableObjects`
 
 LayerMask combining Ground, IndestructibleGround, LargeObjects, and FLUI layers.
  Extended ground collision mask that includes damageable objects, used for
@@ -3967,7 +3965,7 @@ LayerMask combining Ground, IndestructibleGround, LargeObjects, and FLUI layers.
 ---
 
 <a id="position--physics-fields-groundlayer"></a>
-#### groundLayer
+#### `public static LayerMask groundLayer`
 
 LayerMask combining Ground, IndestructibleGround, and LargeObjects layers. Used for
  general ground collision detection including destructible terrain, permanent
@@ -3977,7 +3975,7 @@ LayerMask combining Ground, IndestructibleGround, and LargeObjects layers. Used 
 ---
 
 <a id="position--physics-fields-groundlayerstrict"></a>
-#### groundLayerStrict
+#### `public static LayerMask groundLayerStrict`
 
 LayerMask combining only Ground and IndestructibleGround layers, excluding
  LargeObjects. Used for strict terrain-only collision detection when large objects
@@ -3986,7 +3984,7 @@ LayerMask combining only Ground and IndestructibleGround layers, excluding
 ---
 
 <a id="position--physics-fields-hanginglayer"></a>
-#### hangingLayer
+#### `public static LayerMask hangingLayer`
 
 LayerMask for the Hanging layer. Used to detect overhead bars, ropes, and other
  objects that units can hang from or traverse hand-over-hand.
@@ -3994,7 +3992,7 @@ LayerMask for the Hanging layer. Used to detect overhead bars, ropes, and other
 ---
 
 <a id="position--physics-fields-highestsolidblock"></a>
-#### highestSolidBlock
+#### `private static int highestSolidBlock = 0`
 
 Tracks the Y coordinate of the highest solid block placed on the map. Updated during
  PlaceGround when placing solid blocks (excluding ladders and empty spaces). Used by
@@ -4004,7 +4002,7 @@ Tracks the Y coordinate of the highest solid block placed on the map. Updated du
 ---
 
 <a id="position--physics-fields-highestsolidblockladder"></a>
-#### highestSolidBlockLadder
+#### `private static int highestSolidBlockLadder = 0`
 
 Tracks the Y coordinate 5 blocks above the highest solid block. Updated alongside
  highestSolidBlock during PlaceGround operations. Set to highestSolidBlock + 5 when a
@@ -4013,7 +4011,7 @@ Tracks the Y coordinate 5 blocks above the highest solid block. Updated alongsid
 ---
 
 <a id="position--physics-fields-ladderlayer"></a>
-#### ladderLayer
+#### `public static LayerMask ladderLayer`
 
 LayerMask for the Ladders layer. Used to detect climbable ladder objects that allow
  vertical movement when units interact with them.
@@ -4021,7 +4019,7 @@ LayerMask for the Ladders layer. Used to detect climbable ladder objects that al
 ---
 
 <a id="position--physics-fields-largeobjectslayer"></a>
-#### largeObjectsLayer
+#### `public static LayerMask largeObjectsLayer`
 
 LayerMask for the LargeObjects layer only. Used to specifically detect collision
  with large environmental objects that are separate from terrain, such as vehicles,
@@ -4030,7 +4028,7 @@ LayerMask for the LargeObjects layer only. Used to specifically detect collision
 ---
 
 <a id="position--physics-fields-maxcollumnactive"></a>
-#### maxCollumnActive
+#### `protected static int maxCollumnActive = 256`
 
 The rightmost column index currently active in the block deactivation system.
  Defaults to 256. Updated by RunDeactivationOffscreen() to optimize performance by
@@ -4039,7 +4037,7 @@ The rightmost column index currently active in the block deactivation system.
 ---
 
 <a id="position--physics-fields-maxunitx"></a>
-#### maxUnitX
+#### `protected static float maxUnitX = 0f`
 
 Maximum X position of active units used for extending the visible area. The
  offscreen deactivation system tracks unit positions to ensure blocks near active
@@ -4049,7 +4047,7 @@ Maximum X position of active units used for extending the visible area. The
 ---
 
 <a id="position--physics-fields-maxunity"></a>
-#### maxUnitY
+#### `protected static float maxUnitY = 0f`
 
 Maximum Y position of active units used for extending the visible area. The
  offscreen deactivation system tracks unit positions to ensure blocks near active
@@ -4059,7 +4057,7 @@ Maximum Y position of active units used for extending the visible area. The
 ---
 
 <a id="position--physics-fields-mincollumnactive"></a>
-#### minCollumnActive
+#### `protected static int minCollumnActive = 0`
 
 The leftmost column index currently active in the block deactivation system. Updated
  by RunDeactivationOffscreen() to track which blocks should be active based on camera
@@ -4068,7 +4066,7 @@ The leftmost column index currently active in the block deactivation system. Upd
 ---
 
 <a id="position--physics-fields-minrowactive"></a>
-#### minRowActive
+#### `protected static int minRowActive = 0`
 
 The bottom row index currently active in the block deactivation system. Updated by
  RunDeactivationOffscreen() to track which blocks should be active based on camera
@@ -4077,7 +4075,7 @@ The bottom row index currently active in the block deactivation system. Updated 
 ---
 
 <a id="position--physics-fields-minunitx"></a>
-#### minUnitX
+#### `protected static float minUnitX = 0f`
 
 Minimum X position of active units used for extending the visible area. The
  offscreen deactivation system tracks unit positions to ensure blocks near active
@@ -4087,7 +4085,7 @@ Minimum X position of active units used for extending the visible area. The
 ---
 
 <a id="position--physics-fields-minunity"></a>
-#### minUnitY
+#### `protected static float minUnitY = 0f`
 
 Minimum Y position of active units used for extending the visible area. The
  offscreen deactivation system tracks unit positions to ensure blocks near active
@@ -4097,7 +4095,7 @@ Minimum Y position of active units used for extending the visible area. The
 ---
 
 <a id="position--physics-fields-nearestcheckpoint"></a>
-#### nearestCheckPoint
+#### `private static CheckPoint nearestCheckPoint`
 
 Temporary storage for the nearest checkpoint found during proximity searches. Used
  by GetNearestCheckpoint methods to track the closest checkpoint while iterating
@@ -4107,7 +4105,7 @@ Temporary storage for the nearest checkpoint found during proximity searches. Us
 ---
 
 <a id="position--physics-fields-platformlayer"></a>
-#### platformLayer
+#### `public static LayerMask platformLayer`
 
 LayerMask for the Platform layer. Used to detect one-way platforms that units can
  jump through from below but stand on from above, common in platformer gameplay
@@ -4116,7 +4114,7 @@ LayerMask for the Platform layer. Used to detect one-way platforms that units ca
 ---
 
 <a id="position--physics-fields-spawnpointinvisibleprefabreference"></a>
-#### spawnPointInvisiblePrefabReference
+#### `public SpawnPointReference spawnPointInvisiblePrefabReference`
 
 Reference to the invisible spawn point prefab. Instantiated for spawn points that
  should function without visual indicators. Used via
@@ -4125,7 +4123,7 @@ Reference to the invisible spawn point prefab. Instantiated for spawn points tha
 ---
 
 <a id="position--physics-fields-spawnpointoffset"></a>
-#### spawnPointOffset
+#### `private static int spawnPointOffset = 0`
 
 Random offset applied to spawn point selection to vary player starting positions.
  Initialized to a random value between 0 and 55 during map setup. Used when
@@ -4135,7 +4133,7 @@ Random offset applied to spawn point selection to vary player starting positions
 ---
 
 <a id="position--physics-fields-spawnpointprefabreference"></a>
-#### spawnPointPrefabReference
+#### `public SpawnPointReference spawnPointPrefabReference`
 
 Reference to the standard visible spawn point prefab. Instantiated when placing
  regular spawn points that show a visual indicator. Typically paired with an empty
@@ -4144,7 +4142,7 @@ Reference to the standard visible spawn point prefab. Instantiated when placing
 ---
 
 <a id="position--physics-fields-spawnpoints"></a>
-#### spawnPoints
+#### `public static List<SpawnPoint> spawnPoints`
 
 List of player spawn points in the map. Spawn points are registered via
  RegisterSpawnPoint. Used by GetSpawnPointPos and GetSpawnPoint to determine where
@@ -4155,7 +4153,7 @@ List of player spawn points in the map. Spawn points are registered via
 ---
 
 <a id="position--physics-fields-startfromsupercheckpoint"></a>
-#### startFromSuperCheckPoint
+#### `public static bool startFromSuperCheckPoint`
 
 Indicates whether the player should start from a super checkpoint position instead
  of normal spawn points. When true, uses superCheckpointStartPos for the player's
@@ -4164,7 +4162,7 @@ Indicates whether the player should start from a super checkpoint position inste
 ---
 
 <a id="position--physics-fields-supercheckpointstartpos"></a>
-#### superCheckpointStartPos
+#### `public static GridPoint superCheckpointStartPos = new GridPoint()`
 
 The grid position where players spawn when starting from a super checkpoint. Used in
  conjunction with startFromSuperCheckPoint to override normal spawn behavior. Both
@@ -4173,7 +4171,7 @@ The grid position where players spawn when starting from a super checkpoint. Use
 ---
 
 <a id="position--physics-fields-switcheslayer"></a>
-#### switchesLayer
+#### `public static LayerMask switchesLayer`
 
 LayerMask for the Switches layer. Used to detect interactive switch objects that can
  trigger events, open doors, or activate mechanisms when interacted with by units.
@@ -4181,7 +4179,7 @@ LayerMask for the Switches layer. Used to detect interactive switch objects that
 ---
 
 <a id="position--physics-fields-tilesize"></a>
-#### TileSize
+#### `public const int TileSize = 16`
 
 The size of a single tile in the map grid system, measured in world units. This
  constant defines the fundamental unit of measurement for the Map's grid-based
@@ -4190,14 +4188,14 @@ The size of a single tile in the map grid system, measured in world units. This
 ---
 
 <a id="position--physics-fields-tilesize"></a>
-#### TileSize
+#### `public const int TileSize = 16`
 
 The standard tile size in pixels used throughout the map grid system.
 
 ---
 
 <a id="position--physics-fields-tilesize"></a>
-#### TileSize
+#### `public const int TileSize = 16`
 
 The size of a single tile in the map grid system, measured in world units. This
  constant defines the fundamental unit of measurement for the Map's grid-based
@@ -4206,7 +4204,7 @@ The size of a single tile in the map grid system, measured in world units. This
 ---
 
 <a id="position--physics-fields-unitlayer"></a>
-#### unitLayer
+#### `public static LayerMask unitLayer`
 
 LayerMask for the Units layer. Used to detect collision with units (enemies,
  players, NPCs) for combat targeting, movement blocking, and interaction checks.
@@ -4214,7 +4212,7 @@ LayerMask for the Units layer. Used to detect collision with units (enemies,
 ---
 
 <a id="position--physics-fields-unitoffsetcount"></a>
-#### unitOffsetCount
+#### `protected static int unitOffsetCount = 0`
 
 Counter used by GetUnitXOffset() to generate pseudo-random X position offsets for
  units. Incremented each time an offset is requested to create variation in unit
@@ -4223,7 +4221,7 @@ Counter used by GetUnitXOffset() to generate pseudo-random X position offsets fo
 ---
 
 <a id="position--physics-fields-victorylayer"></a>
-#### victoryLayer
+#### `public static LayerMask victoryLayer`
 
 LayerMask for the Finish layer. Used to detect level completion triggers and victory
  zones that end the level when reached by players.
@@ -4231,7 +4229,7 @@ LayerMask for the Finish layer. Used to detect level completion triggers and vic
 ---
 
 <a id="position--physics-fields-waterlayer"></a>
-#### waterLayer
+#### `public static LayerMask waterLayer`
 
 LayerMask for the Water layer. Used to detect water volumes for swimming mechanics,
  drowning checks, and water-specific physics interactions.
@@ -4245,7 +4243,7 @@ LayerMask for the Water layer. Used to detect water volumes for swimming mechani
 ### Methods
 
 <a id="environmental-objects-methods-bloodydoodads"></a>
-#### BloodyDoodads
+#### `public static void BloodyDoodads(float x, float y, float range)`
 
 Applies blood effects to decal doodads within a circular range of the specified
  position. Iterates through decal doodads up to the count of destroyable doodads and
@@ -4253,14 +4251,14 @@ Applies blood effects to decal doodads within a circular range of the specified
  when a doodad is bloodied to account for potential list modifications.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the blood effect center.
-- **y** (`float`): The Y coordinate of the blood effect center.
-- **range** (`float`): The radius within which doodads will be bloodied.
+- **float x**: The X coordinate of the blood effect center.
+- **float y**: The Y coordinate of the blood effect center.
+- **float range**: The radius within which doodads will be bloodied.
 
 ---
 
 <a id="environmental-objects-methods-damagedoodads"></a>
-#### DamageDoodads
+#### `public static bool DamageDoodads(int damage, DamageType damageType, float x, float y, float xI, float yI, float range, int playerNum, out bool hitImpenetrableDoodad, MonoBehaviour sender = null)`
 
 Damages destroyable doodads within a circular range, applying damage based on player
  permissions and doodad properties. Checks if doodads can be damaged by mooks (if
@@ -4268,310 +4266,310 @@ Damages destroyable doodads within a circular range, applying damage based on pl
  impenetrable doodads were hit.
 
 **Parameters:**
-- **damage** (`int`): The amount of damage to apply to doodads.
-- **damageType** (`DamageType`): The type of damage being applied.
-- **x** (`float`): The X coordinate of the damage center.
-- **y** (`float`): The Y coordinate of the damage center.
-- **xI** (`float`): The horizontal force component for the damage.
-- **yI** (`float`): The vertical force component for the damage.
-- **range** (`float`): The radius within which doodads will be damaged.
-- **playerNum** (`int`): The player number causing the damage (negative values indicate mook damage).
-- **hitImpenetrableDoodad** (`out bool`): Output parameter set to true if an impenetrable doodad was hit.
-- **sender** (`MonoBehaviour`): The MonoBehaviour that caused the damage (optional).
+- **int damage**: The amount of damage to apply to doodads.
+- **DamageType damageType**: The type of damage being applied.
+- **float x**: The X coordinate of the damage center.
+- **float y**: The Y coordinate of the damage center.
+- **float xI**: The horizontal force component for the damage.
+- **float yI**: The vertical force component for the damage.
+- **float range**: The radius within which doodads will be damaged.
+- **int playerNum**: The player number causing the damage (negative values indicate mook damage).
+- **out bool hitImpenetrableDoodad**: Output parameter set to true if an impenetrable doodad was hit.
+- **MonoBehaviour sender**: The MonoBehaviour that caused the damage (optional).
 
 **Returns:**
-- True if at least one doodad was damaged, false otherwise.
+- `bool`: True if at least one doodad was damaged, false otherwise.
 
 ---
 
 <a id="environmental-objects-methods-damagestaticdoodads"></a>
-#### DamageStaticDoodads
+#### `public static bool DamageStaticDoodads(float x, float y, float xI, float yI, float range, MonoBehaviour sender = null)`
 
 Damages static doodads within a circular range by causing them to collapse. Iterates
  through the static doodads list in reverse order and collapses any doodads within
  the specified range.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the damage center.
-- **y** (`float`): The Y coordinate of the damage center.
-- **xI** (`float`): The horizontal force component (currently unused in implementation).
-- **yI** (`float`): The vertical force component (currently unused in implementation).
-- **range** (`float`): The radius within which static doodads will be damaged.
-- **sender** (`MonoBehaviour`): The MonoBehaviour that caused the damage (optional, currently unused).
+- **float x**: The X coordinate of the damage center.
+- **float y**: The Y coordinate of the damage center.
+- **float xI**: The horizontal force component (currently unused in implementation).
+- **float yI**: The vertical force component (currently unused in implementation).
+- **float range**: The radius within which static doodads will be damaged.
+- **MonoBehaviour sender**: The MonoBehaviour that caused the damage (optional, currently unused).
 
 **Returns:**
-- True if at least one static doodad was damaged, false otherwise.
+- `bool`: True if at least one static doodad was damaged, false otherwise.
 
 ---
 
 <a id="environmental-objects-methods-disturbalieneggs"></a>
-#### DisturbAlienEggs
+#### `public static void DisturbAlienEggs(float x, float y, int playerNum)`
 
 Alerts alien eggs within a 64-unit radius of a position. Used to trigger alien egg
  reactions when players get too close.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to check from
-- **y** (`float`): The Y coordinate to check from
-- **playerNum** (`int`): The player number disturbing the eggs (unused in current implementation)
+- **float x**: The X coordinate to check from
+- **float y**: The Y coordinate to check from
+- **int playerNum**: The player number disturbing the eggs (unused in current implementation)
 
 ---
 
 <a id="environmental-objects-methods-disturbwildlife"></a>
-#### DisturbWildLife
+#### `public static void DisturbWildLife(float x, float y, float range, int playerNum)`
 
 Disturbs wildlife and alerts units within hearing range of a sound. Wildlife uses
  hearing range multipliers, units check their hearing capabilities and player
  allegiance.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the disturbance
-- **y** (`float`): The Y coordinate of the disturbance
-- **range** (`float`): The base range of the disturbance
-- **playerNum** (`int`): The player number causing the disturbance (-1 skips unit alerts)
+- **float x**: The X coordinate of the disturbance
+- **float y**: The Y coordinate of the disturbance
+- **float range**: The base range of the disturbance
+- **int playerNum**: The player number causing the disturbance (-1 skips unit alerts)
 
 ---
 
 <a id="environmental-objects-methods-getargetableobjectsinrange"></a>
-#### GeTargetableObjectsInRange
+#### `public static List<TargetableObject> GeTargetableObjectsInRange(int playerNum, float range, float x, float y)`
 
 Gets all enemy targetable objects within a circular range. Uses Manhattan distance
  (sum of X and Y distances) for range calculation.
 
 **Parameters:**
-- **playerNum** (`int`): The player number searching for targets
-- **range** (`float`): The maximum Manhattan distance to search within
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
+- **int playerNum**: The player number searching for targets
+- **float range**: The maximum Manhattan distance to search within
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
 
 **Returns:**
-- A list of all targetable objects within range that are enemies of the specified player
+- `List<TargetableObject>`: A list of all targetable objects within range that are enemies of the specified player
 
 ---
 
 <a id="environmental-objects-methods-getdoodadvariationamount"></a>
-#### GetDoodadVariationAmount
+#### `public int GetDoodadVariationAmount(DoodadType type)`
 
 Gets the number of available variations for a specific doodad type. Used to
  determine valid variation indices when spawning doodads.
 
 **Parameters:**
-- **type** (`DoodadType`): The type of doodad to check variations for
+- **DoodadType type**: The type of doodad to check variations for
 
 **Returns:**
-- The number of available variations for the doodad type
+- `int`: The number of available variations for the doodad type
 
 ---
 
 <a id="environmental-objects-methods-getnearbymookswitch"></a>
-#### GetNearbyMookSwitch
+#### `public static Switch GetNearbyMookSwitch(float x, float y)`
 
 Finds any switch that can be activated by mooks (enemies) within range. Filters for
  switches with mook activation permissions.
 
 **Parameters:**
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
 
 **Returns:**
-- The nearest mook-activatable switch, checking both registered list and physics overlaps, or null if none found
+- `Switch`: The nearest mook-activatable switch, checking both registered list and physics overlaps, or null if none found
 
 ---
 
 <a id="environmental-objects-methods-getnearbyswitch"></a>
-#### GetNearbySwitch
+#### `public static Switch GetNearbySwitch(float x, float y)`
 
 Finds any switch within interaction range of the specified position. Checks both
  registered switches list and physics overlaps.
 
 **Parameters:**
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
 
 **Returns:**
-- The nearest switch within 16 units horizontally and 24 units vertically, or null if none found
+- `Switch`: The nearest switch within 16 units horizontally and 24 units vertically, or null if none found
 
 ---
 
 <a id="environmental-objects-methods-getnearbyteleportdoor"></a>
-#### GetNearbyTeleportDoor
+#### `public static TeleportDoor GetNearbyTeleportDoor(float x, float y)`
 
 Finds any teleport door within interaction range of the specified position. Used for
  teleporter entrance detection.
 
 **Parameters:**
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
 
 **Returns:**
-- The nearest teleport door within 32 units horizontally and 24 units vertically, or null if none found
+- `TeleportDoor`: The nearest teleport door within 32 units horizontally and 24 units vertically, or null if none found
 
 ---
 
 <a id="environmental-objects-methods-getnearestacid"></a>
-#### GetNearestAcid
+#### `public static DoodadAcidPool GetNearestAcid(float x, float y, float range)`
 
 Finds the nearest acid pool within the specified range that doesn't fully submerge
  units. Iterates through all registered acid pools and returns the first one within
  range that either is null or doesn't submerge units (SubMergesUnit returns false).
 
 **Parameters:**
-- **x** (`float`): The X coordinate to search from.
-- **y** (`float`): The Y coordinate to search from.
-- **range** (`float`): The maximum distance to search for acid pools.
+- **float x**: The X coordinate to search from.
+- **float y**: The Y coordinate to search from.
+- **float range**: The maximum distance to search for acid pools.
 
 **Returns:**
-- The nearest DoodadAcidPool within range that doesn't fully submerge units, or null if none found.
+- `DoodadAcidPool`: The nearest DoodadAcidPool within range that doesn't fully submerge units, or null if none found.
 
 ---
 
 <a id="environmental-objects-methods-getnextclosesttargetableobject"></a>
-#### GetNextClosestTargetableObject
+#### `public static TargetableObject GetNextClosestTargetableObject(int playerNum, DirectionEnum direction, float xRange, float yRange, float x, float y, List<TargetableObject> alreadyFoundTargets)`
 
 Finds the next closest targetable object (destructible environment pieces) in a
  specified direction. Used for target cycling systems.
 
 **Parameters:**
-- **playerNum** (`int`): The player number searching for targets
-- **direction** (`DirectionEnum`): The direction to search in (Up, Down, Left, Right, or Any)
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **alreadyFoundTargets** (`List{TargetableObject}`): List of targets to exclude from the search
+- **int playerNum**: The player number searching for targets
+- **DirectionEnum direction**: The direction to search in (Up, Down, Left, Right, or Any)
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **System.Collections.Generic.List{TargetableObject} alreadyFoundTargets**: List of targets to exclude from the search
 
 **Returns:**
-- The next closest targetable object in the specified direction, or null if none found
+- `TargetableObject`: The next closest targetable object in the specified direction, or null if none found
 
 ---
 
 <a id="environmental-objects-methods-getnextclosesttargetableobjectonscreen"></a>
-#### GetNextClosestTargetableObjectOnScreen
+#### `public static TargetableObject GetNextClosestTargetableObjectOnScreen(int playerNum, float xRange, float yRange, float x, float y, bool onlyBossTargets = false)`
 
 Finds the closest targetable object that is currently visible on screen. Can
  optionally filter for boss-specific targets only.
 
 **Parameters:**
-- **playerNum** (`int`): The player number searching for targets
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **onlyBossTargets** (`bool`): If true, only returns objects marked as boss targets
+- **int playerNum**: The player number searching for targets
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **bool onlyBossTargets**: If true, only returns objects marked as boss targets
 
 **Returns:**
-- The closest on-screen targetable object, or null if none found
+- `TargetableObject`: The closest on-screen targetable object, or null if none found
 
 ---
 
 <a id="environmental-objects-methods-getotherziplinepoint"></a>
-#### GetOtherZiplinePoint
+#### `internal static ZiplinePoint GetOtherZiplinePoint(ZiplinePoint zipLinePoint)`
 
 Finds and returns the paired endpoint for a given zipline point.
 
 **Parameters:**
-- **zipLinePoint** (`ZiplinePoint`): The zipline point to find a pair for
+- **ZiplinePoint zipLinePoint**: The zipline point to find a pair for
 
 **Returns:**
-- The other endpoint of the zipline, or null if no valid pair exists
+- `ZiplinePoint`: The other endpoint of the zipline, or null if no valid pair exists
 
 ---
 
 <a id="environmental-objects-methods-getstaticdoodad"></a>
-#### GetStaticDoodad
+#### `public static Doodad GetStaticDoodad(int collumn, int row)`
 
 Retrieves a static doodad at the specified grid coordinates. Iterates through all
  registered static doodads to find one matching the given column and row position.
 
 **Parameters:**
-- **collumn** (`int`): The column coordinate in the map grid to search. Note: Parameter name contains a typo ("collumn").
-- **row** (`int`): The row coordinate in the map grid to search.
+- **int collumn**: The column coordinate in the map grid to search. Note: Parameter name contains a typo ("collumn").
+- **int row**: The row coordinate in the map grid to search.
 
 **Returns:**
-- The Doodad at the specified grid position, or null if no static doodad exists at that location.
+- `Doodad`: The Doodad at the specified grid position, or null if no static doodad exists at that location.
 
 ---
 
 <a id="environmental-objects-methods-hurtwildlife"></a>
-#### HurtWildLife
+#### `public static void HurtWildLife(float x, float y, float range)`
 
 Damages wildlife within range of a position. Only affects already disturbed
  wildlife, with vertical range 3x the horizontal range.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the damage source
-- **y** (`float`): The Y coordinate of the damage source
-- **range** (`float`): The horizontal range for damaging wildlife
+- **float x**: The X coordinate of the damage source
+- **float y**: The Y coordinate of the damage source
+- **float range**: The horizontal range for damaging wildlife
 
 ---
 
 <a id="environmental-objects-methods-isinsubstance"></a>
-#### IsInSubstance
+#### `public static Doodad IsInSubstance(float x, float y, float range)`
 
 Checks if a position is within a substance (submerging) doodad like water, acid, or
  quicksand. Iterates through all grass/blood doodads and finds those that submerge
  units within range.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to check
-- **y** (`float`): The Y coordinate to check
-- **range** (`float`): The range to check for substance doodads
+- **float x**: The X coordinate to check
+- **float y**: The Y coordinate to check
+- **float range**: The range to check for substance doodads
 
 **Returns:**
-- The first substance doodad found at the position, or null if none found
+- `Doodad`: The first substance doodad found at the position, or null if none found
 
 ---
 
 <a id="environmental-objects-methods-jiggledoodads"></a>
-#### JiggleDoodads
+#### `public static void JiggleDoodads(float x, float y, float xRange, float yRange, float force)`
 
 Applies jiggle physics to doodads within range of a position. Forces are calculated
  based on distance from center and applied to grass/blood doodads, also triggers
  slime jiggling.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the jiggle origin
-- **y** (`float`): The Y coordinate of the jiggle origin
-- **xRange** (`float`): The horizontal range of the jiggle effect
-- **yRange** (`float`): The vertical range of the jiggle effect
-- **force** (`float`): The force multiplier (multiplied by 100 before applying)
+- **float x**: The X coordinate of the jiggle origin
+- **float y**: The Y coordinate of the jiggle origin
+- **float xRange**: The horizontal range of the jiggle effect
+- **float yRange**: The vertical range of the jiggle effect
+- **float force**: The force multiplier (multiplied by 100 before applying)
 
 ---
 
 <a id="environmental-objects-methods-jiggleslime"></a>
-#### JiggleSlime
+#### `public static void JiggleSlime(float x, float y, float xRange, float yRange)`
 
 Jiggles slime doodads that contain a position within their bounds. Checks if
  position is within slime bounds (accounting for width/height) and applies horizontal
  force.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to check for slime
-- **y** (`float`): The Y coordinate to check for slime
-- **xRange** (`float`): The horizontal range (unused in current implementation)
-- **yRange** (`float`): The vertical range (unused in current implementation)
+- **float x**: The X coordinate to check for slime
+- **float y**: The Y coordinate to check for slime
+- **float xRange**: The horizontal range (unused in current implementation)
+- **float yRange**: The vertical range (unused in current implementation)
 
 ---
 
 <a id="environmental-objects-methods-passthroughscenery"></a>
-#### PassThroughScenery
+#### `public static bool PassThroughScenery(float x, float y, float xI, float yI)`
 
 Checks if a position passes through damageable scenery and knocks it. Used to
  interact with destructible environmental objects like crates or barrels.
 
 **Parameters:**
-- **x** (`float`): The X coordinate to check
-- **y** (`float`): The Y coordinate to check
-- **xI** (`float`): The horizontal velocity for knocking
-- **yI** (`float`): The vertical velocity for knocking
+- **float x**: The X coordinate to check
+- **float y**: The Y coordinate to check
+- **float xI**: The horizontal velocity for knocking
+- **float yI**: The vertical velocity for knocking
 
 **Returns:**
-- True if any scenery was knocked, false otherwise
+- `bool`: True if any scenery was knocked, false otherwise
 
 ---
 
 <a id="environmental-objects-methods-placedoodad"></a>
-#### PlaceDoodad
+#### `public GameObject PlaceDoodad(DoodadInfo doodad)`
 
 Places a doodad (decorative or interactive object) in the map based on the provided
  doodad information. Handles spawning of all doodad types including enemies, traps,
@@ -4579,27 +4577,27 @@ Places a doodad (decorative or interactive object) in the map based on the provi
  selection, position adjustment, and game mode specific modifications.
 
 **Parameters:**
-- **doodad** (`DoodadInfo`): The doodad information containing type, position, variation, and other spawn data
+- **DoodadInfo doodad**: The doodad information containing type, position, variation, and other spawn data
 
 **Returns:**
-- The instantiated GameObject for the doodad, or null if spawning conditions aren't met
+- `GameObject`: The instantiated GameObject for the doodad, or null if spawning conditions aren't met
 
 ---
 
 <a id="environmental-objects-methods-registeralieneggexplosive"></a>
-#### RegisterAlienEggExplosive
+#### `public static void RegisterAlienEggExplosive(AlienEggExplosive egg)`
 
 Registers an alien egg explosive with the map's tracking system. Alien eggs are
  environmental hazards that can explode when damaged or triggered, spawning
  facehuggers or dealing area damage to nearby units.
 
 **Parameters:**
-- **egg** (`AlienEggExplosive`): The AlienEggExplosive object to register.
+- **AlienEggExplosive egg**: The AlienEggExplosive object to register.
 
 ---
 
 <a id="environmental-objects-methods-registeralientelepathytrigger"></a>
-#### RegisterAlienTelepathyTrigger
+#### `public static void RegisterAlienTelepathyTrigger(AlienTelepathyTrigger alien)`
 
 Registers an alien telepathy trigger with the map's tracking system. These triggers
  are special environmental objects that activate telepathic alien behaviors when
@@ -4607,48 +4605,48 @@ Registers an alien telepathy trigger with the map's tracking system. These trigg
  units.
 
 **Parameters:**
-- **alien** (`AlienTelepathyTrigger`): The AlienTelepathyTrigger object to register.
+- **AlienTelepathyTrigger alien**: The AlienTelepathyTrigger object to register.
 
 ---
 
 <a id="environmental-objects-methods-registercage"></a>
-#### RegisterCage
+#### `public static void RegisterCage(Cage cage)`
 
 Registers a cage object with the map's tracking system. Cages are interactive
  objects that typically contain prisoners or power-ups that can be freed by
  destroying the cage. Initializes the cages list if it doesn't exist.
 
 **Parameters:**
-- **cage** (`Cage`): The Cage object to register for tracking.
+- **Cage cage**: The Cage object to register for tracking.
 
 ---
 
 <a id="environmental-objects-methods-registercamerablocker"></a>
-#### RegisterCameraBlocker
+#### `public static void RegisterCameraBlocker(CameraBlockers cB)`
 
 Registers a camera blocker object that restricts camera movement in specific areas.
  Camera blockers are used to create boundaries that prevent the camera from moving
  beyond certain points, typically used for level boundaries or cinematic sequences.
 
 **Parameters:**
-- **cB** (`CameraBlockers`): The CameraBlockers object to register.
+- **CameraBlockers cB**: The CameraBlockers object to register.
 
 ---
 
 <a id="environmental-objects-methods-registerdamageablescenerye"></a>
-#### RegisterDamageableScenerye
+#### `public static void RegisterDamageableScenerye(DamageableScenery tree)`
 
 Registers a DamageableScenery object with the map's scenery tracking system.
  Prevents duplicate registrations and initializes the damageableScenery list if it
  doesn't exist. Note: Method name contains a typo ("Scenerye").
 
 **Parameters:**
-- **tree** (`DamageableScenery`): The DamageableScenery to register.
+- **DamageableScenery tree**: The DamageableScenery to register.
 
 ---
 
 <a id="environmental-objects-methods-registerdecaldoodad"></a>
-#### RegisterDecalDoodad
+#### `public static void RegisterDecalDoodad(Doodad doodad)`
 
 Registers a decal doodad with the map's tracking system. Decal doodads are visual
  elements like blood splatters or burn marks that can be applied to surfaces and
@@ -4656,24 +4654,24 @@ Registers a decal doodad with the map's tracking system. Decal doodads are visua
  exist.
 
 **Parameters:**
-- **doodad** (`Doodad`): The Doodad object representing a decal to register.
+- **Doodad doodad**: The Doodad object representing a decal to register.
 
 ---
 
 <a id="environmental-objects-methods-registerdestroyabledoodad"></a>
-#### RegisterDestroyableDoodad
+#### `public static void RegisterDestroyableDoodad(Doodad doodad)`
 
 Registers a destroyable doodad (decorative object) with the map's tracking system.
  Doodads include environmental props like barrels, crates, signs, and other
  destructible scenery that adds visual detail and can be destroyed for effect.
 
 **Parameters:**
-- **doodad** (`Doodad`): The Doodad object to register as destroyable.
+- **Doodad doodad**: The Doodad object to register as destroyable.
 
 ---
 
 <a id="environmental-objects-methods-registergrassandblood"></a>
-#### RegisterGrassAndBlood
+#### `public static void RegisterGrassAndBlood(Doodad doodad)`
 
 Registers a grass or blood doodad with the map's substance tracking system. If the
  doodad is an acid pool (DoodadAcidPool), it is also added to the specialized acid
@@ -4681,47 +4679,47 @@ Registers a grass or blood doodad with the map's substance tracking system. If t
  the doodad already exists in the list.
 
 **Parameters:**
-- **doodad** (`Doodad`): The Doodad object to register, which can be grass, blood, acid, or other liquid substances.
+- **Doodad doodad**: The Doodad object to register, which can be grass, blood, acid, or other liquid substances.
 
 ---
 
 <a id="environmental-objects-methods-registerhelicopter"></a>
-#### RegisterHelicopter
+#### `public static void RegisterHelicopter(Helicopter heli)`
 
 Registers a helicopter with the map by setting it as the newest helicopter
  reference. This static reference is used by various systems to interact with the
  most recently spawned helicopter on the map.
 
 **Parameters:**
-- **heli** (`Helicopter`): The Helicopter object to register as the newest helicopter.
+- **Helicopter heli**: The Helicopter object to register as the newest helicopter.
 
 ---
 
 <a id="environmental-objects-methods-registerjigglybit"></a>
-#### RegisterJigglyBit
+#### `public static void RegisterJigglyBit(Doodad doodad)`
 
 Registers a jiggly slime doodad with the map's tracking system. Jiggly bits are
  special doodads that exhibit physics-based jiggling behavior when affected by
  explosions or other forces.
 
 **Parameters:**
-- **doodad** (`Doodad`): The Doodad object representing jiggly slime to register.
+- **Doodad doodad**: The Doodad object representing jiggly slime to register.
 
 ---
 
 <a id="environmental-objects-methods-registermookdoor"></a>
-#### RegisterMookDoor
+#### `public static void RegisterMookDoor(MookDoor door)`
 
 Registers a MookDoor with the map's door tracking system. Initializes the mookDoors
  list if it doesn't exist.
 
 **Parameters:**
-- **door** (`MookDoor`): The MookDoor to register.
+- **MookDoor door**: The MookDoor to register.
 
 ---
 
 <a id="environmental-objects-methods-registerstaticdoodad"></a>
-#### RegisterStaticDoodad
+#### `public static void RegisterStaticDoodad(Doodad doodad)`
 
 Registers a static doodad with the map's tracking system. Static doodads are
  non-moving environmental objects that can be damaged or collapsed but don't have
@@ -4729,212 +4727,212 @@ Registers a static doodad with the map's tracking system. Static doodads are
  doesn't exist.
 
 **Parameters:**
-- **doodad** (`Doodad`): The Doodad object to register as a static environmental element.
+- **Doodad doodad**: The Doodad object to register as a static environmental element.
 
 ---
 
 <a id="environmental-objects-methods-registerswitch"></a>
-#### RegisterSwitch
+#### `public static void RegisterSwitch(Switch swit)`
 
 Registers a Switch with the map's switch tracking system. Initializes the switches
  list if it doesn't exist.
 
 **Parameters:**
-- **swit** (`Switch`): The Switch to register.
+- **Switch swit**: The Switch to register.
 
 ---
 
 <a id="environmental-objects-methods-registerteleportdoor"></a>
-#### RegisterTeleportDoor
+#### `public static void RegisterTeleportDoor(TeleportDoor teleportDoor)`
 
 Registers a TeleportDoor with the map's teleport system. Adds the door to the
  general teleportDoors list and also to either entranceDoors or exitDoors based on
  the door's isEntranceDoor property.
 
 **Parameters:**
-- **teleportDoor** (`TeleportDoor`): The TeleportDoor to register.
+- **TeleportDoor teleportDoor**: The TeleportDoor to register.
 
 ---
 
 <a id="environmental-objects-methods-registertreefoliage"></a>
-#### RegisterTreeFoliage
+#### `public static void RegisterTreeFoliage(TreeFoliage tree)`
 
 Registers a tree foliage object with the map's tracking system for environmental
  effects. Tree foliage includes palm trees and other vegetation that can shake when
  affected by explosions or other forces, creating visual feedback for nearby impacts.
 
 **Parameters:**
-- **tree** (`TreeFoliage`): The TreeFoliage object to register for tracking.
+- **TreeFoliage tree**: The TreeFoliage object to register for tracking.
 
 ---
 
 <a id="environmental-objects-methods-removealieneggexplosive"></a>
-#### RemoveAlienEggExplosive
+#### `public static void RemoveAlienEggExplosive(AlienEggExplosive egg)`
 
 Removes an alien egg explosive from the map's tracking system, typically after it
  has exploded or been destroyed. This ensures the egg is no longer considered for
  gameplay interactions or AI targeting.
 
 **Parameters:**
-- **egg** (`AlienEggExplosive`): The AlienEggExplosive object to remove from tracking.
+- **AlienEggExplosive egg**: The AlienEggExplosive object to remove from tracking.
 
 ---
 
 <a id="environmental-objects-methods-removealientelepathytrigger"></a>
-#### RemoveAlienTelepathyTrigger
+#### `public static void RemoveAlienTelepathyTrigger(AlienTelepathyTrigger alien)`
 
 Removes an alien telepathy trigger from the map's tracking system, typically when
  the trigger is destroyed or no longer needed. This prevents the trigger from
  continuing to affect alien behavior after it should be inactive.
 
 **Parameters:**
-- **alien** (`AlienTelepathyTrigger`): The AlienTelepathyTrigger object to remove from tracking.
+- **AlienTelepathyTrigger alien**: The AlienTelepathyTrigger object to remove from tracking.
 
 ---
 
 <a id="environmental-objects-methods-removecage"></a>
-#### RemoveCage
+#### `public static void RemoveCage(Cage cage)`
 
 Removes a cage from the map's tracking system, typically after it has been destroyed
  and its contents freed. Checks if the cages list exists before attempting removal.
 
 **Parameters:**
-- **cage** (`Cage`): The Cage object to remove from tracking.
+- **Cage cage**: The Cage object to remove from tracking.
 
 ---
 
 <a id="environmental-objects-methods-removecamerablocker"></a>
-#### RemoveCameraBlocker
+#### `public static void RemoveCameraBlocker(CameraBlockers cB)`
 
 Removes a camera blocker from the map's tracking system, allowing the camera to move
  freely through the previously blocked area. This is typically called when a blocker
  is destroyed or when transitioning between level sections.
 
 **Parameters:**
-- **cB** (`CameraBlockers`): The CameraBlockers object to remove from tracking.
+- **CameraBlockers cB**: The CameraBlockers object to remove from tracking.
 
 ---
 
 <a id="environmental-objects-methods-removedecaldoodad"></a>
-#### RemoveDecalDoodad
+#### `public static void RemoveDecalDoodad(Doodad doodad)`
 
 Removes a decal doodad from the map's tracking system, typically when cleaning up
  visual effects or when the decal is no longer needed.
 
 **Parameters:**
-- **doodad** (`Doodad`): The Doodad object representing a decal to remove.
+- **Doodad doodad**: The Doodad object representing a decal to remove.
 
 ---
 
 <a id="environmental-objects-methods-removedestroyabledoodad"></a>
-#### RemoveDestroyableDoodad
+#### `public static void RemoveDestroyableDoodad(Doodad doodad)`
 
 Removes a destroyable doodad from the map's tracking system. This method is
  typically called when a doodad is destroyed or no longer needs to be tracked for
  damage calculations.
 
 **Parameters:**
-- **doodad** (`Doodad`): The Doodad object to remove from the destroyable doodads list.
+- **Doodad doodad**: The Doodad object to remove from the destroyable doodads list.
 
 ---
 
 <a id="environmental-objects-methods-removegrassorblood"></a>
-#### RemoveGrassOrBlood
+#### `public static void RemoveGrassOrBlood(Doodad doodad)`
 
 Removes a grass or blood doodad from the map's substance tracking system. If the
  doodad is an acid pool, it is also removed from the specialized acid pools list.
  Only removes the doodad if it exists in the tracking list.
 
 **Parameters:**
-- **doodad** (`Doodad`): The Doodad object to remove from substance tracking.
+- **Doodad doodad**: The Doodad object to remove from substance tracking.
 
 ---
 
 <a id="environmental-objects-methods-removejigglybit"></a>
-#### RemoveJigglyBit
+#### `public static void RemoveJigglyBit(Doodad doodad)`
 
 Removes a jiggly slime doodad from the map's tracking system, typically when the
  jiggly bit is destroyed or no longer needs physics simulation.
 
 **Parameters:**
-- **doodad** (`Doodad`): The Doodad object representing jiggly slime to remove.
+- **Doodad doodad**: The Doodad object representing jiggly slime to remove.
 
 ---
 
 <a id="environmental-objects-methods-removemookdoor"></a>
-#### RemoveMookDoor
+#### `public static void RemoveMookDoor(MookDoor door)`
 
 Removes a MookDoor from the map's door tracking system.
 
 **Parameters:**
-- **door** (`MookDoor`): The MookDoor to remove.
+- **MookDoor door**: The MookDoor to remove.
 
 ---
 
 <a id="environmental-objects-methods-removestaticdoodad"></a>
-#### RemoveStaticDoodad
+#### `public static void RemoveStaticDoodad(Doodad doodad)`
 
 Removes a static doodad from the map's tracking system, typically when it has been
  destroyed or collapsed.
 
 **Parameters:**
-- **doodad** (`Doodad`): The Doodad object to remove from static doodad tracking.
+- **Doodad doodad**: The Doodad object to remove from static doodad tracking.
 
 ---
 
 <a id="environmental-objects-methods-removeswitch"></a>
-#### RemoveSwitch
+#### `public static void RemoveSwitch(Switch swit)`
 
 Removes a Switch from the map's switch tracking system. This method can be called
  via network RPC.
 
 **Parameters:**
-- **swit** (`Switch`): The Switch to remove.
+- **Switch swit**: The Switch to remove.
 
 ---
 
 <a id="environmental-objects-methods-removeteleportdoor"></a>
-#### RemoveTeleportDoor
+#### `public static void RemoveTeleportDoor(TeleportDoor teleportDoor)`
 
 Removes a TeleportDoor from all relevant tracking lists (teleportDoors,
  entranceDoors, or exitDoors based on the door's type).
 
 **Parameters:**
-- **teleportDoor** (`TeleportDoor`): The TeleportDoor to remove.
+- **TeleportDoor teleportDoor**: The TeleportDoor to remove.
 
 ---
 
 <a id="environmental-objects-methods-resetziplines"></a>
-#### ResetZiplines
+#### `public void ResetZiplines()`
 
 Resets all ziplines in the map and re-establishes their connections.
 
 ---
 
 <a id="environmental-objects-methods-setoilalight"></a>
-#### SetOilAlight
+#### `private static void SetOilAlight(Vector2 direction, Vector3 origin)`
 
 Sets oil particles on fire by raycasting in a specific direction from an origin
  point. Used internally by explosions to ignite nearby oil.
 
 **Parameters:**
-- **direction** (`Vector2`): Direction to check for oil particles
-- **origin** (`Vector3`): Starting position for the raycast
+- **Vector2 direction**: Direction to check for oil particles
+- **Vector3 origin**: Starting position for the raycast
 
 ---
 
 <a id="environmental-objects-methods-shaketrees"></a>
-#### ShakeTrees
+#### `public static void ShakeTrees(float x, float y, float xRange, float yRange, float force)`
 
 Shakes tree foliage within a specified range from a position. Applies force to trees
  based on their distance from the center position, also triggers doodad jiggling.
 
 **Parameters:**
-- **x** (`float`): The X coordinate of the shake origin
-- **y** (`float`): The Y coordinate of the shake origin
-- **xRange** (`float`): The horizontal range of the shake effect
-- **yRange** (`float`): The vertical range of the shake effect
-- **force** (`float`): The force multiplier for the shake effect
+- **float x**: The X coordinate of the shake origin
+- **float y**: The Y coordinate of the shake origin
+- **float xRange**: The horizontal range of the shake effect
+- **float yRange**: The vertical range of the shake effect
+- **float force**: The force multiplier for the shake effect
 
 ---
 
@@ -4942,7 +4940,7 @@ Shakes tree foliage within a specified range from a position. Applies force to t
 ### Fields
 
 <a id="environmental-objects-fields-acidpools"></a>
-#### acidPools
+#### `public static List<DoodadAcidPool> acidPools`
 
 List of acid pool hazards that damage units on contact. Acid pools are registered
  via RegisterAcidPool and removed via RemoveAcidPool. Used for environmental hazard
@@ -4952,7 +4950,7 @@ List of acid pool hazards that damage units on contact. Acid pools are registere
 ---
 
 <a id="environmental-objects-fields-alientelepathytriggers"></a>
-#### alienTelepathyTriggers
+#### `public static List<AlienTelepathyTrigger> alienTelepathyTriggers`
 
 List of triggers for alien telepathy events. Triggers are registered via
  RegisterAlienTelepathyTrigger and removed via RemoveAlienTelepathyTrigger. Used for
@@ -4962,7 +4960,7 @@ List of triggers for alien telepathy events. Triggers are registered via
 ---
 
 <a id="environmental-objects-fields-cages"></a>
-#### cages
+#### `public static List<Cage> cages`
 
 Static list tracking all cage objects containing prisoners or collectibles. Cages
  are registered via RegisterCage() and removed via RemoveCage(). Used for rescue
@@ -4971,7 +4969,7 @@ Static list tracking all cage objects containing prisoners or collectibles. Cage
 ---
 
 <a id="environmental-objects-fields-damageablescenery"></a>
-#### damageableScenery
+#### `public static List<DamageableScenery> damageableScenery`
 
 List of scenery objects that can take damage and be destroyed. Scenery is registered
  via RegisterDamageableScenery and removed via RemoveDamageableScenery. Used for
@@ -4981,7 +4979,7 @@ List of scenery objects that can take damage and be destroyed. Scenery is regist
 ---
 
 <a id="environmental-objects-fields-decaldoodads"></a>
-#### decalDoodads
+#### `public static List<Doodad> decalDoodads`
 
 List of decorative doodads that render as decals (e.g., blood splatters, scorch
  marks). Doodads are registered via RegisterDecalDoodad and removed via
@@ -4991,7 +4989,7 @@ List of decorative doodads that render as decals (e.g., blood splatters, scorch
 ---
 
 <a id="environmental-objects-fields-destroyabledoodads"></a>
-#### destroyableDoodads
+#### `public static List<Doodad> destroyableDoodads`
 
 List of doodads that can be destroyed by damage (e.g., crates, barrels, destructible
  props). Doodads are registered via RegisterDestroyableDoodad and removed via
@@ -5001,7 +4999,7 @@ List of doodads that can be destroyed by damage (e.g., crates, barrels, destruct
 ---
 
 <a id="environmental-objects-fields-entrancedoors"></a>
-#### entranceDoors
+#### `public static List<TeleportDoor> entranceDoors`
 
 Subset of teleportDoors that serve as entrance portals. Entrance doors are added
  when RegisterTeleportDoor is called with an entrance-type door and removed via
@@ -5011,7 +5009,7 @@ Subset of teleportDoors that serve as entrance portals. Entrance doors are added
 ---
 
 <a id="environmental-objects-fields-exitdoors"></a>
-#### exitDoors
+#### `public static List<TeleportDoor> exitDoors`
 
 Subset of teleportDoors that serve as exit portals. Exit doors are added when
  RegisterTeleportDoor is called with an exit-type door and removed via
@@ -5021,7 +5019,7 @@ Subset of teleportDoors that serve as exit portals. Exit doors are added when
 ---
 
 <a id="environmental-objects-fields-exitportalnid"></a>
-#### exitPortalNID
+#### `private static NID exitPortalNID`
 
 Network ID for the level exit portal. Allocated deterministically during map setup
  and used to register the exit portal GameObject when created via CreateExitPortal.
@@ -5030,7 +5028,7 @@ Network ID for the level exit portal. Allocated deterministically during map set
 ---
 
 <a id="environmental-objects-fields-grassandblood"></a>
-#### grassAndBlood
+#### `public static List<Doodad> grassAndBlood`
 
 List of grass and blood effect doodads. These are visual elements registered via
  RegisterGrassAndBloodDoodad and removed via RemoveGrassAndBloodDoodad. Used for
@@ -5040,7 +5038,7 @@ List of grass and blood effect doodads. These are visual elements registered via
 ---
 
 <a id="environmental-objects-fields-jigglyslime"></a>
-#### jigglySlime
+#### `public static List<Doodad> jigglySlime`
 
 List of jiggly slime doodads with physics-based movement. Slime doodads are
  registered via RegisterJigglySlime and removed via RemoveJigglySlime. Used for
@@ -5050,7 +5048,7 @@ List of jiggly slime doodads with physics-based movement. Slime doodads are
 ---
 
 <a id="environmental-objects-fields-levelendexplosionactivelist"></a>
-#### LevelEndExplosionActiveList
+#### `private static List<HiddenExplosives> LevelEndExplosionActiveList = new List<HiddenExplosives>(10)`
 
 List of currently active HiddenExplosives objects creating level end explosion
  effects. Objects are moved here from the bank when MakeLevelEndExplosion is called
@@ -5059,7 +5057,7 @@ List of currently active HiddenExplosives objects creating level end explosion
 ---
 
 <a id="environmental-objects-fields-levelendexplosionbank"></a>
-#### LevelEndExplosionBank
+#### `private static List<HiddenExplosives> LevelEndExplosionBank = new List<HiddenExplosives>(10)`
 
 Pool of inactive HiddenExplosives objects used for level end explosion effects.
  Pre-populated with 10 instances during map initialization to avoid runtime
@@ -5069,7 +5067,7 @@ Pool of inactive HiddenExplosives objects used for level end explosion effects.
 ---
 
 <a id="environmental-objects-fields-levelendexplosionbanksizeinc"></a>
-#### LevelEndExplosionBankSizeInc
+#### `private const int LevelEndExplosionBankSizeInc = 10`
 
 The initial size and increment value for the level end explosion object pool. Set to
  10, this determines how many HiddenExplosives objects are pre-instantiated in the
@@ -5078,7 +5076,7 @@ The initial size and increment value for the level end explosion object pool. Se
 ---
 
 <a id="environmental-objects-fields-mookdoors"></a>
-#### mookDoors
+#### `public static List<MookDoor> mookDoors`
 
 Static list of all MookDoor objects in the map. Doors are registered via
  RegisterMookDoor() and removed via DeRegisterMookDoor(). Used for managing
@@ -5087,7 +5085,7 @@ Static list of all MookDoor objects in the map. Doors are registered via
 ---
 
 <a id="environmental-objects-fields-remotecarprefabreference"></a>
-#### remoteCarPrefabReference
+#### `public RemoteControlExplosiveCarReference remoteCarPrefabReference`
 
 Reference to the remote control explosive car prefab. This prefab reference allows
  the map to instantiate remote controlled explosive vehicles when required by map
@@ -5096,7 +5094,7 @@ Reference to the remote control explosive car prefab. This prefab reference allo
 ---
 
 <a id="environmental-objects-fields-ropeprefabreference"></a>
-#### ropePrefabReference
+#### `public PredabroRopeReference ropePrefabReference`
 
 Reference to the Predabro rope prefab used for spawning rope objects in the map.
  This prefab reference allows the map to instantiate rope elements when needed for
@@ -5105,7 +5103,7 @@ Reference to the Predabro rope prefab used for spawning rope objects in the map.
 ---
 
 <a id="environmental-objects-fields-staticdoodads"></a>
-#### staticDoodads
+#### `public static List<Doodad> staticDoodads`
 
 List of static non-interactive doodads for decoration. Static doodads are registered
  via RegisterStaticDoodad and removed via RemoveStaticDoodad. Used for immutable
@@ -5115,7 +5113,7 @@ List of static non-interactive doodads for decoration. Static doodads are regist
 ---
 
 <a id="environmental-objects-fields-switches"></a>
-#### switches
+#### `public static List<Switch> switches`
 
 List of all interactive switches in the map. Switches are registered via
  RegisterSwitch (which includes null-check initialization) and removed via
@@ -5125,7 +5123,7 @@ List of all interactive switches in the map. Switches are registered via
 ---
 
 <a id="environmental-objects-fields-teleportdoors"></a>
-#### teleportDoors
+#### `public static List<TeleportDoor> teleportDoors`
 
 Master list of all teleport doors regardless of type. Doors are registered via
  RegisterTeleportDoor and removed via RemoveTeleportDoor. This list contains all
@@ -5135,7 +5133,7 @@ Master list of all teleport doors regardless of type. Doors are registered via
 ---
 
 <a id="environmental-objects-fields-treefoliage"></a>
-#### treeFoliage
+#### `public static List<TreeFoliage> treeFoliage`
 
 List of tree foliage objects for jungle/forest environments. Tree foliage is
  registered via RegisterTreeFoliage and removed via RemoveTreeFoliage. Used for
@@ -5151,519 +5149,519 @@ List of tree foliage objects for jungle/forest environments. Tree foliage is
 ### Methods
 
 <a id="unit-management-methods-getnearestenemyunit"></a>
-#### GetNearestEnemyUnit
+#### `public static Unit GetNearestEnemyUnit(int playerNum, int xRange, int yRange, float x, float y, bool includeDead, int xDirection = 0, Unit ignoreUnit = null)`
 
 Finds the nearest enemy unit that can be damaged by the specified player. This is a
  convenience overload that calls the full GetNearestEnemyUnit with equal X and Y
  ranges.
 
 **Parameters:**
-- **playerNum** (`int`): Player number for damage checking
-- **range** (`int`): Maximum search range (used for both X and Y)
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
-- **includeDead** (`bool`): Whether to include dead units in the search
+- **int playerNum**: Player number for damage checking
+- **int range**: Maximum search range (used for both X and Y)
+- **float x**: X position to search from
+- **float y**: Y position to search from
+- **bool includeDead**: Whether to include dead units in the search
 
 **Returns:**
-- The nearest enemy unit, or null if none found
+- `Unit`: The nearest enemy unit, or null if none found
 
 ---
 
 <a id="unit-management-methods-getnearestenemyunit"></a>
-#### GetNearestEnemyUnit
+#### `public static Unit GetNearestEnemyUnit(int playerNum, int xRange, int yRange, float x, float y, bool includeDead, int xDirection = 0, Unit ignoreUnit = null)`
 
 Finds the nearest enemy unit within specified X and Y ranges that can be damaged by
  the player. Supports directional filtering and unit exclusion.
 
 **Parameters:**
-- **playerNum** (`int`): Player number for damage checking
-- **xRange** (`int`): Maximum horizontal search range
-- **yRange** (`int`): Maximum vertical search range
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
-- **includeDead** (`bool`): Whether to include dead units in the search
-- **xDirection** (`int`): Direction filter (1 for right only, -1 for left only, 0 for both)
-- **ignoreUnit** (`Unit`): Optional unit to exclude from the search
+- **int playerNum**: Player number for damage checking
+- **int xRange**: Maximum horizontal search range
+- **int yRange**: Maximum vertical search range
+- **float x**: X position to search from
+- **float y**: Y position to search from
+- **bool includeDead**: Whether to include dead units in the search
+- **int xDirection**: Direction filter (1 for right only, -1 for left only, 0 for both)
+- **Unit ignoreUnit**: Optional unit to exclude from the search
 
 **Returns:**
-- The nearest enemy unit matching all criteria, or null if none found
+- `Unit`: The nearest enemy unit matching all criteria, or null if none found
 
 ---
 
 <a id="unit-management-methods-getnearestevilunit"></a>
-#### GetNearestEvilUnit
+#### `public static Unit GetNearestEvilUnit(int range, float x, float y)`
 
 Finds the nearest evil unit (enemy) within range that is still alive. Uses Manhattan
  distance for proximity calculations and checks the IsEvil() flag on units.
 
 **Parameters:**
-- **range** (`int`): Maximum search range
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
+- **int range**: Maximum search range
+- **float x**: X position to search from
+- **float y**: Y position to search from
 
 **Returns:**
-- The nearest evil unit, or null if none found
+- `Unit`: The nearest evil unit, or null if none found
 
 ---
 
 <a id="unit-management-methods-getnearesthero"></a>
-#### GetNearestHero
+#### `public static Unit GetNearestHero(Unit ignore, int direction, int xRange, int yRange, float x, float y, bool includeDead)`
 
 Finds the nearest hero (player character) within specified ranges, with optional
  direction filtering. Searches through the BroBase.bros list rather than general
  units.
 
 **Parameters:**
-- **ignore** (`Unit`): Unit to exclude from the search
-- **direction** (`int`): Direction filter (1 for right only, -1 for left only, 0 for both)
-- **xRange** (`int`): Maximum horizontal search range
-- **yRange** (`int`): Maximum vertical search range
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
-- **includeDead** (`bool`): Whether to include dead heroes in the search
+- **Unit ignore**: Unit to exclude from the search
+- **int direction**: Direction filter (1 for right only, -1 for left only, 0 for both)
+- **int xRange**: Maximum horizontal search range
+- **int yRange**: Maximum vertical search range
+- **float x**: X position to search from
+- **float y**: Y position to search from
+- **bool includeDead**: Whether to include dead heroes in the search
 
 **Returns:**
-- The nearest hero matching the criteria, or null if none found
+- `Unit`: The nearest hero matching the criteria, or null if none found
 
 ---
 
 <a id="unit-management-methods-getnearestunit"></a>
-#### GetNearestUnit
+#### `public static Unit GetNearestUnit(int playerNum, int range, float x, float y, bool includeDead)`
 
 Finds the nearest unit belonging to a specific player within range using Manhattan
  distance. Similar to GetNearestUnitWithXBias but uses a local variable for tracking
  instead of static fields.
 
 **Parameters:**
-- **playerNum** (`int`): Player number to match
-- **range** (`int`): Maximum search range
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
-- **includeDead** (`bool`): Whether to include dead units in the search
+- **int playerNum**: Player number to match
+- **int range**: Maximum search range
+- **float x**: X position to search from
+- **float y**: Y position to search from
+- **bool includeDead**: Whether to include dead units in the search
 
 **Returns:**
-- The nearest unit matching the criteria, or null if none found
+- `Unit`: The nearest unit matching the criteria, or null if none found
 
 ---
 
 <a id="unit-management-methods-getnearestunitwithxbias"></a>
-#### GetNearestUnitWithXBias
+#### `public static Unit GetNearestUnitWithXBias(int playerNum, int range, float x, float y, bool includeDead)`
 
 Finds the nearest unit belonging to a specific player within range, using Manhattan
  distance (sum of X and Y distances) for calculations. Biases search horizontally.
 
 **Parameters:**
-- **playerNum** (`int`): Player number to match
-- **range** (`int`): Maximum search range
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
-- **includeDead** (`bool`): Whether to include dead units in the search
+- **int playerNum**: Player number to match
+- **int range**: Maximum search range
+- **float x**: X position to search from
+- **float y**: Y position to search from
+- **bool includeDead**: Whether to include dead units in the search
 
 **Returns:**
-- The nearest unit matching the criteria, or null if none found
+- `Unit`: The nearest unit matching the criteria, or null if none found
 
 ---
 
 <a id="unit-management-methods-getnearestvisibledeadunit"></a>
-#### GetNearestVisibleDeadUnit
+#### `public static Unit GetNearestVisibleDeadUnit(int playerNum, int range, float x, float y)`
 
 Finds the nearest dead unit belonging to a specific player that has line of sight
  from the search position. Uses raycasting to ensure no solid terrain blocks the
  path.
 
 **Parameters:**
-- **playerNum** (`int`): Player number to match
-- **range** (`int`): Maximum search range
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
+- **int playerNum**: Player number to match
+- **int range**: Maximum search range
+- **float x**: X position to search from
+- **float y**: Y position to search from
 
 **Returns:**
-- The nearest visible dead unit, or null if none found
+- `Unit`: The nearest visible dead unit, or null if none found
 
 ---
 
 <a id="unit-management-methods-getnearestvisibleunit"></a>
-#### GetNearestVisibleUnit
+#### `public static Unit GetNearestVisibleUnit(int playerNum, int range, float x, float y, bool includeDead)`
 
 Finds the nearest unit belonging to a specific player that has line of sight from
  the search position. Uses raycasting to ensure visibility.
 
 **Parameters:**
-- **playerNum** (`int`): Player number to match
-- **range** (`int`): Maximum search range
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
-- **includeDead** (`bool`): Whether to include dead units in the search
+- **int playerNum**: Player number to match
+- **int range**: Maximum search range
+- **float x**: X position to search from
+- **float y**: Y position to search from
+- **bool includeDead**: Whether to include dead units in the search
 
 **Returns:**
-- The nearest visible unit, or null if none found
+- `Unit`: The nearest visible unit, or null if none found
 
 ---
 
 <a id="unit-management-methods-getnearestvisibleunitdamagebleby"></a>
-#### GetNearestVisibleUnitDamagebleBy
+#### `public static Unit GetNearestVisibleUnitDamagebleBy(int playerNum, int range, float x, float y, bool includeDead)`
 
 Finds the nearest enemy unit that has line of sight from the search position and can
  be damaged by the specified player. Combines visibility checking with damage
  relationship checking.
 
 **Parameters:**
-- **playerNum** (`int`): Player number for damage checking
-- **range** (`int`): Maximum search range
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
-- **includeDead** (`bool`): Whether to include dead units in the search
+- **int playerNum**: Player number for damage checking
+- **int range**: Maximum search range
+- **float x**: X position to search from
+- **float y**: Y position to search from
+- **bool includeDead**: Whether to include dead units in the search
 
 **Returns:**
-- The nearest visible enemy unit, or null if none found
+- `Unit`: The nearest visible enemy unit, or null if none found
 
 ---
 
 <a id="unit-management-methods-getnextclosestunit"></a>
-#### GetNextClosestUnit
+#### `public static Unit GetNextClosestUnit(int playerNum, DirectionEnum direction, float xRange, float yRange, float x, float y, List<Unit> alreadyFoundUnits)`
 
 Finds the next closest enemy unit in a specified direction, excluding units already
  found. Used for cycling through targets.
 
 **Parameters:**
-- **playerNum** (`int`): The player number searching for enemies
-- **direction** (`DirectionEnum`): The direction to search in (Up, Down, Left, Right, or Any)
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **alreadyFoundUnits** (`List{Unit}`): List of units to exclude from the search
+- **int playerNum**: The player number searching for enemies
+- **DirectionEnum direction**: The direction to search in (Up, Down, Left, Right, or Any)
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **System.Collections.Generic.List{Unit} alreadyFoundUnits**: List of units to exclude from the search
 
 **Returns:**
-- The next closest unit in the specified direction, or null if none found
+- `Unit`: The next closest unit in the specified direction, or null if none found
 
 ---
 
 <a id="unit-management-methods-getnextclosestunitonscreen"></a>
-#### GetNextClosestUnitOnScreen
+#### `public static Unit GetNextClosestUnitOnScreen(int playerNum, float xRange, float yRange, float x, float y)`
 
 Finds the closest enemy unit that is currently visible on screen. Used for
  auto-targeting systems that should only target visible enemies.
 
 **Parameters:**
-- **playerNum** (`int`): The player number searching for enemies
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
+- **int playerNum**: The player number searching for enemies
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
 
 **Returns:**
-- The closest on-screen enemy unit, or null if none found
+- `Unit`: The closest on-screen enemy unit, or null if none found
 
 ---
 
 <a id="unit-management-methods-getunitcountinrange"></a>
-#### GetUnitCountInRange
+#### `public static int GetUnitCountInRange(float xRange, float yRange, float x, float y, bool includeDead)`
 
 Counts the number of units within a rectangular range without creating a list. More
  efficient than GetUnitsInRange when only the count is needed.
 
 **Parameters:**
-- **xRange** (`float`): Maximum horizontal distance from center
-- **yRange** (`float`): Maximum vertical distance from center
-- **x** (`float`): X position of rectangle center
-- **y** (`float`): Y position of rectangle center
-- **includeDead** (`bool`): Whether to include dead units in the count
+- **float xRange**: Maximum horizontal distance from center
+- **float yRange**: Maximum vertical distance from center
+- **float x**: X position of rectangle center
+- **float y**: Y position of rectangle center
+- **bool includeDead**: Whether to include dead units in the count
 
 **Returns:**
-- Number of units within the specified range
+- `int`: Number of units within the specified range
 
 ---
 
 <a id="unit-management-methods-getunitsinrange"></a>
-#### GetUnitsInRange
+#### `public static List<Unit> GetUnitsInRange(float xRange, float yRange, float x, float y, bool includeDead)`
 
 Populates a list with all units within a circular range of a position. Uses squared
  distance for efficiency and adds a 6 unit vertical offset to unit positions for
  center-of-mass calculations.
 
 **Parameters:**
-- **range** (`int`): Radius of the search circle
-- **x** (`float`): X position of circle center
-- **y** (`float`): Y position of circle center
-- **includeDead** (`bool`): Whether to include dead units
-- **unitsInRange** (`List{Unit}`): List to populate with found units (not cleared before adding)
+- **int range**: Radius of the search circle
+- **float x**: X position of circle center
+- **float y**: Y position of circle center
+- **bool includeDead**: Whether to include dead units
+- **System.Collections.Generic.List{Unit} unitsInRange**: List to populate with found units (not cleared before adding)
 
 ---
 
 <a id="unit-management-methods-getunitsinrange"></a>
-#### GetUnitsInRange
+#### `public static List<Unit> GetUnitsInRange(float xRange, float yRange, float x, float y, bool includeDead)`
 
 Returns a new list containing all units within a circular range of a position.
  Creates and returns a new list rather than populating an existing one.
 
 **Parameters:**
-- **range** (`int`): Radius of the search circle
-- **x** (`float`): X position of circle center
-- **y** (`float`): Y position of circle center
-- **includeDead** (`bool`): Whether to include dead units
+- **int range**: Radius of the search circle
+- **float x**: X position of circle center
+- **float y**: Y position of circle center
+- **bool includeDead**: Whether to include dead units
 
 **Returns:**
-- New list containing all units within range
+- `List<Unit>`: New list containing all units within range
 
 ---
 
 <a id="unit-management-methods-getunitsinrange"></a>
-#### GetUnitsInRange
+#### `public static List<Unit> GetUnitsInRange(float xRange, float yRange, float x, float y, bool includeDead)`
 
 Populates a list with all units within a rectangular range of a position. Uses
  separate X and Y ranges for rectangular area searches.
 
 **Parameters:**
-- **xRange** (`float`): Maximum horizontal distance from center
-- **yRange** (`float`): Maximum vertical distance from center
-- **x** (`float`): X position of rectangle center
-- **y** (`float`): Y position of rectangle center
-- **includeDead** (`bool`): Whether to include dead units
-- **unitsInRange** (`List{Unit}`): List to populate with found units (not cleared before adding)
+- **float xRange**: Maximum horizontal distance from center
+- **float yRange**: Maximum vertical distance from center
+- **float x**: X position of rectangle center
+- **float y**: Y position of rectangle center
+- **bool includeDead**: Whether to include dead units
+- **System.Collections.Generic.List{Unit} unitsInRange**: List to populate with found units (not cleared before adding)
 
 ---
 
 <a id="unit-management-methods-getunitsinrange"></a>
-#### GetUnitsInRange
+#### `public static List<Unit> GetUnitsInRange(float xRange, float yRange, float x, float y, bool includeDead)`
 
 Returns a new list containing all units within a rectangular range of a position.
  Creates and returns a new list rather than populating an existing one.
 
 **Parameters:**
-- **xRange** (`float`): Maximum horizontal distance from center
-- **yRange** (`float`): Maximum vertical distance from center
-- **x** (`float`): X position of rectangle center
-- **y** (`float`): Y position of rectangle center
-- **includeDead** (`bool`): Whether to include dead units
+- **float xRange**: Maximum horizontal distance from center
+- **float yRange**: Maximum vertical distance from center
+- **float x**: X position of rectangle center
+- **float y**: Y position of rectangle center
+- **bool includeDead**: Whether to include dead units
 
 **Returns:**
-- New list containing all units within the rectangular range
+- `List<Unit>`: New list containing all units within the rectangular range
 
 ---
 
 <a id="unit-management-methods-isenemyunitnearby"></a>
-#### IsEnemyUnitNearby
+#### `public static bool IsEnemyUnitNearby(int playerNum, float x, float y, float xRange, float yRange, bool includeDeadUnits)`
 
 Checks if any enemy unit exists within a directional range with optional line of
  sight checking. Used for AI threat detection.
 
 **Parameters:**
-- **playerNum** (`int`): The player number searching for enemies
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **xDirection** (`int`): The horizontal direction constraint (-1 for left only, 1 for right only, 0 for both)
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **includeDeadUnits** (`bool`): Whether to include dead units in the search
-- **testForVisible** (`bool`): If true, performs line of sight check to each potential target
+- **int playerNum**: The player number searching for enemies
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **int xDirection**: The horizontal direction constraint (-1 for left only, 1 for right only, 0 for both)
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **bool includeDeadUnits**: Whether to include dead units in the search
+- **bool testForVisible**: If true, performs line of sight check to each potential target
 
 **Returns:**
-- True if at least one enemy unit is found that meets all criteria, false otherwise
+- `bool`: True if at least one enemy unit is found that meets all criteria, false otherwise
 
 ---
 
 <a id="unit-management-methods-isenemyunitnearby"></a>
-#### IsEnemyUnitNearby
+#### `public static bool IsEnemyUnitNearby(int playerNum, float x, float y, float xRange, float yRange, bool includeDeadUnits)`
 
 Checks if any enemy unit exists within the specified range in any direction.
  Simplified version without directional constraints.
 
 **Parameters:**
-- **playerNum** (`int`): The player number searching for enemies
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **includeDeadUnits** (`bool`): Whether to include dead units in the search
+- **int playerNum**: The player number searching for enemies
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **bool includeDeadUnits**: Whether to include dead units in the search
 
 **Returns:**
-- True if at least one enemy unit is found within range, false otherwise
+- `bool`: True if at least one enemy unit is found within range, false otherwise
 
 ---
 
 <a id="unit-management-methods-isunitinrange"></a>
-#### IsUnitInRange
+#### `public static bool IsUnitInRange(Unit unit, int range, float x, float y)`
 
 Checks if a specific unit is within range of a position using Manhattan distance.
  Adds 6 units to the unit's Y position for center-of-mass calculations.
 
 **Parameters:**
-- **unit** (`Unit`): The unit to check
-- **range** (`int`): Maximum allowed distance
-- **x** (`float`): X position to measure from
-- **y** (`float`): Y position to measure from
+- **Unit unit**: The unit to check
+- **int range**: Maximum allowed distance
+- **float x**: X position to measure from
+- **float y**: Y position to measure from
 
 **Returns:**
-- True if the unit is within range, false otherwise
+- `bool`: True if the unit is within range, false otherwise
 
 ---
 
 <a id="unit-management-methods-isunitnearby"></a>
-#### IsUnitNearby
+#### `public static bool IsUnitNearby(int playerNum, float x, float y, float xRange, float yRange, bool includeDeadUnits, out Unit nearestUnit)`
 
 Checks if any allied unit (same player number) exists within the specified range.
  Used for proximity detection of friendly units.
 
 **Parameters:**
-- **playerNum** (`int`): The player number to check for (finds units with same player number)
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **includeDeadUnits** (`bool`): Whether to include dead units in the search
+- **int playerNum**: The player number to check for (finds units with same player number)
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **bool includeDeadUnits**: Whether to include dead units in the search
 
 **Returns:**
-- True if at least one allied unit is found within range, false otherwise
+- `bool`: True if at least one allied unit is found within range, false otherwise
 
 ---
 
 <a id="unit-management-methods-isunitnearby"></a>
-#### IsUnitNearby
+#### `public static bool IsUnitNearby(int playerNum, float x, float y, float xRange, float yRange, bool includeDeadUnits, out Unit nearestUnit)`
 
 Checks for allied units within range and returns the nearest one found. Extended
  version that provides access to the found unit.
 
 **Parameters:**
-- **playerNum** (`int`): The player number to check for (finds units with same player number)
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **xRange** (`float`): The horizontal search range
-- **yRange** (`float`): The vertical search range
-- **includeDeadUnits** (`bool`): Whether to include dead units in the search
-- **nearestUnit** (`out Unit`): Output parameter that will contain the nearest allied unit found
+- **int playerNum**: The player number to check for (finds units with same player number)
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **float xRange**: The horizontal search range
+- **float yRange**: The vertical search range
+- **bool includeDeadUnits**: Whether to include dead units in the search
+- **out Unit nearestUnit**: Output parameter that will contain the nearest allied unit found
 
 **Returns:**
-- True if at least one allied unit is found within range, false otherwise
+- `bool`: True if at least one allied unit is found within range, false otherwise
 
 ---
 
 <a id="unit-management-methods-registercitizen"></a>
-#### RegisterCitizen
+#### `public static void RegisterCitizen(Citizen citizen)`
 
 Registers a citizen NPC with the map's unit tracking system. Citizens are
  non-combatant NPCs that can be rescued by players, react to danger, and contribute
  to level objectives or scoring.
 
 **Parameters:**
-- **citizen** (`Citizen`): The Citizen object to register for tracking.
+- **Citizen citizen**: The Citizen object to register for tracking.
 
 ---
 
 <a id="unit-management-methods-registerdisturbedwildlife"></a>
-#### RegisterDisturbedWildLife
+#### `public static void RegisterDisturbedWildLife(WildLife wildLifeObject)`
 
 Registers a wildlife creature as disturbed, indicating it has been startled or
  agitated by player actions, explosions, or other disturbances. Disturbed wildlife
  may flee, make noise, or exhibit other panic behaviors.
 
 **Parameters:**
-- **wildLifeObject** (`WildLife`): The WildLife object to register as disturbed.
+- **WildLife wildLifeObject**: The WildLife object to register as disturbed.
 
 ---
 
 <a id="unit-management-methods-registerunit"></a>
-#### RegisterUnit
+#### `public static void RegisterUnit(Unit unit, bool addToStatistics)`
 
 Registers a Unit with the map's unit tracking system. If the unit is a Mook and
  addToStatistics is true, also registers it with the StatisticsController for kill
  tracking.
 
 **Parameters:**
-- **unit** (`Unit`): The Unit to register.
-- **addToStatistics** (`bool`): If true and the unit is a Mook, registers it with StatisticsController for kill tracking.
+- **Unit unit**: The Unit to register.
+- **bool addToStatistics**: If true and the unit is a Mook, registers it with StatisticsController for kill tracking.
 
 ---
 
 <a id="unit-management-methods-registerwildlife"></a>
-#### RegisterWildLife
+#### `public static void RegisterWildLife(WildLife wildLifeObject)`
 
 Registers a wildlife creature with the map's tracking system. Wildlife includes
  passive animals like pigs, chickens, and other creatures that populate levels and
  can react to player actions or explosions.
 
 **Parameters:**
-- **wildLifeObject** (`WildLife`): The WildLife object to register.
+- **WildLife wildLifeObject**: The WildLife object to register.
 
 ---
 
 <a id="unit-management-methods-removecitizen"></a>
-#### RemoveCitizen
+#### `public static void RemoveCitizen(Citizen citizen)`
 
 Removes a citizen from the map's unit tracking system, typically when they are
  rescued, killed, or otherwise removed from gameplay. This ensures they are no longer
  considered for AI targeting or rescue objectives.
 
 **Parameters:**
-- **citizen** (`Citizen`): The Citizen object to remove from tracking.
+- **Citizen citizen**: The Citizen object to remove from tracking.
 
 ---
 
 <a id="unit-management-methods-removedisturbedwildlife"></a>
-#### RemoveDisturbedWildLife
+#### `public static void RemoveDisturbedWildLife(WildLife wildLifeObject)`
 
 Removes a wildlife creature from the disturbed wildlife tracking list, typically
  when it has calmed down, been killed, or is no longer in a disturbed state. This
  allows the creature to return to normal behavior patterns.
 
 **Parameters:**
-- **wildLifeObject** (`WildLife`): The WildLife object to remove from disturbed tracking.
+- **WildLife wildLifeObject**: The WildLife object to remove from disturbed tracking.
 
 ---
 
 <a id="unit-management-methods-removeunit"></a>
-#### RemoveUnit
+#### `public static void RemoveUnit(Unit unit)`
 
 Removes a Unit from the map's unit tracking system.
 
 **Parameters:**
-- **unit** (`Unit`): The Unit to remove.
+- **Unit unit**: The Unit to remove.
 
 ---
 
 <a id="unit-management-methods-removewildlife"></a>
-#### RemoveWildLife
+#### `public static void RemoveWildLife(WildLife wildLifeObject)`
 
 Removes a wildlife creature from the map's general tracking system, typically when
  the creature is killed, leaves the level, or is no longer needed for gameplay
  purposes.
 
 **Parameters:**
-- **wildLifeObject** (`WildLife`): The WildLife object to remove from tracking.
+- **WildLife wildLifeObject**: The WildLife object to remove from tracking.
 
 ---
 
 <a id="unit-management-methods-spawnfacebaneling"></a>
-#### SpawnFaceBaneling
+#### `public static AlienClimber SpawnFaceBaneling(float x, float y, float xI, float yI)`
 
 Spawns an alien baneling (face hugger variant) at the specified position with
  initial velocity. These aliens climb on walls and ceilings to ambush players.
 
 **Parameters:**
-- **x** (`float`): The x coordinate to spawn at
-- **y** (`float`): The y coordinate to spawn at
-- **xI** (`float`): The initial x velocity
-- **yI** (`float`): The initial y velocity
+- **float x**: The x coordinate to spawn at
+- **float y**: The y coordinate to spawn at
+- **float xI**: The initial x velocity
+- **float yI**: The initial y velocity
 
 **Returns:**
-- The spawned AlienClimber instance
+- `AlienClimber`: The spawned AlienClimber instance
 
 ---
 
 <a id="unit-management-methods-spawnfacehugger"></a>
-#### SpawnFaceHugger
+#### `public static AlienClimber SpawnFaceHugger(float x, float y, float xI, float yI)`
 
 Spawns an alien face hugger at the specified position with initial velocity. These
  aliens jump at players and attach to their faces.
 
 **Parameters:**
-- **x** (`float`): The x coordinate to spawn at
-- **y** (`float`): The y coordinate to spawn at
-- **xI** (`float`): The initial x velocity
-- **yI** (`float`): The initial y velocity
+- **float x**: The x coordinate to spawn at
+- **float y**: The y coordinate to spawn at
+- **float xI**: The initial x velocity
+- **float yI**: The initial y velocity
 
 **Returns:**
-- The spawned AlienClimber instance
+- `AlienClimber`: The spawned AlienClimber instance
 
 ---
 
@@ -5671,7 +5669,7 @@ Spawns an alien face hugger at the specified position with initial velocity. The
 ### Fields
 
 <a id="unit-management-fields-alieneggs"></a>
-#### alienEggs
+#### `public static List<AlienEggExplosive> alienEggs`
 
 Static list tracking all alien egg explosives in the current map. Used to manage
  alien spawn points that can hatch facehuggers when disturbed or destroyed by player
@@ -5680,7 +5678,7 @@ Static list tracking all alien egg explosives in the current map. Used to manage
 ---
 
 <a id="unit-management-fields-citizens"></a>
-#### citizens
+#### `public static List<Citizen> citizens`
 
 List of civilian NPCs that need rescuing or protection. Citizens are registered via
  RegisterCitizen and removed via RemoveCitizen. Used for rescue missions and civilian
@@ -5690,7 +5688,7 @@ List of civilian NPCs that need rescuing or protection. Citizens are registered 
 ---
 
 <a id="unit-management-fields-disturbedwildlife"></a>
-#### disturbedWildLife
+#### `public static List<WildLife> disturbedWildLife`
 
 Static list of wildlife that have been disturbed by explosions or player actions.
  Wildlife are added via RegisterDisturbedWildLife() when startled and removed via
@@ -5699,7 +5697,7 @@ Static list of wildlife that have been disturbed by explosions or player actions
 ---
 
 <a id="unit-management-fields-herowatchers"></a>
-#### heroWatchers
+#### `public static List<BroforceObject> heroWatchers`
 
 List of objects that monitor or react to hero presence. Watchers are registered via
  RegisterHeroWatcher and removed via RemoveHeroWatcher. Used for triggering events,
@@ -5709,7 +5707,7 @@ List of objects that monitor or react to hero presence. Watchers are registered 
 ---
 
 <a id="unit-management-fields-nearestunit"></a>
-#### nearestUnit
+#### `private static Unit nearestUnit`
 
 Temporary storage for the nearest unit found during proximity searches. Used by
  GetNearestUnit methods to track the closest unit while iterating through all units.
@@ -5719,7 +5717,7 @@ Temporary storage for the nearest unit found during proximity searches. Used by
 ---
 
 <a id="unit-management-fields-units"></a>
-#### units
+#### `public static List<Unit> units`
 
 Static list containing all active Unit objects in the map. This is the primary
  registry for all enemies, NPCs, and other unit types. Units are added during
@@ -5729,7 +5727,7 @@ Static list containing all active Unit objects in the map. This is the primary
 ---
 
 <a id="unit-management-fields-wildlife"></a>
-#### wildLife
+#### `public static List<WildLife> wildLife`
 
 Static list tracking all wildlife creatures in the map (pigs, chickens, etc).
  Wildlife are registered via RegisterWildLife() and removed via RemoveWildLife().
@@ -5744,109 +5742,109 @@ Static list tracking all wildlife creatures in the map (pigs, chickens, etc).
 ### Methods
 
 <a id="ai--player-management-methods-activatenearbyalientelepathytriggers"></a>
-#### ActivateNearbyAlienTelepathyTriggers
+#### `public static void ActivateNearbyAlienTelepathyTriggers(int collumn, int row, int chainCount)`
 
 Activates alien telepathy triggers within sensing range of the specified grid
  position.
 
 **Parameters:**
-- **collumn** (`int`): The column index of the activation source
-- **row** (`int`): The row index of the activation source
-- **chainCount** (`int`): The current chain reaction count for limiting propagation
+- **int collumn**: The column index of the activation source
+- **int row**: The row index of the activation source
+- **int chainCount**: The current chain reaction count for limiting propagation
 
 ---
 
 <a id="ai--player-management-methods-addbrotoherotransport"></a>
-#### AddBroToHeroTransport
+#### `public static void AddBroToHeroTransport(TestVanDammeAnim Bro)`
 
 Adds a bro (player character) to the appropriate hero transport vehicle. Determines
  transport type based on game mode and map settings, then adds the bro to either the
  helicopter, portal, or truck transport.
 
 **Parameters:**
-- **Bro** (`TestVanDammeAnim`): The bro character to add to the transport
+- **TestVanDammeAnim Bro**: The bro character to add to the transport
 
 ---
 
 <a id="ai--player-management-methods-alertnearbymooks"></a>
-#### AlertNearbyMooks
+#### `public static void AlertNearbyMooks(float x, float y, float xRange, float yRange, int playerNum)`
 
 Fully alerts all enemy units within a rectangular range, making them aware of a
  player at the specified position. The GridPoint parameter appears to be unused in
  the implementation.
 
 **Parameters:**
-- **x** (`float`): X position of the alert source
-- **y** (`float`): Y position of the alert source
-- **xRange** (`float`): Half-width of the rectangular alert area
-- **yRange** (`float`): Half-height of the rectangular alert area
-- **playerNum** (`int`): Player number that triggered the alert
-- **startPoint** (`GridPoint`): Grid point where the alert originated (unused in implementation)
+- **float x**: X position of the alert source
+- **float y**: Y position of the alert source
+- **float xRange**: Half-width of the rectangular alert area
+- **float yRange**: Half-height of the rectangular alert area
+- **int playerNum**: Player number that triggered the alert
+- **GridPoint startPoint**: Grid point where the alert originated (unused in implementation)
 
 ---
 
 <a id="ai--player-management-methods-alertnearbymooks"></a>
-#### AlertNearbyMooks
+#### `public static void AlertNearbyMooks(float x, float y, float xRange, float yRange, int playerNum)`
 
 Fully alerts all living enemy units within a rectangular range, making them aware of
  a player at the specified position. Only affects units with negative player numbers
  and positive health.
 
 **Parameters:**
-- **x** (`float`): X position of the alert source
-- **y** (`float`): Y position of the alert source
-- **xRange** (`float`): Half-width of the rectangular alert area
-- **yRange** (`float`): Half-height of the rectangular alert area
-- **playerNum** (`int`): Player number that triggered the alert
+- **float x**: X position of the alert source
+- **float y**: Y position of the alert source
+- **float xRange**: Half-width of the rectangular alert area
+- **float yRange**: Half-height of the rectangular alert area
+- **int playerNum**: Player number that triggered the alert
 
 ---
 
 <a id="ai--player-management-methods-attractaliens"></a>
-#### AttractAliens
+#### `public static void AttractAliens(float x, float y, float xRange, float yRange)`
 
 Attracts all alien units within a rectangular range to move toward the specified
  position. Affects units with playerNum of -2 or units that are instances of the
  Alien class.
 
 **Parameters:**
-- **x** (`float`): X position to attract aliens toward
-- **y** (`float`): Y position to attract aliens toward
-- **xRange** (`float`): Half-width of the rectangular attraction area
-- **yRange** (`float`): Half-height of the rectangular attraction area
+- **float x**: X position to attract aliens toward
+- **float y**: Y position to attract aliens toward
+- **float xRange**: Half-width of the rectangular attraction area
+- **float yRange**: Half-height of the rectangular attraction area
 
 ---
 
 <a id="ai--player-management-methods-attractmooks"></a>
-#### AttractMooks
+#### `public static void AttractMooks(float x, float y, float xRange, float yRange)`
 
 Attracts all enemy units (mooks) within a rectangular range to move toward the
  specified position. Only affects units with negative player numbers (enemies).
 
 **Parameters:**
-- **x** (`float`): X position to attract units toward
-- **y** (`float`): Y position to attract units toward
-- **xRange** (`float`): Half-width of the rectangular attraction area
-- **yRange** (`float`): Half-height of the rectangular attraction area
+- **float x**: X position to attract units toward
+- **float y**: Y position to attract units toward
+- **float xRange**: Half-width of the rectangular attraction area
+- **float yRange**: Half-height of the rectangular attraction area
 
 ---
 
 <a id="ai--player-management-methods-bothernearbymooks"></a>
-#### BotherNearbyMooks
+#### `public static void BotherNearbyMooks(float x, float y, float xRange, float yRange, int playerNum)`
 
 Makes a sound that bothers nearby enemy units, causing them to investigate. Only
  affects living enemy units that have the ability to hear (CanHear property is true).
 
 **Parameters:**
-- **x** (`float`): X position of the sound source
-- **y** (`float`): Y position of the sound source
-- **xRange** (`float`): Half-width of the rectangular sound area
-- **yRange** (`float`): Half-height of the rectangular sound area
-- **playerNum** (`int`): Player number making the sound (currently unused in implementation)
+- **float x**: X position of the sound source
+- **float y**: Y position of the sound source
+- **float xRange**: Half-width of the rectangular sound area
+- **float yRange**: Half-height of the rectangular sound area
+- **int playerNum**: Player number making the sound (currently unused in implementation)
 
 ---
 
 <a id="ai--player-management-methods-callinherotransportanyway"></a>
-#### CallInHeroTransportAnyway
+#### `public static void CallInHeroTransportAnyway()`
 
 Forces the hero transport to be called in regardless of current state. Handles
  different spawn modes (Portal, Truck, Helicopter) and calls the appropriate
@@ -5855,485 +5853,485 @@ Forces the hero transport to be called in regardless of current state. Handles
 ---
 
 <a id="ai--player-management-methods-callintransport"></a>
-#### CallInTransport
+#### `public static void CallInTransport(Vector3 startLocation, bool ArriveByHelicopter, bool ArriveByPortal)`
 
 Initiates the hero transport arrival sequence. Sends an RPC to all clients to
  synchronize the transport arrival.
 
 **Parameters:**
-- **startLocation** (`Vector3`): The position where the transport should arrive
-- **ArriveByHelicopter** (`bool`): Whether to use helicopter transport
-- **ArriveByPortal** (`bool`): Whether to use portal transport
+- **Vector3 startLocation**: The position where the transport should arrive
+- **bool ArriveByHelicopter**: Whether to use helicopter transport
+- **bool ArriveByPortal**: Whether to use portal transport
 
 ---
 
 <a id="ai--player-management-methods-callintransportrpc"></a>
-#### CallInTransport_RPC
+#### `private void CallInTransport_RPC(Vector3 startLocation, bool ArriveByHelicopter, bool ArriveByPortal)`
 
 RPC handler that executes the transport arrival on all clients. Activates the
  appropriate transport type and initiates its entry sequence.
 
 **Parameters:**
-- **startLocation** (`Vector3`): The position where the transport should arrive
-- **ArriveByHelicopter** (`bool`): Whether to use helicopter transport
-- **ArriveByPortal** (`bool`): Whether to use portal transport
+- **Vector3 startLocation**: The position where the transport should arrive
+- **bool ArriveByHelicopter**: Whether to use helicopter transport
+- **bool ArriveByPortal**: Whether to use portal transport
 
 ---
 
 <a id="ai--player-management-methods-canseenpcenemyunit"></a>
-#### CanSeeNPCEnemyUnit
+#### `internal static bool CanSeeNPCEnemyUnit(float x, float y, int FacingDirection, int sightRangeX, int sightRangeY, int playerNum)`
 
 Searches for visible enemy units within a directional sight range with no vertical
  direction preference. Wrapper that calls the full overload with yDirection set to 0.
 
 **Parameters:**
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **FacingDirection** (`int`): The direction to search in (-1 for left, 1 for right)
-- **sightRangeX** (`int`): The horizontal search range in units
-- **sightRangeY** (`int`): The vertical search range in units
-- **playerNum** (`int`): The player number of the searching unit
-- **seenEnemyNum** (`out int`): Output parameter for the seen enemy's player number
-- **enemyX** (`out float`): Output parameter for the seen enemy's X position
-- **enemyY** (`out float`): Output parameter for the seen enemy's Y position
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **int FacingDirection**: The direction to search in (-1 for left, 1 for right)
+- **int sightRangeX**: The horizontal search range in units
+- **int sightRangeY**: The vertical search range in units
+- **int playerNum**: The player number of the searching unit
+- **out int seenEnemyNum**: Output parameter for the seen enemy's player number
+- **out float enemyX**: Output parameter for the seen enemy's X position
+- **out float enemyY**: Output parameter for the seen enemy's Y position
 
 **Returns:**
-- True if an enemy unit was found, false otherwise
+- `bool`: True if an enemy unit was found, false otherwise
 
 ---
 
 <a id="ai--player-management-methods-canseenpcenemyunit"></a>
-#### CanSeeNPCEnemyUnit
+#### `internal static bool CanSeeNPCEnemyUnit(float x, float y, int FacingDirection, int sightRangeX, int sightRangeY, int playerNum)`
 
 Searches for visible enemy units within a directional sight range with optional
  vertical direction filtering. Full implementation that checks line of sight and
  stealth status.
 
 **Parameters:**
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **FacingDirection** (`int`): The horizontal direction to search in (-1 for left, 1 for right)
-- **yDirection** (`int`): The vertical direction preference (-1 for down, 1 for up, 0 for no preference)
-- **sightRangeX** (`int`): The horizontal search range in units
-- **sightRangeY** (`int`): The vertical search range in units
-- **playerNum** (`int`): The player number of the searching unit
-- **seenEnemyNum** (`out int`): Output parameter for the seen enemy's player number
-- **enemyX** (`out float`): Output parameter for the seen enemy's X position
-- **enemyY** (`out float`): Output parameter for the seen enemy's Y position
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **int FacingDirection**: The horizontal direction to search in (-1 for left, 1 for right)
+- **int yDirection**: The vertical direction preference (-1 for down, 1 for up, 0 for no preference)
+- **int sightRangeX**: The horizontal search range in units
+- **int sightRangeY**: The vertical search range in units
+- **int playerNum**: The player number of the searching unit
+- **out int seenEnemyNum**: Output parameter for the seen enemy's player number
+- **out float enemyX**: Output parameter for the seen enemy's X position
+- **out float enemyY**: Output parameter for the seen enemy's Y position
 
 **Returns:**
-- True if an enemy unit was found that meets all criteria, false otherwise
+- `bool`: True if an enemy unit was found that meets all criteria, false otherwise
 
 ---
 
 <a id="ai--player-management-methods-canseenpcenemyunit"></a>
-#### CanSeeNPCEnemyUnit
+#### `internal static bool CanSeeNPCEnemyUnit(float x, float y, int FacingDirection, int sightRangeX, int sightRangeY, int playerNum)`
 
 Checks if any enemy unit is visible within a directional sight range without
  returning position information. Simplified version for basic visibility checks.
 
 **Parameters:**
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **FacingDirection** (`int`): The direction to search in (-1 for left, 1 for right)
-- **sightRangeX** (`int`): The horizontal search range in units
-- **sightRangeY** (`int`): The vertical search range in units
-- **playerNum** (`int`): The player number of the searching unit
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **int FacingDirection**: The direction to search in (-1 for left, 1 for right)
+- **int sightRangeX**: The horizontal search range in units
+- **int sightRangeY**: The vertical search range in units
+- **int playerNum**: The player number of the searching unit
 
 **Returns:**
-- True if any enemy unit is visible within range, false otherwise
+- `bool`: True if any enemy unit is visible within range, false otherwise
 
 ---
 
 <a id="ai--player-management-methods-canseenpcenemyunitwithposition"></a>
-#### CanSeeNPCEnemyUnitWithPosition
+#### `public static bool CanSeeNPCEnemyUnitWithPosition(float x, float y, int FacingDirection, int sightRangeX, int sightRangeY, int playerNum, ref int seenEnemyNum, ref float seenPositionX, ref float seenPositionY)`
 
 Searches for visible enemy units within a directional sight range and returns the
  first found enemy's position. Used by AI to detect player units in their field of
  view.
 
 **Parameters:**
-- **x** (`float`): The X position to search from
-- **y** (`float`): The Y position to search from
-- **FacingDirection** (`int`): The direction to search in (-1 for left, 1 for right, 0 for both directions)
-- **sightRangeX** (`int`): The horizontal search range in units
-- **sightRangeY** (`int`): The vertical search range in units
-- **playerNum** (`int`): The player number of the searching unit (will find enemies of this player)
-- **seenEnemyNum** (`out int`): Output parameter that will contain the player number of the seen enemy
-- **seenPositionX** (`out float`): Output parameter that will contain the X position of the seen enemy
-- **seenPositionY** (`out float`): Output parameter that will contain the Y position of the seen enemy
+- **float x**: The X position to search from
+- **float y**: The Y position to search from
+- **int FacingDirection**: The direction to search in (-1 for left, 1 for right, 0 for both directions)
+- **int sightRangeX**: The horizontal search range in units
+- **int sightRangeY**: The vertical search range in units
+- **int playerNum**: The player number of the searching unit (will find enemies of this player)
+- **out int seenEnemyNum**: Output parameter that will contain the player number of the seen enemy
+- **out float seenPositionX**: Output parameter that will contain the X position of the seen enemy
+- **out float seenPositionY**: Output parameter that will contain the Y position of the seen enemy
 
 **Returns:**
-- True if an enemy unit was found within the sight range, false otherwise
+- `bool`: True if an enemy unit was found within the sight range, false otherwise
 
 ---
 
 <a id="ai--player-management-methods-canseeposition"></a>
-#### CanSeePosition
+#### `public static bool CanSeePosition(float fromPositionX, float fromPositionY, float seenPositionX, float seenPositionY)`
 
 Checks if there is a clear line of sight between two grid positions using raycast
  collision detection. Tests visibility between the center points of two grid blocks.
 
 **Parameters:**
-- **fromCollumn** (`int`): The starting column position in the grid
-- **fromRow** (`int`): The starting row position in the grid
-- **seenCollumn** (`int`): The target column position to check visibility to
-- **seenRow** (`int`): The target row position to check visibility to
+- **int fromCollumn**: The starting column position in the grid
+- **int fromRow**: The starting row position in the grid
+- **int seenCollumn**: The target column position to check visibility to
+- **int seenRow**: The target row position to check visibility to
 
 **Returns:**
-- True if there is a clear line of sight between the positions (no ground or fragile terrain blocking), false otherwise
+- `bool`: True if there is a clear line of sight between the positions (no ground or fragile terrain blocking), false otherwise
 
 ---
 
 <a id="ai--player-management-methods-canseeposition"></a>
-#### CanSeePosition
+#### `public static bool CanSeePosition(float fromPositionX, float fromPositionY, float seenPositionX, float seenPositionY)`
 
 Checks if there is a clear line of sight between two world positions using raycast
  collision detection. Tests direct visibility between exact coordinates.
 
 **Parameters:**
-- **fromPositionX** (`float`): The starting X position in world coordinates
-- **fromPositionY** (`float`): The starting Y position in world coordinates
-- **seenPositionX** (`float`): The target X position to check visibility to
-- **seenPositionY** (`float`): The target Y position to check visibility to
+- **float fromPositionX**: The starting X position in world coordinates
+- **float fromPositionY**: The starting Y position in world coordinates
+- **float seenPositionX**: The target X position to check visibility to
+- **float seenPositionY**: The target Y position to check visibility to
 
 **Returns:**
-- True if there is a clear line of sight between the positions (no ground or fragile terrain blocking), false otherwise
+- `bool`: True if there is a clear line of sight between the positions (no ground or fragile terrain blocking), false otherwise
 
 ---
 
 <a id="ai--player-management-methods-checkhighfive"></a>
-#### CheckHighFive
+#### `public static bool CheckHighFive(int playerNum, float x, float y, float xRange, float yRange, int direction)`
 
 Checks if a player can perform a high five with another player within range. Players
  must be facing each other (opposite directions) and both must be player-controlled
  units.
 
 **Parameters:**
-- **playerNum** (`int`): Player number attempting the high five
-- **x** (`float`): X position to check from
-- **y** (`float`): Y position to check from
-- **xRange** (`float`): Maximum horizontal distance for high five
-- **yRange** (`float`): Maximum vertical distance for high five
-- **direction** (`int`): Direction the initiating player is facing
+- **int playerNum**: Player number attempting the high five
+- **float x**: X position to check from
+- **float y**: Y position to check from
+- **float xRange**: Maximum horizontal distance for high five
+- **float yRange**: Maximum vertical distance for high five
+- **int direction**: Direction the initiating player is facing
 
 **Returns:**
-- True if a high five connection was successfully made, false otherwise
+- `bool`: True if a high five connection was successfully made, false otherwise
 
 ---
 
 <a id="ai--player-management-methods-enemydeathevent"></a>
-#### EnemyDeathEvent
+#### `public static void EnemyDeathEvent(Unit unit)`
 
 Broadcasts an enemy death event to all registered death listeners. This method is
  called when an enemy unit dies and notifies all triggers that are monitoring for
  enemy eliminations, allowing them to evaluate their conditions.
 
 **Parameters:**
-- **unit** (`Unit`): The Unit that has died, passed to listeners for evaluation.
+- **Unit unit**: The Unit that has died, passed to listeners for evaluation.
 
 ---
 
 <a id="ai--player-management-methods-forgetplayer"></a>
-#### ForgetPlayer
+#### `public static void ForgetPlayer(int playerNum, float x, float y, float xRange, float yRange, bool confuseMooks, bool amuseMooks)`
 
 Makes all AI units on the map forget about a specific player. Affects all units
  regardless of distance.
 
 **Parameters:**
-- **playerNum** (`int`): The player number (0-3) to forget.
-- **confuseMooks** (`bool`): If true, makes AI units lose sight of the player; if false and amuseMooks is false, makes them forget the player entirely.
-- **amuseMooks** (`bool`): If true, makes AI units laugh at the dead player.
+- **int playerNum**: The player number (0-3) to forget.
+- **bool confuseMooks**: If true, makes AI units lose sight of the player; if false and amuseMooks is false, makes them forget the player entirely.
+- **bool amuseMooks**: If true, makes AI units laugh at the dead player.
 
 ---
 
 <a id="ai--player-management-methods-forgetplayer"></a>
-#### ForgetPlayer
+#### `public static void ForgetPlayer(int playerNum, float x, float y, float xRange, float yRange, bool confuseMooks, bool amuseMooks)`
 
 Makes AI units within a circular range forget about a specific player.
 
 **Parameters:**
-- **playerNum** (`int`): The player number (0-3) to forget.
-- **x** (`float`): The X coordinate of the range center.
-- **y** (`float`): The Y coordinate of the range center.
-- **range** (`float`): The radius of the circular area of effect.
-- **confuseMooks** (`bool`): If true, makes AI units lose sight of the player; if false and amuseMooks is false, makes them forget the player entirely.
-- **amuseMooks** (`bool`): If true, makes AI units laugh at the dead player.
+- **int playerNum**: The player number (0-3) to forget.
+- **float x**: The X coordinate of the range center.
+- **float y**: The Y coordinate of the range center.
+- **float range**: The radius of the circular area of effect.
+- **bool confuseMooks**: If true, makes AI units lose sight of the player; if false and amuseMooks is false, makes them forget the player entirely.
+- **bool amuseMooks**: If true, makes AI units laugh at the dead player.
 
 ---
 
 <a id="ai--player-management-methods-forgetplayer"></a>
-#### ForgetPlayer
+#### `public static void ForgetPlayer(int playerNum, float x, float y, float xRange, float yRange, bool confuseMooks, bool amuseMooks)`
 
 Makes AI units within a rectangular range forget about a specific player.
 
 **Parameters:**
-- **playerNum** (`int`): The player number (0-3) to forget.
-- **x** (`float`): The X coordinate of the range center.
-- **y** (`float`): The Y coordinate of the range center.
-- **xRange** (`float`): The horizontal half-width of the rectangular area of effect.
-- **yRange** (`float`): The vertical half-height of the rectangular area of effect.
-- **confuseMooks** (`bool`): If true, makes AI units lose sight of the player; if false and amuseMooks is false, makes them forget the player entirely.
-- **amuseMooks** (`bool`): If true, makes AI units laugh at the dead player.
+- **int playerNum**: The player number (0-3) to forget.
+- **float x**: The X coordinate of the range center.
+- **float y**: The Y coordinate of the range center.
+- **float xRange**: The horizontal half-width of the rectangular area of effect.
+- **float yRange**: The vertical half-height of the rectangular area of effect.
+- **bool confuseMooks**: If true, makes AI units lose sight of the player; if false and amuseMooks is false, makes them forget the player entirely.
+- **bool amuseMooks**: If true, makes AI units laugh at the dead player.
 
 ---
 
 <a id="ai--player-management-methods-getnearbyunalertedmook"></a>
-#### GetNearbyUnalertedMook
+#### `public static Mook GetNearbyUnalertedMook(float x, float y, float xRange, float yRange)`
 
 Finds and returns a nearby enemy unit (Mook) that has never been alerted. Used for
  stealth gameplay mechanics to identify unaware enemies.
 
 **Parameters:**
-- **x** (`float`): X position to search from
-- **y** (`float`): Y position to search from
-- **xRange** (`float`): Half-width of the rectangular search area
-- **yRange** (`float`): Half-height of the rectangular search area
+- **float x**: X position to search from
+- **float y**: Y position to search from
+- **float xRange**: Half-width of the rectangular search area
+- **float yRange**: Half-height of the rectangular search area
 
 **Returns:**
-- The first unalerted Mook found in range, or null if none exist
+- `Mook`: The first unalerted Mook found in range, or null if none exist
 
 ---
 
 <a id="ai--player-management-methods-getnearestmookdoor"></a>
-#### GetNearestMookDoor
+#### `public static MookDoor GetNearestMookDoor(int col, int row)`
 
 Finds the nearest intact mook door to a given grid position using Manhattan
  distance. This method uses LINQ to order all doors by distance and returns the first
  one that hasn't been destroyed, used by AI for pathfinding through door checkpoints.
 
 **Parameters:**
-- **col** (`int`): The column coordinate in the map grid to search from.
-- **row** (`int`): The row coordinate in the map grid to search from.
+- **int col**: The column coordinate in the map grid to search from.
+- **int row**: The row coordinate in the map grid to search from.
 
 **Returns:**
-- The nearest non-destroyed MookDoor to the specified position, or null if no intact doors exist.
+- `MookDoor`: The nearest non-destroyed MookDoor to the specified position, or null if no intact doors exist.
 
 ---
 
 <a id="ai--player-management-methods-getnearestmookinterestpoint"></a>
-#### GetNearestMookInterestPoint
+#### `public static ScoutMookInterestPoint GetNearestMookInterestPoint(int col, int row)`
 
 Finds the nearest scout mook interest point to a given grid position using Manhattan
  distance calculation. This is used by scout mook AI to determine the closest point
  to investigate during patrol or alert behaviors.
 
 **Parameters:**
-- **col** (`int`): The column coordinate in the map grid to search from.
-- **row** (`int`): The row coordinate in the map grid to search from.
+- **int col**: The column coordinate in the map grid to search from.
+- **int row**: The row coordinate in the map grid to search from.
 
 **Returns:**
-- The nearest ScoutMookInterestPoint to the specified position, or null if no points exist.
+- `ScoutMookInterestPoint`: The nearest ScoutMookInterestPoint to the specified position, or null if no points exist.
 
 ---
 
 <a id="ai--player-management-methods-herotransporthasentered"></a>
-#### HeroTransportHasEntered
+#### `public static bool HeroTransportHasEntered()`
 
 Checks whether any hero transport has entered the level and released heroes. Checks
  all three transport types (truck, helicopter, portal) to see if any have completed
  their entry sequence.
 
 **Returns:**
-- True if any transport has released heroes, false otherwise
+- `bool`: True if any transport has released heroes, false otherwise
 
 ---
 
 <a id="ai--player-management-methods-makemooksdance"></a>
-#### MakeMooksDance
+#### `public static void MakeMooksDance(float x, float y, float xRange, float yRange, float time)`
 
 Makes all enemy units (mooks) within a rectangular range dance for a specified
  duration. Dancing units are temporarily incapacitated.
 
 **Parameters:**
-- **x** (`float`): X position of the dance effect center
-- **y** (`float`): Y position of the dance effect center
-- **xRange** (`float`): Half-width of the rectangular dance area
-- **yRange** (`float`): Half-height of the rectangular dance area
-- **time** (`float`): Duration of the dance in seconds
+- **float x**: X position of the dance effect center
+- **float y**: Y position of the dance effect center
+- **float xRange**: Half-width of the rectangular dance area
+- **float yRange**: Half-height of the rectangular dance area
+- **float time**: Duration of the dance in seconds
 
 ---
 
 <a id="ai--player-management-methods-panicunits"></a>
-#### PanicUnits
+#### `public static void PanicUnits(float x, float y, float xRange, float yRange, int direction, float time, bool forgetPlayer)`
 
 Causes all enemy units within a circular range to panic and flee. Units will run
  away from the panic source for 0.1 seconds.
 
 **Parameters:**
-- **x** (`float`): X position of the panic source
-- **y** (`float`): Y position of the panic source
-- **range** (`float`): Radius of the panic effect
-- **forgetPlayer** (`bool`): Whether panicked units should forget about players they were tracking
+- **float x**: X position of the panic source
+- **float y**: Y position of the panic source
+- **float range**: Radius of the panic effect
+- **bool forgetPlayer**: Whether panicked units should forget about players they were tracking
 
 ---
 
 <a id="ai--player-management-methods-panicunits"></a>
-#### PanicUnits
+#### `public static void PanicUnits(float x, float y, float xRange, float yRange, int direction, float time, bool forgetPlayer)`
 
 Causes enemy units within range to panic and flee from a specific player. Only
  affects units that can be damaged by the specified player number. Units panic for 2
  seconds.
 
 **Parameters:**
-- **playernum** (`int`): Player number causing the panic
-- **x** (`float`): X position of the panic source
-- **y** (`float`): Y position of the panic source
-- **range** (`float`): Radius of the panic effect
-- **forgetPlayer** (`bool`): Whether panicked units should forget about players they were tracking
+- **int playernum**: Player number causing the panic
+- **float x**: X position of the panic source
+- **float y**: Y position of the panic source
+- **float range**: Radius of the panic effect
+- **bool forgetPlayer**: Whether panicked units should forget about players they were tracking
 
 ---
 
 <a id="ai--player-management-methods-panicunits"></a>
-#### PanicUnits
+#### `public static void PanicUnits(float x, float y, float xRange, float yRange, int direction, float time, bool forgetPlayer)`
 
 Causes enemy units within range to panic for a specified duration. This overload
  converts circular range to rectangular range internally.
 
 **Parameters:**
-- **x** (`float`): X position of the panic source
-- **y** (`float`): Y position of the panic source
-- **range** (`float`): Radius of the panic effect (used for both X and Y range)
-- **time** (`float`): Duration of the panic in seconds
-- **forgetPlayer** (`bool`): Whether panicked units should forget about players they were tracking
-- **runRandomDirection** (`bool`): Whether units should run in random directions or away from the source
+- **float x**: X position of the panic source
+- **float y**: Y position of the panic source
+- **float range**: Radius of the panic effect (used for both X and Y range)
+- **float time**: Duration of the panic in seconds
+- **bool forgetPlayer**: Whether panicked units should forget about players they were tracking
+- **bool runRandomDirection**: Whether units should run in random directions or away from the source
 
 ---
 
 <a id="ai--player-management-methods-panicunits"></a>
-#### PanicUnits
+#### `public static void PanicUnits(float x, float y, float xRange, float yRange, int direction, float time, bool forgetPlayer)`
 
 Causes enemy units within a rectangular range to panic for a specified duration.
  Units can either flee away from the source or run in random directions.
 
 **Parameters:**
-- **x** (`float`): X position of the panic source
-- **y** (`float`): Y position of the panic source
-- **xRange** (`float`): Half-width of the rectangular panic area
-- **yRange** (`float`): Half-height of the rectangular panic area
-- **time** (`float`): Duration of the panic in seconds
-- **forgetPlayer** (`bool`): Whether panicked units should forget about players they were tracking
-- **runRandomDirection** (`bool`): If true, units run in random directions; if false, they run away from the source
+- **float x**: X position of the panic source
+- **float y**: Y position of the panic source
+- **float xRange**: Half-width of the rectangular panic area
+- **float yRange**: Half-height of the rectangular panic area
+- **float time**: Duration of the panic in seconds
+- **bool forgetPlayer**: Whether panicked units should forget about players they were tracking
+- **bool runRandomDirection**: If true, units run in random directions; if false, they run away from the source
 
 ---
 
 <a id="ai--player-management-methods-panicunits"></a>
-#### PanicUnits
+#### `public static void PanicUnits(float x, float y, float xRange, float yRange, int direction, float time, bool forgetPlayer)`
 
 Causes enemy units within a rectangular range to panic in a specific direction for a
  specified duration. If direction is 0, units will flee away from the source.
 
 **Parameters:**
-- **x** (`float`): X position of the panic source
-- **y** (`float`): Y position of the panic source
-- **xRange** (`float`): Half-width of the rectangular panic area
-- **yRange** (`float`): Half-height of the rectangular panic area
-- **direction** (`int`): Forced panic direction (-1 left, 1 right, 0 for away from source)
-- **time** (`float`): Duration of the panic in seconds
-- **forgetPlayer** (`bool`): Whether panicked units should forget about players they were tracking
+- **float x**: X position of the panic source
+- **float y**: Y position of the panic source
+- **float xRange**: Half-width of the rectangular panic area
+- **float yRange**: Half-height of the rectangular panic area
+- **int direction**: Forced panic direction (-1 left, 1 right, 0 for away from source)
+- **float time**: Duration of the panic in seconds
+- **bool forgetPlayer**: Whether panicked units should forget about players they were tracking
 
 ---
 
 <a id="ai--player-management-methods-registerenemydeathlistener"></a>
-#### RegisterEnemyDeathListener
+#### `public static void RegisterEnemyDeathListener(Trigger trig)`
 
 Registers a trigger that responds to enemy death events. These listeners are
  notified whenever an enemy unit dies, allowing for gameplay mechanics like kill
  counters, wave completion detection, or triggered events based on eliminations.
 
 **Parameters:**
-- **trig** (`Trigger`): The Trigger object that will listen for enemy death events.
+- **Trigger trig**: The Trigger object that will listen for enemy death events.
 
 ---
 
 <a id="ai--player-management-methods-registerfetchobject"></a>
-#### RegisterFetchObject
+#### `public static void RegisterFetchObject(float x, float y, float xRange, float yRange, Transform fetchTransform)`
 
 Registers an object for nearby enemy units to fetch. Only affects living enemy units
  that can hear. Unlike other range checks, this method uses exact range comparison
  rather than accounting for unit width/height.
 
 **Parameters:**
-- **x** (`float`): X position to check from
-- **y** (`float`): Y position to check from
-- **xRange** (`float`): Maximum horizontal distance to fetch object
-- **yRange** (`float`): Maximum vertical distance to fetch object
-- **fetchTransform** (`Transform`): The transform of the object to fetch
+- **float x**: X position to check from
+- **float y**: Y position to check from
+- **float xRange**: Maximum horizontal distance to fetch object
+- **float yRange**: Maximum vertical distance to fetch object
+- **Transform fetchTransform**: The transform of the object to fetch
 
 ---
 
 <a id="ai--player-management-methods-registerherowatcher"></a>
-#### RegisterHeroWatcher
+#### `public static void RegisterHeroWatcher(BroforceObject watcher)`
 
 Registers an object that monitors hero (player) activity and position. Hero watchers
  are typically used by AI systems, traps, or environmental elements that need to
  react to player presence or actions within their awareness range.
 
 **Parameters:**
-- **watcher** (`BroforceObject`): The BroforceObject that will watch for hero activity.
+- **BroforceObject watcher**: The BroforceObject that will watch for hero activity.
 
 ---
 
 <a id="ai--player-management-methods-registermookinterestpoint"></a>
-#### RegisterMookInterestPoint
+#### `public static void RegisterMookInterestPoint(ScoutMookInterestPoint pointObject)`
 
 Registers a point of interest for scout mook AI behavior. These points represent
  locations that scout mooks will investigate, patrol to, or use as waypoints during
  their scouting patterns, often including doors or strategic positions.
 
 **Parameters:**
-- **pointObject** (`ScoutMookInterestPoint`): The ScoutMookInterestPoint to register.
+- **ScoutMookInterestPoint pointObject**: The ScoutMookInterestPoint to register.
 
 ---
 
 <a id="ai--player-management-methods-removeenemydeathlistener"></a>
-#### RemoveEnemyDeathListener
+#### `public static void RemoveEnemyDeathListener(Trigger trig)`
 
 Removes a trigger from the enemy death listener system, typically when the trigger
  is destroyed or its conditions have been met. This prevents the trigger from
  continuing to receive death notifications.
 
 **Parameters:**
-- **trig** (`Trigger`): The Trigger object to remove from death event listening.
+- **Trigger trig**: The Trigger object to remove from death event listening.
 
 ---
 
 <a id="ai--player-management-methods-removeherowatcher"></a>
-#### RemoveHeroWatcher
+#### `public static void RemoveHeroWatcher(BroforceObject watcher)`
 
 Removes an object from the hero watcher tracking system, typically when the watcher
  is destroyed or no longer needs to monitor player activity. This prevents
  unnecessary processing of defunct watchers.
 
 **Parameters:**
-- **watcher** (`BroforceObject`): The BroforceObject to remove from hero watching.
+- **BroforceObject watcher**: The BroforceObject to remove from hero watching.
 
 ---
 
 <a id="ai--player-management-methods-removemookinterestpoint"></a>
-#### RemoveMookInterestPoint
+#### `public static void RemoveMookInterestPoint(ScoutMookInterestPoint pointObject)`
 
 Removes a scout mook interest point from the tracking system, typically when the
  point has been used, destroyed, or is no longer relevant for AI pathing. Some
  interest points are configured to remove themselves after first use.
 
 **Parameters:**
-- **pointObject** (`ScoutMookInterestPoint`): The ScoutMookInterestPoint to remove from tracking.
+- **ScoutMookInterestPoint pointObject**: The ScoutMookInterestPoint to remove from tracking.
 
 ---
 
 <a id="ai--player-management-methods-stunmooks"></a>
-#### StunMooks
+#### `public static void StunMooks(float x, float y, float xRange, float yRange, float time)`
 
 Stuns all enemy units (mooks) within a rectangular range for a specified duration.
  Only affects units with negative player numbers.
 
 **Parameters:**
-- **x** (`float`): X position of the stun center
-- **y** (`float`): Y position of the stun center
-- **xRange** (`float`): Half-width of the rectangular stun area
-- **yRange** (`float`): Half-height of the rectangular stun area
-- **time** (`float`): Duration of the stun in seconds
+- **float x**: X position of the stun center
+- **float y**: Y position of the stun center
+- **float xRange**: Half-width of the rectangular stun area
+- **float yRange**: Half-height of the rectangular stun area
+- **float time**: Duration of the stun in seconds
 
 ---
 
@@ -6341,7 +6339,7 @@ Stuns all enemy units (mooks) within a rectangular range for a specified duratio
 ### Fields
 
 <a id="ai--player-management-fields-mookinterestpoints"></a>
-#### mookInterestPoints
+#### `public static List<ScoutMookInterestPoint> mookInterestPoints`
 
 List of points of interest for scout mook AI pathfinding. Interest points are
  registered via RegisterMookInterestPoint and removed via RemoveMookInterestPoint.
@@ -6358,265 +6356,265 @@ List of points of interest for scout mook AI pathfinding. Interest points are
 ### Methods
 
 <a id="projectile--explosive-management-methods-damageprojectile"></a>
-#### DamageProjectile
+#### `public static void DamageProjectile(Projectile projectile, int damage, DamageType damageType, float xI, float yI, float delay, int newPlayerNum)`
 
 Applies damage to a projectile, potentially destroying or redirecting it. Used when
  projectiles collide with attacks or explosions.
 
 **Parameters:**
-- **projectile** (`Projectile`): The projectile to damage
-- **damage** (`int`): The amount of damage to apply
-- **damageType** (`DamageType`): The type of damage being applied
-- **xI** (`float`): The horizontal force to apply
-- **yI** (`float`): The vertical force to apply
-- **delay** (`float`): Delay before applying the damage
-- **newPlayerNum** (`int`): The new owner player number (for redirected projectiles)
+- **Projectile projectile**: The projectile to damage
+- **int damage**: The amount of damage to apply
+- **DamageType damageType**: The type of damage being applied
+- **float xI**: The horizontal force to apply
+- **float yI**: The vertical force to apply
+- **float delay**: Delay before applying the damage
+- **int newPlayerNum**: The new owner player number (for redirected projectiles)
 
 ---
 
 <a id="projectile--explosive-management-methods-deflectprojectiles"></a>
-#### DeflectProjectiles
+#### `public static bool DeflectProjectiles(MonoBehaviour newOwner, int playerNum, float range, float x, float y, float xI, bool giveDeflectAchievementOnMookKill)`
 
 Deflects enemy projectiles within range back at enemies. Changes projectile
  ownership, reverses direction, adds scatter, and can trigger achievements.
 
 **Parameters:**
-- **newOwner** (`MonoBehaviour`): The new owner of deflected projectiles
-- **playerNum** (`int`): The player number doing the deflection
-- **range** (`float`): The deflection range
-- **x** (`float`): The X coordinate of the deflection source
-- **y** (`float`): The Y coordinate of the deflection source
-- **xI** (`float`): The horizontal direction indicator for deflection
-- **giveDeflectAchievementOnMookKill** (`bool`): Whether to award achievement for mook kills with deflected projectiles
+- **MonoBehaviour newOwner**: The new owner of deflected projectiles
+- **int playerNum**: The player number doing the deflection
+- **float range**: The deflection range
+- **float x**: The X coordinate of the deflection source
+- **float y**: The Y coordinate of the deflection source
+- **float xI**: The horizontal direction indicator for deflection
+- **bool giveDeflectAchievementOnMookKill**: Whether to award achievement for mook kills with deflected projectiles
 
 **Returns:**
-- True if any projectiles were deflected, false otherwise
+- `bool`: True if any projectiles were deflected, false otherwise
 
 ---
 
 <a id="projectile--explosive-management-methods-getgrenadesinrange"></a>
-#### GetGrenadesInRange
+#### `public static List<Grenade> GetGrenadesInRange(int playerNum, float range, float x, float y)`
 
 Gets all active grenades within Manhattan distance that can be damaged by the
  player. Checks game mode rules for friendly fire and filters by active state.
 
 **Parameters:**
-- **playerNum** (`int`): The player number to check damage rules for
-- **range** (`float`): The Manhattan distance range
-- **x** (`float`): The X coordinate to search from
-- **y** (`float`): The Y coordinate to search from
+- **int playerNum**: The player number to check damage rules for
+- **float range**: The Manhattan distance range
+- **float x**: The X coordinate to search from
+- **float y**: The Y coordinate to search from
 
 **Returns:**
-- List of grenades within range that can be damaged
+- `List<Grenade>`: List of grenades within range that can be damaged
 
 ---
 
 <a id="projectile--explosive-management-methods-getnearbygrenade"></a>
-#### GetNearbyGrenade
+#### `public static Grenade GetNearbyGrenade(float range, float x, float y)`
 
 Finds the nearest active grenade within range using Manhattan distance. Returns the
  single closest grenade regardless of player ownership.
 
 **Parameters:**
-- **range** (`float`): The maximum search range
-- **x** (`float`): The X coordinate to search from
-- **y** (`float`): The Y coordinate to search from
+- **float range**: The maximum search range
+- **float x**: The X coordinate to search from
+- **float y**: The Y coordinate to search from
 
 **Returns:**
-- The nearest grenade within range, or null if none found
+- `Grenade`: The nearest grenade within range, or null if none found
 
 ---
 
 <a id="projectile--explosive-management-methods-getnearbysachelpack"></a>
-#### GetNearbySachelPack
+#### `public static SachelPack GetNearbySachelPack(int playerNum, float range, float x, float y)`
 
 Finds the nearest active satchel pack within range using Manhattan distance. Used
  for remote detonation and chain explosion mechanics.
 
 **Parameters:**
-- **playerNum** (`int`): The player number (unused in current implementation)
-- **range** (`float`): The maximum search range
-- **x** (`float`): The X coordinate to search from
-- **y** (`float`): The Y coordinate to search from
+- **int playerNum**: The player number (unused in current implementation)
+- **float range**: The maximum search range
+- **float x**: The X coordinate to search from
+- **float y**: The Y coordinate to search from
 
 **Returns:**
-- The nearest satchel pack within range, or null if none found
+- `SachelPack`: The nearest satchel pack within range, or null if none found
 
 ---
 
 <a id="projectile--explosive-management-methods-getprojectilesinrange"></a>
-#### GetProjectilesInRange
+#### `public static List<Projectile> GetProjectilesInRange(int playerNum, float range, float x, float y)`
 
 Gets all projectiles within Manhattan distance that can damage the specified player.
  Respects game mode damage rules for team damage and friendly fire.
 
 **Parameters:**
-- **playerNum** (`int`): The player number to check damage rules against
-- **range** (`float`): The Manhattan distance range
-- **x** (`float`): The X coordinate to search from
-- **y** (`float`): The Y coordinate to search from
+- **int playerNum**: The player number to check damage rules against
+- **float range**: The Manhattan distance range
+- **float x**: The X coordinate to search from
+- **float y**: The Y coordinate to search from
 
 **Returns:**
-- List of projectiles within range that can damage the player
+- `List<Projectile>`: List of projectiles within range that can damage the player
 
 ---
 
 <a id="projectile--explosive-management-methods-hitgrenades"></a>
-#### HitGrenades
+#### `public static bool HitGrenades(int playerNum, float range, float x, float y, float xI, float yI, ref float grenadeX, ref float grenadeY)`
 
 Checks for grenade hits within range and knocks the first one found. Special
  handling for coconuts with RPC synchronization for knockback.
 
 **Parameters:**
-- **playerNum** (`int`): The player number performing the hit check
-- **range** (`float`): The hit detection range
-- **x** (`float`): The X coordinate of the hit origin
-- **y** (`float`): The Y coordinate of the hit origin
-- **xI** (`float`): The horizontal force to apply
-- **yI** (`float`): The vertical force to apply
-- **grenadeX** (`out float`): Output parameter for the hit grenade's X position
-- **grenadeY** (`out float`): Output parameter for the hit grenade's Y position
+- **int playerNum**: The player number performing the hit check
+- **float range**: The hit detection range
+- **float x**: The X coordinate of the hit origin
+- **float y**: The Y coordinate of the hit origin
+- **float xI**: The horizontal force to apply
+- **float yI**: The vertical force to apply
+- **out float grenadeX**: Output parameter for the hit grenade's X position
+- **out float grenadeY**: Output parameter for the hit grenade's Y position
 
 **Returns:**
-- True if a grenade was hit, false otherwise
+- `bool`: True if a grenade was hit, false otherwise
 
 ---
 
 <a id="projectile--explosive-management-methods-hitprojectiles"></a>
-#### HitProjectiles
+#### `public static bool HitProjectiles(int playerNum, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, float delay)`
 
 Damages damageable projectiles within a square range. Simple overload that uses same
  range for both X and Y axes.
 
 **Parameters:**
-- **playerNum** (`int`): The player number dealing damage
-- **damage** (`int`): The damage amount to deal
-- **damageType** (`DamageType`): The type of damage being dealt
-- **range** (`float`): The damage range (used for both axes)
-- **x** (`float`): The X coordinate of the damage source
-- **y** (`float`): The Y coordinate of the damage source
-- **xI** (`float`): The horizontal impact force
-- **yI** (`float`): The vertical impact force
-- **delay** (`float`): The damage delay
+- **int playerNum**: The player number dealing damage
+- **int damage**: The damage amount to deal
+- **DamageType damageType**: The type of damage being dealt
+- **float range**: The damage range (used for both axes)
+- **float x**: The X coordinate of the damage source
+- **float y**: The Y coordinate of the damage source
+- **float xI**: The horizontal impact force
+- **float yI**: The vertical impact force
+- **float delay**: The damage delay
 
 **Returns:**
-- True if any projectiles were hit, false otherwise
+- `bool`: True if any projectiles were hit, false otherwise
 
 ---
 
 <a id="projectile--explosive-management-methods-hitprojectiles"></a>
-#### HitProjectiles
+#### `public static bool HitProjectiles(int playerNum, int damage, DamageType damageType, float xRange, float yRange, float x, float y, float xI, float yI, float delay)`
 
 Damages damageable projectiles within a rectangular range. Checks projectile size
  for precise collision and respects damage rules.
 
 **Parameters:**
-- **playerNum** (`int`): The player number dealing damage
-- **damage** (`int`): The damage amount to deal
-- **damageType** (`DamageType`): The type of damage being dealt
-- **xRange** (`float`): The horizontal damage range
-- **yRange** (`float`): The vertical damage range
-- **x** (`float`): The X coordinate of the damage source
-- **y** (`float`): The Y coordinate of the damage source
-- **xI** (`float`): The horizontal impact force
-- **yI** (`float`): The vertical impact force
-- **delay** (`float`): The damage delay
+- **int playerNum**: The player number dealing damage
+- **int damage**: The damage amount to deal
+- **DamageType damageType**: The type of damage being dealt
+- **float xRange**: The horizontal damage range
+- **float yRange**: The vertical damage range
+- **float x**: The X coordinate of the damage source
+- **float y**: The Y coordinate of the damage source
+- **float xI**: The horizontal impact force
+- **float yI**: The vertical impact force
+- **float delay**: The damage delay
 
 **Returns:**
-- True if any projectiles were hit, false otherwise
+- `bool`: True if any projectiles were hit, false otherwise
 
 ---
 
 <a id="projectile--explosive-management-methods-registerdamageableprojectile"></a>
-#### RegisterDamageableProjectile
+#### `public static void RegisterDamageableProjectile(Projectile projectile)`
 
 Registers a Projectile in the damageable projectiles list, marking it as a
  projectile that can take damage.
 
 **Parameters:**
-- **projectile** (`Projectile`): The Projectile to register as damageable.
+- **Projectile projectile**: The Projectile to register as damageable.
 
 ---
 
 <a id="projectile--explosive-management-methods-registergrenade"></a>
-#### RegisterGrenade
+#### `public static void RegisterGrenade(Grenade grenade)`
 
 Registers a Grenade with the map's grenade tracking system.
 
 **Parameters:**
-- **grenade** (`Grenade`): The Grenade to register.
+- **Grenade grenade**: The Grenade to register.
 
 ---
 
 <a id="projectile--explosive-management-methods-registerprojectile"></a>
-#### RegisterProjectile
+#### `public static void RegisterProjectile(Projectile projectile)`
 
 Registers a Projectile with the map's projectile tracking system.
 
 **Parameters:**
-- **projectile** (`Projectile`): The Projectile to register.
+- **Projectile projectile**: The Projectile to register.
 
 ---
 
 <a id="projectile--explosive-management-methods-registersachelpack"></a>
-#### RegisterSachelPack
+#### `public static void RegisterSachelPack(SachelPack sachelPack)`
 
 Registers a SachelPack with the map's satchel pack tracking system.
 
 **Parameters:**
-- **sachelPack** (`SachelPack`): The SachelPack to register.
+- **SachelPack sachelPack**: The SachelPack to register.
 
 ---
 
 <a id="projectile--explosive-management-methods-registershootablegrenade"></a>
-#### RegisterShootableGrenade
+#### `public static void RegisterShootableGrenade(Grenade shootableGrenade)`
 
 Registers a Grenade in the shootable grenades list, marking it as a grenade that can
  be damaged by gunfire.
 
 **Parameters:**
-- **shootableGrenade** (`Grenade`): The Grenade to register as shootable.
+- **Grenade shootableGrenade**: The Grenade to register as shootable.
 
 ---
 
 <a id="projectile--explosive-management-methods-removegrenade"></a>
-#### RemoveGrenade
+#### `public static void RemoveGrenade(Grenade grenade)`
 
 Removes a Grenade from the map's grenade tracking system.
 
 **Parameters:**
-- **grenade** (`Grenade`): The Grenade to remove.
+- **Grenade grenade**: The Grenade to remove.
 
 ---
 
 <a id="projectile--explosive-management-methods-removeprojectile"></a>
-#### RemoveProjectile
+#### `public static void RemoveProjectile(Projectile projectile)`
 
 Removes a Projectile from both the regular projectiles list and the damageable
  projectiles list if present.
 
 **Parameters:**
-- **projectile** (`Projectile`): The Projectile to remove.
+- **Projectile projectile**: The Projectile to remove.
 
 ---
 
 <a id="projectile--explosive-management-methods-removesachelpack"></a>
-#### RemoveSachelPack
+#### `public static void RemoveSachelPack(SachelPack sachelPack)`
 
 Removes a SachelPack from the map's satchel pack tracking system.
 
 **Parameters:**
-- **sachelPack** (`SachelPack`): The SachelPack to remove.
+- **SachelPack sachelPack**: The SachelPack to remove.
 
 ---
 
 <a id="projectile--explosive-management-methods-removeshootablegrenade"></a>
-#### RemoveShootableGrenade
+#### `public static void RemoveShootableGrenade(Grenade shootableGrenade)`
 
 Removes a Grenade from the shootable grenades list.
 
 **Parameters:**
-- **shootableGrenade** (`Grenade`): The Grenade to remove from shootable tracking.
+- **Grenade shootableGrenade**: The Grenade to remove from shootable tracking.
 
 ---
 
@@ -6624,7 +6622,7 @@ Removes a Grenade from the shootable grenades list.
 ### Fields
 
 <a id="projectile--explosive-management-fields-damageableprojectiles"></a>
-#### damageableProjectiles
+#### `public static List<Projectile> damageableProjectiles`
 
 List of projectiles that can be destroyed by damage (e.g., rockets that can be shot
  down). Projectiles are added via RegisterDamageableProjectile and removed via
@@ -6634,7 +6632,7 @@ List of projectiles that can be destroyed by damage (e.g., rockets that can be s
 ---
 
 <a id="projectile--explosive-management-fields-grenades"></a>
-#### grenades
+#### `public static List<Grenade> grenades`
 
 Master list of all active grenades in the map. Grenades are registered via
  RegisterGrenade when thrown and removed via RemoveGrenade when they explode or are
@@ -6644,7 +6642,7 @@ Master list of all active grenades in the map. Grenades are registered via
 ---
 
 <a id="projectile--explosive-management-fields-helicoptercallcount"></a>
-#### helicopterCallCount
+#### `public static int helicopterCallCount = 0`
 
 Static counter tracking the number of helicopter calls made during gameplay. Reset
  to 0 during map initialization. Used to limit or track helicopter usage in levels.
@@ -6652,7 +6650,7 @@ Static counter tracking the number of helicopter calls made during gameplay. Res
 ---
 
 <a id="projectile--explosive-management-fields-helicopterfake"></a>
-#### helicopterFake
+#### `public static HelicopterFake helicopterFake`
 
 Static reference to a fake helicopter object used for visual effects or scripted
  sequences where a full helicopter entity isn't needed. Separate from the functional
@@ -6661,7 +6659,7 @@ Static reference to a fake helicopter object used for visual effects or scripted
 ---
 
 <a id="projectile--explosive-management-fields-hiddenexplosiveprefabreference"></a>
-#### hiddenExplosivePrefabReference
+#### `public HiddenExplosivesReference hiddenExplosivePrefabReference`
 
 Reference to the hidden explosives prefab used for trap mechanics. Instantiated via
  hiddenExplosivePrefabReference.Asset during map generation to create explosive traps
@@ -6670,7 +6668,7 @@ Reference to the hidden explosives prefab used for trap mechanics. Instantiated 
 ---
 
 <a id="projectile--explosive-management-fields-newesthelicopter"></a>
-#### newestHelicopter
+#### `public static Helicopter newestHelicopter`
 
 Static reference to the most recently spawned helicopter in the game. Updated
  whenever a new helicopter is created, allowing other systems to reference the
@@ -6679,7 +6677,7 @@ Static reference to the most recently spawned helicopter in the game. Updated
 ---
 
 <a id="projectile--explosive-management-fields-projectiles"></a>
-#### projectiles
+#### `public static List<Projectile> projectiles`
 
 Master list of all active projectiles in the map. Projectiles are registered via
  RegisterProjectile when spawned and removed via RemoveProjectile when destroyed.
@@ -6689,7 +6687,7 @@ Master list of all active projectiles in the map. Projectiles are registered via
 ---
 
 <a id="projectile--explosive-management-fields-sachelpacks"></a>
-#### sachelPacks
+#### `public static List<SachelPack> sachelPacks`
 
 List of all placed satchel pack explosives. Satchel packs are registered via
  RegisterSachelPack when placed and removed via RemoveSachelPack when detonated. Used
@@ -6699,7 +6697,7 @@ List of all placed satchel pack explosives. Satchel packs are registered via
 ---
 
 <a id="projectile--explosive-management-fields-shootablegrenades"></a>
-#### shootableGrenades
+#### `public static List<Grenade> shootableGrenades`
 
 Subset of grenades that can be detonated by shooting them. Grenades are added via
  RegisterShootableGrenade and removed via RemoveShootableGrenade. Used by projectile
@@ -6715,7 +6713,7 @@ Subset of grenades that can be detonated by shooting them. Grenades are added vi
 ### Methods
 
 <a id="core--instance-management-methods-awake"></a>
-#### Awake
+#### `private void Awake()`
 
 Initializes the Map singleton when it awakens. Sets up layer masks for collision
  detection, initializes all tracking lists for game objects, allocates network IDs
@@ -6724,7 +6722,7 @@ Initializes the Map singleton when it awakens. Sets up layer masks for collision
 ---
 
 <a id="core--instance-management-methods-clearsupercheckpointstatus"></a>
-#### ClearSuperCheckpointStatus
+#### `public static void ClearSuperCheckpointStatus()`
 
 Clears all super checkpoint related data. Resets the super checkpoint position and
  load offsets to their default values.
@@ -6732,7 +6730,7 @@ Clears all super checkpoint related data. Resets the super checkpoint position a
 ---
 
 <a id="core--instance-management-methods-continuelevel"></a>
-#### ContinueLevel
+#### `public static void ContinueLevel()`
 
 Resets level continuation state after loading from a super checkpoint. Clears super
  checkpoint status to allow normal gameplay to resume.
@@ -6740,7 +6738,7 @@ Resets level continuation state after loading from a super checkpoint. Clears su
 ---
 
 <a id="core--instance-management-methods-exitlevel"></a>
-#### ExitLevel
+#### `public static void ExitLevel()`
 
 Cleans up level data when exiting a level. Nullifies the blocks array to free up
  memory and prepare for the next level.
@@ -6748,18 +6746,18 @@ Cleans up level data when exiting a level. Nullifies the blocks array to free up
 ---
 
 <a id="core--instance-management-methods-isfinished"></a>
-#### IsFinished
+#### `public static bool IsFinished()`
 
 Checks whether the current level has been completed. Used to determine when to
  trigger level end sequences and transitions.
 
 **Returns:**
-- True if the level is marked as finished, false otherwise
+- `bool`: True if the level is marked as finished, false otherwise
 
 ---
 
 <a id="core--instance-management-methods-ondestroy"></a>
-#### OnDestroy
+#### `protected override void OnDestroy()`
 
 Cleans up all map resources when the Map object is destroyed. Returns all pooled
  effects to their pools, clears all tracking lists to prevent memory leaks, and
@@ -6768,7 +6766,7 @@ Cleans up all map resources when the Map object is destroyed. Returns all pooled
 ---
 
 <a id="core--instance-management-methods-setupblockscoroutine"></a>
-#### SetupBlocksCoroutine
+#### `private void SetupBlocksCoroutine()`
 
 Sets up the level blocks and initializes the game world. Handles random seed
  synchronization for deterministic gameplay, loads the appropriate map data based on
@@ -6778,22 +6776,22 @@ Sets up the level blocks and initializes the game world. Handles random seed
 ---
 
 <a id="core--instance-management-methods-shouldthebrosarrivebyheli"></a>
-#### ShouldTheBrosArriveByHeli
+#### `private static bool ShouldTheBrosArriveByHeli(Vector3 startLocation)`
 
 Determines whether heroes should arrive by helicopter based on the level's starting
  area. Checks if there are solid blocks or gaps near the start location that would
  require aerial insertion.
 
 **Parameters:**
-- **startLocation** (`Vector3`): The starting position to check from
+- **Vector3 startLocation**: The starting position to check from
 
 **Returns:**
-- True if helicopter arrival is needed, false if ground-based arrival is possible
+- `bool`: True if helicopter arrival is needed, false if ground-based arrival is possible
 
 ---
 
 <a id="core--instance-management-methods-start"></a>
-#### Start
+#### `private void Start()`
 
 Completes map initialization after all objects are awake. Instantiates the
  helicopter for the host, triggers FirstFrame on all blocks to initialize their
@@ -6805,7 +6803,7 @@ Completes map initialization after all objects are awake. Instantiates the
 ### Properties
 
 <a id="core--instance-management-properties-instance"></a>
-#### Instance
+#### `public static Map Instance { get; set; }`
 
 Gets the singleton instance of the Map class using lazy initialization. If no
  instance exists, searches for a Map object in the scene using Unity's
@@ -6817,7 +6815,7 @@ Gets the singleton instance of the Map class using lazy initialization. If no
 ### Fields
 
 <a id="core--instance-management-fields-alreadyloadedforcestartlevel"></a>
-#### alreadyLoadedForceStartLevel
+#### `private static bool alreadyLoadedForceStartLevel = false`
 
 Tracks whether the editor force start level functionality has already been applied.
  Used in the editor to ensure that the startLevel field is only applied once when
@@ -6827,7 +6825,7 @@ Tracks whether the editor force start level functionality has already been appli
 ---
 
 <a id="core--instance-management-fields-hasbeensetup"></a>
-#### hasBeenSetup
+#### `private bool hasBeenSetup`
 
 Indicates whether the map has completed its setup process. Set to true at the end of
  SetupBlocksCoroutine after all map initialization is complete, including terrain
@@ -6836,7 +6834,7 @@ Indicates whether the map has completed its setup process. Set to true at the en
 ---
 
 <a id="core--instance-management-fields-inst"></a>
-#### inst
+#### `private static Map inst`
 
 Static backing field for the singleton Map instance. Used by the Instance property
  to implement lazy initialization of the Map singleton pattern.
@@ -6844,7 +6842,7 @@ Static backing field for the singleton Map instance. Used by the Instance proper
 ---
 
 <a id="core--instance-management-fields-startlevel"></a>
-#### startLevel
+#### `private int startLevel`
 
 The level number to force start at when running in the editor. When set to a value
  >= 0 and the game is started outside the main menu in the editor, this overrides
@@ -6854,7 +6852,7 @@ The level number to force start at when running in the editor. When set to a val
 ---
 
 <a id="core--instance-management-fields-waitingforseed"></a>
-#### waitingForSeed
+#### `public bool waitingForSeed`
 
 Indicates whether the map is waiting for network seed synchronization. Set to false
  after random seeds are generated for spawn point offset, wood block count, and
@@ -6863,7 +6861,7 @@ Indicates whether the map is waiting for network seed synchronization. Set to fa
 ---
 
 <a id="core--instance-management-fields-waitingforsync"></a>
-#### waitingForSync
+#### `public bool waitingForSync`
 
 Indicates whether the map is waiting for network synchronization. Used to coordinate
  map state across networked games before proceeding with initialization.
@@ -6877,326 +6875,326 @@ Indicates whether the map is waiting for network synchronization. Used to coordi
 ### Methods
 
 <a id="map-data--state-methods-assignblock"></a>
-#### AssignBlock
+#### `public static bool AssignBlock(Block block, int collumn, int row)`
 
 Assigns a block to the specified grid coordinates. Will only assign if the position
  is within bounds and either empty, destroyed, or contains a ladder-type block.
 
 **Parameters:**
-- **block** (`Block`): The block to assign to the grid position
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
+- **Block block**: The block to assign to the grid position
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- True if the block was successfully assigned, false if the position is invalid or already contains a solid block
+- `bool`: True if the block was successfully assigned, false if the position is invalid or already contains a solid block
 
 ---
 
 <a id="map-data--state-methods-clearbackgroundblock"></a>
-#### ClearBackgroundBlock
+#### `public static void ClearBackgroundBlock(int c, int r)`
 
 Destroys and removes the background block at the specified grid coordinates if it
  exists.
 
 **Parameters:**
-- **c** (`int`): The column index in the grid
-- **r** (`int`): The row index in the grid
+- **int c**: The column index in the grid
+- **int r**: The row index in the grid
 
 ---
 
 <a id="map-data--state-methods-clearforegroundblock"></a>
-#### ClearForegroundBlock
+#### `public static void ClearForegroundBlock(int c, int r)`
 
 Destroys and removes the foreground block at the specified grid coordinates. Also
  handles clearing the upper part of 2-unit tall blocks.
 
 **Parameters:**
-- **c** (`int`): The column index in the grid
-- **r** (`int`): The row index in the grid
+- **int c**: The column index in the grid
+- **int r**: The row index in the grid
 
 ---
 
 <a id="map-data--state-methods-collapsetop"></a>
-#### CollapseTop
+#### `public static int CollapseTop()`
 
 Collapses the top row of the map by destroying blocks and lowering the ceiling.
 
 **Returns:**
-- The new highest solid block row index after collapse
+- `int`: The new highest solid block row index after collapse
 
 ---
 
 <a id="map-data--state-methods-collapsetopladders"></a>
-#### CollapseTopLadders
+#### `public static int CollapseTopLadders()`
 
 Specifically collapses ladder blocks from the top of the map.
 
 **Returns:**
-- The highest solid block value (not the ladder-specific value)
+- `int`: The highest solid block value (not the ladder-specific value)
 
 ---
 
 <a id="map-data--state-methods-deactivatehalfthemap"></a>
-#### DeactivateHalfTheMap
+#### `public static void DeactivateHalfTheMap()`
 
 Deactivates the right half of the map by disabling all blocks beyond the midpoint.
 
 ---
 
 <a id="map-data--state-methods-extenddisabletounitposition"></a>
-#### ExtendDisableToUnitPosition
+#### `public static void ExtendDisableToUnitPosition(float x, float y, float buffer = 48f)`
 
 Extends the active area bounds to include the specified unit position with a buffer.
 
 **Parameters:**
-- **x** (`float`): The x-coordinate of the unit
-- **y** (`float`): The y-coordinate of the unit
-- **buffer** (`float`): The buffer distance around the unit (default: 48 units)
+- **float x**: The x-coordinate of the unit
+- **float y**: The y-coordinate of the unit
+- **float buffer**: The buffer distance around the unit (default: 48 units)
 
 ---
 
 <a id="map-data--state-methods-getbackgroundblock"></a>
-#### GetBackgroundBlock
+#### `public static Block GetBackgroundBlock(int collumn, int row)`
 
 Retrieves the background block at the specified grid coordinates.
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- The background block at the specified position, or null if the position is out of bounds or empty
+- `Block`: The background block at the specified position, or null if the position is out of bounds or empty
 
 ---
 
 <a id="map-data--state-methods-getbackgroundgroundtype"></a>
-#### GetBackgroundGroundType
+#### `public static GroundType GetBackgroundGroundType(int collumn, int row, GroundType currentGroundType = GroundType.Empty)`
 
 Retrieves the ground type of the background block at the specified grid coordinates,
  falling back to the foreground block if no background block exists.
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
-- **currentGroundType** (`GroundType`): The default ground type to return if the position is out of bounds or both background and foreground are empty
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
+- **GroundType currentGroundType**: The default ground type to return if the position is out of bounds or both background and foreground are empty
 
 **Returns:**
-- The ground type of the background block if it exists, otherwise the foreground block's ground type, or currentGroundType if both are empty
+- `GroundType`: The ground type of the background block if it exists, otherwise the foreground block's ground type, or currentGroundType if both are empty
 
 ---
 
 <a id="map-data--state-methods-getblock"></a>
-#### GetBlock
+#### `public static Block GetBlock(Vector2 worldXY)`
 
 Retrieves the foreground block at the specified grid coordinates.
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- The block at the specified position, or null if the position is out of bounds or empty
+- `Block`: The block at the specified position, or null if the position is out of bounds or empty
 
 ---
 
 <a id="map-data--state-methods-getblock"></a>
-#### GetBlock
+#### `public static Block GetBlock(Vector2 worldXY)`
 
 Retrieves the foreground block at the specified world coordinates. Note: This method
  incorrectly uses the y component of the Vector2 for row calculation instead of
  column.
 
 **Parameters:**
-- **worldXY** (`Vector2`): The world coordinates to check
+- **Vector2 worldXY**: The world coordinates to check
 
 **Returns:**
-- The block at the specified world position, or null if the position is out of bounds or empty
+- `Block`: The block at the specified world position, or null if the position is out of bounds or empty
 
 ---
 
 <a id="map-data--state-methods-getblockcenter"></a>
-#### GetBlockCenter
+#### `public static Vector3 GetBlockCenter(GridPoint gridPoint)`
 
 Gets the 2D world position of the center of a block at the specified grid
  coordinates.
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- A Vector2 representing the center position of the block
+- `Vector3`: A Vector2 representing the center position of the block
 
 ---
 
 <a id="map-data--state-methods-getblockcenterx"></a>
-#### GetBlockCenterX
+#### `public static float GetBlockCenterX(int collumn)`
 
 Gets the world x coordinate of the center of a block at the specified column. Each
  column is 16 units wide.
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
+- **int collumn**: The column index in the grid
 
 **Returns:**
-- The world x coordinate of the center of the block
+- `float`: The world x coordinate of the center of the block
 
 ---
 
 <a id="map-data--state-methods-getblockcentery"></a>
-#### GetBlockCenterY
+#### `public static float GetBlockCenterY(int row)`
 
 Gets the world y coordinate of the center of a block at the specified row. Each row
  is 16 units tall.
 
 **Parameters:**
-- **row** (`int`): The row index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- The world y coordinate of the center of the block
+- `float`: The world y coordinate of the center of the block
 
 ---
 
 <a id="map-data--state-methods-getblockexcludingdestroyed"></a>
-#### GetBlockExcludingDestroyed
+#### `public static Block GetBlockExcludingDestroyed(Vector2 worldXY)`
 
 Retrieves the foreground block at the specified world coordinates, excluding blocks
  that are marked as destroyed. Note: This method incorrectly uses the y component of
  the Vector2 for row calculation instead of column.
 
 **Parameters:**
-- **worldXY** (`Vector2`): The world coordinates to check
+- **Vector2 worldXY**: The world coordinates to check
 
 **Returns:**
-- The block at the specified world position if it exists and is not destroyed, or null if the position is out of bounds, empty, or contains a destroyed block
+- `Block`: The block at the specified world position if it exists and is not destroyed, or null if the position is out of bounds, empty, or contains a destroyed block
 
 ---
 
 <a id="map-data--state-methods-getblocksx"></a>
-#### GetBlocksX
+#### `public static float GetBlocksX(int collumn)`
 
 Converts a column index to its left world x coordinate. Each column is 16 units
  wide, with an offset of -8 units.
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
+- **int collumn**: The column index in the grid
 
 **Returns:**
-- The world x coordinate of the left edge of the block at the specified column
+- `float`: The world x coordinate of the left edge of the block at the specified column
 
 ---
 
 <a id="map-data--state-methods-getblocksy"></a>
-#### GetBlocksY
+#### `public static float GetBlocksY(int row)`
 
 Converts a row index to its bottom world y coordinate. Each row is 16 units tall,
  with an offset of -8 units.
 
 **Parameters:**
-- **row** (`int`): The row index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- The world y coordinate of the bottom edge of the block at the specified row
+- `float`: The world y coordinate of the bottom edge of the block at the specified row
 
 ---
 
 <a id="map-data--state-methods-getcenterposition"></a>
-#### GetCenterPosition
+#### `public static Vector3 GetCenterPosition(int collumn, int row)`
 
 Gets the world position of the center of a block at the specified grid coordinates.
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- A Vector3 representing the center position of the block (z is always 0)
+- `Vector3`: A Vector3 representing the center position of the block (z is always 0)
 
 ---
 
 <a id="map-data--state-methods-getdescentoffset"></a>
-#### GetDescentOffset
+#### `public static int GetDescentOffset(bool forceCollapse, int current)`
 
 Returns the current descent offset value without modification.
 
 **Parameters:**
-- **forceCollapse** (`bool`): Whether to force a collapse (parameter is not used)
-- **current** (`int`): The current offset value to return
+- **bool forceCollapse**: Whether to force a collapse (parameter is not used)
+- **int current**: The current offset value to return
 
 **Returns:**
-- The current offset value unchanged
+- `int`: The current offset value unchanged
 
 ---
 
 <a id="map-data--state-methods-getgridpoint"></a>
-#### GetGridPoint
+#### `public static GridPoint GetGridPoint(float x, float y)`
 
 Converts a world position to a grid coordinate point.
 
 **Parameters:**
-- **pos** (`Vector3`): The world position to convert
+- **Vector3 pos**: The world position to convert
 
 **Returns:**
-- A GridPoint containing the column and row indices for the given world position
+- `GridPoint`: A GridPoint containing the column and row indices for the given world position
 
 ---
 
 <a id="map-data--state-methods-getgridpoint"></a>
-#### GetGridPoint
+#### `public static GridPoint GetGridPoint(float x, float y)`
 
 Converts world x and y coordinates to a grid coordinate point.
 
 **Parameters:**
-- **x** (`float`): The world x coordinate
-- **y** (`float`): The world y coordinate
+- **float x**: The world x coordinate
+- **float y**: The world y coordinate
 
 **Returns:**
-- A GridPoint containing the column and row indices for the given coordinates
+- `GridPoint`: A GridPoint containing the column and row indices for the given coordinates
 
 ---
 
 <a id="map-data--state-methods-getgroundtype"></a>
-#### GetGroundType
+#### `public static GroundType GetGroundType(int collumn, int row, GroundType currentGroundType = GroundType.Empty)`
 
 Retrieves the ground type of the foreground block at the specified grid coordinates.
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
-- **currentGroundType** (`GroundType`): The default ground type to return if the position is out of bounds or empty
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
+- **GroundType currentGroundType**: The default ground type to return if the position is out of bounds or empty
 
 **Returns:**
-- The ground type of the block at the specified position, or currentGroundType if no block exists
+- `GroundType`: The ground type of the block at the specified position, or currentGroundType if no block exists
 
 ---
 
 <a id="map-data--state-methods-gethighestsolidblock"></a>
-#### GetHighestSolidBlock
+#### `public static int GetHighestSolidBlock()`
 
 Gets the row index of the highest solid block in the map.
 
 **Returns:**
-- The row index of the highest solid block
+- `int`: The row index of the highest solid block
 
 ---
 
 <a id="map-data--state-methods-getposition"></a>
-#### GetPosition
+#### `public static Vector3 GetPosition(int collumn, int row)`
 
 Gets the world position of the bottom-left corner of a block at the specified grid
  coordinates.
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- A Vector3 representing the bottom-left corner position of the block (z is always 0)
+- `Vector3`: A Vector3 representing the bottom-left corner position of the block (z is always 0)
 
 ---
 
 <a id="map-data--state-methods-initializedeactivationoffscreen"></a>
-#### InitializeDeactivationOffscreen
+#### `public static void InitializeDeactivationOffscreen()`
 
 Initializes the offscreen deactivation system to its default state covering the
  entire map.
@@ -7204,91 +7202,91 @@ Initializes the offscreen deactivation system to its default state covering the
 ---
 
 <a id="map-data--state-methods-isblockinvulnerable"></a>
-#### IsBlockInvulnerable
+#### `public static bool IsBlockInvulnerable(int collumn, int row)`
 
 Checks if a block at the specified grid coordinates is invulnerable (made of steel).
 
 **Parameters:**
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- True if the block exists and has a ground type of Steel, false otherwise
+- `bool`: True if the block exists and has a ground type of Steel, false otherwise
 
 ---
 
 <a id="map-data--state-methods-isblocksolid"></a>
-#### IsBlockSolid
+#### `public static bool IsBlockSolid(int collumn, int row)`
 
 Checks if a block at the specified world coordinates is solid. This method converts
  world coordinates to grid coordinates and checks if a solid block exists at that
  location.
 
 **Parameters:**
-- **x** (`float`): The world x coordinate to check
-- **y** (`float`): The world y coordinate to check
+- **float x**: The world x coordinate to check
+- **float y**: The world y coordinate to check
 
 **Returns:**
-- True if a solid block exists at the specified coordinates, false otherwise
+- `bool`: True if a solid block exists at the specified coordinates, false otherwise
 
 ---
 
 <a id="map-data--state-methods-isinvulnerableabove"></a>
-#### IsInvulnerableAbove
+#### `public static bool IsInvulnerableAbove(float x, float y)`
 
 Checks if there are any invulnerable blocks in the column above the specified
  position.
 
 **Parameters:**
-- **x** (`float`): The x-coordinate to check
-- **y** (`float`): The y-coordinate to start checking from
+- **float x**: The x-coordinate to check
+- **float y**: The y-coordinate to start checking from
 
 **Returns:**
-- True if any invulnerable block exists above this position; false otherwise
+- `bool`: True if any invulnerable block exists above this position; false otherwise
 
 ---
 
 <a id="map-data--state-methods-iswithinbounds"></a>
-#### IsWithinBounds
+#### `public static bool IsWithinBounds(int c, int r)`
 
 Checks if the specified world position is within the map boundaries.
 
 **Parameters:**
-- **pos** (`Vector3`): The world position to check
+- **Vector3 pos**: The world position to check
 
 **Returns:**
-- True if the position is within the map's width and height bounds, false otherwise
+- `bool`: True if the position is within the map's width and height bounds, false otherwise
 
 ---
 
 <a id="map-data--state-methods-iswithinbounds"></a>
-#### IsWithinBounds
+#### `public static bool IsWithinBounds(int c, int r)`
 
 Checks if the specified grid coordinates are within the map boundaries.
 
 **Parameters:**
-- **c** (`int`): The column index to check
-- **r** (`int`): The row index to check
+- **int c**: The column index to check
+- **int r**: The row index to check
 
 **Returns:**
-- True if the coordinates are within the map's width and height bounds, false otherwise
+- `bool`: True if the coordinates are within the map's width and height bounds, false otherwise
 
 ---
 
 <a id="map-data--state-methods-rotateblock"></a>
-#### RotateBlock
+#### `public static void RotateBlock(int c, int r, int direction)`
 
 Rotates the foreground block at the specified grid coordinates if it exists.
 
 **Parameters:**
-- **c** (`int`): The column index in the grid
-- **r** (`int`): The row index in the grid
-- **direction** (`int`): The rotation direction to apply to the block
+- **int c**: The column index in the grid
+- **int r**: The row index in the grid
+- **int direction**: The rotation direction to apply to the block
 
 ---
 
 <a id="map-data--state-methods-rundeactivationoffscreen"></a>
-#### RunDeactivationOffscreen
+#### `public static void RunDeactivationOffscreen()`
 
 Updates the active area of the map based on camera position and unit locations,
  deactivating distant blocks.
@@ -7296,34 +7294,34 @@ Updates the active area of the map based on camera position and unit locations,
 ---
 
 <a id="map-data--state-methods-setbackgroundblockempty"></a>
-#### SetBackgroundBlockEmpty
+#### `public static bool SetBackgroundBlockEmpty(Block block, int collumn, int row)`
 
 Removes a specific block from the background grid if it matches the provided block
  reference.
 
 **Parameters:**
-- **block** (`Block`): The block instance to remove (must match the block at the position)
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
+- **Block block**: The block instance to remove (must match the block at the position)
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- True if the block matched and was removed, false if a different block exists at that position
+- `bool`: True if the block matched and was removed, false if a different block exists at that position
 
 ---
 
 <a id="map-data--state-methods-setblockempty"></a>
-#### SetBlockEmpty
+#### `public static bool SetBlockEmpty(Block block, int collumn, int row)`
 
 Removes a specific block from the foreground grid if it matches the provided block
  reference or if the position is already empty.
 
 **Parameters:**
-- **block** (`Block`): The block instance to remove (must match the block at the position)
-- **collumn** (`int`): The column index in the grid
-- **row** (`int`): The row index in the grid
+- **Block block**: The block instance to remove (must match the block at the position)
+- **int collumn**: The column index in the grid
+- **int row**: The row index in the grid
 
 **Returns:**
-- True if the block was removed or position was already empty, false if a different block exists at that position
+- `bool`: True if the block was removed or position was already empty, false if a different block exists at that position
 
 ---
 
@@ -7331,7 +7329,7 @@ Removes a specific block from the foreground grid if it matches the provided blo
 ### Properties
 
 <a id="map-data--state-properties-activetheme"></a>
-#### activeTheme
+#### `public ThemeHolder activeTheme { get; set; }`
 
 Gets or sets the currently active theme holder that defines all block prefabs,
  environmental objects, and visual assets for the current level. This property is set
@@ -7344,14 +7342,14 @@ Gets or sets the currently active theme holder that defines all block prefabs,
 ---
 
 <a id="map-data--state-properties-hasbeensetup"></a>
-#### HasBeenSetup
+#### `public bool HasBeenSetup { get; set; }`
 
 Gets a value indicating whether the map has completed its initialization process.
 
 ---
 
 <a id="map-data--state-properties-hasspawnedflexpower"></a>
-#### HasSpawnedFlexPower
+#### `public bool HasSpawnedFlexPower { get; set; }`
 
 Gets or sets a value indicating whether flex power items have been spawned on the
  map. Used to ensure flex power items are only spawned once per map.
@@ -7359,7 +7357,7 @@ Gets or sets a value indicating whether flex power items have been spawned on th
 ---
 
 <a id="map-data--state-properties-mapdata"></a>
-#### MapData
+#### `public static MapData MapData { get; set; }`
 
 Gets or sets the current map's data structure. When setting, automatically updates
  the static Map.Width and Map.Height fields based on the MapData dimensions (or sets
@@ -7371,7 +7369,7 @@ Gets or sets the current map's data structure. When setting, automatically updat
 ### Fields
 
 <a id="map-data--state-fields-hasspawnedflexpower"></a>
-#### _hasSpawnedFlexPower
+#### `private bool _hasSpawnedFlexPower`
 
 Private backing field for the HasSpawnedFlexPower property. Tracks whether flex
  power items have been spawned on the current map to prevent duplicate spawning.
@@ -7379,7 +7377,7 @@ Private backing field for the HasSpawnedFlexPower property. Tracks whether flex
 ---
 
 <a id="map-data--state-fields-mapdata"></a>
-#### _mapData
+#### `private static MapData _mapData`
 
 Static backing field for the current map's data structure. Stores the MapData object
  that contains level layout, dimensions, and configuration. Used by the MapData
@@ -7388,7 +7386,7 @@ Static backing field for the current map's data structure. Stores the MapData ob
 ---
 
 <a id="map-data--state-fields-americathemereference"></a>
-#### americaThemeReference
+#### `public ThemeHolderReference americaThemeReference`
 
 Reference to the America/patriotic theme assets holder. Selected as activeTheme when
  MapData.theme is LevelTheme.America. Features American-themed decorations and
@@ -7397,7 +7395,7 @@ Reference to the America/patriotic theme assets holder. Selected as activeTheme 
 ---
 
 <a id="map-data--state-fields-barrelblockcount"></a>
-#### barrelBlockCount
+#### `public static int barrelBlockCount = 0`
 
 A randomized counter used to determine barrel variant spawning. Initialized to a
  random value between 0 and 100 during map setup. Used in calculations to determine
@@ -7407,7 +7405,7 @@ A randomized counter used to determine barrel variant spawning. Initialized to a
 ---
 
 <a id="map-data--state-fields-burningjunglethemereference"></a>
-#### burningJungleThemeReference
+#### `public ThemeHolderReference burningJungleThemeReference`
 
 Reference to the burning jungle theme assets holder. Selected as activeTheme when
  MapData.theme is LevelTheme.BurningJungle. Features fire effects, burned vegetation,
@@ -7416,7 +7414,7 @@ Reference to the burning jungle theme assets holder. Selected as activeTheme whe
 ---
 
 <a id="map-data--state-fields-cagessincelasthardcorecage"></a>
-#### cagesSinceLastHardcoreCage
+#### `public static int cagesSinceLastHardcoreCage = 3`
 
 Counts the number of potential cage spawn locations passed since the last hardcore
  cage was placed. Defaults to 3. When this exceeds 5, forces a cage placement
@@ -7425,7 +7423,7 @@ Counts the number of potential cage spawn locations passed since the last hardco
 ---
 
 <a id="map-data--state-fields-citythemereference"></a>
-#### cityThemeReference
+#### `public ThemeHolderReference cityThemeReference`
 
 Reference to the city theme assets holder. Selected as activeTheme when
  MapData.theme is LevelTheme.City. Contains urban environment prefabs including
@@ -7434,7 +7432,7 @@ Reference to the city theme assets holder. Selected as activeTheme when
 ---
 
 <a id="map-data--state-fields-currentbackgroundblock"></a>
-#### currentBackgroundBlock
+#### `protected Block currentBackgroundBlock`
 
 Temporary reference to the current background block being instantiated during map
  generation. Used for blocks that have both foreground and background components.
@@ -7442,7 +7440,7 @@ Temporary reference to the current background block being instantiated during ma
 ---
 
 <a id="map-data--state-fields-currentblock"></a>
-#### currentBlock
+#### `protected Block currentBlock`
 
 Temporary reference to the current foreground block being instantiated during map
  generation. Used throughout the PlaceBlock method to hold the newly created block
@@ -7451,7 +7449,7 @@ Temporary reference to the current foreground block being instantiated during ma
 ---
 
 <a id="map-data--state-fields-deathmatchhelicoptercount"></a>
-#### deathMatchHelicopterCount
+#### `protected static int deathMatchHelicopterCount = 0`
 
 Tracks the number of helicopters spawned in death match mode. Every even-numbered
  helicopter spawns at a different X position (minX + 48f).
@@ -7459,7 +7457,7 @@ Tracks the number of helicopters spawned in death match mode. Every even-numbere
 ---
 
 <a id="map-data--state-fields-desertthemereference"></a>
-#### desertThemeReference
+#### `public ThemeHolderReference desertThemeReference`
 
 Reference to the desert theme assets holder. Selected as activeTheme when
  MapData.theme is LevelTheme.Desert. Contains sand terrain, desert structures, and
@@ -7468,7 +7466,7 @@ Reference to the desert theme assets holder. Selected as activeTheme when
 ---
 
 <a id="map-data--state-fields-dontpersistedpastlevelloadthislevel"></a>
-#### dontPersistedPastLevelLoadThisLevel
+#### `private static bool dontPersistedPastLevelLoadThisLevel = false`
 
 Prevents block persistence for the current level when set to true. Used to disable
  persistence for specific levels or game modes.
@@ -7476,7 +7474,7 @@ Prevents block persistence for the current level when set to true. Used to disab
 ---
 
 <a id="map-data--state-fields-finished"></a>
-#### finished
+#### `protected static bool finished = false`
 
 Indicates whether the current level has been completed. Set to false during map
  initialization and checked by IsFinished().
@@ -7484,7 +7482,7 @@ Indicates whether the current level has been completed. Set to false during map
 ---
 
 <a id="map-data--state-fields-followcameratransform"></a>
-#### followCameraTransform
+#### `public Transform followCameraTransform`
 
 Transform reference used by parallax background elements to follow camera movement.
  Passed to ParallaxFollow components via SetFollow() to create depth-based scrolling
@@ -7493,7 +7491,7 @@ Transform reference used by parallax background elements to follow camera moveme
 ---
 
 <a id="map-data--state-fields-forcemode"></a>
-#### forceMode
+#### `public GameMode forceMode = GameMode.NotSet`
 
 Forces a specific game mode when running in the Unity editor. When set to a value
  other than GameMode.NotSet, overrides the normal game mode selection process.
@@ -7502,7 +7500,7 @@ Forces a specific game mode when running in the Unity editor. When set to a valu
 ---
 
 <a id="map-data--state-fields-forcetestlevel"></a>
-#### forceTestLevel
+#### `public bool forceTestLevel`
 
 When true, forces the map to load the test level specified in testLevelFileName
  instead of the normal level. Instance field used for editor testing workflows.
@@ -7510,7 +7508,7 @@ When true, forces the map to load the test level specified in testLevelFileName
 ---
 
 <a id="map-data--state-fields-forcethistobethedefaultcampaignscene"></a>
-#### forceThisToBeTheDefaultCampaignScene
+#### `public bool forceThisToBeTheDefaultCampaignScene`
 
 When true in the Unity editor, sets this scene as the default campaign scene in
  LevelSelectionController. Instance field used for development workflow to override
@@ -7519,7 +7517,7 @@ When true in the Unity editor, sets this scene as the default campaign scene in
 ---
 
 <a id="map-data--state-fields-forcetryingtoreduceloadingtimes"></a>
-#### forceTryingToReduceLoadingTimes
+#### `public bool forceTryingToReduceLoadingTimes`
 
 Instance-specific override to enable loading time optimizations. When true, forces
  SetTryReduceLoadingTimes(true) during map initialization.
@@ -7527,7 +7525,7 @@ Instance-specific override to enable loading time optimizations. When true, forc
 ---
 
 <a id="map-data--state-fields-forestthemereference"></a>
-#### forestThemeReference
+#### `public ThemeHolderReference forestThemeReference`
 
 Reference to the forest theme assets holder. Selected as activeTheme when
  MapData.theme is LevelTheme.Forest. Includes forest-specific terrain, vegetation,
@@ -7536,7 +7534,7 @@ Reference to the forest theme assets holder. Selected as activeTheme when
 ---
 
 <a id="map-data--state-fields-halftilesize"></a>
-#### HalfTileSize
+#### `public const int HalfTileSize = 8`
 
 Defines half the size of a standard tile in pixels. Used for center-point
  calculations and sub-tile positioning operations. Equal to 8 pixels (half of
@@ -7545,7 +7543,7 @@ Defines half the size of a standard tile in pixels. Used for center-point
 ---
 
 <a id="map-data--state-fields-hasaliens"></a>
-#### hasAliens
+#### `public static bool hasAliens = false`
 
 Indicates whether the current map contains alien enemies. Set to true during map
  loading when any DoodadInfo with DoodadType.Alien is found in MapData.DoodadList.
@@ -7554,7 +7552,7 @@ Indicates whether the current map contains alien enemies. Set to true during map
 ---
 
 <a id="map-data--state-fields-haspersistedpastlevelload"></a>
-#### hasPersistedPastLevelLoad
+#### `private static bool hasPersistedPastLevelLoad = false`
 
 Tracks whether blocks were actually persisted from the previous level. Used to
  determine if persistent blocks need to be handled during map generation.
@@ -7562,7 +7560,7 @@ Tracks whether blocks were actually persisted from the previous level. Used to
 ---
 
 <a id="map-data--state-fields-haveplacedcageforhardcore"></a>
-#### havePlacedCageForHardcore
+#### `public static bool havePlacedCageForHardcore`
 
 Tracks whether a cage has been placed in the current hardcore game session. Used to
  control cage spawning frequency in hardcore mode.
@@ -7570,7 +7568,7 @@ Tracks whether a cage has been placed in the current hardcore game session. Used
 ---
 
 <a id="map-data--state-fields-hellthemereference"></a>
-#### hellThemeReference
+#### `public ThemeHolderReference hellThemeReference`
 
 Reference to the hell theme assets holder. Selected as activeTheme when
  MapData.theme is LevelTheme.Hell. Contains demonic enemies, lava effects, and
@@ -7579,7 +7577,7 @@ Reference to the hell theme assets holder. Selected as activeTheme when
 ---
 
 <a id="map-data--state-fields-isediting"></a>
-#### isEditing
+#### `public static bool isEditing = false`
 
 Indicates whether the map is currently in editor mode. When true, enables special
  editor-only functionality and bypasses certain gameplay restrictions (such as hard
@@ -7589,7 +7587,7 @@ Indicates whether the map is currently in editor mode. When true, enables specia
 ---
 
 <a id="map-data--state-fields-junglethemereference"></a>
-#### jungleThemeReference
+#### `public ThemeHolderReference jungleThemeReference`
 
 Reference to the jungle theme assets holder. Selected as activeTheme when
  MapData.theme is LevelTheme.Jungle. Contains prefabs for blocks, enemies, doodads,
@@ -7598,7 +7596,7 @@ Reference to the jungle theme assets holder. Selected as activeTheme when
 ---
 
 <a id="map-data--state-fields-lastxloadoffset"></a>
-#### lastXLoadOffset
+#### `public static int lastXLoadOffset`
 
 The X coordinate offset of the currently loaded map section. Updated from
  nextXLoadOffset when loading new map sections. Used to translate between absolute
@@ -7608,7 +7606,7 @@ The X coordinate offset of the currently loaded map section. Updated from
 ---
 
 <a id="map-data--state-fields-lastyloadoffset"></a>
-#### lastYLoadOffset
+#### `public static int lastYLoadOffset = 0`
 
 The Y coordinate offset of the currently loaded map section. Updated from
  nextYLoadOffset when loading new map sections. Used to translate between absolute
@@ -7618,7 +7616,7 @@ The Y coordinate offset of the currently loaded map section. Updated from
 ---
 
 <a id="map-data--state-fields-levelfilename"></a>
-#### LevelFileName
+#### `public static string LevelFileName`
 
 The filename of the currently loaded level. Used by the level loading system and
  editor to track which level file is active. Referenced by various game systems
@@ -7627,7 +7625,7 @@ The filename of the currently loaded level. Used by the level loading system and
 ---
 
 <a id="map-data--state-fields-levelnum"></a>
-#### levelNum
+#### `protected static int levelNum = 0`
 
 The current level number in a sequence. Protected field used internally for level
  progression tracking, though its specific usage appears limited in the decompiled
@@ -7636,7 +7634,7 @@ The current level number in a sequence. Protected field used internally for leve
 ---
 
 <a id="map-data--state-fields-levelscount"></a>
-#### levelsCount
+#### `protected static int levelsCount = 0`
 
 The total number of levels in the current sequence. Protected field used internally
  for level progression management, though its specific usage appears limited in the
@@ -7645,7 +7643,7 @@ The total number of levels in the current sequence. Protected field used interna
 ---
 
 <a id="map-data--state-fields-levelslength"></a>
-#### levelsLength
+#### `protected static int levelsLength`
 
 Stores the total number of levels available in the game. Currently unused in the
  decompiled code.
@@ -7653,7 +7651,7 @@ Stores the total number of levels available in the game. Currently unused in the
 ---
 
 <a id="map-data--state-fields-maxrowactive"></a>
-#### maxRowActive
+#### `protected static int maxRowActive = 256`
 
 Maximum active row index for block visibility optimization. Used by the offscreen
  deactivation system to track the highest row that should remain active. Blocks
@@ -7663,7 +7661,7 @@ Maximum active row index for block visibility optimization. Used by the offscree
 ---
 
 <a id="map-data--state-fields-nextxloadoffset"></a>
-#### nextXLoadOffset
+#### `public static int nextXLoadOffset`
 
 The X coordinate offset for the next map section to be loaded. Used in conjunction
  with streaming map loading to determine which horizontal section of the map should
@@ -7672,7 +7670,7 @@ The X coordinate offset for the next map section to be loaded. Used in conjuncti
 ---
 
 <a id="map-data--state-fields-nextyloadoffset"></a>
-#### nextYLoadOffset
+#### `public static int nextYLoadOffset = 0`
 
 The Y coordinate offset for the next map section to be loaded. Used in conjunction
  with streaming map loading to determine which vertical section of the map should be
@@ -7681,7 +7679,7 @@ The Y coordinate offset for the next map section to be loaded. Used in conjuncti
 ---
 
 <a id="map-data--state-fields-persistentgameobject"></a>
-#### persistentGameObject
+#### `public static GameObject persistentGameObject`
 
 The GameObject that holds persistent map elements between level loads. Created as
  "Persistent Map" when block persistence is first enabled.
@@ -7689,7 +7687,7 @@ The GameObject that holds persistent map elements between level loads. Created a
 ---
 
 <a id="map-data--state-fields-persistpastlevelload"></a>
-#### persistPastLevelLoad
+#### `public static bool persistPastLevelLoad = false`
 
 Controls whether certain map elements should persist when loading the next level.
  Used by the block persistence system to maintain state between levels.
@@ -7697,7 +7695,7 @@ Controls whether certain map elements should persist when loading the next level
 ---
 
 <a id="map-data--state-fields-placegroundtype"></a>
-#### placeGroundType
+#### `protected GroundType placeGroundType`
 
 Stores the ground type to be placed during map generation operations. Used as a
  temporary variable during block placement.
@@ -7705,7 +7703,7 @@ Stores the ground type to be placed during map generation operations. Used as a
 ---
 
 <a id="map-data--state-fields-randomlevel"></a>
-#### randomLevel
+#### `public bool randomLevel`
 
 Determines whether the map should add a random offset to the starting level number.
  When true, adds a random value between 0 and randomRange to startLevel during
@@ -7714,7 +7712,7 @@ Determines whether the map should add a random offset to the starting level numb
 ---
 
 <a id="map-data--state-fields-randomlevelset"></a>
-#### randomLevelSet
+#### `private static bool randomLevelSet = false`
 
 Tracks whether the random level offset has been applied during map initialization.
  Used to ensure the random level adjustment only happens once per session.
@@ -7722,7 +7720,7 @@ Tracks whether the random level offset has been applied during map initializatio
 ---
 
 <a id="map-data--state-fields-randomoffset"></a>
-#### randomOffset
+#### `protected int randomOffset`
 
 Instance-specific random offset value used during map generation. Purpose unclear
  from available code.
@@ -7730,7 +7728,7 @@ Instance-specific random offset value used during map generation. Purpose unclea
 ---
 
 <a id="map-data--state-fields-randomrange"></a>
-#### randomRange
+#### `public int randomRange = 3`
 
 The maximum random offset that can be added to the starting level when randomLevel
  is enabled. Defaults to 3, meaning the start level can be increased by 0-2.
@@ -7738,7 +7736,7 @@ The maximum random offset that can be added to the starting level when randomLev
 ---
 
 <a id="map-data--state-fields-rundeactivationoffscreenissetup"></a>
-#### runDeactivationOffscreenIsSetup
+#### `protected bool runDeactivationOffscreenIsSetup`
 
 Indicates whether the offscreen deactivation system has been initialized. Set to
  true after InitializeDeactivationOffscreen completes setup of active area
@@ -7748,7 +7746,7 @@ Indicates whether the offscreen deactivation system has been initialized. Set to
 ---
 
 <a id="map-data--state-fields-sharedobjectsreference"></a>
-#### sharedObjectsReference
+#### `public SharedLevelObjectsHolderReference sharedObjectsReference`
 
 Reference to shared level objects that are used across multiple themes. Accessed via
  sharedObjectsReference.Asset to instantiate common objects like treasure mooks,
@@ -7757,7 +7755,7 @@ Reference to shared level objects that are used across multiple themes. Accessed
 ---
 
 <a id="map-data--state-fields-tempcolor"></a>
-#### tempColor
+#### `protected Color tempColor`
 
 Temporary color storage used during map texture processing. Currently unused in the
  decompiled code.
@@ -7765,7 +7763,7 @@ Temporary color storage used during map texture processing. Currently unused in 
 ---
 
 <a id="map-data--state-fields-tempemptycolor"></a>
-#### tempEmptyColor
+#### `protected Color tempEmptyColor`
 
 Temporary color value used by IsGroundEmpty to check pixel transparency. Cached to
  avoid repeated color allocations during texture parsing.
@@ -7773,7 +7771,7 @@ Temporary color value used by IsGroundEmpty to check pixel transparency. Cached 
 ---
 
 <a id="map-data--state-fields-tempgroundtype"></a>
-#### tempGroundType
+#### `protected GroundType tempGroundType`
 
 Temporary ground type storage used during map generation. Currently unused in the
  decompiled code.
@@ -7781,7 +7779,7 @@ Temporary ground type storage used during map generation. Currently unused in th
 ---
 
 <a id="map-data--state-fields-testlevelfilename"></a>
-#### testLevelFileName
+#### `public string testLevelFileName`
 
 Filename for a test level that can be loaded in editor mode. Instance field used in
  conjunction with forceTestLevel to override normal level loading for testing
@@ -7790,7 +7788,7 @@ Filename for a test level that can be loaded in editor mode. Instance field used
 ---
 
 <a id="map-data--state-fields-tryingtoreduceloadingtimes"></a>
-#### tryingToReduceLoadingTimes
+#### `private static bool tryingToReduceLoadingTimes = true`
 
 Global flag controlling whether the game should use optimizations to reduce loading
  times. Defaults to true, but disabled in level editor or when asset pooling is
@@ -7799,7 +7797,7 @@ Global flag controlling whether the game should use optimizations to reduce load
 ---
 
 <a id="map-data--state-fields-woodblockcount"></a>
-#### woodBlockCount
+#### `public static int woodBlockCount = 0`
 
 Counter used for procedural variation in crate spawning. Initialized to a random
  value (0-144) on map setup and incremented when placing wood blocks. Used with

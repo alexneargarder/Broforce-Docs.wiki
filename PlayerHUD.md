@@ -187,7 +187,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `protected void Awake()`
 
 Initializes core HUD components before Start. Stores original avatar sprite
  properties for later restoration after special animations, initializes fuel gauge
@@ -197,7 +197,7 @@ Initializes core HUD components before Start. Stores original avatar sprite
 ---
 
 <a id="unity-lifecycle--setup-methods-hide"></a>
-#### Hide
+#### `public void Hide()`
 
 Hides the entire HUD by deactivating its GameObject. Sets the hidden flag to true to
  track visibility state. Used when HUD should be completely invisible, such as during
@@ -206,7 +206,7 @@ Hides the entire HUD by deactivating its GameObject. Sets the hidden flag to tru
 ---
 
 <a id="unity-lifecycle--setup-methods-lateupdate"></a>
-#### LateUpdate
+#### `protected void LateUpdate()`
 
 Updates HUD state and positioning every frame after all Update calls. Monitors
  screen resolution changes and camera orthographic size to reposition HUD elements,
@@ -219,7 +219,7 @@ Updates HUD state and positioning every frame after all Update calls. Monitors
 ---
 
 <a id="unity-lifecycle--setup-methods-setup"></a>
-#### Setup
+#### `public void Setup(int lives, int playerNum)`
 
 Configures the complete HUD for a specific player. Positions HUD in the appropriate
  screen corner based on player number (0-3), sets up avatar facing direction,
@@ -229,13 +229,13 @@ Configures the complete HUD for a specific player. Positions HUD in the appropri
  the UI camera.
 
 **Parameters:**
-- **lives** (`int`): Initial number of lives to display (used in Campaign mode)
-- **playerNum** (`int`): Player index (0-3) determining HUD position: 0=bottom-left, 1=bottom-right, 2=top-left, 3=top-right
+- **int lives**: Initial number of lives to display (used in Campaign mode)
+- **int playerNum**: Player index (0-3) determining HUD position: 0=bottom-left, 1=bottom-right, 2=top-left, 3=top-right
 
 ---
 
 <a id="unity-lifecycle--setup-methods-setupfuelguage"></a>
-#### SetupFuelGuage
+#### `protected void SetupFuelGuage()`
 
 Configures the fuel gauge sprite anchor and size based on HUD direction. Left-facing
  HUDs (-1) anchor the fuel gauge to the middle-right so it grows leftward.
@@ -246,7 +246,7 @@ Configures the fuel gauge sprite anchor and size based on HUD direction. Left-fa
 ---
 
 <a id="unity-lifecycle--setup-methods-setupicons"></a>
-#### SetupIcons
+#### `protected void SetupIcons(SpriteSM[] icons, int direction, bool doubleAvatar)`
 
 Positions an array of icons (typically grenade icons) in a horizontal row. Icons are
  spaced 10 units apart with an 18-unit offset from the avatar. For double avatar
@@ -255,14 +255,14 @@ Positions an array of icons (typically grenade icons) in a horizontal row. Icons
  from the avatar.
 
 **Parameters:**
-- **icons** (`SpriteSM[]`): Array of sprite icons to position
-- **direction** (`int`): -1 for left-facing HUD, 1 for right-facing HUD
-- **doubleAvatar** (`bool`): True if showing two avatars, adds extra spacing
+- **SpriteSM[] icons**: Array of sprite icons to position
+- **int direction**: -1 for left-facing HUD, 1 for right-facing HUD
+- **bool doubleAvatar**: True if showing two avatars, adds extra spacing
 
 ---
 
 <a id="unity-lifecycle--setup-methods-show"></a>
-#### Show
+#### `public void Show()`
 
 Shows the HUD by activating its GameObject. Clears the hidden flag to indicate the
  HUD is visible. Used to restore HUD visibility after it has been hidden.
@@ -270,7 +270,7 @@ Shows the HUD by activating its GameObject. Clears the hidden flag to indicate t
 ---
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected void Start()`
 
 Completes HUD initialization after Awake. Sets up the fuel gauge display, clears
  name text field, configures seed display for procedural generation test builds, and
@@ -282,7 +282,7 @@ Completes HUD initialization after Awake. Sets up the fuel gauge display, clears
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-currentcameraorthographicsize"></a>
-#### currentCameraOrthographicSize
+#### `protected float currentCameraOrthographicSize = 128f`
 
 Cached orthographic size of the UI camera. Defaults to 128 which is the standard UI
  camera size. Updated by SetPosition() when HUD is repositioned. Compared against
@@ -292,7 +292,7 @@ Cached orthographic size of the UI camera. Defaults to 128 which is the standard
 ---
 
 <a id="unity-lifecycle--setup-fields-currentscreenheight"></a>
-#### currentScreenHeight
+#### `protected int currentScreenHeight`
 
 Cached screen height in pixels used to detect resolution changes. Updated by
  SetPosition() method when HUD repositioning occurs. Compared against Screen.height
@@ -303,7 +303,7 @@ Cached screen height in pixels used to detect resolution changes. Updated by
 ---
 
 <a id="unity-lifecycle--setup-fields-currentscreenwidth"></a>
-#### currentScreenWidth
+#### `protected int currentScreenWidth`
 
 Cached screen width in pixels used to detect resolution changes. Updated by
  SetPosition() method when HUD repositioning occurs. Compared against Screen.width in
@@ -314,7 +314,7 @@ Cached screen width in pixels used to detect resolution changes. Updated by
 ---
 
 <a id="unity-lifecycle--setup-fields-hidden"></a>
-#### hidden
+#### `private bool hidden`
 
 Indicates whether the HUD is currently hidden. Set to true when F12 is pressed or
  when in map editing mode. When true, prevents grenade count updates and other HUD
@@ -323,7 +323,7 @@ Indicates whether the HUD is currently hidden. Set to true when F12 is pressed o
 ---
 
 <a id="unity-lifecycle--setup-fields-player"></a>
-#### player
+#### `private Player player`
 
 Reference to the Player object that owns this HUD. Set during Setup() by accessing
  HeroController.players array at playerNum index. Used to check player-specific
@@ -334,7 +334,7 @@ Reference to the Player object that owns this HUD. Set during Setup() by accessi
 ---
 
 <a id="unity-lifecycle--setup-fields-playerborderpadding"></a>
-#### playerBorderPadding
+#### `public float playerBorderPadding = 10f`
 
 Padding in pixels added to the player frame border when displayed. Applied to both
  width and height when sizing the player frame around name/no-name backgrounds.
@@ -343,7 +343,7 @@ Padding in pixels added to the player frame border when displayed. Applied to bo
 ---
 
 <a id="unity-lifecycle--setup-fields-playernum"></a>
-#### playerNum
+#### `protected int playerNum = -1`
 
 Index identifying which player (0-3) this HUD belongs to. Initialized to -1
  indicating unassigned. Set during Setup() method and determines HUD positioning:
@@ -354,7 +354,7 @@ Index identifying which player (0-3) this HUD belongs to. Initialized to -1
 ---
 
 <a id="unity-lifecycle--setup-fields-wasmoving"></a>
-#### wasMoving
+#### `protected bool wasMoving`
 
 Tracks whether the HUD was repositioning in the previous frame due to screen size
  changes or camera orthographic size changes. Used to optimize SetPosition() calls by
@@ -369,7 +369,7 @@ Tracks whether the HUD was repositioning in the previous frame due to screen siz
 ### Methods
 
 <a id="player-state-display-methods-gotodoubleavatarmode"></a>
-#### GoToDoubleAvatarMode
+#### `public void GoToDoubleAvatarMode(Material avatar1, Material avatar2)`
 
 Switches the HUD to display two avatars side by side for two-player bros like
  BoondockBros. Returns immediately if avatar sprites are null. Sets materials for
@@ -378,13 +378,13 @@ Switches the HUD to display two avatars side by side for two-player bros like
  updates UI spacing to accommodate both avatars.
 
 **Parameters:**
-- **avatar1** (`Material`): Material for the first/primary avatar
-- **avatar2** (`Material`): Material for the second avatar
+- **Material avatar1**: Material for the first/primary avatar
+- **Material avatar2**: Material for the second avatar
 
 ---
 
 <a id="player-state-display-methods-hidefacehugger"></a>
-#### HideFaceHugger
+#### `public void HideFaceHugger()`
 
 Hides the face hugger overlay from the avatar display. Sets the showFaceHugger flag
  to false, resets the avatar sprite to show the normal face position (y=64), and
@@ -393,7 +393,7 @@ Hides the face hugger overlay from the avatar display. Sets the showFaceHugger f
 ---
 
 <a id="player-state-display-methods-setavatar"></a>
-#### SetAvatar
+#### `public void SetAvatar(Material avatarMaterial)`
 
 Changes the avatar display to show a different character. Hides any face hugger
  overlay, updates the renderer's material, recalculates texture coordinates for the
@@ -402,24 +402,24 @@ Changes the avatar display to show a different character. Hides any face hugger
  avatar is hidden for single-character bros.
 
 **Parameters:**
-- **avatarMaterial** (`Material`): The material containing the character's avatar sprite sheet
+- **Material avatarMaterial**: The material containing the character's avatar sprite sheet
 
 ---
 
 <a id="player-state-display-methods-setavatarangry"></a>
-#### SetAvatarAngry
+#### `public void SetAvatarAngry(bool useFirstAvatar)`
 
 Sets the avatar sprite to display the angry/shouting expression frame (x=32). Only
  updates if not currently showing a special animation frame. Preserves the current Y
  coordinate of the sprite's lower left pixel.
 
 **Parameters:**
-- **useFirstAvatar** (`bool`): True to update the primary avatar, false for secondary avatar
+- **bool useFirstAvatar**: True to update the primary avatar, false for secondary avatar
 
 ---
 
 <a id="player-state-display-methods-setavatarbouncedown"></a>
-#### SetAvatarBounceDown
+#### `public void SetAvatarBounceDown(bool useFirstAvatar)`
 
 Sets the avatar sprite to display one pixel lower than normal (y=63) to create a
  bounce down effect. Preserves the current X coordinate of the sprite. If face hugger
@@ -427,24 +427,24 @@ Sets the avatar sprite to display one pixel lower than normal (y=63) to create a
  alignment.
 
 **Parameters:**
-- **useFirstAvatar** (`bool`): True to update the primary avatar, false for secondary avatar
+- **bool useFirstAvatar**: True to update the primary avatar, false for secondary avatar
 
 ---
 
 <a id="player-state-display-methods-setavatarbounceup"></a>
-#### SetAvatarBounceUp
+#### `public void SetAvatarBounceUp(bool useFirstAvatar)`
 
 Restores the avatar sprite to normal height position (y=64) after a bounce.
  Preserves the current X coordinate of the sprite. If face hugger is shown, also
  restores the face hugger sprite position to maintain alignment with the avatar.
 
 **Parameters:**
-- **useFirstAvatar** (`bool`): True to update the primary avatar, false for secondary avatar
+- **bool useFirstAvatar**: True to update the primary avatar, false for secondary avatar
 
 ---
 
 <a id="player-state-display-methods-setavatarcalm"></a>
-#### SetAvatarCalm
+#### `public void SetAvatarCalm(bool useFirstAvatar)`
 
 Sets the avatar sprite to display the calm/neutral expression frame (x=0). Only
  updates if not currently showing a special animation frame. Also clears the
@@ -452,12 +452,12 @@ Sets the avatar sprite to display the calm/neutral expression frame (x=0). Only
  left pixel.
 
 **Parameters:**
-- **useFirstAvatar** (`bool`): True to update the primary avatar, false for secondary avatar
+- **bool useFirstAvatar**: True to update the primary avatar, false for secondary avatar
 
 ---
 
 <a id="player-state-display-methods-setavatardead"></a>
-#### SetAvatarDead
+#### `public void SetAvatarDead(bool useFirstAvatar)`
 
 Sets the avatar sprite to display the dead/unconscious expression frame (x=96). If
  currently showing a special animation, stops it first. Sets the SetToDead flag to
@@ -465,24 +465,24 @@ Sets the avatar sprite to display the dead/unconscious expression frame (x=96). 
  coordinate.
 
 **Parameters:**
-- **useFirstAvatar** (`bool`): True to update the primary avatar, false for secondary avatar
+- **bool useFirstAvatar**: True to update the primary avatar, false for secondary avatar
 
 ---
 
 <a id="player-state-display-methods-setavatarfire"></a>
-#### SetAvatarFire
+#### `public void SetAvatarFire(bool useFirstAvatar)`
 
 Sets the avatar sprite to display the firing/action expression frame (x=64). Only
  updates if not currently showing a special animation frame. Preserves the current Y
  coordinate of the sprite's lower left pixel.
 
 **Parameters:**
-- **useFirstAvatar** (`bool`): True to update the primary avatar, false for secondary avatar
+- **bool useFirstAvatar**: True to update the primary avatar, false for secondary avatar
 
 ---
 
 <a id="player-state-display-methods-setavatarfireframe"></a>
-#### SetAvatarFireFrame
+#### `public void SetAvatarFireFrame(int frame)`
 
 Sets the avatar to display a specific animation frame, typically used for firing
  animations. Only updates the primary avatar and only if not currently showing a
@@ -490,12 +490,12 @@ Sets the avatar to display a specific animation frame, typically used for firing
  horizontally.
 
 **Parameters:**
-- **frame** (`int`): The frame index to display (0-based)
+- **int frame**: The frame index to display (0-based)
 
 ---
 
 <a id="player-state-display-methods-setavatarframe"></a>
-#### SetAvatarFrame
+#### `internal void SetAvatarFrame(int avatarFrame)`
 
 Sets the avatar to display a specific frame by index. Handles both normal frames
  (32-pixel wide) and special animation frames (64-pixel wide). For normal frames, x
@@ -503,12 +503,12 @@ Sets the avatar to display a specific frame by index. Handles both normal frames
  64. Always sets y position to 64. Only affects the primary avatar sprite.
 
 **Parameters:**
-- **avatarFrame** (`int`): The frame index to display
+- **int avatarFrame**: The frame index to display
 
 ---
 
 <a id="player-state-display-methods-setavatarspecialframe"></a>
-#### SetAvatarSpecialFrame
+#### `public void SetAvatarSpecialFrame(float time)`
 
 Starts a special avatar animation sequence using a 64-pixel wide sprite frame.
  Triggers grenade icon disappearance flash, schedules icon restoration after the
@@ -517,12 +517,12 @@ Starts a special avatar animation sequence using a 64-pixel wide sprite frame.
  sets special animation flags and resets frame counter.
 
 **Parameters:**
-- **time** (`float`): Duration in seconds for the special animation
+- **float time**: Duration in seconds for the special animation
 
 ---
 
 <a id="player-state-display-methods-setchevbroliosheartgrenadematerials"></a>
-#### SetChevBroliosHeartGrenadeMaterials
+#### `public void SetChevBroliosHeartGrenadeMaterials()`
 
 Sets all grenade icons to display ChevBrolios' special heart-shaped grenade icon.
  Used when ChevBrolios performs specific actions that transform his standard grenades
@@ -531,7 +531,7 @@ Sets all grenade icons to display ChevBrolios' special heart-shaped grenade icon
 ---
 
 <a id="player-state-display-methods-setfuel"></a>
-#### SetFuel
+#### `public void SetFuel(float fuelM, bool red)`
 
 Updates the fuel gauge display to show current fuel level. Hides all grenade icons
  when showing fuel, sets the fuel sprite width based on fuel percentage and avatar
@@ -540,13 +540,13 @@ Updates the fuel gauge display to show current fuel level. Hides all grenade ico
  if fuel value has changed from previous state.
 
 **Parameters:**
-- **fuelM** (`float`): Fuel level as a multiplier (0.0 to 1.0 representing empty to full)
-- **red** (`bool`): True to trigger red warning flash, typically when fuel is critically low
+- **float fuelM**: Fuel level as a multiplier (0.0 to 1.0 representing empty to full)
+- **bool red**: True to trigger red warning flash, typically when fuel is critically low
 
 ---
 
 <a id="player-state-display-methods-setgrenadematerials"></a>
-#### SetGrenadeMaterials
+#### `private void SetGrenadeMaterials(Material mat)`
 
 Updates grenade icons to display special ammo type icons instead of standard
  grenades. Resets grenade offset to 0 and sets appropriate icon material based on the
@@ -555,12 +555,12 @@ Updates grenade icons to display special ammo type icons instead of standard
  alienPheromones icon, and Steroids uses steroids icon.
 
 **Parameters:**
-- **type** (`PockettedSpecialAmmoType`): The special ammo type to display icons for
+- **PockettedSpecialAmmoType type**: The special ammo type to display icons for
 
 ---
 
 <a id="player-state-display-methods-setgrenadematerials"></a>
-#### SetGrenadeMaterials
+#### `private void SetGrenadeMaterials(Material mat)`
 
 Updates all grenade icon materials to match the specified hero type. Each bro has
  unique grenade/special icons that match their theme. Handles special cases like
@@ -569,12 +569,12 @@ Updates all grenade icon materials to match the specified hero type. Each bro ha
  for unspecified hero types. Also handles TankBroTank as a special case.
 
 **Parameters:**
-- **type** (`HeroType`): The hero type whose grenade icons should be displayed
+- **HeroType type**: The hero type whose grenade icons should be displayed
 
 ---
 
 <a id="player-state-display-methods-setgrenades"></a>
-#### SetGrenades
+#### `public void SetGrenades(int grenades)`
 
 Updates the grenade count display by showing/hiding grenade icons. Only updates if
  the count has changed and the HUD is not hidden. Hides the fuel gauge when showing
@@ -582,23 +582,23 @@ Updates the grenade count display by showing/hiding grenade icons. Only updates 
  to indicate grenades are active.
 
 **Parameters:**
-- **grenades** (`int`): Current number of grenades to display (0-6 typically)
+- **int grenades**: Current number of grenades to display (0-6 typically)
 
 ---
 
 <a id="player-state-display-methods-setgrenadesoriginalcount"></a>
-#### SetGrenadesOriginalCount
+#### `public void SetGrenadesOriginalCount(int grenades)`
 
 Stores the original grenade count for the current character. This value is used when
  flashing grenade icons to show the maximum capacity versus current count.
 
 **Parameters:**
-- **grenades** (`int`): The character's maximum grenade capacity
+- **int grenades**: The character's maximum grenade capacity
 
 ---
 
 <a id="player-state-display-methods-setlives"></a>
-#### SetLives
+#### `public void SetLives(int lives)`
 
 Updates the lives text display with localized formatting. Uses the localization
  manager to get the appropriate "LIVES" text in the current language, then formats it
@@ -606,36 +606,36 @@ Updates the lives text display with localized formatting. Uses the localization
  is not available.
 
 **Parameters:**
-- **lives** (`int`): Number of lives to display
+- **int lives**: Number of lives to display
 
 ---
 
 <a id="player-state-display-methods-settags"></a>
-#### SetTags
+#### `public void SetTags(int tags)`
 
 Updates the kill count text display showing player tags/kills. Only updates if the
  killCountText component exists. Displays in format "TAGS [number]" without
  localization support.
 
 **Parameters:**
-- **tags** (`int`): Number of tags/kills to display
+- **int tags**: Number of tags/kills to display
 
 ---
 
 <a id="player-state-display-methods-setwins"></a>
-#### SetWins
+#### `public void SetWins(int wins)`
 
 Updates the wins text display with localized formatting. Uses the same text field as
  lives but shows "WINS" instead for competitive game modes. Retrieves localized
  "WINS" text if available, otherwise uses hardcoded English text.
 
 **Parameters:**
-- **wins** (`int`): Number of round wins to display
+- **int wins**: Number of round wins to display
 
 ---
 
 <a id="player-state-display-methods-showfacehugger"></a>
-#### ShowFaceHugger
+#### `public void ShowFaceHugger()`
 
 Shows the face hugger indicator on the player's avatar. Currently empty
  implementation - the actual face hugger display logic appears to be handled
@@ -644,7 +644,7 @@ Shows the face hugger indicator on the player's avatar. Currently empty
 ---
 
 <a id="player-state-display-methods-showfreelife"></a>
-#### ShowFreeLife
+#### `public void ShowFreeLife()`
 
 Displays the free life notification bubble and flashes the primary avatar for 1
  second. Called when the player receives an extra life pickup. The bubble animation
@@ -653,7 +653,7 @@ Displays the free life notification bubble and flashes the primary avatar for 1
 ---
 
 <a id="player-state-display-methods-stopusingspecialframe"></a>
-#### StopUsingSpecialFrame
+#### `public void StopUsingSpecialFrame()`
 
 Stops the special avatar animation and returns to normal 32-pixel wide frames. Only
  executes if currently in special frame mode and avatar exists. Resets sprite
@@ -664,7 +664,7 @@ Stops the special avatar animation and returns to normal 32-pixel wide frames. O
 ---
 
 <a id="player-state-display-methods-switchavatarandgrenadematerial"></a>
-#### SwitchAvatarAndGrenadeMaterial
+#### `public void SwitchAvatarAndGrenadeMaterial(HeroType type)`
 
 Updates both the avatar and grenade icons when switching to a different bro. Hides
  secondary avatar for single-character bros, updates avatar material using
@@ -673,7 +673,7 @@ Updates both the avatar and grenade icons when switching to a different bro. Hid
  bros if needed, and updates grenade icons to match the new character type.
 
 **Parameters:**
-- **type** (`HeroType`): The hero type to switch the display to
+- **HeroType type**: The hero type to switch the display to
 
 ---
 
@@ -681,7 +681,7 @@ Updates both the avatar and grenade icons when switching to a different bro. Hid
 ### Fields
 
 <a id="player-state-display-fields-alienpheromones"></a>
-#### alienPheromones
+#### `public Material alienPheromones`
 
 Material containing the special ammo icon for Alien Pheromones. Applied when special
  ammo type is AlienPheromones via SetGrenadeMaterials() in SetPockettedSpecialAmmo().
@@ -691,7 +691,7 @@ Material containing the special ammo icon for Alien Pheromones. Applied when spe
 ---
 
 <a id="player-state-display-fields-ashicon"></a>
-#### ashIcon
+#### `public Material ashIcon`
 
 Material for Ash Brolliams' special ability icon. Used to display the boomstick
  special icon in the HUD when playing as Ash Brolliams. Assigned to grenade icon
@@ -701,7 +701,7 @@ Material for Ash Brolliams' special ability icon. Used to display the boomstick
 ---
 
 <a id="player-state-display-fields-avatar"></a>
-#### avatar
+#### `public SpriteSM avatar`
 
 Primary sprite component displaying the current bro's face/avatar. Supports multiple
  expression frames: calm (x=0), angry (x=32), firing (x=64), dead (x=96), and special
@@ -712,7 +712,7 @@ Primary sprite component displaying the current bro's face/avatar. Supports mult
 ---
 
 <a id="player-state-display-fields-avatarfacingdirection"></a>
-#### avatarFacingDirection
+#### `protected int avatarFacingDirection = 1`
 
 Direction multiplier for avatar sprite facing and UI element growth direction. Value
  of 1 faces right (players 0 and 2), value of -1 faces left (players 1 and 3). Set
@@ -723,35 +723,35 @@ Direction multiplier for avatar sprite facing and UI element growth direction. V
 ---
 
 <a id="player-state-display-fields-avataroffsetangry"></a>
-#### AvatarOffsetAngry
+#### `private const float AvatarOffsetAngry = 32f`
 
 Sprite sheet Y-offset for angry avatar state. Value: 32 pixels (second row).
 
 ---
 
 <a id="player-state-display-fields-avataroffsetcalm"></a>
-#### AvatarOffsetCalm
+#### `private const float AvatarOffsetCalm = 0f`
 
 Sprite sheet Y-offset for calm avatar state. Value: 0 pixels (first row).
 
 ---
 
 <a id="player-state-display-fields-avataroffsetdead"></a>
-#### AvatarOffsetDead
+#### `private const float AvatarOffsetDead = 96f`
 
 Sprite sheet Y-offset for dead avatar state. Value: 96 pixels (fourth row).
 
 ---
 
 <a id="player-state-display-fields-avataroffsetfire"></a>
-#### AvatarOffsetFire
+#### `private const float AvatarOffsetFire = 64f`
 
 Sprite sheet Y-offset for firing avatar state. Value: 64 pixels (third row).
 
 ---
 
 <a id="player-state-display-fields-avataroffsetspecial"></a>
-#### AvatarOffsetSpecial
+#### `private const float AvatarOffsetSpecial = 128f`
 
 Sprite sheet Y-offset for special ability avatar frames. Value: 128 pixels (fifth
  row). These frames use larger sprite dimensions (64x64 instead of 32x32).
@@ -759,14 +759,14 @@ Sprite sheet Y-offset for special ability avatar frames. Value: 128 pixels (fift
 ---
 
 <a id="player-state-display-fields-avatarsize"></a>
-#### AvatarSize
+#### `private const float AvatarSize = 32f`
 
 Standard width and height in pixels for regular avatar sprites. Value: 32 pixels.
 
 ---
 
 <a id="player-state-display-fields-avatarspecialsize"></a>
-#### AvatarSpecialSize
+#### `private const float AvatarSpecialSize = 64f`
 
 Width and height in pixels for special avatar frames (such as special abilities).
  Value: 64 pixels.
@@ -774,7 +774,7 @@ Width and height in pixels for special avatar frames (such as special abilities)
 ---
 
 <a id="player-state-display-fields-avatarwidth"></a>
-#### avatarWidth
+#### `protected float avatarWidth = 32.1f`
 
 Base width of the avatar sprite in pixels. Defaults to 32.1 pixels which is slightly
  larger than the standard 32-pixel sprite to avoid edge artifacts. Captured from
@@ -785,7 +785,7 @@ Base width of the avatar sprite in pixels. Defaults to 32.1 pixels which is slig
 ---
 
 <a id="player-state-display-fields-babroracusicon"></a>
-#### babroracusIcon
+#### `public Material babroracusIcon`
 
 Material containing the grenade icon sprite for B.A. Broracus. Applied when hero
  type is BaBroracus via SetGrenadeMaterials(). Features grenade artwork matching the
@@ -794,7 +794,7 @@ Material containing the grenade icon sprite for B.A. Broracus. Applied when hero
 ---
 
 <a id="player-state-display-fields-bladeicon"></a>
-#### bladeIcon
+#### `public Material bladeIcon`
 
 Material containing the grenade icon sprite for Broblade. Applied when hero type is
  Blade via SetGrenadeMaterials(). Features unique grenade artwork matching the
@@ -804,7 +804,7 @@ Material containing the grenade icon sprite for Broblade. Applied when hero type
 ---
 
 <a id="player-state-display-fields-boondockicon"></a>
-#### boondockIcon
+#### `public Material boondockIcon`
 
 Material for The Boondock Bros' special ability icon. Used to display the dual
  pistols special icon in the HUD when playing as The Boondock Bros. Assigned to
@@ -813,7 +813,7 @@ Material for The Boondock Bros' special ability icon. Used to display the dual
 ---
 
 <a id="player-state-display-fields-brobocopicon"></a>
-#### brobocopIcon
+#### `public Material brobocopIcon`
 
 Material for Brobocop's special ability icon. Used to display the targeting system
  special icon in the HUD when playing as Brobocop. Assigned to grenade icon slots
@@ -822,7 +822,7 @@ Material for Brobocop's special ability icon. Used to display the targeting syst
 ---
 
 <a id="player-state-display-fields-brocheteicon"></a>
-#### brocheteIcon
+#### `public Material brocheteIcon`
 
 Material for Brochete's special ability icon. Used to display the machete special
  icon in the HUD when playing as Brochete. Assigned to grenade icon slots when
@@ -831,7 +831,7 @@ Material for Brochete's special ability icon. Used to display the machete specia
 ---
 
 <a id="player-state-display-fields-brocicon"></a>
-#### brocIcon
+#### `public Material brocIcon`
 
 Material for Broc's special ability icon. Used to display the steroid rage special
  icon in the HUD when playing as Broc. Assigned to grenade icon slots when
@@ -840,7 +840,7 @@ Material for Broc's special ability icon. Used to display the steroid rage speci
 ---
 
 <a id="player-state-display-fields-brocketeericon"></a>
-#### brocketeerIcon
+#### `public Material brocketeerIcon`
 
 Material containing the grenade icon sprite for The Brocketeer. Applied when hero
  type is TheBrocketeer via SetGrenadeMaterials(). Shows rocket or jetpack-themed
@@ -849,7 +849,7 @@ Material containing the grenade icon sprite for The Brocketeer. Applied when her
 ---
 
 <a id="player-state-display-fields-brodellwalkericon"></a>
-#### brodellWalkerIcon
+#### `public Material brodellWalkerIcon`
 
 Material containing the grenade icon sprite for Brodell Walker. Applied for both the
  BrodellWalker hero type and the Airstrike special ammo type. Contains airstrike
@@ -859,7 +859,7 @@ Material containing the grenade icon sprite for Brodell Walker. Applied for both
 ---
 
 <a id="player-state-display-fields-brodenicon"></a>
-#### brodenIcon
+#### `public Material brodenIcon`
 
 Material containing the grenade icon sprite for Broden. Applied when hero type is
  Broden via SetGrenadeMaterials(). Features explosive icon themed around the
@@ -868,7 +868,7 @@ Material containing the grenade icon sprite for Broden. Applied when hero type i
 ---
 
 <a id="player-state-display-fields-brodreddicon"></a>
-#### broDreddIcon
+#### `public Material broDreddIcon`
 
 Material for Bro Dredd's special ability icon. Used to display the lawgiver special
  icon in the HUD when playing as Bro Dredd. Assigned to grenade icon slots when
@@ -877,7 +877,7 @@ Material for Bro Dredd's special ability icon. Used to display the lawgiver spec
 ---
 
 <a id="player-state-display-fields-broffyicon"></a>
-#### broffyIcon
+#### `public Material broffyIcon`
 
 Material containing the grenade icon sprite for Broffy. Applied when hero type is
  Broffy via SetGrenadeMaterials(). Shows vampire-themed explosive icon matching the
@@ -886,7 +886,7 @@ Material containing the grenade icon sprite for Broffy. Applied when hero type i
 ---
 
 <a id="player-state-display-fields-brogummericon"></a>
-#### broGummerIcon
+#### `public Material broGummerIcon`
 
 Material containing the grenade icon sprite for Bro Gummer. Applied when hero type
  is BroGummer via SetGrenadeMaterials(). Shows survivalist or underground
@@ -896,7 +896,7 @@ Material containing the grenade icon sprite for Bro Gummer. Applied when hero ty
 ---
 
 <a id="player-state-display-fields-brohardicon"></a>
-#### broHardIcon
+#### `public Material broHardIcon`
 
 Material for Bro Hard's special ability icon. Used to display the zipline special
  icon in the HUD when playing as Bro Hard. Assigned to grenade icon slots when
@@ -905,7 +905,7 @@ Material for Bro Hard's special ability icon. Used to display the zipline specia
 ---
 
 <a id="player-state-display-fields-brohearticon"></a>
-#### broHeartIcon
+#### `public Material broHeartIcon`
 
 Material containing the grenade icon sprite for Brove Heart. Applied when hero type
  is BroveHeart via SetGrenadeMaterials(). Features medieval-themed explosive icon
@@ -914,7 +914,7 @@ Material containing the grenade icon sprite for Brove Heart. Applied when hero t
 ---
 
 <a id="player-state-display-fields-broinblackicon"></a>
-#### broInBlackIcon
+#### `public Material broInBlackIcon`
 
 Material for Brononymous (Bro In Black)'s special ability icon. Used to display the
  neuralyzer special icon in the HUD when playing as Brononymous. Assigned to grenade
@@ -923,7 +923,7 @@ Material for Brononymous (Bro In Black)'s special ability icon. Used to display 
 ---
 
 <a id="player-state-display-fields-broleeicon"></a>
-#### broLeeIcon
+#### `public Material broLeeIcon`
 
 Material containing the grenade icon sprite for Bro Lee. Applied when hero type is
  BroLee via SetGrenadeMaterials(). Shows martial arts-themed explosive icon matching
@@ -932,7 +932,7 @@ Material containing the grenade icon sprite for Bro Lee. Applied when hero type 
 ---
 
 <a id="player-state-display-fields-bromaxicon"></a>
-#### broMaxIcon
+#### `public Material broMaxIcon`
 
 Material containing the grenade icon sprite for Bro Max. While defined in the class,
  this icon is not currently mapped to any hero type in the switch statement. Intended
@@ -941,7 +941,7 @@ Material containing the grenade icon sprite for Bro Max. While defined in the cl
 ---
 
 <a id="player-state-display-fields-brominatoricon"></a>
-#### brominatorIcon
+#### `public Material brominatorIcon`
 
 Material for The Brominator's special ability icon. Used to display the time travel
  special icon in the HUD when playing as The Brominator. Assigned to grenade icon
@@ -950,7 +950,7 @@ Material for The Brominator's special ability icon. Used to display the time tra
 ---
 
 <a id="player-state-display-fields-brommandoicon"></a>
-#### brommandoIcon
+#### `public Material brommandoIcon`
 
 Material containing the grenade icon sprite for Brommando. Applied when hero type is
  Brommando via SetGrenadeMaterials(). Contains unique grenade artwork matching the
@@ -959,7 +959,7 @@ Material containing the grenade icon sprite for Brommando. Applied when hero typ
 ---
 
 <a id="player-state-display-fields-bronanicon"></a>
-#### bronanIcon
+#### `public Material bronanIcon`
 
 Material for Bronan the Brobarian's special ability icon. Used to display the sword
  throw special icon in the HUD when playing as Bronan. Assigned to grenade icon slots
@@ -968,7 +968,7 @@ Material for Bronan the Brobarian's special ability icon. Used to display the sw
 ---
 
 <a id="player-state-display-fields-brondleflyicon"></a>
-#### brondleFlyIcon
+#### `public Material brondleFlyIcon`
 
 Material containing the grenade icon sprite for Brondle Fly. Applied when hero type
  is BrondleFly via SetGrenadeMaterials(). Shows insect or mutation-themed explosive
@@ -977,7 +977,7 @@ Material containing the grenade icon sprite for Brondle Fly. Applied when hero t
 ---
 
 <a id="player-state-display-fields-broneyrossicon"></a>
-#### broneyRossIcon
+#### `public Material broneyRossIcon`
 
 Material for Broney Ross' special ability icon. Used to display the cluster grenade
  special icon in the HUD when playing as Broney Ross. Assigned to grenade icon slots
@@ -986,7 +986,7 @@ Material for Broney Ross' special ability icon. Used to display the cluster gren
 ---
 
 <a id="player-state-display-fields-broniversalicon"></a>
-#### broniversalIcon
+#### `public Material broniversalIcon`
 
 Material for Broniversal Soldier's special ability icon. Used to display the
  resurrection special icon in the HUD when playing as Broniversal Soldier. Assigned
@@ -996,7 +996,7 @@ Material for Broniversal Soldier's special ability icon. Used to display the
 ---
 
 <a id="player-state-display-fields-bronnaricon"></a>
-#### bronnarIcon
+#### `public Material bronnarIcon`
 
 Material for Bronnar Jensen's special ability icon. Used to display the minigun
  special icon in the HUD when playing as Bronnar Jensen. Assigned to grenade icon
@@ -1005,7 +1005,7 @@ Material for Bronnar Jensen's special ability icon. Used to display the minigun
 ---
 
 <a id="player-state-display-fields-caseybrobackicon"></a>
-#### caseyBrobackIcon
+#### `public Material caseyBrobackIcon`
 
 Material containing the grenade icon sprite for Casey Broback. Applied when hero
  type is CaseyBroback via SetGrenadeMaterials(). Features chef or kitchen-themed
@@ -1014,7 +1014,7 @@ Material containing the grenade icon sprite for Casey Broback. Applied when hero
 ---
 
 <a id="player-state-display-fields-cherryicon"></a>
-#### cherryIcon
+#### `public Material cherryIcon`
 
 Material for Cherry Broling's special ability icon. Used to display the homing
  projectile special icon in the HUD when playing as Cherry Broling. Assigned to
@@ -1023,7 +1023,7 @@ Material for Cherry Broling's special ability icon. Used to display the homing
 ---
 
 <a id="player-state-display-fields-chevbrolioshearticon"></a>
-#### chevBroliosHeartIcon
+#### `public Material chevBroliosHeartIcon`
 
 Material containing the special heart-themed grenade icon for Chev Brolios. Applied
  via SetChevBroliosHeartGrenadeMaterials() method, typically when the character is in
@@ -1033,7 +1033,7 @@ Material containing the special heart-themed grenade icon for Chev Brolios. Appl
 ---
 
 <a id="player-state-display-fields-chevbroliosicon"></a>
-#### chevBroliosIcon
+#### `public Material chevBroliosIcon`
 
 Material containing the standard grenade icon sprite for Chev Brolios. Applied when
  hero type is ChevBrolios via SetGrenadeMaterials(). Features high-voltage or
@@ -1043,7 +1043,7 @@ Material containing the standard grenade icon sprite for Chev Brolios. Applied w
 ---
 
 <a id="player-state-display-fields-coljamesicon"></a>
-#### colJamesIcon
+#### `public Material colJamesIcon`
 
 Material for Colonel James Broddock's special ability icon. Used to display the
  airstrike special icon in the HUD when playing as Col. James Broddock. Assigned to
@@ -1053,7 +1053,7 @@ Material for Colonel James Broddock's special ability icon. Used to display the
 ---
 
 <a id="player-state-display-fields-controllercontainer"></a>
-#### controllerContainer
+#### `public GameObject controllerContainer`
 
 Container GameObject for controller visual indicators. Positioned based on HUD side
  with offsets relative to center position. Even-numbered players (0,2) position at
@@ -1064,7 +1064,7 @@ Container GameObject for controller visual indicators. Positioned based on HUD s
 ---
 
 <a id="player-state-display-fields-controllersecondcolorsprites"></a>
-#### controllerSecondColorSprites
+#### `public SpriteSM[] controllerSecondColorSprites`
 
 Secondary array of sprites for controller indicators, used for two-color or layered
  controller visualizations. Provides additional visual elements that can be overlaid
@@ -1074,7 +1074,7 @@ Secondary array of sprites for controller indicators, used for two-color or laye
 ---
 
 <a id="player-state-display-fields-controllersprites"></a>
-#### controllerSprites
+#### `public SpriteSM[] controllerSprites`
 
 Array of sprites for displaying controller input or connection indicators. Primary
  sprite set that can show various controller states or button prompts. Each sprite in
@@ -1085,7 +1085,7 @@ Array of sprites for displaying controller input or connection indicators. Prima
 ---
 
 <a id="player-state-display-fields-damagemultipliertext"></a>
-#### damageMultiplierText
+#### `public TextMesh damageMultiplierText`
 
 Text mesh showing the current damage multiplier percentage in procedural generation
  mode. Displays the modified BroDamage value from player 0's ValueOrchestrator as a
@@ -1095,7 +1095,7 @@ Text mesh showing the current damage multiplier percentage in procedural generat
 ---
 
 <a id="player-state-display-fields-demolitionbroicon"></a>
-#### demolitionBroIcon
+#### `public Material demolitionBroIcon`
 
 Material containing the grenade icon sprite for Demolition Bro. Applied when hero
  type is DemolitionBro via SetGrenadeMaterials(). Features construction or
@@ -1105,7 +1105,7 @@ Material containing the grenade icon sprite for Demolition Bro. Applied when her
 ---
 
 <a id="player-state-display-fields-desperabroicon"></a>
-#### desperabroIcon
+#### `public Material desperabroIcon`
 
 Material containing the grenade icon sprite for Desperabro. Applied when hero type
  is Desperabro via SetGrenadeMaterials(). Features mariachi or Mexican-themed
@@ -1114,7 +1114,7 @@ Material containing the grenade icon sprite for Desperabro. Applied when hero ty
 ---
 
 <a id="player-state-display-fields-direction"></a>
-#### direction
+#### `public int direction = 1`
 
 Determines the HUD layout direction and element facing. Value of 1 positions HUD
  elements extending rightward (players 0 and 2), value of -1 positions elements
@@ -1124,7 +1124,7 @@ Determines the HUD layout direction and element facing. Value of 1 positions HUD
 ---
 
 <a id="player-state-display-fields-dirtyharryicon"></a>
-#### dirtyHarryIcon
+#### `public Material dirtyHarryIcon`
 
 Material containing the grenade icon sprite for Dirty Harriette. Applied when hero
  type is DirtyHarry via SetGrenadeMaterials(). Features .44 Magnum or police-themed
@@ -1134,7 +1134,7 @@ Material containing the grenade icon sprite for Dirty Harriette. Applied when he
 ---
 
 <a id="player-state-display-fields-doublebrogrenades"></a>
-#### doubleBroGrenades
+#### `public Material[] doubleBroGrenades`
 
 Array of material textures for displaying multiple grenade types when playing as
  DoubleBro Seven. Each material represents a different grenade icon that can be shown
@@ -1145,7 +1145,7 @@ Array of material textures for displaying multiple grenade types when playing as
 ---
 
 <a id="player-state-display-fields-ellenicon"></a>
-#### ellenIcon
+#### `public Material ellenIcon`
 
 Material for Ellen Ripbro's special ability icon. Used to display the mech loader
  special icon in the HUD when playing as Ellen Ripbro. Assigned to grenade icon slots
@@ -1154,7 +1154,7 @@ Material for Ellen Ripbro's special ability icon. Used to display the mech loade
 ---
 
 <a id="player-state-display-fields-facehugger1"></a>
-#### faceHugger1
+#### `public SpriteSM faceHugger1`
 
 Sprite overlay showing alien face hugger attached to the player's avatar. Currently
  has incomplete implementation - ShowFaceHugger() is empty while HideFaceHugger()
@@ -1164,7 +1164,7 @@ Sprite overlay showing alien face hugger attached to the player's avatar. Curren
 ---
 
 <a id="player-state-display-fields-facehugger2"></a>
-#### faceHugger2
+#### `public SpriteSM faceHugger2`
 
 Secondary face hugger sprite, likely intended for two-player bros or additional face
  hugger effects. Currently unused in the codebase - no methods reference this sprite.
@@ -1173,7 +1173,7 @@ Secondary face hugger sprite, likely intended for two-player bros or additional 
 ---
 
 <a id="player-state-display-fields-flexpowericon"></a>
-#### flexPowerIcon
+#### `public SpriteSM flexPowerIcon`
 
 Sprite icon indicating active flex power (special ability from flexercise pickups).
  Shows different icon frames based on power type: Air Jump (x=64), Invulnerability
@@ -1184,7 +1184,7 @@ Sprite icon indicating active flex power (special ability from flexercise pickup
 ---
 
 <a id="player-state-display-fields-freelifetext"></a>
-#### freeLifeText
+#### `public ReactionBubble freeLifeText`
 
 ReactionBubble component that displays "FREE LIFE!" notification when collecting
  extra lives. Position is configured during Setup() based on player number with
@@ -1195,7 +1195,7 @@ ReactionBubble component that displays "FREE LIFE!" notification when collecting
 ---
 
 <a id="player-state-display-fields-fuelm"></a>
-#### fuelM
+#### `protected float fuelM`
 
 Normalized fuel amount (0.0 to 1.0) for fuel-based weapons like flamethrowers. Value
  of -1 indicates fuel display is not active. Updated by SetFuel() method and used to
@@ -1206,7 +1206,7 @@ Normalized fuel amount (0.0 to 1.0) for fuel-based weapons like flamethrowers. V
 ---
 
 <a id="player-state-display-fields-fuelsprite"></a>
-#### fuelSprite
+#### `public SpriteSM fuelSprite`
 
 Sprite component for the fuel gauge bar displayed for fuel-based weapons. Initially
  configured in SetupFuelGuage() with anchor point based on HUD direction. Width is
@@ -1217,7 +1217,7 @@ Sprite component for the fuel gauge bar displayed for fuel-based weapons. Initia
 ---
 
 <a id="player-state-display-fields-fuelspriteheight"></a>
-#### fuelSpriteHeight
+#### `protected float fuelSpriteHeight = 10f`
 
 Height of the fuel gauge sprite in pixels. Defaults to 10 pixels and can be
  overridden by the actual sprite height during Awake() if fuelSprite is assigned.
@@ -1227,7 +1227,7 @@ Height of the fuel gauge sprite in pixels. Defaults to 10 pixels and can be
 ---
 
 <a id="player-state-display-fields-fuelspritewidth"></a>
-#### fuelSpriteWidth
+#### `protected float fuelSpriteWidth`
 
 Base width of the fuel gauge sprite in pixels. Captured from fuelSprite.width during
  Awake() initialization. Used as the maximum width when calculating fuel gauge
@@ -1237,7 +1237,7 @@ Base width of the fuel gauge sprite in pixels. Captured from fuelSprite.width du
 ---
 
 <a id="player-state-display-fields-fuelwarningtime"></a>
-#### fuelWarningTime
+#### `protected float fuelWarningTime`
 
 Timestamp when the fuel warning state was triggered, indicating low fuel. Used to
  control the duration of the red fuel gauge warning effect. When fuel runs low and
@@ -1248,7 +1248,7 @@ Timestamp when the fuel warning state was triggered, indicating low fuel. Used t
 ---
 
 <a id="player-state-display-fields-grenadecount"></a>
-#### grenadeCount
+#### `protected int grenadeCount = -1`
 
 Current number of grenades the player has remaining. Initialized to -1 to indicate
  unset state. Updated by SetGrenades() method and used by FlashSpecialIconsNormal()
@@ -1259,7 +1259,7 @@ Current number of grenades the player has remaining. Initialized to -1 to indica
 ---
 
 <a id="player-state-display-fields-grenadeicons"></a>
-#### grenadeIcons
+#### `public SpriteSM[] grenadeIcons`
 
 Array of sprites displaying available grenades or special ammo. Icons are
  shown/hidden based on current grenade count. Materials are swapped to match current
@@ -1270,7 +1270,7 @@ Array of sprites displaying available grenades or special ammo. Icons are
 ---
 
 <a id="player-state-display-fields-grenadeoriginalcount"></a>
-#### grenadeOriginalCount
+#### `protected int grenadeOriginalCount = 3`
 
 The initial number of grenades when starting a level or respawning. Defaults to 3,
  which is the standard grenade count for most bros. This value is used as a reference
@@ -1280,7 +1280,7 @@ The initial number of grenades when starting a level or respawning. Defaults to 
 ---
 
 <a id="player-state-display-fields-haleicon"></a>
-#### haleIcon
+#### `public Material haleIcon`
 
 Material for Hale The Bro's special ability icon. Used to display the shield special
  icon in the HUD when playing as Hale Caesar. Assigned to grenade icon slots when
@@ -1289,7 +1289,7 @@ Material for Hale The Bro's special ability icon. Used to display the shield spe
 ---
 
 <a id="player-state-display-fields-herotype"></a>
-#### heroType
+#### `public HeroType heroType`
 
 Stores the current hero type being displayed in the HUD. Updated by
  SwitchAvatarAndGrenadeMaterial() when changing characters. Used to track which bro's
@@ -1299,7 +1299,7 @@ Stores the current hero type being displayed in the HUD. Updated by
 ---
 
 <a id="player-state-display-fields-indianabronesicon"></a>
-#### indianaBronesIcon
+#### `public Material indianaBronesIcon`
 
 Material for Indiana Brones' special ability icon. Used to display the whip special
  icon in the HUD when playing as Indiana Brones. Assigned to grenade icon slots when
@@ -1308,7 +1308,7 @@ Material for Indiana Brones' special ability icon. Used to display the whip spec
 ---
 
 <a id="player-state-display-fields-killcounttext"></a>
-#### killCountText
+#### `public TextMesh killCountText`
 
 Text mesh component for displaying player kill count or tags in certain game modes.
  Updated by the SetTags() method to show "TAGS [number]" format. May be null if the
@@ -1318,7 +1318,7 @@ Text mesh component for displaying player kill count or tags in certain game mod
 ---
 
 <a id="player-state-display-fields-leebroxicon"></a>
-#### leeBroxIcon
+#### `public Material leeBroxIcon`
 
 Material for Lee Broxmas' special ability icon. Used to display the kick special
  icon in the HUD when playing as Lee Broxmas. Assigned to grenade icon slots when
@@ -1327,7 +1327,7 @@ Material for Lee Broxmas' special ability icon. Used to display the kick special
 ---
 
 <a id="player-state-display-fields-livestext"></a>
-#### livesText
+#### `public TextMesh livesText`
 
 Text mesh component displaying the player's remaining lives in campaign mode or
  round wins in competitive modes. Updated by SetLives() and SetWins() methods with
@@ -1337,7 +1337,7 @@ Text mesh component displaying the player's remaining lives in campaign mode or
 ---
 
 <a id="player-state-display-fields-mcbrovericon"></a>
-#### mcBroverIcon
+#### `public Material mcBroverIcon`
 
 Material for McBrover's special ability icon. Used to display the turkey special
  icon in the HUD when playing as McBrover. Assigned to grenade icon slots when
@@ -1346,7 +1346,7 @@ Material for McBrover's special ability icon. Used to display the turkey special
 ---
 
 <a id="player-state-display-fields-mechdropicon"></a>
-#### mechDropIcon
+#### `public Material mechDropIcon`
 
 Material containing a mech drop beacon icon. While defined in the class, this icon
  is not currently used in any hero or special ammo type switch statements. Likely
@@ -1356,7 +1356,7 @@ Material containing a mech drop beacon icon. While defined in the class, this ic
 ---
 
 <a id="player-state-display-fields-namebackground"></a>
-#### nameBackground
+#### `public SpriteSM nameBackground`
 
 Sprite background for the player name display in online multiplayer modes. Wider
  than noNameBackground to accommodate player names. Only visible when not in offline
@@ -1366,7 +1366,7 @@ Sprite background for the player name display in online multiplayer modes. Wider
 ---
 
 <a id="player-state-display-fields-nametext"></a>
-#### nameText
+#### `public TextMesh nameText`
 
 Text mesh displaying the player's name in uppercase for online multiplayer. Hidden
  in offline mode. Text alignment and anchor point depend on HUD direction:
@@ -1376,7 +1376,7 @@ Text mesh displaying the player's name in uppercase for online multiplayer. Hidd
 ---
 
 <a id="player-state-display-fields-nebroicon"></a>
-#### nebroIcon
+#### `public Material nebroIcon`
 
 Material for Nebro's special ability icon. Used to display the sword special icon in
  the HUD when playing as Nebro (The Matrix). Assigned to grenade icon slots when
@@ -1385,7 +1385,7 @@ Material for Nebro's special ability icon. Used to display the sword special ico
 ---
 
 <a id="player-state-display-fields-nonamebackground"></a>
-#### noNameBackground
+#### `public SpriteSM noNameBackground`
 
 Sprite background used when player names are not displayed (offline mode). Smaller
  than nameBackground since it doesn't need to accommodate text. Position is flipped
@@ -1395,7 +1395,7 @@ Sprite background used when player names are not displayed (offline mode). Small
 ---
 
 <a id="player-state-display-fields-originallowerleftpixel"></a>
-#### originalLowerLeftPixel
+#### `protected Vector2 originalLowerLeftPixel`
 
 Stores the original lower left pixel coordinates of the avatar sprite. Used to
  restore the avatar to its default sprite sheet position after temporary
@@ -1404,7 +1404,7 @@ Stores the original lower left pixel coordinates of the avatar sprite. Used to
 ---
 
 <a id="player-state-display-fields-originalpixeldimensions"></a>
-#### originalPixelDimensions
+#### `protected Vector2 originalPixelDimensions`
 
 Stores the original pixel dimensions of the avatar sprite. Used to restore the
  avatar to its default size after temporary modifications (such as special frames
@@ -1413,7 +1413,7 @@ Stores the original pixel dimensions of the avatar sprite. Used to restore the
 ---
 
 <a id="player-state-display-fields-pipcontainer"></a>
-#### pipContainer
+#### `public GameObject pipContainer`
 
 Container GameObject for "pip" indicators, likely used for showing player input
  device or connection status dots. Positioned with slight offset from controller
@@ -1424,7 +1424,7 @@ Container GameObject for "pip" indicators, likely used for showing player input
 ---
 
 <a id="player-state-display-fields-pipsprites"></a>
-#### pipSprites
+#### `public SpriteSM[] pipSprites`
 
 Array of small indicator sprites (pips) for displaying connection or device status.
  Each sprite can represent different states through visibility or color changes.
@@ -1435,7 +1435,7 @@ Array of small indicator sprites (pips) for displaying connection or device stat
 ---
 
 <a id="player-state-display-fields-playerframe"></a>
-#### playerFrame
+#### `public SpriteSM playerFrame`
 
 Colored frame overlay that surrounds the player's HUD background. Tinted with the
  player's assigned color (set via SetColor) to visually distinguish between players.
@@ -1446,7 +1446,7 @@ Colored frame overlay that surrounds the player's HUD background. Tinted with th
 ---
 
 <a id="player-state-display-fields-plustext"></a>
-#### plusText
+#### `public Plus1Text plusText`
 
 Plus1Text component for displaying pickup notifications and score bonuses. Setup
  called during HUD initialization. Position varies based on HUD direction: x=36 for
@@ -1456,7 +1456,7 @@ Plus1Text component for displaying pickup notifications and score bonuses. Setup
 ---
 
 <a id="player-state-display-fields-predabroicon"></a>
-#### predabroIcon
+#### `public Material predabroIcon`
 
 Material containing the grenade icon sprite for Predabro. Applied when hero type is
  Predabro via SetGrenadeMaterials(). Features alien technology-themed explosive icon
@@ -1465,7 +1465,7 @@ Material containing the grenade icon sprite for Predabro. Applied when hero type
 ---
 
 <a id="player-state-display-fields-rambroicon"></a>
-#### rambroIcon
+#### `public Material rambroIcon`
 
 Material containing the grenade icon sprite for Rambro. Used as the default grenade
  icon material when hero type is not specifically handled. Applied to all grenade
@@ -1475,7 +1475,7 @@ Material containing the grenade icon sprite for Rambro. Used as the default gren
 ---
 
 <a id="player-state-display-fields-scorpionbroicon"></a>
-#### scorpionBroIcon
+#### `public Material scorpionBroIcon`
 
 Material containing the grenade icon sprite for Scorpion Bro. Applied when hero type
  is ScorpionBro via SetGrenadeMaterials(). Features ninja or hellfire-themed
@@ -1485,7 +1485,7 @@ Material containing the grenade icon sprite for Scorpion Bro. Applied when hero 
 ---
 
 <a id="player-state-display-fields-secondavatar"></a>
-#### secondAvatar
+#### `public SpriteSM secondAvatar`
 
 Secondary avatar sprite used for two-player bros like the Boondock Bros. Hidden by
  default and only activated via GoToDoubleAvatarMode(). Positioned 12 units
@@ -1495,7 +1495,7 @@ Secondary avatar sprite used for two-player bros like the Boondock Bros. Hidden 
 ---
 
 <a id="player-state-display-fields-seedtext"></a>
-#### seedText
+#### `public TextMesh seedText`
 
 Text mesh displaying the procedural generation seed in test builds. Shows "Seed:
  [number]" format when ProcGenGameMode.ProcGenTestBuild is true. Hidden and
@@ -1505,7 +1505,7 @@ Text mesh displaying the procedural generation seed in test builds. Shows "Seed:
 ---
 
 <a id="player-state-display-fields-settodead"></a>
-#### SetToDead
+#### `private bool SetToDead`
 
 Tracks whether the avatar is currently displaying the dead state. When true, the
  avatar shows the death sprite. Set by SetAvatarDead() and cleared by SetAvatar()
@@ -1514,7 +1514,7 @@ Tracks whether the avatar is currently displaying the dead state. When true, the
 ---
 
 <a id="player-state-display-fields-showfacehugger"></a>
-#### showFaceHugger
+#### `public bool showFaceHugger`
 
 Controls whether the face hugger overlay sprite is displayed on the avatar. When
  true, an additional sprite is rendered over the avatar. Set to false by
@@ -1523,7 +1523,7 @@ Controls whether the face hugger overlay sprite is displayed on the avatar. When
 ---
 
 <a id="player-state-display-fields-snakeicon"></a>
-#### snakeIcon
+#### `public Material snakeIcon`
 
 Material for Snake Broskin's special ability icon. Used to display the cardboard box
  special icon in the HUD when playing as Snake Broskin. Assigned to grenade icon
@@ -1532,7 +1532,7 @@ Material for Snake Broskin's special ability icon. Used to display the cardboard
 ---
 
 <a id="player-state-display-fields-steroids"></a>
-#### steroids
+#### `public Material steroids`
 
 Material containing the special ammo icon for Steroids. Applied when special ammo
  type is Steroids via SetGrenadeMaterials() in SetPockettedSpecialAmmo(). Shows a
@@ -1542,7 +1542,7 @@ Material containing the special ammo icon for Steroids. Applied when special amm
 ---
 
 <a id="player-state-display-fields-tankbroicon"></a>
-#### tankBroIcon
+#### `public Material tankBroIcon`
 
 Material containing the grenade icon sprite for Tank Bro. Applied when hero type is
  TankBro via SetGrenadeMaterials(). Features military tank-themed explosive icon for
@@ -1551,7 +1551,7 @@ Material containing the grenade icon sprite for Tank Bro. Applied when hero type
 ---
 
 <a id="player-state-display-fields-tankbrotankicon"></a>
-#### tankBroTankIcon
+#### `public Material tankBroTankIcon`
 
 Material containing the grenade icon sprite for Tank Bro's tank form. Applied when
  hero type is TankBroTank via SetGrenadeMaterials(). Shows heavy ordnance or tank
@@ -1560,7 +1560,7 @@ Material containing the grenade icon sprite for Tank Bro's tank form. Applied wh
 ---
 
 <a id="player-state-display-fields-textbackground"></a>
-#### textBackground
+#### `public SpriteSM textBackground`
 
 Background sprite for the lives/wins text display area. Width is flipped negative
  for left-facing HUDs to mirror the sprite. Positioned at x=32 (right-facing) or
@@ -1570,7 +1570,7 @@ Background sprite for the lives/wins text display area. Width is flipped negativ
 ---
 
 <a id="player-state-display-fields-thebrodeicon"></a>
-#### theBrodeIcon
+#### `public Material theBrodeIcon`
 
 Material containing the grenade icon sprite for The Brode. Applied when hero type is
  TheBrode via SetGrenadeMaterials(). Features unique grenade artwork themed to match
@@ -1580,7 +1580,7 @@ Material containing the grenade icon sprite for The Brode. Applied when hero typ
 ---
 
 <a id="player-state-display-fields-thebrofessionalicon"></a>
-#### theBrofessionalIcon
+#### `public Material theBrofessionalIcon`
 
 Material containing the grenade icon sprite for The Brofessional. Applied when hero
  type is TheBrofessional via SetGrenadeMaterials(). Contains precise,
@@ -1590,7 +1590,7 @@ Material containing the grenade icon sprite for The Brofessional. Applied when h
 ---
 
 <a id="player-state-display-fields-thebrolandericon"></a>
-#### theBrolanderIcon
+#### `public Material theBrolanderIcon`
 
 Material containing the grenade icon sprite for The Brolander. Applied when hero
  type is TheBrolander via SetGrenadeMaterials(). Contains immortal-themed explosive
@@ -1599,7 +1599,7 @@ Material containing the grenade icon sprite for The Brolander. Applied when hero
 ---
 
 <a id="player-state-display-fields-timebroicon"></a>
-#### timebroIcon
+#### `public Material timebroIcon`
 
 Material for Time Bro's special ability icon. Used to display the time slow special
  icon in the HUD when playing as Time Bro Van Damme. Assigned to grenade icon slots
@@ -1608,7 +1608,7 @@ Material for Time Bro's special ability icon. Used to display the time slow spec
 ---
 
 <a id="player-state-display-fields-tollbroadicon"></a>
-#### tollBroadIcon
+#### `public Material tollBroadIcon`
 
 Material for Toll Broad's special ability icon. Used to display the explosive
  special icon in the HUD when playing as Toll Broad. Assigned to grenade icon slots
@@ -1617,7 +1617,7 @@ Material for Toll Broad's special ability icon. Used to display the explosive
 ---
 
 <a id="player-state-display-fields-trenticon"></a>
-#### trentIcon
+#### `public Material trentIcon`
 
 Material for Trent Broser's special ability icon. Used to display the knife throw
  special icon in the HUD when playing as Trent Broser. Assigned to grenade icon slots
@@ -1626,7 +1626,7 @@ Material for Trent Broser's special ability icon. Used to display the knife thro
 ---
 
 <a id="player-state-display-fields-xebroicon"></a>
-#### xebroIcon
+#### `public Material xebroIcon`
 
 Material containing the grenade icon sprite for Xebro. Applied when hero type is
  Xebro via SetGrenadeMaterials(). Shows alien-themed explosive icon matching the
@@ -1641,7 +1641,7 @@ Material containing the grenade icon sprite for Xebro. Applied when hero type is
 ### Methods
 
 <a id="perk-system-methods-addperktohud"></a>
-#### AddPerkToHUD
+#### `public GameObject AddPerkToHUD(BasePerk perkData)`
 
 Adds a perk icon to the HUD display or increments the counter if the perk already
  exists. For duplicate perks, shows multiplier text (x2, x3, etc.). For active perks,
@@ -1650,30 +1650,30 @@ Adds a perk icon to the HUD display or increments the counter if the perk alread
  to ensure active perks appear first.
 
 **Parameters:**
-- **perkData** (`BasePerk`): The perk data containing name, icon material, and type information
+- **BasePerk perkData**: The perk data containing name, icon material, and type information
 
 **Returns:**
-- The GameObject representing the perk in the HUD (either newly created or existing)
+- `GameObject`: The GameObject representing the perk in the HUD (either newly created or existing)
 
 ---
 
 <a id="perk-system-methods-doesperkalreadyexistonhud"></a>
-#### DoesPerkAlreadyExistOnHUD
+#### `private GameObject DoesPerkAlreadyExistOnHUD(string name)`
 
 Searches the current perk UI items list to find if a perk with the specified name
  already exists in the HUD. Used to prevent duplicate perk icons and instead
  increment counters on existing ones.
 
 **Parameters:**
-- **name** (`string`): The name of the perk to search for
+- **string name**: The name of the perk to search for
 
 **Returns:**
-- The GameObject of the existing perk if found, null if not present in HUD
+- `GameObject`: The GameObject of the existing perk if found, null if not present in HUD
 
 ---
 
 <a id="perk-system-methods-refreshperkordering"></a>
-#### RefreshPerkOrdering
+#### `private void RefreshPerkOrdering()`
 
 Reorganizes perk icons in the HUD to maintain consistent ordering. Active perks
  (those showing kill progress with "/" in their text) are moved to the front of the
@@ -1684,7 +1684,7 @@ Reorganizes perk icons in the HUD to maintain consistent ordering. Active perks
 ---
 
 <a id="perk-system-methods-removeperkfromhud"></a>
-#### RemovePerkFromHUD
+#### `public void RemovePerkFromHUD(BasePerk perk)`
 
 Removes a perk from the HUD display or decrements its counter if multiple instances
  exist. For single instances or active perks, completely removes the icon and
@@ -1693,7 +1693,7 @@ Removes a perk from the HUD display or decrements its counter if multiple instan
  removal to maintain proper layout.
 
 **Parameters:**
-- **perk** (`BasePerk`): The perk to remove, must have its iconObject field set to the HUD GameObject
+- **BasePerk perk**: The perk to remove, must have its iconObject field set to the HUD GameObject
 
 ---
 
@@ -1701,7 +1701,7 @@ Removes a perk from the HUD display or decrements its counter if multiple instan
 ### Fields
 
 <a id="perk-system-fields-distbetweenperks"></a>
-#### distBetweenPerks
+#### `public float distBetweenPerks`
 
 Horizontal spacing distance between perk icons in the HUD display. Used by
  RefreshPerkOrdering() to position perks in a row. Active perks (showing kill
@@ -1711,7 +1711,7 @@ Horizontal spacing distance between perk icons in the HUD display. Used by
 ---
 
 <a id="perk-system-fields-perkhudparent"></a>
-#### perkHUDParent
+#### `public Transform perkHUDParent`
 
 Transform serving as the parent container for all perk icon GameObjects in the HUD.
  Child perk objects are instantiated under this transform by AddPerkToHUD(). Used for
@@ -1721,7 +1721,7 @@ Transform serving as the parent container for all perk icon GameObjects in the H
 ---
 
 <a id="perk-system-fields-perkhudprefab"></a>
-#### perkHUDPrefab
+#### `public GameObject perkHUDPrefab`
 
 Prefab template for creating perk icon displays in the HUD. Instantiated by
  AddPerkToHUD() for each unique perk. Contains MeshRenderer for the perk icon
@@ -1731,7 +1731,7 @@ Prefab template for creating perk icon displays in the HUD. Instantiated by
 ---
 
 <a id="perk-system-fields-perkuiitems"></a>
-#### perkUIItems
+#### `private List<GameObject> perkUIItems = new List<GameObject>()`
 
 Dynamic list of GameObjects representing active perk icons displayed in the HUD.
  Each GameObject contains the perk icon sprite and optional counter text for
@@ -1749,20 +1749,20 @@ Dynamic list of GameObjects representing active perk icons displayed in the HUD.
 ### Methods
 
 <a id="special-effects--feedback-methods-flashavatar"></a>
-#### FlashAvatar
+#### `public void FlashAvatar(float flashTime, bool primaryAvatar)`
 
 Starts a coroutine to flash the avatar sprite with alternating tint colors. Only
  executes if the HUD GameObject is active in the hierarchy. Typically used for visual
  feedback when gaining extra lives or taking damage.
 
 **Parameters:**
-- **flashTime** (`float`): Duration in seconds for the flashing effect
-- **primaryAvatar** (`bool`): True to flash the main avatar, false to flash the secondary avatar (for two-player bros)
+- **float flashTime**: Duration in seconds for the flashing effect
+- **bool primaryAvatar**: True to flash the main avatar, false to flash the secondary avatar (for two-player bros)
 
 ---
 
 <a id="special-effects--feedback-methods-flashavatarcoroutine"></a>
-#### FlashAvatarCoroutine
+#### `private IEnumerator FlashAvatarCoroutine(float flashTime, bool primaryAvatar)`
 
 Coroutine that performs the avatar flashing effect by cycling through different tint
  colors on the avatar's material. Alternates between dark grey (0.33), medium grey
@@ -1770,16 +1770,16 @@ Coroutine that performs the avatar flashing effect by cycling through different 
  (roughly 30 FPS). Continues cycling until the specified flash time expires.
 
 **Parameters:**
-- **flashTime** (`float`): Total duration to flash the avatar in seconds
-- **primaryAvatar** (`bool`): True to flash the main avatar renderer, false for secondary avatar
+- **float flashTime**: Total duration to flash the avatar in seconds
+- **bool primaryAvatar**: True to flash the main avatar renderer, false for secondary avatar
 
 **Returns:**
-- IEnumerator for coroutine execution
+- `IEnumerator`: IEnumerator for coroutine execution
 
 ---
 
 <a id="special-effects--feedback-methods-flashspecialicons"></a>
-#### FlashSpecialIcons
+#### `public void FlashSpecialIcons()`
 
 Initiates a timed sequence to flash the grenade/special icons as a visual warning or
  feedback effect. Uses Invoke to schedule a pattern of red and normal color states
@@ -1790,7 +1790,7 @@ Initiates a timed sequence to flash the grenade/special icons as a visual warnin
 ---
 
 <a id="special-effects--feedback-methods-flashspecialiconsdisappear"></a>
-#### FlashSpecialIconsDisappear
+#### `protected void FlashSpecialIconsDisappear()`
 
 Immediately hides all grenade icons by deactivating their GameObjects. Used as part
  of special move animations or when transitioning between different special ammo
@@ -1799,7 +1799,7 @@ Immediately hides all grenade icons by deactivating their GameObjects. Used as p
 ---
 
 <a id="special-effects--feedback-methods-flashspecialiconsnormal"></a>
-#### FlashSpecialIconsNormal
+#### `protected void FlashSpecialIconsNormal()`
 
 Restores grenade icons to their normal display state based on current grenade count.
  Shows icons for available grenades in white color and hides icons for used grenades.
@@ -1808,7 +1808,7 @@ Restores grenade icons to their normal display state based on current grenade co
 ---
 
 <a id="special-effects--feedback-methods-flashspecialiconsred"></a>
-#### FlashSpecialIconsRed
+#### `protected void FlashSpecialIconsRed()`
 
 Sets all grenade icons to red color as part of the flashing sequence. In procedural
  generation mode, shows up to 6 icons; otherwise shows icons up to the original
@@ -1821,7 +1821,7 @@ Sets all grenade icons to red color as part of the flashing sequence. In procedu
 ### Fields
 
 <a id="special-effects--feedback-fields-isusingspecialframe"></a>
-#### isUsingSpecialFrame
+#### `protected bool isUsingSpecialFrame`
 
 Flag indicating whether a special avatar animation is currently playing. Set to true
  by UseSpecialAvatarFrame() when starting victory animations or other special
@@ -1832,7 +1832,7 @@ Flag indicating whether a special avatar animation is currently playing. Set to 
 ---
 
 <a id="special-effects--feedback-fields-specialcounter"></a>
-#### specialCounter
+#### `protected float specialCounter`
 
 Frame timing accumulator for special avatar animations. Incremented by deltaTime
  each frame while special animation plays. When it exceeds 0.033 seconds
@@ -1844,7 +1844,7 @@ Frame timing accumulator for special avatar animations. Incremented by deltaTime
 ---
 
 <a id="special-effects--feedback-fields-specialframe"></a>
-#### specialFrame
+#### `protected int specialFrame`
 
 Current frame index (0-5) in the special avatar animation sequence. Reset to 0 when
  starting a new special animation via UseSpecialAvatarFrame(). Incremented in
@@ -1855,7 +1855,7 @@ Current frame index (0-5) in the special avatar animation sequence. Reset to 0 w
 ---
 
 <a id="special-effects--feedback-fields-specialframetime"></a>
-#### specialFrameTime
+#### `public float specialFrameTime`
 
 Duration in seconds for special avatar animations like victory poses. Set when
  UseSpecialAvatarFrame() is called to trigger a special animation sequence.
@@ -1872,19 +1872,19 @@ Duration in seconds for special avatar animations like victory poses. Set when
 ### Methods
 
 <a id="helper--utility-methods-setgrenadematerials"></a>
-#### SetGrenadeMaterials
+#### `private void SetGrenadeMaterials(Material mat)`
 
 Sets all grenade icon sprites to use the same material. Applies the material to the
  renderer component of each grenade icon in the array. Used internally by the public
  SetGrenadeMaterials methods to apply the chosen icon material to all grenade slots.
 
 **Parameters:**
-- **mat** (`Material`): The material to apply to all grenade icons
+- **Material mat**: The material to apply to all grenade icons
 
 ---
 
 <a id="helper--utility-methods-setgrenadeoffset"></a>
-#### SetGrenadeOffset
+#### `private void SetGrenadeOffset(float offset)`
 
 Applies a horizontal offset to all grenade icons, used for certain characters whose
  grenade icons need special positioning. Even-numbered players apply positive offset,
@@ -1893,12 +1893,12 @@ Applies a horizontal offset to all grenade icons, used for certain characters wh
  length.
 
 **Parameters:**
-- **offset** (`float`): Pixel offset to apply (positive moves right, negative moves left)
+- **float offset**: Pixel offset to apply (positive moves right, negative moves left)
 
 ---
 
 <a id="helper--utility-methods-setposition"></a>
-#### SetPosition
+#### `protected void SetPosition()`
 
 Calculates and sets the HUD position based on current screen dimensions and camera
  settings. Positions are determined by player number: player 0 at bottom-left, player
@@ -1910,7 +1910,7 @@ Calculates and sets the HUD position based on current screen dimensions and came
 ---
 
 <a id="helper--utility-methods-setspacing"></a>
-#### SetSpacing
+#### `private void SetSpacing(bool doubleAvatar)`
 
 Adjusts UI element spacing and alignment based on avatar mode and HUD direction. In
  online mode, accounts for wider name background. For right-facing HUDs: positions
@@ -1920,12 +1920,12 @@ Adjusts UI element spacing and alignment based on avatar mode and HUD direction.
  text, name text, controller indicator, pip container, plus text, and grenade icons.
 
 **Parameters:**
-- **doubleAvatar** (`bool`): True when displaying two avatars, increases spacing between elements
+- **bool doubleAvatar**: True when displaying two avatars, increases spacing between elements
 
 ---
 
 <a id="helper--utility-methods-updatecontrollerinfo"></a>
-#### UpdateControllerInfo
+#### `private void UpdateControllerInfo()`
 
 Updates controller-related information for the HUD. Currently only checks if the
  player ID belongs to the local player before performing any updates. Implementation

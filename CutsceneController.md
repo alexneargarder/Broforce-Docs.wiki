@@ -51,7 +51,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `protected virtual void Awake()`
 
 Initializes the CutsceneController singleton instance and subscribes to scene change
  events
@@ -59,7 +59,7 @@ Initializes the CutsceneController singleton instance and subscribes to scene ch
 ---
 
 <a id="unity-lifecycle--setup-methods-ondestroy"></a>
-#### OnDestroy
+#### `public void OnDestroy()`
 
 Cleans up the singleton instance and unsubscribes from scene change events
 
@@ -69,7 +69,7 @@ Cleans up the singleton instance and unsubscribes from scene change events
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-letterboxcamera"></a>
-#### letterBoxCamera
+#### `public Camera letterBoxCamera`
 
 Camera used for letterbox effect during cutscenes
 
@@ -82,47 +82,47 @@ Camera used for letterbox effect during cutscenes
 ### Methods
 
 <a id="cutscene-management-methods-closeallcutscenes"></a>
-#### CloseAllCutscenes
+#### `public void CloseAllCutscenes()`
 
 Ends all active cutscenes including both bro and boss intro roots
 
 ---
 
 <a id="cutscene-management-methods-loadcutscene"></a>
-#### LoadCutScene
+#### `public static void LoadCutScene(CutsceneName name, float delay)`
 
 Loads and plays a cutscene with an optional delay. Handles pausing and special cases
  like offline mode
 
 **Parameters:**
-- **name** (`CutsceneName`): The cutscene to load
-- **delay** (`float`): Time in seconds to wait before starting the cutscene
+- **CutsceneName name**: The cutscene to load
+- **float delay**: Time in seconds to wait before starting the cutscene
 
 ---
 
 <a id="cutscene-management-methods-loadcutsceneroutine"></a>
-#### LoadCutSceneRoutine
+#### `private IEnumerator LoadCutSceneRoutine(CutsceneName cutsceneName, float delay)`
 
 Coroutine that handles the actual cutscene loading process, including intro roots
  and scene loading
 
 **Parameters:**
-- **cutsceneName** (`CutsceneName`): The cutscene to load
-- **delay** (`float`): Time in seconds to wait before starting
+- **CutsceneName cutsceneName**: The cutscene to load
+- **float delay**: Time in seconds to wait before starting
 
 **Returns:**
-- IEnumerator for coroutine execution
+- `IEnumerator`: IEnumerator for coroutine execution
 
 ---
 
 <a id="cutscene-management-methods-scenechange"></a>
-#### SceneChange
+#### `private void SceneChange(Scene oldScene, Scene newScene)`
 
 Handles scene change events by closing any active cutscenes
 
 **Parameters:**
-- **oldScene** (`Scene`): The scene being unloaded
-- **newScene** (`Scene`): The newly loaded scene
+- **Scene oldScene**: The scene being unloaded
+- **Scene newScene**: The newly loaded scene
 
 ---
 
@@ -130,7 +130,7 @@ Handles scene change events by closing any active cutscenes
 ### Properties
 
 <a id="cutscene-management-properties-incutscene"></a>
-#### InCutscene
+#### `public static bool InCutscene { get; set; }`
 
 Gets whether a cutscene is currently in progress
 
@@ -140,21 +140,21 @@ Gets whether a cutscene is currently in progress
 ### Fields
 
 <a id="cutscene-management-fields-bossintroroot"></a>
-#### bossIntroRoot
+#### `public CutsceneIntroRoot bossIntroRoot`
 
 Root object for managing boss intro cutscenes
 
 ---
 
 <a id="cutscene-management-fields-brointroroot"></a>
-#### broIntroRoot
+#### `public CutsceneIntroRoot broIntroRoot`
 
 Root object for managing bro character intro cutscenes
 
 ---
 
 <a id="cutscene-management-fields-cutsceneinprogress"></a>
-#### cutSceneInProgress
+#### `private static bool cutSceneInProgress`
 
 Static flag indicating whether any cutscene is currently playing
 
@@ -167,14 +167,14 @@ Static flag indicating whether any cutscene is currently playing
 ### Methods
 
 <a id="boss-cutscenes-methods-instantiatesatanhelicutscene"></a>
-#### InstantiateSatanHeliCutScene
+#### `public void InstantiateSatanHeliCutScene()`
 
 Creates and positions the Satan helicopter cutscene relative to Satan's position
 
 ---
 
 <a id="boss-cutscenes-methods-revealalienboss"></a>
-#### RevealAlienBoss
+#### `public void RevealAlienBoss()`
 
 Creates and displays the alien boss reveal cutscene UI element on the UI camera
 
@@ -184,14 +184,14 @@ Creates and displays the alien boss reveal cutscene UI element on the UI camera
 ### Fields
 
 <a id="boss-cutscenes-fields-revealscene"></a>
-#### revealScene
+#### `public AlienBossReveal revealScene`
 
 Prefab reference for the alien boss reveal cutscene
 
 ---
 
 <a id="boss-cutscenes-fields-satanhelicutscene"></a>
-#### satanHeliCutscene
+#### `public SatanHeliCutscene satanHeliCutscene`
 
 Prefab reference for the Satan helicopter cutscene
 
@@ -204,22 +204,22 @@ Prefab reference for the Satan helicopter cutscene
 ### Methods
 
 <a id="player-control-methods-holdplayersstill"></a>
-#### HoldPlayersStill
+#### `public static void HoldPlayersStill(bool hold)`
 
 Controls whether players can move during cutscenes
 
 **Parameters:**
-- **hold** (`bool`): True to prevent player movement, false to allow it
+- **bool hold**: True to prevent player movement, false to allow it
 
 ---
 
 <a id="player-control-methods-playerscanmove"></a>
-#### PlayersCanMove
+#### `public static bool PlayersCanMove()`
 
 Checks if players are allowed to move (not held still by a cutscene)
 
 **Returns:**
-- True if players can move, false if they're being held still
+- `bool`: True if players can move, false if they're being held still
 
 ---
 
@@ -227,7 +227,7 @@ Checks if players are allowed to move (not held still by a cutscene)
 ### Fields
 
 <a id="player-control-fields-holdplayersstill"></a>
-#### holdPlayersStill
+#### `public static bool holdPlayersStill`
 
 Static flag controlling whether players are prevented from moving
 
@@ -240,16 +240,16 @@ Static flag controlling whether players are prevented from moving
 ### Methods
 
 <a id="cutscene-types--mapping-methods-getcustscenescenename"></a>
-#### GetCustsceneSceneName
+#### `public static string GetCustsceneSceneName(CutsceneName cutscene)`
 
 Maps a CutsceneName enum value to its corresponding Unity scene name. Handles
  special cases like hard mode variations
 
 **Parameters:**
-- **cutscene** (`CutsceneName`): The cutscene enum value to map
+- **CutsceneName cutscene**: The cutscene enum value to map
 
 **Returns:**
-- The Unity scene name for the cutscene, or empty string if not found
+- `string`: The Unity scene name for the cutscene, or empty string if not found
 
 ---
 
@@ -260,22 +260,22 @@ Maps a CutsceneName enum value to its corresponding Unity scene name. Handles
 ### Methods
 
 <a id="singleton-pattern-methods-getposition"></a>
-#### GetPosition
+#### `public static Vector3 GetPosition()`
 
 Gets the world position of the CutsceneController instance
 
 **Returns:**
-- The transform position of the controller
+- `Vector3`: The transform position of the controller
 
 ---
 
 <a id="singleton-pattern-methods-hasinstance"></a>
-#### HasInstance
+#### `public static bool HasInstance()`
 
 Checks if a CutsceneController instance exists
 
 **Returns:**
-- True if an instance exists, false otherwise
+- `bool`: True if an instance exists, false otherwise
 
 ---
 
@@ -283,7 +283,7 @@ Checks if a CutsceneController instance exists
 ### Properties
 
 <a id="singleton-pattern-properties-instance"></a>
-#### Instance
+#### `public static CutsceneController Instance { get; set; }`
 
 Gets the singleton instance of the CutsceneController
 
@@ -293,7 +293,7 @@ Gets the singleton instance of the CutsceneController
 ### Fields
 
 <a id="singleton-pattern-fields-instance"></a>
-#### instance
+#### `protected static CutsceneController instance`
 
 Protected static reference to the singleton instance
 

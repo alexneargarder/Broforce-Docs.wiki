@@ -73,7 +73,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected override void Start()`
 
 Initializes the MookDog when spawned, handling mega dog transformation if isMegaDog
  flag is set. Ensures the transformation process starts correctly by resetting flags
@@ -82,7 +82,7 @@ Initializes the MookDog when spawned, handling mega dog transformation if isMega
 ---
 
 <a id="unity-lifecycle--setup-methods-update"></a>
-#### Update
+#### `protected override void Update()`
 
 Updates the MookDog's state each frame, managing the damagedDisableAttackTime
  counter that prevents attacks after taking melee damage. Decrements the timer and
@@ -97,39 +97,39 @@ Updates the MookDog's state each frame, managing the damagedDisableAttackTime
 ### Methods
 
 <a id="combat--damage-methods-creategibeffects"></a>
-#### CreateGibEffects
+#### `public override void CreateGibEffects(DamageType damageType, float xI, float yI)`
 
 Creates death gibbing effects, using special megaDogGibs if the dog is in mega form.
  Ensures appropriate visual effects match the current dog variant when destroyed.
 
 **Parameters:**
-- **damageType** (`DamageType`): Type of damage that caused the gibbing
-- **xI** (`float`): Horizontal force for gib physics
-- **yI** (`float`): Vertical force for gib physics
+- **DamageType damageType**: Type of damage that caused the gibbing
+- **float xI**: Horizontal force for gib physics
+- **float yI**: Vertical force for gib physics
 
 ---
 
 <a id="combat--damage-methods-damage"></a>
-#### Damage
+#### `public override void Damage(int damage, DamageType damageType, float xI, float yI, int direction, MonoBehaviour damageSender, float hitX, float hitY)`
 
 Processes damage taken by the MookDog, setting a 0.3 second attack disable timer
  when hit by melee, knife, knock, or blade damage types. This prevents the dog from
  immediately counter-attacking after being struck in close combat.
 
 **Parameters:**
-- **damage** (`int`): Amount of damage to inflict
-- **damageType** (`DamageType`): Type of damage being applied
-- **xI** (`float`): Horizontal knockback force
-- **yI** (`float`): Vertical knockback force
-- **direction** (`int`): Direction of the damage source
-- **damageSender** (`MonoBehaviour`): The MonoBehaviour that caused the damage
-- **hitX** (`float`): X coordinate of the hit location
-- **hitY** (`float`): Y coordinate of the hit location
+- **int damage**: Amount of damage to inflict
+- **DamageType damageType**: Type of damage being applied
+- **float xI**: Horizontal knockback force
+- **float yI**: Vertical knockback force
+- **int direction**: Direction of the damage source
+- **MonoBehaviour damageSender**: The MonoBehaviour that caused the damage
+- **float hitX**: X coordinate of the hit location
+- **float hitY**: Y coordinate of the hit location
 
 ---
 
 <a id="combat--damage-methods-falldamage"></a>
-#### FallDamage
+#### `protected override void FallDamage(float yI)`
 
 Applies fall damage to the MookDog with damage reduction in hard mode. This override
  implements a special damage mitigation system where every other fall damage instance
@@ -138,12 +138,12 @@ Applies fall damage to the MookDog with damage reduction in hard mode. This over
  even-numbered occurrences when playing in hard mode.
 
 **Parameters:**
-- **yI** (`float`): The vertical impact velocity used to calculate fall damage severity
+- **float yI**: The vertical impact velocity used to calculate fall damage severity
 
 ---
 
 <a id="combat--damage-methods-jump"></a>
-#### Jump
+#### `protected override void Jump(bool wallJump)`
 
 Executes the jump action for the MookDog. This override calls the base jump
  implementation without any modifications. The method maintains the standard jumping
@@ -151,26 +151,26 @@ Executes the jump action for the MookDog. This override calls the base jump
  MookDog-specific jump customizations.
 
 **Parameters:**
-- **wallJump** (`bool`): True if performing a wall jump, false for a regular ground jump
+- **bool wallJump**: True if performing a wall jump, false for a regular ground jump
 
 ---
 
 <a id="combat--damage-methods-knock"></a>
-#### Knock
+#### `public override void Knock(DamageType damageType, float xI, float yI, bool forceTumble)`
 
 Applies knockback to the MookDog by calling the base Knock implementation. Maintains
  standard knockback behavior without any special modifications.
 
 **Parameters:**
-- **damageType** (`DamageType`): Type of damage causing the knockback
-- **xI** (`float`): Horizontal knockback force
-- **yI** (`float`): Vertical knockback force
-- **forceTumble** (`bool`): Whether to force the unit into a tumbling state
+- **DamageType damageType**: Type of damage causing the knockback
+- **float xI**: Horizontal knockback force
+- **float yI**: Vertical knockback force
+- **bool forceTumble**: Whether to force the unit into a tumbling state
 
 ---
 
 <a id="combat--damage-methods-runfiring"></a>
-#### RunFiring
+#### `protected override void RunFiring()`
 
 Executes the MookDog's melee bite attack when firing. Temporarily sets invulnerable
  during the attack, hits living units within 6 units horizontally at Y+4 offset for 3
@@ -182,7 +182,7 @@ Executes the MookDog's melee bite attack when firing. Temporarily sets invulnera
 ### Fields
 
 <a id="combat--damage-fields-damageddisableattacktime"></a>
-#### damagedDisableAttackTime
+#### `protected float damagedDisableAttackTime`
 
 Time remaining during which the MookDog cannot perform attack actions after being
  damaged by melee attacks. Set to 0.3 seconds when hit by melee, knife, knock, or
@@ -194,7 +194,7 @@ Time remaining during which the MookDog cannot perform attack actions after bein
 ---
 
 <a id="combat--damage-fields-fallcount"></a>
-#### fallCount
+#### `protected int fallCount`
 
 Counter tracking the number of times this MookDog has taken fall damage. Used in
  conjunction with hard mode difficulty to reduce fall damage frequency. When in hard
@@ -210,7 +210,7 @@ Counter tracking the number of times this MookDog has taken fall damage. Used in
 ### Methods
 
 <a id="special-abilities-methods-pressspecial"></a>
-#### PressSpecial
+#### `protected override void PressSpecial()`
 
 Handles special ability button press, stopping any howling animation before calling
  base special press behavior. Ensures howling doesn't interfere with other special
@@ -219,7 +219,7 @@ Handles special ability button press, stopping any howling animation before call
 ---
 
 <a id="special-abilities-methods-starteatingcorpse"></a>
-#### StartEatingCorpse
+#### `public override void StartEatingCorpse()`
 
 Begins the corpse eating behavior by resetting the corpseEatingCount to 0. Called
  when the dog starts consuming a fallen unit to potentially transform into mega form.
@@ -227,7 +227,7 @@ Begins the corpse eating behavior by resetting the corpseEatingCount to 0. Calle
 ---
 
 <a id="special-abilities-methods-transformintomegadog"></a>
-#### TransformIntoMegaDog
+#### `public virtual void TransformIntoMegaDog()`
 
 Transforms the regular MookDog into a powerful MegaDog variant. Increases sprite
  size to 48x48, health to 15, movement speed by 30%, jump force by 15%, and adjusts
@@ -237,7 +237,7 @@ Transforms the regular MookDog into a powerful MegaDog variant. Increases sprite
 ---
 
 <a id="special-abilities-methods-usespecial"></a>
-#### UseSpecial
+#### `protected override void UseSpecial()`
 
 Empty implementation that prevents any special ability usage. MookDogs don't have
  active special abilities beyond their passive corpse-eating transformation.
@@ -248,7 +248,7 @@ Empty implementation that prevents any special ability usage. MookDogs don't hav
 ### Fields
 
 <a id="special-abilities-fields-corpseeatingcount"></a>
-#### corpseEatingCount
+#### `protected int corpseEatingCount`
 
 Counter tracking the number of bite actions performed while eating corpses.
  Increments with each successful bite animation frame during the corpse-eating
@@ -259,7 +259,7 @@ Counter tracking the number of bite actions performed while eating corpses.
 ---
 
 <a id="special-abilities-fields-corpseeatingsatisfactioncount"></a>
-#### corpseEatingSatisfactionCount
+#### `public int corpseEatingSatisfactionCount = 16`
 
 The number of successful corpse bites required to transform into a MegaDog. Defaults
  to 16 bites. When corpseEatingCount reaches this value during the eating animation,
@@ -269,7 +269,7 @@ The number of successful corpse bites required to transform into a MegaDog. Defa
 ---
 
 <a id="special-abilities-fields-ishowling"></a>
-#### isHowling
+#### `protected bool isHowling`
 
 Flag indicating whether the MookDog is currently performing its howling animation.
  Set to true when transforming into a MegaDog to play the transformation howl
@@ -279,7 +279,7 @@ Flag indicating whether the MookDog is currently performing its howling animatio
 ---
 
 <a id="special-abilities-fields-ismegadog"></a>
-#### isMegaDog
+#### `public bool isMegaDog`
 
 Flag indicating whether this MookDog has transformed into its more powerful MegaDog
  variant. When true, the dog has increased health (15), larger size (48x48 sprites),
@@ -290,7 +290,7 @@ Flag indicating whether this MookDog has transformed into its more powerful Mega
 ---
 
 <a id="special-abilities-fields-megadoggibs"></a>
-#### megaDogGibs
+#### `public GibHolder megaDogGibs`
 
 The gib holder containing death particle effects specific to the MegaDog variant.
  When a MegaDog is destroyed, this gib set is used instead of the standard dog gibs
@@ -300,7 +300,7 @@ The gib holder containing death particle effects specific to the MegaDog variant
 ---
 
 <a id="special-abilities-fields-upgradedmaterial"></a>
-#### upgradedMaterial
+#### `public Material upgradedMaterial`
 
 The material applied to the MookDog's renderer when it transforms into a MegaDog.
  This material replaces the standard appearance to visually indicate the upgraded
@@ -316,7 +316,7 @@ The material applied to the MookDog's renderer when it transforms into a MegaDog
 ### Methods
 
 <a id="animation--sprite-systems-methods-animateactualidleduckingframes"></a>
-#### AnimateActualIdleDuckingFrames
+#### `public override void AnimateActualIdleDuckingFrames()`
 
 Animates the MookDog's idle ducking frames with special handling for hiding and
  reveal animations. When animatingRevealPosition is true, plays a 15-frame reveal
@@ -328,7 +328,7 @@ Animates the MookDog's idle ducking frames with special handling for hiding and
 ---
 
 <a id="animation--sprite-systems-methods-animateactualidleframes"></a>
-#### AnimateActualIdleFrames
+#### `public override void AnimateActualIdleFrames()`
 
 Animates idle stance, with special electrified animation frames when shocked or
  under plasma effects. Uses frames 6-7 on row 5 for electrified state, otherwise
@@ -337,7 +337,7 @@ Animates idle stance, with special electrified animation frames when shocked or
 ---
 
 <a id="animation--sprite-systems-methods-animateactualnewrunningframes"></a>
-#### AnimateActualNewRunningFrames
+#### `protected override void AnimateActualNewRunningFrames()`
 
 Animates the MegaDog's running frames using an 8-frame cycle on sprite row 4. Used
  when the dog is in mega form and actively running.
@@ -345,7 +345,7 @@ Animates the MegaDog's running frames using an 8-frame cycle on sprite row 4. Us
 ---
 
 <a id="animation--sprite-systems-methods-animateactualunawarerunningframes"></a>
-#### AnimateActualUnawareRunningFrames
+#### `protected virtual void AnimateActualUnawareRunningFrames()`
 
 Animates the unaware running state using an 8-frame cycle on sprite row 2. Used for
  calm movement when the dog hasn't detected enemies.
@@ -353,7 +353,7 @@ Animates the unaware running state using an 8-frame cycle on sprite row 2. Used 
 ---
 
 <a id="animation--sprite-systems-methods-animateimpaled"></a>
-#### AnimateImpaled
+#### `protected override void AnimateImpaled()`
 
 Sets the sprite position for the impaled death animation based on whether this is a
  regular MookDog or MegaDog. MegaDogs use sprite position (960, 48) while regular
@@ -363,7 +363,7 @@ Sets the sprite position for the impaled death animation based on whether this i
 ---
 
 <a id="animation--sprite-systems-methods-animaterunning"></a>
-#### AnimateRunning
+#### `protected override void AnimateRunning()`
 
 Manages running animations based on the dog's current state. Adjusts speed and frame
  rate for: burning/blind/scared (70% speed), alerted (full speed with aware
@@ -373,7 +373,7 @@ Manages running animations based on the dog's current state. Adjusts speed and f
 ---
 
 <a id="animation--sprite-systems-methods-animatespecial"></a>
-#### AnimateSpecial
+#### `protected override void AnimateSpecial()`
 
 Animates special actions including howling (mega transformation) and corpse eating.
  Howling uses a 14-frame intro then loops 2 frames. Corpse eating alternates between
@@ -384,7 +384,7 @@ Animates special actions including howling (mega transformation) and corpse eati
 ---
 
 <a id="animation--sprite-systems-methods-changeframe"></a>
-#### ChangeFrame
+#### `protected override void ChangeFrame()`
 
 Updates the current animation frame, switching to death animation if health drops to
  0 or below. Otherwise delegates to base frame change logic for standard animations.
@@ -398,14 +398,14 @@ Updates the current animation frame, switching to death animation if health drop
 ### Methods
 
 <a id="character-state--effects-methods-dance"></a>
-#### Dance
+#### `public override void Dance(float time)`
 
 Initiates celebration dance animation, canceling any ongoing howling or corpse
  eating. Clears AI action queue and resets special ability states before calling base
  dance behavior.
 
 **Parameters:**
-- **time** (`float`): Duration of the dance animation
+- **float time**: Duration of the dance animation
 
 ---
 
@@ -416,7 +416,7 @@ Initiates celebration dance animation, canceling any ongoing howling or corpse
 ### Methods
 
 <a id="input--control-methods-calculatezombieinput"></a>
-#### CalculateZombieInput
+#### `protected override void CalculateZombieInput()`
 
 Calculates AI-controlled zombie movement, making the dog jump forward when
  attempting to attack. Sets movement direction based on facing and maintains forward
@@ -425,7 +425,7 @@ Calculates AI-controlled zombie movement, making the dog jump forward when
 ---
 
 <a id="input--control-methods-checkinput"></a>
-#### CheckInput
+#### `protected override void CheckInput()`
 
 Processes input controls, disabling fire/attack input if damagedDisableAttackTime is
  active. Prevents the dog from attacking immediately after taking melee damage.
@@ -439,14 +439,14 @@ Processes input controls, disabling fire/attack input if damagedDisableAttackTim
 ### Methods
 
 <a id="environmental-interaction-methods-canpassthroughbarriers"></a>
-#### CanPassThroughBarriers
+#### `protected override bool CanPassThroughBarriers()`
 
 Determines if the dog can pass through barrier blocks. Returns true when dead,
  knocked back with sufficient force (>1 horizontal blast), blinded, or scared,
  allowing passage through normally solid barriers.
 
 **Returns:**
-- True if the dog can pass through barriers in its current state
+- `bool`: True if the dog can pass through barriers in its current state
 
 ---
 
@@ -457,7 +457,7 @@ Determines if the dog can pass through barrier blocks. Returns true when dead,
 ### Methods
 
 <a id="audio-system-methods-playgreetingsound"></a>
-#### PlayGreetingSound
+#### `public override void PlayGreetingSound()`
 
 Plays greeting/alert sound and bothers nearby mooks within 80 horizontal and 32
  vertical units. Alerts 5 nearby enemies to the player's presence when the dog spots
@@ -466,7 +466,7 @@ Plays greeting/alert sound and bothers nearby mooks within 80 horizontal and 32
 ---
 
 <a id="audio-system-methods-playjumpsound"></a>
-#### PlayJumpSound
+#### `protected override void PlayJumpSound()`
 
 Plays the special2 sound effect when jumping, with randomized pitch between 0.94 and
  1.06 for variation. Creates more natural jump sound variety.
@@ -480,7 +480,7 @@ Plays the special2 sound effect when jumping, with randomized pitch between 0.94
 ### Methods
 
 <a id="unit-management-methods-registerunit"></a>
-#### RegisterUnit
+#### `public override void RegisterUnit()`
 
 Registers this MookDog with the game's unit tracking system. Uses simplified
  registration without networking features for reliable modding compatibility.
@@ -494,18 +494,18 @@ Registers this MookDog with the game's unit tracking system. Uses simplified
 ### Methods
 
 <a id="ai-awareness-methods-fetchobject"></a>
-#### FetchObject
+#### `public override void FetchObject(Transform fetchObject)`
 
 Directs the dog's AI to fetch or pursue a specific object. Delegates the fetch
  behavior to the enemyAI component if available.
 
 **Parameters:**
-- **fetchObject** (`Transform`): The transform of the object to fetch
+- **Transform fetchObject**: The transform of the object to fetch
 
 ---
 
 <a id="ai-awareness-methods-getenemymovement"></a>
-#### GetEnemyMovement
+#### `protected override void GetEnemyMovement()`
 
 Calculates AI-driven movement patterns, disabling attack behavior if
  damagedDisableAttackTime is active. Ensures the dog retreats briefly after taking
@@ -517,7 +517,7 @@ Calculates AI-driven movement patterns, disabling attack behavior if
 ### Fields
 
 <a id="ai-awareness-fields-awaremegarunspeed"></a>
-#### awareMegaRunSpeed
+#### `public float awareMegaRunSpeed = 135f`
 
 Movement speed for MegaDogs when alerted to player presence. Set to 135 units per
  second. Applied when the enemy AI is alerted and useNewFrames is true (indicating
@@ -527,7 +527,7 @@ Movement speed for MegaDogs when alerted to player presence. Set to 135 units pe
 ---
 
 <a id="ai-awareness-fields-awarerunspeed"></a>
-#### awareRunSpeed
+#### `public float awareRunSpeed = 130f`
 
 Movement speed for regular MookDogs when alerted to player presence. Set to 130
  units per second. Used when the enemy AI is in an alerted state and useNewFrames is
@@ -537,7 +537,7 @@ Movement speed for regular MookDogs when alerted to player presence. Set to 130
 ---
 
 <a id="ai-awareness-fields-unawaremegarunspeed"></a>
-#### unawareMegaRunSpeed
+#### `public float unawareMegaRunSpeed = 125f`
 
 Default patrol movement speed for MegaDogs when not alerted. Set to 125 units per
  second. Applied during patrol when useNewFrames is true but the AI isn't alerted.
@@ -547,7 +547,7 @@ Default patrol movement speed for MegaDogs when not alerted. Set to 125 units pe
 ---
 
 <a id="ai-awareness-fields-unawarerunspeed"></a>
-#### unawareRunSpeed
+#### `public float unawareRunSpeed = 120f`
 
 Default patrol movement speed for regular MookDogs when not alerted. Set to 120
  units per second. Used during normal patrol behavior when the AI hasn't detected

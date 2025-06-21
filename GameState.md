@@ -75,7 +75,7 @@
 ### Properties
 
 <a id="core-singleton--instance-management-properties-instance"></a>
-#### Instance
+#### `public static GameState Instance { get; set; }`
 
 Gets the singleton instance of the GameState class, creating it if it doesn't exist.
  This singleton manages persistent game state across all scenes.
@@ -83,7 +83,7 @@ Gets the singleton instance of the GameState class, creating it if it doesn't ex
 ---
 
 <a id="core-singleton--instance-management-properties-sessionid"></a>
-#### sessionID
+#### `public byte sessionID { get; set; }`
 
 Gets or sets the current network session ID. Used to maintain session continuity
  across scene transitions in multiplayer games.
@@ -94,7 +94,7 @@ Gets or sets the current network session ID. Used to maintain session continuity
 ### Fields
 
 <a id="core-singleton--instance-management-fields-instance"></a>
-#### instance
+#### `private static GameState instance`
 
 Private static field holding the singleton instance of GameState. Accessed through
  the Instance property.
@@ -102,7 +102,7 @@ Private static field holding the singleton instance of GameState. Accessed throu
 ---
 
 <a id="core-singleton--instance-management-fields-sessionid2"></a>
-#### sessionID2
+#### `private byte sessionID2 = byte.MaxValue`
 
 Private backing field for the sessionID property. Stores the network session
  identifier. Defaults to byte.MaxValue.
@@ -116,7 +116,7 @@ Private backing field for the sessionID property. Stores the network session
 ### Properties
 
 <a id="campaign--level-properties-campaignname"></a>
-#### campaignName
+#### `public string campaignName { get; set; }`
 
 Gets or sets the name of the current campaign being played. Used to track which
  campaign the player is in across level transitions.
@@ -127,7 +127,7 @@ Gets or sets the name of the current campaign being played. Used to track which
 ### Fields
 
 <a id="campaign--level-fields-campaignname"></a>
-#### _campaignName
+#### `public string _campaignName`
 
 Public backing field for the campaignName property. Stores the current campaign
  name.
@@ -135,7 +135,7 @@ Public backing field for the campaignName property. Stores the current campaign
 ---
 
 <a id="campaign--level-fields-customlevelid"></a>
-#### customLevelID
+#### `public string customLevelID = string.Empty`
 
 The unique identifier for custom levels. Used when loading user-created content from
  Steam Workshop or Playtomic.
@@ -143,7 +143,7 @@ The unique identifier for custom levels. Used when loading user-created content 
 ---
 
 <a id="campaign--level-fields-levelnumber"></a>
-#### levelNumber
+#### `public int levelNumber`
 
 The current level number within the campaign. Used to track progression and
  determine which level to load.
@@ -151,7 +151,7 @@ The current level number within the campaign. Used to track progression and
 ---
 
 <a id="campaign--level-fields-loadcustomcampaign"></a>
-#### loadCustomCampaign
+#### `public bool loadCustomCampaign`
 
 Flag indicating whether the game should load a custom campaign (user-created
  content) rather than built-in campaigns.
@@ -165,7 +165,7 @@ Flag indicating whether the game should load a custom campaign (user-created
 ### Methods
 
 <a id="core-state-management-methods-apply"></a>
-#### Apply
+#### `public void Apply()`
 
 Applies the current GameState values to their respective game systems. Sets the
  static instance, updates network session ID, level editor state, checkpoint data,
@@ -174,7 +174,7 @@ Applies the current GameState values to their respective game systems. Sets the
 ---
 
 <a id="core-state-management-methods-clearsupercheckpointstatus"></a>
-#### ClearSuperCheckPointStatus
+#### `public void ClearSuperCheckPointStatus()`
 
 Clears all super checkpoint related data, resetting the load offsets and checkpoint
  position. Called when starting fresh or when checkpoint data should be discarded.
@@ -182,7 +182,7 @@ Clears all super checkpoint related data, resetting the load offsets and checkpo
 ---
 
 <a id="core-state-management-methods-fullrefresh"></a>
-#### FullRefresh
+#### `public void FullRefresh()`
 
 Performs a complete refresh of the GameState by pulling current values from various
  game systems. Updates session ID, scene name, level editor status, publish run data,
@@ -192,7 +192,7 @@ Performs a complete refresh of the GameState by pulling current values from vari
 ---
 
 <a id="core-state-management-methods-pickrandomseed"></a>
-#### PickRandomSeed
+#### `public void PickRandomSeed()`
 
 Generates a new random seed based on the current time's millisecond value. Called
  during GameState construction and when a new random seed is needed.
@@ -200,7 +200,7 @@ Generates a new random seed based on the current time's millisecond value. Calle
 ---
 
 <a id="core-state-management-methods-resettodefault"></a>
-#### ResetToDefault
+#### `public void ResetToDefault()`
 
 Resets all GameState values to their default states. This includes clearing scene
  data, campaign info, game modes, level editor status, and checkpoint data. Commonly
@@ -209,7 +209,7 @@ Resets all GameState values to their default states. This includes clearing scen
 ---
 
 <a id="core-state-management-methods-selectiverefresh"></a>
-#### SelectiveRefresh
+#### `public void SelectiveRefresh()`
 
 Performs a selective refresh of the GameState, updating only session ID, scene name,
  level editor status, and publish run data. Does not update checkpoint-related data.
@@ -218,14 +218,14 @@ Performs a selective refresh of the GameState, updating only session ID, scene n
 ---
 
 <a id="core-state-management-methods-tostring"></a>
-#### ToString
+#### `public override string ToString()`
 
 Returns a formatted string representation of all GameState values for debugging
  purposes. Includes scene info, campaign data, session details, game modes,
  checkpoint status, and other state information.
 
 **Returns:**
-- A multi-line string containing all GameState values formatted for debug output.
+- `string`: A multi-line string containing all GameState values formatted for debug output.
 
 ---
 
@@ -236,49 +236,49 @@ Returns a formatted string representation of all GameState values for debugging
 ### Methods
 
 <a id="scene-transition-methods-fadetonextscene"></a>
-#### FadeToNextScene
+#### `public static void FadeToNextScene(string nextScene = "")`
 
 Initiates a fade transition to the next scene. Blocks input during the fade, sets up
  the scene to load, and triggers the fade effect. Disables audio low pass filter for
  the transition.
 
 **Parameters:**
-- **nextScene** (`string`): Optional scene name to load. If empty, uses the scene stored in GameState.sceneToLoad.
+- **string nextScene**: Optional scene name to load. If empty, uses the scene stored in GameState.sceneToLoad.
 
 ---
 
 <a id="scene-transition-methods-gobacktofreshmainmenufromanywhere"></a>
-#### GoBackToFreshMainMenuFromAnywhere
+#### `public static bool GoBackToFreshMainMenuFromAnywhere()`
 
 Attempts to return to the main menu from any game screen or state. Handles different
  scenarios including being in menus, world map, hero select, or during loading.
  Returns false if unable to determine current state.
 
 **Returns:**
-- True if successfully initiated return to main menu, false if current state couldn't be determined.
+- `bool`: True if successfully initiated return to main menu, false if current state couldn't be determined.
 
 ---
 
 <a id="scene-transition-methods-loadlevel"></a>
-#### LoadLevel
+#### `public static void LoadLevel(string nextScene = "")`
 
 Loads the specified level or scene, handling all necessary setup including network
  handshakes, scene type detection, and custom campaign loading. This is the main
  method for transitioning between game scenes.
 
 **Parameters:**
-- **nextScene** (`string`): Optional scene name to load. If empty, uses the scene stored in GameState.sceneToLoad.
+- **string nextScene**: Optional scene name to load. If empty, uses the scene stored in GameState.sceneToLoad.
 
 ---
 
 <a id="scene-transition-methods-oncustomlevelload"></a>
-#### OnCustomLevelLoad
+#### `private static void OnCustomLevelLoad(Campaign camp)`
 
 Callback method invoked when a custom level finishes loading from Playtomic. Sets
  the loaded campaign as current and initiates the scene transition.
 
 **Parameters:**
-- **camp** (`Campaign`): The campaign data that was loaded from the online service.
+- **Campaign camp**: The campaign data that was loaded from the online service.
 
 ---
 
@@ -286,7 +286,7 @@ Callback method invoked when a custom level finishes loading from Playtomic. Set
 ### Properties
 
 <a id="scene-transition-properties-scenetoload"></a>
-#### sceneToLoad
+#### `public string sceneToLoad { get; set; }`
 
 Gets or sets the name of the scene that should be loaded next. This property is used
  to coordinate scene transitions throughout the game.
@@ -297,7 +297,7 @@ Gets or sets the name of the scene that should be loaded next. This property is 
 ### Fields
 
 <a id="scene-transition-fields-blockinputforfade"></a>
-#### _blockInputForFade
+#### `private static bool _blockInputForFade`
 
 Tracks whether input was blocked specifically for scene fade transitions. Used to
  properly restore input state after fade operations complete.
@@ -305,7 +305,7 @@ Tracks whether input was blocked specifically for scene fade transitions. Used t
 ---
 
 <a id="scene-transition-fields-scenetoload"></a>
-#### _sceneToLoad
+#### `private string _sceneToLoad = string.Empty`
 
 Private backing field for the sceneToLoad property. Stores the name of the next
  scene to load.
@@ -319,7 +319,7 @@ Private backing field for the sceneToLoad property. Stores the name of the next
 ### Fields
 
 <a id="level-editor-fields-gamemode"></a>
-#### gameMode
+#### `public GameMode gameMode = GameMode.NotSet`
 
 The current game mode (Campaign, ExplosionRun, DeathMatch, BroDown, SuicideHorde,
  Cutscene, Race, or NotSet). Determines gameplay rules and objectives for the current
@@ -328,7 +328,7 @@ The current game mode (Campaign, ExplosionRun, DeathMatch, BroDown, SuicideHorde
 ---
 
 <a id="level-editor-fields-leveleditoractive"></a>
-#### levelEditorActive
+#### `public bool levelEditorActive`
 
 Indicates whether the level editor is currently active. Synchronized with
  LevelEditorGUI.levelEditorActive during state refresh operations.
@@ -336,7 +336,7 @@ Indicates whether the level editor is currently active. Synchronized with
 ---
 
 <a id="level-editor-fields-loadmode"></a>
-#### loadMode
+#### `public MapLoadMode loadMode = MapLoadMode.NotSet`
 
 Specifies how the map should be loaded (Campaign, LoadFromMapdata, LoadFromFile,
  Generated, or NotSet). This determines the loading strategy when transitioning to a
@@ -345,7 +345,7 @@ Specifies how the map should be loaded (Campaign, LoadFromMapdata, LoadFromFile,
 ---
 
 <a id="level-editor-fields-publishrun"></a>
-#### publishRun
+#### `public bool publishRun`
 
 Indicates whether the current session is a publish run for testing a level before
  uploading. Synchronized with GameModeController.publishRun during state refresh
@@ -354,7 +354,7 @@ Indicates whether the current session is a publish run for testing a level befor
 ---
 
 <a id="level-editor-fields-publishrunsuccessful"></a>
-#### publishRunSuccessful
+#### `public bool publishRunSuccessful`
 
 Indicates whether the publish run was completed successfully. Synchronized with
  LevelEditorGUI.publishRunSuccessful during state refresh operations.
@@ -368,7 +368,7 @@ Indicates whether the publish run was completed successfully. Synchronized with
 ### Fields
 
 <a id="world-map--navigation-fields-immediatelygotocustomcampaign"></a>
-#### immediatelyGoToCustomCampaign
+#### `public bool immediatelyGoToCustomCampaign`
 
 Flag to bypass menus and immediately load a custom campaign. Used for quick-loading
  user-created content from various menu screens.
@@ -376,7 +376,7 @@ Flag to bypass menus and immediately load a custom campaign. Used for quick-load
 ---
 
 <a id="world-map--navigation-fields-returntoworldmap"></a>
-#### returnToWorldMap
+#### `public bool returnToWorldMap`
 
 Flag indicating whether the game should return to the world map after the current
  level. Used to control navigation flow between levels and the campaign map.
@@ -384,7 +384,7 @@ Flag indicating whether the game should return to the world map after the curren
 ---
 
 <a id="world-map--navigation-fields-startnewworldmapgame"></a>
-#### startNewWorldMapGame
+#### `public bool startNewWorldMapGame`
 
 Flag indicating whether to start a new world map campaign game. Used when initiating
  a fresh campaign playthrough from the main menu.
@@ -398,7 +398,7 @@ Flag indicating whether to start a new world map campaign game. Used when initia
 ### Fields
 
 <a id="checkpoint--spawn-management-fields-nextxloadoffset"></a>
-#### nextXLoadOffset
+#### `public int nextXLoadOffset`
 
 The X-axis offset for the next map load position. Used with super checkpoints to
  determine spawn location when continuing from a checkpoint.
@@ -406,7 +406,7 @@ The X-axis offset for the next map load position. Used with super checkpoints to
 ---
 
 <a id="checkpoint--spawn-management-fields-nextyloadoffset"></a>
-#### nextYLoadOffset
+#### `public int nextYLoadOffset`
 
 The Y-axis offset for the next map load position. Used with super checkpoints to
  determine spawn location when continuing from a checkpoint.
@@ -414,7 +414,7 @@ The Y-axis offset for the next map load position. Used with super checkpoints to
 ---
 
 <a id="checkpoint--spawn-management-fields-persistpastlevelload"></a>
-#### persistPastLevelLoad
+#### `public bool persistPastLevelLoad`
 
 Determines whether certain game elements should persist when loading a new level.
  Used to maintain continuity for specific objects or state across level transitions.
@@ -422,7 +422,7 @@ Determines whether certain game elements should persist when loading a new level
 ---
 
 <a id="checkpoint--spawn-management-fields-startfromsupercheckpoint"></a>
-#### startFromSuperCheckPoint
+#### `public bool startFromSuperCheckPoint`
 
 Indicates whether the level should start from a super checkpoint position. When
  true, uses superCheckpointStartPos to determine spawn location.
@@ -430,7 +430,7 @@ Indicates whether the level should start from a super checkpoint position. When
 ---
 
 <a id="checkpoint--spawn-management-fields-supercheckpointstartpos"></a>
-#### superCheckpointStartPos
+#### `public GridPoint superCheckpointStartPos = new GridPoint()`
 
 The grid position where players should spawn when starting from a super checkpoint.
  Only used when startFromSuperCheckPoint is true.
@@ -444,7 +444,7 @@ The grid position where players should spawn when starting from a super checkpoi
 ### Properties
 
 <a id="save-game--progress-properties-hardcoremode"></a>
-#### hardCoreMode
+#### `public bool hardCoreMode { get; set; }`
 
 Gets whether the game is currently in hardcore mode (Iron Bro mode). This mode
  features permanent death and is only available in world map campaigns.
@@ -452,7 +452,7 @@ Gets whether the game is currently in hardcore mode (Iron Bro mode). This mode
 ---
 
 <a id="save-game--progress-properties-hardmode"></a>
-#### hardMode
+#### `public bool hardMode { get; set; }`
 
 Gets whether the game is currently in hard mode. Returns the world map hard mode
  status if in a world map campaign, otherwise returns arcade hard mode status.
@@ -463,7 +463,7 @@ Gets whether the game is currently in hard mode. Returns the world map hard mode
 ### Fields
 
 <a id="save-game--progress-fields-arcadehardmode"></a>
-#### arcadeHardMode
+#### `public bool arcadeHardMode`
 
 Hard mode setting for arcade (non-world map) game modes. Used when
  currentWorldmapSave is null or not in a world map campaign.
@@ -471,7 +471,7 @@ Hard mode setting for arcade (non-world map) game modes. Used when
 ---
 
 <a id="save-game--progress-fields-currentworldmapsave"></a>
-#### currentWorldmapSave
+#### `public WorldMapProgressSaveSlot currentWorldmapSave`
 
 The current world map save slot data containing campaign progress. Holds information
  about unlocked levels, collected items, and difficulty settings for the active
@@ -486,7 +486,7 @@ The current world map save slot data containing campaign progress. Holds informa
 ### Fields
 
 <a id="map-generation-fields-mapgenseed"></a>
-#### mapGenSeed
+#### `public int mapGenSeed`
 
 The seed value used for procedural map generation when useRandomMapGenSeed is true.
  Allows for reproducible randomly generated levels.
@@ -494,7 +494,7 @@ The seed value used for procedural map generation when useRandomMapGenSeed is tr
 ---
 
 <a id="map-generation-fields-randomseed"></a>
-#### randomSeed
+#### `public int randomSeed = 1`
 
 The random seed used for level generation and other randomized game elements. Used
  to ensure consistency in procedural generation.
@@ -502,7 +502,7 @@ The random seed used for level generation and other randomized game elements. Us
 ---
 
 <a id="map-generation-fields-userandommapgenseed"></a>
-#### useRandomMapGenSeed
+#### `public bool useRandomMapGenSeed`
 
 Determines whether to use a specific seed for map generation. When true, uses
  mapGenSeed value; when false, uses default generation behavior.

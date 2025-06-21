@@ -46,50 +46,50 @@
 ### Methods
 
 <a id="position--physics-methods-setposition"></a>
-#### SetPosition
+#### `public virtual void SetPosition(Vector3 pos)`
 
 Sets the object's world position to the specified coordinates while preserving the
  current Z position. Updates the internal X and Y fields to match the new transform
  position.
 
 **Parameters:**
-- **pos** (`Vector3`): The new position vector (only X and Y components are used, Z is preserved from current transform)
+- **Vector3 pos**: The new position vector (only X and Y components are used, Z is preserved from current transform)
 
 ---
 
 <a id="position--physics-methods-setspeed"></a>
-#### SetSpeed
+#### `public virtual void SetSpeed(float xi, float yi)`
 
 Virtual method for setting the object's velocity. Base implementation is empty -
  derived classes should override to implement velocity changes.
 
 **Parameters:**
-- **xi** (`float`): The horizontal velocity component
-- **yi** (`float`): The vertical velocity component
+- **float xi**: The horizontal velocity component
+- **float yi**: The vertical velocity component
 
 ---
 
 <a id="position--physics-methods-setxy"></a>
-#### SetXY
+#### `public void SetXY(Transform t)`
 
 Updates the internal X and Y coordinate fields directly without modifying the
  transform position. This method only updates the backing fields for the X and Y
  properties.
 
 **Parameters:**
-- **x** (`float`): The new X coordinate value to store
-- **y** (`float`): The new Y coordinate value to store
+- **float x**: The new X coordinate value to store
+- **float y**: The new Y coordinate value to store
 
 ---
 
 <a id="position--physics-methods-setxy"></a>
-#### SetXY
+#### `public void SetXY(Transform t)`
 
 Convenience method that extracts the X and Y position from a transform and calls
  SetXY(float, float) to update the internal coordinate fields.
 
 **Parameters:**
-- **t** (`Transform`): The transform whose position will be used to set the X and Y coordinates
+- **Transform t**: The transform whose position will be used to set the X and Y coordinates
 
 ---
 
@@ -97,7 +97,7 @@ Convenience method that extracts the X and Y position from a transform and calls
 ### Properties
 
 <a id="position--physics-properties-x"></a>
-#### X
+#### `public float X { get; set; }`
 
 Gets or sets the object's X position coordinate. This property provides access to
  the private x field which stores the horizontal position.
@@ -105,7 +105,7 @@ Gets or sets the object's X position coordinate. This property provides access t
 ---
 
 <a id="position--physics-properties-y"></a>
-#### Y
+#### `public float Y { get; set; }`
 
 Gets or sets the object's Y position coordinate. This property provides access to
  the private y field which stores the vertical position.
@@ -116,7 +116,7 @@ Gets or sets the object's Y position coordinate. This property provides access t
 ### Fields
 
 <a id="position--physics-fields-x"></a>
-#### x
+#### `private float x`
 
 Private backing field that stores the object's X coordinate position. Serialized for
  persistence and accessed through the X property.
@@ -124,7 +124,7 @@ Private backing field that stores the object's X coordinate position. Serialized
 ---
 
 <a id="position--physics-fields-xi"></a>
-#### xI
+#### `public float xI`
 
 The object's horizontal velocity component. Used for physics calculations and
  movement updates in derived classes.
@@ -132,7 +132,7 @@ The object's horizontal velocity component. Used for physics calculations and
 ---
 
 <a id="position--physics-fields-y"></a>
-#### y
+#### `private float y`
 
 Private backing field that stores the object's Y coordinate position. Serialized for
  persistence and accessed through the Y property.
@@ -140,7 +140,7 @@ Private backing field that stores the object's Y coordinate position. Serialized
 ---
 
 <a id="position--physics-fields-yi"></a>
-#### yI
+#### `public float yI`
 
 The object's vertical velocity component. Used for physics calculations and movement
  updates in derived classes.
@@ -154,30 +154,30 @@ The object's vertical velocity component. Used for physics calculations and move
 ### Methods
 
 <a id="environmental-interaction-methods-attachme"></a>
-#### AttachMe
+#### `public virtual void AttachMe(Transform t)`
 
 Attaches another GameObject to this object by adding it to the otherAttachments
  list. Used by the attachment system to track objects that are connected to this one.
 
 **Parameters:**
-- **t** (`Transform`): The transform of the GameObject to attach
+- **Transform t**: The transform of the GameObject to attach
 
 ---
 
 <a id="environmental-interaction-methods-crumblebridge"></a>
-#### CrumbleBridge
+#### `public virtual void CrumbleBridge(float chance)`
 
 Virtual method that triggers a bridge crumbling event. The base implementation only
  invokes the OnCrumbleBridge event if handlers are subscribed. Derived classes can
  override to add specific crumbling behavior.
 
 **Parameters:**
-- **chance** (`float`): The probability or intensity of the crumbling effect (unused in base implementation)
+- **float chance**: The probability or intensity of the crumbling effect (unused in base implementation)
 
 ---
 
 <a id="environmental-interaction-methods-disturb"></a>
-#### Disturb
+#### `public virtual void Disturb()`
 
 Triggers a disturbance event on this object. If the object has a chain anchor, it
  collapses the chain. Then invokes the OnDisturb event if any handlers are
@@ -186,7 +186,7 @@ Triggers a disturbance event on this object. If the object has a chain anchor, i
 ---
 
 <a id="environmental-interaction-methods-hideotherattachments"></a>
-#### HideOtherAttachments
+#### `public void HideOtherAttachments()`
 
 Hides all attached objects by sending them a "Collapse" message and deactivating
  their GameObjects. Iterates through the otherAttachments list and processes each
@@ -198,7 +198,7 @@ Hides all attached objects by sending them a "Collapse" message and deactivating
 ### Fields
 
 <a id="environmental-interaction-fields-chainanchor"></a>
-#### chainAnchor
+#### `public ChainAnchor chainAnchor`
 
 Reference to a ChainAnchor component that can connect this object to chains or
  ropes. When the object is disturbed, the chain anchor will collapse if present.
@@ -206,7 +206,7 @@ Reference to a ChainAnchor component that can connect this object to chains or
 ---
 
 <a id="environmental-interaction-fields-collapsed"></a>
-#### collapsed
+#### `public bool collapsed`
 
 Flag indicating whether this object has collapsed or fallen. Used by environmental
  systems to track the state of destructible or physics-enabled objects.
@@ -214,7 +214,7 @@ Flag indicating whether this object has collapsed or fallen. Used by environment
 ---
 
 <a id="environmental-interaction-fields-otherattachments"></a>
-#### otherAttachments
+#### `public List<GameObject> otherAttachments = new List<GameObject>()`
 
 List of GameObjects that are attached to this object. Used by the attachment system
  to track and manage connected objects. Initialized as an empty list.
@@ -228,38 +228,38 @@ List of GameObjects that are attached to this object. Used by the attachment sys
 ### Methods
 
 <a id="character-state--effects-methods-forgetplayer"></a>
-#### ForgetPlayer
+#### `public virtual void ForgetPlayer(int playerNum, bool confuseMooks, bool amuseMooks)`
 
 Virtual method called when a player should be forgotten by this object. Base
  implementation is empty - derived classes override to implement AI behavior changes
  when players die or disconnect.
 
 **Parameters:**
-- **playerNum** (`int`): The player number (0-3) that should be forgotten
-- **confuseMooks** (`bool`): If true, mooks should become confused instead of simply forgetting the player
-- **amuseMooks** (`bool`): If true, mooks should laugh at the dead player instead of forgetting them
+- **int playerNum**: The player number (0-3) that should be forgotten
+- **bool confuseMooks**: If true, mooks should become confused instead of simply forgetting the player
+- **bool amuseMooks**: If true, mooks should laugh at the dead player instead of forgetting them
 
 ---
 
 <a id="character-state--effects-methods-gethealthpercentage"></a>
-#### GetHealthPercentage
+#### `public virtual float GetHealthPercentage()`
 
 Calculates the object's health as a percentage of its maximum health. Returns a
  value between 0 and 1, clamped to prevent invalid percentages.
 
 **Returns:**
-- The health percentage as a float between 0.0 (dead) and 1.0 (full health)
+- `float`: The health percentage as a float between 0.0 (dead) and 1.0 (full health)
 
 ---
 
 <a id="character-state--effects-methods-isalive"></a>
-#### IsAlive
+#### `public virtual bool IsAlive()`
 
 Checks if the object is still alive based on its health value. Returns true if
  health is greater than 0, false otherwise.
 
 **Returns:**
-- True if the object has health remaining (health > 0), false if dead or destroyed
+- `bool`: True if the object has health remaining (health > 0), false if dead or destroyed
 
 ---
 
@@ -267,7 +267,7 @@ Checks if the object is still alive based on its health value. Returns true if
 ### Fields
 
 <a id="character-state--effects-fields-destroyed"></a>
-#### destroyed
+#### `public bool destroyed`
 
 Flag indicating whether this object has been destroyed. Used to prevent multiple
  destruction calls and to track object lifecycle state.
@@ -275,7 +275,7 @@ Flag indicating whether this object has been destroyed. Used to prevent multiple
 ---
 
 <a id="character-state--effects-fields-health"></a>
-#### health
+#### `public int health = 3`
 
 The object's current health points. Defaults to 3. When health reaches 0 or below,
  the object is considered dead as determined by IsAlive().
@@ -283,7 +283,7 @@ The object's current health points. Defaults to 3. When health reaches 0 or belo
 ---
 
 <a id="character-state--effects-fields-maxhealth"></a>
-#### maxHealth
+#### `public int maxHealth = -1`
 
 The object's maximum health capacity used for calculating health percentage.
  Defaults to -1, which should be set by derived classes to an appropriate value.
@@ -291,7 +291,7 @@ The object's maximum health capacity used for calculating health percentage.
 ---
 
 <a id="character-state--effects-fields-protectedfromdestruction"></a>
-#### protectedFromDestruction
+#### `public bool protectedFromDestruction`
 
 When true, prevents this object from being destroyed by normal damage or destruction
  calls. Used for invincible objects or during special game states.
@@ -305,7 +305,7 @@ When true, prevents this object from being destroyed by normal damage or destruc
 ### Fields
 
 <a id="helper--utility-fields-predabrotarget"></a>
-#### predabroTarget
+#### `public PredabroTarget predabroTarget`
 
 Reference to a PredabroTarget component used by the Predabro enemy type for
  targeting logic. Hidden in inspector as it's managed programmatically.

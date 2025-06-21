@@ -72,7 +72,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-ondestroy"></a>
-#### OnDestroy
+#### `protected override void OnDestroy()`
 
 Removes this satchel pack from the global registry when destroyed. Calls
  Map.RemoveSachelPack to ensure the projectile is properly unregistered from game
@@ -81,7 +81,7 @@ Removes this satchel pack from the global registry when destroyed. Calls
 ---
 
 <a id="unity-lifecycle--setup-methods-update"></a>
-#### Update
+#### `protected override void Update()`
 
 Frame update that applies gravity to non-stuck projectiles and handles rotation
  updates. Checks if the satchel is stuck to any surface (up, left, or right) and only
@@ -97,7 +97,7 @@ Frame update that applies gravity to non-stuck projectiles and handles rotation
 ### Methods
 
 <a id="combat--damage-methods-death"></a>
-#### Death
+#### `public override void Death()`
 
 Handles satchel pack destruction by notifying any object that has swallowed it
  before calling base death behavior. If this satchel has been swallowed by an object
@@ -107,7 +107,7 @@ Handles satchel pack destruction by notifying any object that has swallowed it
 ---
 
 <a id="combat--damage-methods-hitfragile"></a>
-#### HitFragile
+#### `protected override void HitFragile()`
 
 Handles collisions with fragile/destructible objects like doors and crates. Performs
  a raycast in the projectile's direction to detect fragile layer objects. For doors,
@@ -117,7 +117,7 @@ Handles collisions with fragile/destructible objects like doors and crates. Perf
 ---
 
 <a id="combat--damage-methods-hitprojectiles"></a>
-#### HitProjectiles
+#### `protected override void HitProjectiles()`
 
 Processes projectile-on-projectile collisions that can trigger early detonation.
  Manages a hit delay timer to prevent multiple hits in quick succession. When hit by
@@ -128,7 +128,7 @@ Processes projectile-on-projectile collisions that can trigger early detonation.
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `protected override void HitUnits()`
 
 Checks for unit collisions when the satchel pack impacts entities. Simply calls
  TryStickToUnit to attempt sticking to any unit at the current position. Overrides
@@ -137,7 +137,7 @@ Checks for unit collisions when the satchel pack impacts entities. Simply calls
 ---
 
 <a id="combat--damage-methods-makeeffects"></a>
-#### MakeEffects
+#### `protected override void MakeEffects(bool particles, float x, float y, bool useRayCast, Vector3 hitNormal, Vector3 point)`
 
 Creates the massive explosion effects when the satchel pack detonates. Generates
  multiple layers of fire, smoke, and explosion effects distributed within the blast
@@ -145,24 +145,24 @@ Creates the massive explosion effects when the satchel pack detonates. Generates
  the camera, and disturbs wildlife. Only executes once per explosion.
 
 **Parameters:**
-- **particles** (`bool`): Whether to create particle effects (not used in implementation)
-- **x** (`float`): X coordinate of the explosion center
-- **y** (`float`): Y coordinate of the explosion center
-- **useRayCast** (`bool`): Whether to use raycasting for effects (not used in implementation)
-- **hitNormal** (`Vector3`): Normal vector of the surface hit (not used in implementation)
-- **point** (`Vector3`): Point of impact (not used in implementation)
+- **bool particles**: Whether to create particle effects (not used in implementation)
+- **float x**: X coordinate of the explosion center
+- **float y**: Y coordinate of the explosion center
+- **bool useRayCast**: Whether to use raycasting for effects (not used in implementation)
+- **Vector3 hitNormal**: Normal vector of the surface hit (not used in implementation)
+- **Vector3 point**: Point of impact (not used in implementation)
 
 ---
 
 <a id="combat--damage-methods-rundamagebackground"></a>
-#### RunDamageBackground
+#### `protected override void RunDamageBackground(float t)`
 
 Overrides base projectile behavior to disable background damage. Satchel packs don't
  damage background elements during flight - they only cause damage through their
  explosion effect when detonating.
 
 **Parameters:**
-- **t** (`float`): Time delta (not used as method is empty)
+- **float t**: Time delta (not used as method is empty)
 
 ---
 
@@ -170,7 +170,7 @@ Overrides base projectile behavior to disable background damage. Satchel packs d
 ### Fields
 
 <a id="combat--damage-fields-blastforce"></a>
-#### blastForce
+#### `public float blastForce = 20f`
 
 Base explosion force multiplier for physics impulses. Multiplied by 40 when applied
  to create a final force of 800 units that launches units and debris away from the
@@ -179,7 +179,7 @@ Base explosion force multiplier for physics impulses. Multiplied by 40 when appl
 ---
 
 <a id="combat--damage-fields-fire1"></a>
-#### fire1
+#### `public FlickerFader fire1`
 
 Primary fire effect prefab for explosion visuals. Creates flickering flame effects
  distributed randomly within the blast radius. Multiple instances are spawned with
@@ -188,7 +188,7 @@ Primary fire effect prefab for explosion visuals. Creates flickering flame effec
 ---
 
 <a id="combat--damage-fields-range"></a>
-#### range
+#### `public float range = 28f`
 
 Explosion blast radius in world units. Determines the area of effect for damage,
  burning, and visual effects when the satchel pack detonates. Default value of 28
@@ -203,7 +203,7 @@ Explosion blast radius in world units. Determines the area of effect for damage,
 ### Methods
 
 <a id="special-abilities-methods-detachfromunit"></a>
-#### DetachFromUnit
+#### `public void DetachFromUnit()`
 
 Detaches the satchel pack from any unit it's stuck to and disables unit sticking.
  Called via RPC when the stuck unit dies and is moving slowly enough that the satchel
@@ -212,7 +212,7 @@ Detaches the satchel pack from any unit it's stuck to and disables unit sticking
 ---
 
 <a id="special-abilities-methods-nolongerswallowedbyobject"></a>
-#### NoLongerSwallowedByObject
+#### `public void NoLongerSwallowedByObject()`
 
 Clears the swallowed state when the satchel pack is no longer inside another object.
  Removes the reference to the swallowing object, preventing internal explosion damage
@@ -221,7 +221,7 @@ Clears the swallowed state when the satchel pack is no longer inside another obj
 ---
 
 <a id="special-abilities-methods-sticktounit"></a>
-#### StickToUnit
+#### `public void StickToUnit(Unit unit, Vector3 stucklocalPos)`
 
 Attaches the satchel pack to a unit at the specified local position. If the unit has
  enemy AI, triggers panic behavior for alerted enemies or shows a question bubble for
@@ -229,25 +229,25 @@ Attaches the satchel pack to a unit at the specified local position. If the unit
  clients.
 
 **Parameters:**
-- **unit** (`Unit`): The unit to stick to
-- **stucklocalPos** (`Vector3`): The local position on the unit where the satchel is attached
+- **Unit unit**: The unit to stick to
+- **Vector3 stucklocalPos**: The local position on the unit where the satchel is attached
 
 ---
 
 <a id="special-abilities-methods-swallowedbyobject"></a>
-#### SwallowedByObject
+#### `public void SwallowedByObject(GameObject gO)`
 
 Marks this satchel pack as being swallowed by another game object. Stores a
  reference to the swallowing object so that it can be notified to "ExplodeWithin"
  when the satchel detonates, causing internal damage to creatures that eat it.
 
 **Parameters:**
-- **gO** (`GameObject`): The GameObject that has swallowed this satchel pack
+- **GameObject gO**: The GameObject that has swallowed this satchel pack
 
 ---
 
 <a id="special-abilities-methods-trysticktounit"></a>
-#### TryStickToUnit
+#### `public virtual void TryStickToUnit(Unit unit, bool _stickToDeadUnit = false)`
 
 Attempts to stick the satchel pack to any living unit at its current position. Only
  executes if stickyToUnits is enabled, no unit is already stuck to, and this is the
@@ -257,15 +257,15 @@ Attempts to stick the satchel pack to any living unit at its current position. O
 ---
 
 <a id="special-abilities-methods-trysticktounit"></a>
-#### TryStickToUnit
+#### `public virtual void TryStickToUnit(Unit unit, bool _stickToDeadUnit = false)`
 
 Attempts to stick the satchel pack to a specific unit with optional dead unit
  sticking. If successful, plays the stuck sound effect, calculates the local
  attachment position, and synchronizes the attachment across all clients via RPC.
 
 **Parameters:**
-- **unit** (`Unit`): The unit to attempt sticking to
-- **_stickToDeadUnit** (`bool`): Whether the satchel should remain stuck to units after they die
+- **Unit unit**: The unit to attempt sticking to
+- **bool _stickToDeadUnit**: Whether the satchel should remain stuck to units after they die
 
 ---
 
@@ -273,7 +273,7 @@ Attempts to stick the satchel pack to a specific unit with optional dead unit
 ### Fields
 
 <a id="special-abilities-fields-objectthathasswallowedme"></a>
-#### objectThatHasSwallowedMe
+#### `protected GameObject objectThatHasSwallowedMe`
 
 Reference to a GameObject that has swallowed this satchel pack (like a worm enemy).
  When the satchel detonates while swallowed, it sends an "ExplodeWithin" message to
@@ -282,7 +282,7 @@ Reference to a GameObject that has swallowed this satchel pack (like a worm enem
 ---
 
 <a id="special-abilities-fields-sticktodeadunit"></a>
-#### stickToDeadUnit
+#### `private bool stickToDeadUnit`
 
 Controls whether the satchel remains attached to units after they die. When false
  (default), the satchel detaches if the dead unit's velocity drops below 100 units
@@ -291,7 +291,7 @@ Controls whether the satchel remains attached to units after they die. When fals
 ---
 
 <a id="special-abilities-fields-sticky"></a>
-#### sticky
+#### `public bool sticky`
 
 Master toggle for all sticky behavior including wall and unit sticking. When true,
  enables special spawn point checking that allows immediate wall attachment. When
@@ -300,7 +300,7 @@ Master toggle for all sticky behavior including wall and unit sticking. When tru
 ---
 
 <a id="special-abilities-fields-stickytounits"></a>
-#### stickyToUnits
+#### `public bool stickyToUnits`
 
 Enables unit sticking mechanics for this satchel pack. When true, the satchel will
  attempt to attach to any living unit it contacts. Automatically disabled when the
@@ -309,7 +309,7 @@ Enables unit sticking mechanics for this satchel pack. When true, the satchel wi
 ---
 
 <a id="special-abilities-fields-stuckleft"></a>
-#### stuckLeft
+#### `protected bool stuckLeft`
 
 Indicates the satchel is stuck to a wall on its left side. When true, the satchel
  maintains its position using raycasts to stay attached to the surface and stops all
@@ -318,7 +318,7 @@ Indicates the satchel is stuck to a wall on its left side. When true, the satche
 ---
 
 <a id="special-abilities-fields-stuckright"></a>
-#### stuckRight
+#### `protected bool stuckRight`
 
 Indicates the satchel is stuck to a wall on its right side. When true, position is
  locked to the wall surface using raycasts and all velocity is zeroed. Can stick to
@@ -327,7 +327,7 @@ Indicates the satchel is stuck to a wall on its right side. When true, position 
 ---
 
 <a id="special-abilities-fields-stucktolocalpos"></a>
-#### stuckTolocalPos
+#### `protected Vector3 stuckTolocalPos`
 
 Local position offset where the satchel is attached relative to the stuck unit's
  transform. Used with TransformPoint to maintain consistent attachment position as
@@ -336,7 +336,7 @@ Local position offset where the satchel is attached relative to the stuck unit's
 ---
 
 <a id="special-abilities-fields-stucktounit"></a>
-#### stuckToUnit
+#### `protected Unit stuckToUnit`
 
 Reference to the unit this satchel pack is currently attached to. When set, the
  satchel follows the unit's position and inherits its velocity. Cleared when the unit
@@ -345,7 +345,7 @@ Reference to the unit this satchel pack is currently attached to. When set, the
 ---
 
 <a id="special-abilities-fields-stuckup"></a>
-#### stuckUp
+#### `protected bool stuckUp`
 
 Indicates the satchel is stuck to a ceiling or overhead surface. Maintains position
  relative to the surface above using raycasts. Can stick to special surfaces like
@@ -360,7 +360,7 @@ Indicates the satchel is stuck to a ceiling or overhead surface. Maintains posit
 ### Methods
 
 <a id="position--physics-methods-applygravity"></a>
-#### ApplyGravity
+#### `protected virtual void ApplyGravity()`
 
 Applies downward gravitational acceleration to the satchel pack's velocity.
  Decreases Y velocity by 600 units per second squared, creating realistic falling
@@ -369,7 +369,7 @@ Applies downward gravitational acceleration to the satchel pack's velocity.
 ---
 
 <a id="position--physics-methods-checkspawnpoint"></a>
-#### CheckSpawnPoint
+#### `protected override void CheckSpawnPoint()`
 
 Validates and adjusts the spawn position to handle initial wall sticking for sticky
  satchels. For sticky satchels, checks for immediate wall collisions in the throw
@@ -379,7 +379,7 @@ Validates and adjusts the spawn position to handle initial wall sticking for sti
 ---
 
 <a id="position--physics-methods-fire"></a>
-#### Fire
+#### `public override void Fire(float x, float y, float xI, float yI, float _zOffset, int playerNum, MonoBehaviour FiredBy)`
 
 Initializes and launches the satchel pack projectile. Performs initial wall
  collision check, calls base fire method for standard setup, then registers the
@@ -387,18 +387,18 @@ Initializes and launches the satchel pack projectile. Performs initial wall
  pack registry for chain detonation systems.
 
 **Parameters:**
-- **x** (`float`): Starting X position
-- **y** (`float`): Starting Y position
-- **xI** (`float`): Initial X velocity
-- **yI** (`float`): Initial Y velocity
-- **_zOffset** (`float`): Z-axis offset for visual depth
-- **playerNum** (`int`): Player number who fired this projectile
-- **FiredBy** (`MonoBehaviour`): The MonoBehaviour that fired this projectile
+- **float x**: Starting X position
+- **float y**: Starting Y position
+- **float xI**: Initial X velocity
+- **float yI**: Initial Y velocity
+- **float _zOffset**: Z-axis offset for visual depth
+- **int playerNum**: Player number who fired this projectile
+- **MonoBehaviour FiredBy**: The MonoBehaviour that fired this projectile
 
 ---
 
 <a id="position--physics-methods-hitwalls"></a>
-#### HitWalls
+#### `protected override bool HitWalls()`
 
 Comprehensive wall collision detection and response system. For stuck satchels,
  maintains position relative to the stuck surface using raycasts. For flying
@@ -407,32 +407,32 @@ Comprehensive wall collision detection and response system. For stuck satchels,
  (bouncing). Updates position and velocity based on collision type.
 
 **Returns:**
-- True if wall processing should continue, false if stuck to a unit
+- `bool`: True if wall processing should continue, false if stuck to a unit
 
 ---
 
 <a id="position--physics-methods-makebounceeffect"></a>
-#### MakeBounceEffect
+#### `protected virtual void MakeBounceEffect(DirectionEnum direction, Vector3 pos)`
 
 Creates visual and audio effects when the satchel pack bounces off a surface.
  Override this method in derived classes to add bounce particles, sparks, or other
  impact effects at the specified position.
 
 **Parameters:**
-- **direction** (`DirectionEnum`): The direction the satchel bounced from
-- **pos** (`Vector3`): The world position where the bounce occurred
+- **DirectionEnum direction**: The direction the satchel bounced from
+- **Vector3 pos**: The world position where the bounce occurred
 
 ---
 
 <a id="position--physics-methods-runprojectile"></a>
-#### RunProjectile
+#### `protected override void RunProjectile(float t)`
 
 Main projectile update method that processes movement and physics. Calls the base
  implementation to handle standard projectile behavior including position updates,
  collision detection, and lifetime management.
 
 **Parameters:**
-- **t** (`float`): Delta time for this frame
+- **float t**: Delta time for this frame
 
 ---
 
@@ -440,7 +440,7 @@ Main projectile update method that processes movement and physics. Calls the bas
 ### Fields
 
 <a id="position--physics-fields-bouncexm"></a>
-#### bounceXM
+#### `public float bounceXM = 0.7f`
 
 Horizontal bounce dampening multiplier applied when the satchel impacts vertical
  walls. Default value of 0.7 means the satchel retains 70% of its horizontal speed
@@ -449,7 +449,7 @@ Horizontal bounce dampening multiplier applied when the satchel impacts vertical
 ---
 
 <a id="position--physics-fields-bounceym"></a>
-#### bounceYM
+#### `public float bounceYM = 0.3f`
 
 Vertical bounce dampening multiplier applied when the satchel impacts horizontal
  surfaces. Default value of 0.3 means the satchel retains 30% of its vertical
@@ -459,7 +459,7 @@ Vertical bounce dampening multiplier applied when the satchel impacts horizontal
 ---
 
 <a id="position--physics-fields-frictionm"></a>
-#### frictionM
+#### `public float frictionM = 0.4f`
 
 Ground friction multiplier applied to horizontal velocity when the satchel bounces
  on floors. Default value of 0.4 means horizontal speed is reduced to 40% on each
@@ -468,7 +468,7 @@ Ground friction multiplier applied to horizontal velocity when the satchel bounc
 ---
 
 <a id="position--physics-fields-heightoffground"></a>
-#### heightOffGround
+#### `public float heightOffGround = 2f`
 
 Offset distance in world units between the satchel's position and surfaces it sticks
  to. Default value of 2 units prevents the satchel from clipping into walls or
@@ -483,7 +483,7 @@ Offset distance in world units between the satchel's position and surfaces it st
 ### Methods
 
 <a id="audio-system-methods-playbouncesound"></a>
-#### PlayBounceSound
+#### `protected virtual void PlayBounceSound(float velocity)`
 
 Plays impact sound effects when the satchel pack bounces off surfaces. Sound volume
  is calculated based on total velocity, with a minimum threshold of 33 units/second
@@ -491,19 +491,19 @@ Plays impact sound effects when the satchel pack bounces off surfaces. Sound vol
  then multiplied by the bounceVolumeM modifier.
 
 **Parameters:**
-- **velocity** (`float`): The velocity component used for the bounce (not directly used, total velocity is calculated instead)
+- **float velocity**: The velocity component used for the bounce (not directly used, total velocity is calculated instead)
 
 ---
 
 <a id="audio-system-methods-playstucksound"></a>
-#### PlayStuckSound
+#### `protected virtual void PlayStuckSound(float v)`
 
 Plays the attachment sound effect when the satchel pack sticks to a surface or unit.
  Uses the special attack sound from the sound holder at the specified volume with 3D
  positioning at the satchel's current location.
 
 **Parameters:**
-- **v** (`float`): Volume level for the sound effect (typically 0.7f)
+- **float v**: Volume level for the sound effect (typically 0.7f)
 
 ---
 
@@ -511,7 +511,7 @@ Plays the attachment sound effect when the satchel pack sticks to a surface or u
 ### Fields
 
 <a id="audio-system-fields-bouncevolumem"></a>
-#### bounceVolumeM
+#### `public float bounceVolumeM = 1f`
 
 Master volume multiplier for bounce sound effects. Scales the calculated impact
  volume based on velocity, allowing different satchel types to have louder or quieter
@@ -526,7 +526,7 @@ Master volume multiplier for bounce sound effects. Scales the calculated impact
 ### Fields
 
 <a id="combat--damage-fields-continued-fields-explosion"></a>
-#### explosion
+#### `public Puff explosion`
 
 Main explosion puff effect prefab. Currently not used in the implementation but
  available for creating primary explosion visuals. The code uses shader explosions
@@ -535,7 +535,7 @@ Main explosion puff effect prefab. Currently not used in the implementation but
 ---
 
 <a id="combat--damage-fields-continued-fields-explosionsmall"></a>
-#### explosionSmall
+#### `public Puff explosionSmall`
 
 Small explosion puff effect prefab. Currently not used in the implementation but
  available for creating secondary explosion effects. The code uses shader explosions
@@ -544,7 +544,7 @@ Small explosion puff effect prefab. Currently not used in the implementation but
 ---
 
 <a id="combat--damage-fields-continued-fields-fire2"></a>
-#### fire2
+#### `public FlickerFader fire2`
 
 Secondary fire effect prefab for explosion visuals. Creates additional flickering
  flame effects that spawn alongside fire1 and fire3 to build dense fire coverage.
@@ -554,7 +554,7 @@ Secondary fire effect prefab for explosion visuals. Creates additional flickerin
 ---
 
 <a id="combat--damage-fields-continued-fields-fire3"></a>
-#### fire3
+#### `public FlickerFader fire3`
 
 Tertiary fire effect prefab for explosion visuals. Works with fire1 and fire2 to
  create layered flame effects. Spawns once with randomized position and delay,
@@ -563,7 +563,7 @@ Tertiary fire effect prefab for explosion visuals. Works with fire1 and fire2 to
 ---
 
 <a id="combat--damage-fields-continued-fields-hitprojectiledelay"></a>
-#### hitProjectileDelay
+#### `protected float hitProjectileDelay`
 
 Cooldown timer between projectile hit detections in seconds. Prevents multiple hits
  from being registered in rapid succession. Resets to 0.204s after each hit and
@@ -572,7 +572,7 @@ Cooldown timer between projectile hit detections in seconds. Prevents multiple h
 ---
 
 <a id="combat--damage-fields-continued-fields-projectilehitcount"></a>
-#### projectileHitCount
+#### `protected int projectileHitCount`
 
 Tracks how many times this satchel has been hit by other projectiles. Used to
  progressively shorten the fuse time with each hit - first hit reduces life to 0.4s,
@@ -581,7 +581,7 @@ Tracks how many times this satchel has been hit by other projectiles. Used to
 ---
 
 <a id="combat--damage-fields-continued-fields-smoke1"></a>
-#### smoke1
+#### `public Puff smoke1`
 
 Primary smoke puff effect for explosion atmosphere. Creates a single smoke cloud
  positioned randomly within 60% of the blast radius with a short delay (0-0.2s) and
@@ -590,7 +590,7 @@ Primary smoke puff effect for explosion atmosphere. Creates a single smoke cloud
 ---
 
 <a id="combat--damage-fields-continued-fields-smoke2"></a>
-#### smoke2
+#### `public Puff smoke2`
 
 Secondary smoke puff effect for explosion atmosphere. Spawns with longer delay
  (0-0.5s) than smoke1 and uses directional velocity to spread in a specific

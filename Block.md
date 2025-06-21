@@ -318,7 +318,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-doenabling"></a>
-#### DoEnabling
+#### `protected virtual void DoEnabling()`
 
 Updates the enabled state of this component based on ShouldEnable result. Optimizes
  performance by disabling blocks that don't need updates.
@@ -326,7 +326,7 @@ Updates the enabled state of this component based on ShouldEnable result. Optimi
 ---
 
 <a id="unity-lifecycle--setup-methods-firstframe"></a>
-#### FirstFrame
+#### `public virtual void FirstFrame()`
 
 Performs one-time initialization on the first frame after spawning. Caches sprite
  component and pixel data, deactivates all blood spray GameObjects, checks if the
@@ -337,7 +337,7 @@ Performs one-time initialization on the first frame after spawning. Caches sprit
 ---
 
 <a id="unity-lifecycle--setup-methods-fixedupdate"></a>
-#### FixedUpdate
+#### `protected virtual void FixedUpdate()`
 
 Unity FixedUpdate method for physics-timestep operations. Runs burn damage logic if
  the block is not destroyed.
@@ -345,7 +345,7 @@ Unity FixedUpdate method for physics-timestep operations. Runs burn damage logic
 ---
 
 <a id="unity-lifecycle--setup-methods-onspawned"></a>
-#### OnSpawned
+#### `public virtual void OnSpawned()`
 
 Called when the block is spawned into the game world. Initializes random generators,
  attachment lists, burn counter, layer masks, health values, grid position from
@@ -355,7 +355,7 @@ Called when the block is spawned into the game world. Initializes random generat
 ---
 
 <a id="unity-lifecycle--setup-methods-secondframe"></a>
-#### SecondFrame
+#### `public virtual void SecondFrame()`
 
 Placeholder for second frame initialization. Currently only sets a flag to prevent
  repeated execution but performs no other operations.
@@ -363,7 +363,7 @@ Placeholder for second frame initialization. Currently only sets a flag to preve
 ---
 
 <a id="unity-lifecycle--setup-methods-setuprandomgenerators"></a>
-#### SetupRandomGenerators
+#### `protected void SetupRandomGenerators()`
 
 Initializes the block's random number generators using the block's position as a
  seed. Creates separate generators for general randomness, collapse behavior, burning
@@ -373,18 +373,18 @@ Initializes the block's random number generators using the block's position as a
 ---
 
 <a id="unity-lifecycle--setup-methods-shouldenable"></a>
-#### ShouldEnable
+#### `protected virtual bool ShouldEnable()`
 
 Determines if this block component should be enabled based on current state. Returns
  true if burning, in destroy countdown, or being pushed.
 
 **Returns:**
-- True if the block needs active updates (burning, destroying, or being pushed)
+- `bool`: True if the block needs active updates (burning, destroying, or being pushed)
 
 ---
 
 <a id="unity-lifecycle--setup-methods-update"></a>
-#### Update
+#### `protected virtual void Update()`
 
 Unity Update method that handles time-based block behavior. Processes destroy
  countdown after block is destroyed, manages oil particle unsticking, runs push force
@@ -396,7 +396,7 @@ Unity Update method that handles time-based block behavior. Processes destroy
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-hasdonefirstframe"></a>
-#### hasDoneFirstFrame
+#### `protected bool hasDoneFirstFrame`
 
 Tracks whether the block has completed its first frame of initialization. Set to
  true in FirstFrame method. Used to ensure one-time setup operations are performed.
@@ -404,7 +404,7 @@ Tracks whether the block has completed its first frame of initialization. Set to
 ---
 
 <a id="unity-lifecycle--setup-fields-issetup"></a>
-#### isSetup
+#### `public bool isSetup`
 
 Tracks whether the block has completed its initialization through SetupBlock method.
  Set to true at the end of SetupBlock after neighbor references, position, and bounds
@@ -413,7 +413,7 @@ Tracks whether the block has completed its initialization through SetupBlock met
 ---
 
 <a id="unity-lifecycle--setup-fields-startcolliderenabled"></a>
-#### startColliderEnabled
+#### `protected bool startColliderEnabled`
 
 Stores the initial enabled state of the block's collider during FirstFrame
  initialization. Used by ResetBlock to restore the collider to its original state
@@ -422,7 +422,7 @@ Stores the initial enabled state of the block's collider during FirstFrame
 ---
 
 <a id="unity-lifecycle--setup-fields-startdestroyed"></a>
-#### startDestroyed
+#### `protected bool startDestroyed`
 
 Stores the initial destroyed state of the block during FirstFrame initialization.
  Used by ResetBlock to determine whether to restore the block as destroyed or active.
@@ -430,7 +430,7 @@ Stores the initial destroyed state of the block during FirstFrame initialization
 ---
 
 <a id="unity-lifecycle--setup-fields-starthealth"></a>
-#### startHealth
+#### `protected int startHealth = 5`
 
 Stores the initial health value of the block during FirstFrame initialization. Used
  by ResetBlock to restore the block to its original health value. Default value is 5.
@@ -444,30 +444,30 @@ Stores the initial health value of the block during FirstFrame initialization. U
 ### Methods
 
 <a id="combat--damage-methods-burn"></a>
-#### Burn
+#### `public virtual void Burn(DamageObject damgeObject)`
 
 Processes fire damage to the block. Explosive blocks detonate immediately,
  flammable/oily blocks accumulate burn damage over time, heatable blocks increase
  temperature. Collapses block if burn damage exceeds threshold.
 
 **Parameters:**
-- **damgeObject** (`DamageObject`): The fire damage information (note spelling in parameter)
+- **DamageObject damgeObject**: The fire damage information (note spelling in parameter)
 
 ---
 
 <a id="combat--damage-methods-burncollapsepoint"></a>
-#### BurnCollapsePoint
+#### `protected virtual int BurnCollapsePoint()`
 
 Virtual method that calculates the burn damage threshold for collapse. Returns 3
  times the block's health in base implementation.
 
 **Returns:**
-- The amount of burn damage needed to collapse this block
+- `int`: The amount of burn damage needed to collapse this block
 
 ---
 
 <a id="combat--damage-methods-burnsurroundingblocks"></a>
-#### BurnSurroundingBlocks
+#### `protected virtual void BurnSurroundingBlocks()`
 
 Spreads fire to adjacent blocks and oil particles. Calls Map.BurnBlocksAround to
  ignite neighboring blocks and BurnSurroundingOil for attached oil.
@@ -475,7 +475,7 @@ Spreads fire to adjacent blocks and oil particles. Calls Map.BurnBlocksAround to
 ---
 
 <a id="combat--damage-methods-burnsurroundingoil"></a>
-#### BurnSurroundingOil
+#### `protected virtual void BurnSurroundingOil()`
 
 Ignites all oil particles stuck to this block. Iterates through stuckParticles list
  and calls SetAlight on each particle.
@@ -483,7 +483,7 @@ Ignites all oil particles stuck to this block. Iterates through stuckParticles l
 ---
 
 <a id="combat--damage-methods-checkformine"></a>
-#### CheckForMine
+#### `public void CheckForMine()`
 
 Checks if this block has an attached mine and detonates it if the mine hasn't
  already exploded or been detonated. Uses RPC to ensure the detonation is
@@ -492,7 +492,7 @@ Checks if this block has an attached mine and detonates it if the mine hasn't
 ---
 
 <a id="combat--damage-methods-damage"></a>
-#### Damage
+#### `public virtual void Damage(DamageObject damgeObject)`
 
 Applies damage to the block from various damage sources. Handles special damage
  types (DestroyBackground, InstaGib, Fire, Plasma), creates blood effects for alien
@@ -500,26 +500,26 @@ Applies damage to the block from various damage sources. Handles special damage
  impacts, and processes standard damage.
 
 **Parameters:**
-- **damgeObject** (`DamageObject`): The damage information including type, amount, and forces (note spelling in parameter)
+- **DamageObject damgeObject**: The damage information including type, amount, and forces (note spelling in parameter)
 
 ---
 
 <a id="combat--damage-methods-damageinternal"></a>
-#### DamageInternal
+#### `public virtual void DamageInternal(int damage, float xI, float yI)`
 
 Applies damage to the block's health internally, potentially causing it to collapse
  if health reaches zero. Called by damage methods to handle the actual health
  reduction and collapse triggering.
 
 **Parameters:**
-- **damage** (`int`): The amount of damage to apply to the block's health.
-- **xI** (`float`): The horizontal force/impulse from the damage source, passed to the collapse method.
-- **yI** (`float`): The vertical force/impulse from the damage source, passed to the collapse method.
+- **int damage**: The amount of damage to apply to the block's health.
+- **float xI**: The horizontal force/impulse from the damage source, passed to the collapse method.
+- **float yI**: The vertical force/impulse from the damage source, passed to the collapse method.
 
 ---
 
 <a id="combat--damage-methods-forceburn"></a>
-#### ForceBurn
+#### `public virtual void ForceBurn()`
 
 Forces the block to burn immediately, bypassing normal ignition conditions. If the
  block is not destroyed and is burnable (flamable or oily), it starts burning with a
@@ -531,7 +531,7 @@ Forces the block to burn immediately, bypassing normal ignition conditions. If t
 ---
 
 <a id="combat--damage-methods-playdeathsound"></a>
-#### PlayDeathSound
+#### `protected virtual void PlayDeathSound()`
 
 Plays the appropriate death sound effect when the block is destroyed. Volume varies
  based on the last damage type: 15% volume for Unholy damage, 60% for InstaGib
@@ -542,7 +542,7 @@ Plays the appropriate death sound effect when the block is destroyed. Volume var
 ---
 
 <a id="combat--damage-methods-runburnlogic"></a>
-#### RunBurnLogic
+#### `protected virtual void RunBurnLogic()`
 
 Executes per-frame burning behavior for blocks on fire. Handles flame particle
  spawning, damage accumulation over time, burning nearby units and doodads, spreading
@@ -552,7 +552,7 @@ Executes per-frame burning behavior for blocks on fire. Handles flame particle
 ---
 
 <a id="combat--damage-methods-setalightlocal"></a>
-#### SetAlight_Local
+#### `public virtual void SetAlight_Local()`
 
 Sets this block on fire locally without networking. Only affects flammable or oily
  blocks that aren't destroyed. Initializes burn time and increments burn damage
@@ -561,7 +561,7 @@ Sets this block on fire locally without networking. Only affects flammable or oi
 ---
 
 <a id="combat--damage-methods-weaken"></a>
-#### Weaken
+#### `public virtual void Weaken()`
 
 Reduces the block's health to 1, making it extremely fragile and susceptible to
  destruction from any damage. Used to create weakened blocks that will collapse from
@@ -573,7 +573,7 @@ Reduces the block's health to 1, making it extremely fragile and susceptible to
 ### Fields
 
 <a id="combat--damage-fields-burncounter"></a>
-#### burnCounter
+#### `public float burnCounter`
 
 Timer for spawning fire spread effects to nearby blocks. When it exceeds threshold
  (1f for normal, 0.1f for oily blocks), triggers fire spread.
@@ -581,7 +581,7 @@ Timer for spawning fire spread effects to nearby blocks. When it exceeds thresho
 ---
 
 <a id="combat--damage-fields-burndamage"></a>
-#### burnDamage
+#### `public int burnDamage`
 
 The accumulated damage from burning. Increments when the block catches fire. When
  this exceeds BurnCollapsePoint minus 2, the block is destroyed.
@@ -589,7 +589,7 @@ The accumulated damage from burning. Increments when the block catches fire. Whe
 ---
 
 <a id="combat--damage-fields-burndurationcounter"></a>
-#### burnDurationCounter
+#### `protected float burnDurationCounter`
 
 Tracks the total elapsed time since the block started burning. Increments while
  burnTime is positive for flamable blocks.
@@ -597,7 +597,7 @@ Tracks the total elapsed time since the block started burning. Increments while
 ---
 
 <a id="combat--damage-fields-burntime"></a>
-#### burnTime
+#### `public float burnTime`
 
 The remaining time in seconds that the block will continue burning. Decreases each
  frame while burning. When it reaches zero, burning stops.
@@ -605,7 +605,7 @@ The remaining time in seconds that the block will continue burning. Decreases ea
 ---
 
 <a id="combat--damage-fields-burnunitscounter"></a>
-#### burnUnitsCounter
+#### `public float burnUnitsCounter`
 
 Timer for burning damage to nearby units. When it exceeds 0.25f, calls
  Map.BurnUnitsAround to damage units near the burning block.
@@ -613,7 +613,7 @@ Timer for burning damage to nearby units. When it exceeds 0.25f, calls
 ---
 
 <a id="combat--damage-fields-collapseblocksaround"></a>
-#### collapseBlocksAround
+#### `private bool collapseBlocksAround = true`
 
 Flag controlling whether this block should trigger collapse of neighboring blocks
  when it collapses. Set to false temporarily during certain operations to prevent
@@ -622,7 +622,7 @@ Flag controlling whether this block should trigger collapse of neighboring block
 ---
 
 <a id="combat--damage-fields-collapsechance"></a>
-#### collapseChance
+#### `public float collapseChance = 1f`
 
 Probability multiplier for collapse propagation to the above block. Value between 0
  and 1 that determines the chance of the above block collapsing when this block is
@@ -632,7 +632,7 @@ Probability multiplier for collapse propagation to the above block. Value betwee
 ---
 
 <a id="combat--damage-fields-collapsechancemultiplier"></a>
-#### collapseChanceMultiplier
+#### `public float collapseChanceMultiplier = 0.5f`
 
 Multiplier applied to the collapse chance when this block collapses blocks above it.
  Default is 0.5. Used in DelayedCollapseAbove to reduce the cascade probability as
@@ -641,7 +641,7 @@ Multiplier applied to the collapse chance when this block collapses blocks above
 ---
 
 <a id="combat--damage-fields-collapsedelaytime"></a>
-#### collapseDelayTime
+#### `protected float collapseDelayTime = 0.2f`
 
 Time in seconds to wait after destruction before allowing collapse effects. Default
  is 0.2 seconds. Used in ShouldEnable and Update to control when destroyed blocks
@@ -650,7 +650,7 @@ Time in seconds to wait after destruction before allowing collapse effects. Defa
 ---
 
 <a id="combat--damage-fields-destroycounter"></a>
-#### destroyCounter
+#### `protected float destroyCounter`
 
 Timer that tracks the delay before a destroyed block actually collapses. Counts up
  from 0 to collapseDelayTime after destruction. When it reaches collapseDelayTime,
@@ -660,7 +660,7 @@ Timer that tracks the delay before a destroyed block actually collapses. Counts 
 ---
 
 <a id="combat--damage-fields-explosive"></a>
-#### explosive
+#### `public bool explosive`
 
 Indicates whether this block explodes immediately when catching fire. When true,
  fire damage instantly triggers DamageInternal instead of gradual burning.
@@ -668,7 +668,7 @@ Indicates whether this block explodes immediately when catching fire. When true,
 ---
 
 <a id="combat--damage-fields-flamable"></a>
-#### flamable
+#### `public bool flamable`
 
 Indicates whether this block can catch fire and burn when exposed to fire damage.
  When true, fire damage starts the burning process and increases burn damage over
@@ -677,7 +677,7 @@ Indicates whether this block can catch fire and burn when exposed to fire damage
 ---
 
 <a id="combat--damage-fields-flamecounter"></a>
-#### flameCounter
+#### `public float flameCounter`
 
 Timer for spawning visual flame effects. When it exceeds 0.05f, creates flame
  particles via EffectsController.
@@ -685,7 +685,7 @@ Timer for spawning visual flame effects. When it exceeds 0.05f, creates flame
 ---
 
 <a id="combat--damage-fields-heatable"></a>
-#### heatable
+#### `public bool heatable`
 
 Indicates whether this block spreads heat/fire to surrounding blocks when burning.
  When true and burning, the block calls Map.BurnBlocksAround to ignite adjacent
@@ -694,7 +694,7 @@ Indicates whether this block spreads heat/fire to surrounding blocks when burnin
 ---
 
 <a id="combat--damage-fields-lastdamageobject"></a>
-#### lastDamageObject
+#### `protected DamageObject lastDamageObject`
 
 Stores information about the most recent damage dealt to this block. Used to
  determine special behaviors based on damage type and source, affect visual and audio
@@ -704,7 +704,7 @@ Stores information about the most recent damage dealt to this block. Used to
 ---
 
 <a id="combat--damage-fields-shrapnelbitprefab"></a>
-#### shrapnelBitPrefab
+#### `public Shrapnel shrapnelBitPrefab`
 
 Reference to the smaller Shrapnel prefab for minor debris effects. Set in Unity
  editor to define secondary debris particles.
@@ -712,7 +712,7 @@ Reference to the smaller Shrapnel prefab for minor debris effects. Set in Unity
 ---
 
 <a id="combat--damage-fields-shrapnelprefab"></a>
-#### shrapnelPrefab
+#### `public Shrapnel shrapnelPrefab`
 
 Reference to the Shrapnel prefab to spawn when this block is destroyed. Set in Unity
  editor to define what type of debris this block creates.
@@ -726,19 +726,19 @@ Reference to the Shrapnel prefab to spawn when this block is destroyed. Set in U
 ### Methods
 
 <a id="block-configuration--setup-methods-checkdestroyed"></a>
-#### CheckDestroyed
+#### `protected virtual void CheckDestroyed(Collider col = null)`
 
 Checks if the block should be marked as destroyed based on its collider state or
  health. Sets destroyed flag and destroyCounter if the collider is null/disabled or
  health is 0 or less, then calls DoEnabling to update the block's state.
 
 **Parameters:**
-- **col** (`Collider`): Optional collider to check. If null, retrieves the collider from this GameObject.
+- **Collider col**: Optional collider to check. If null, retrieves the collider from this GameObject.
 
 ---
 
 <a id="block-configuration--setup-methods-replaceblockwith"></a>
-#### ReplaceBlockWith
+#### `public void ReplaceBlockWith(GroundType groundType)`
 
 Replaces this block with a new block of the specified ground type while preserving
  position and connections. Creates a new block at the same grid position, sets up its
@@ -747,12 +747,12 @@ Replaces this block with a new block of the specified ground type while preservi
  the GameObject name to indicate the replacement.
 
 **Parameters:**
-- **groundType** (`GroundType`): The type of ground/terrain the new block should be.
+- **GroundType groundType**: The type of ground/terrain the new block should be.
 
 ---
 
 <a id="block-configuration--setup-methods-resetblock"></a>
-#### ResetBlock
+#### `public virtual void ResetBlock()`
 
 Resets the block to its initial state for level restart or pooling. Restores health,
  clears burn/damage states, resets position, hides all blood effects, clears
@@ -761,47 +761,47 @@ Resets the block to its initial state for level restart or pooling. Restores hea
 ---
 
 <a id="block-configuration--setup-methods-setposition"></a>
-#### SetPosition
+#### `public void SetPosition(int row, int col)`
 
 Sets the block's position in the world based on its grid coordinates. Converts
  row/column grid coordinates to world position (multiplying by 16 units per grid
  cell) and updates both the transform position and internal X/Y values via SetXY.
 
 **Parameters:**
-- **row** (`int`): The row index in the block grid.
-- **col** (`int`): The column index in the block grid.
+- **int row**: The row index in the block grid.
+- **int col**: The column index in the block grid.
 
 ---
 
 <a id="block-configuration--setup-methods-setupblock"></a>
-#### SetupBlock
+#### `public virtual void SetupBlock(int row, int collumn, Block aboveBlock, Block belowBlock)`
 
 Initializes the block with its grid position and neighbor references. Sets up the
  block's row/column coordinates, links it to adjacent blocks above and below, updates
  the GameObject name to include coordinates, and calculates world position bounds.
 
 **Parameters:**
-- **row** (`int`): The grid row position
-- **collumn** (`int`): The grid column position (note spelling)
-- **aboveBlock** (`Block`): Reference to the block above this one, can be null
-- **belowBlock** (`Block`): Reference to the block below this one, can be null
+- **int row**: The grid row position
+- **int collumn**: The grid column position (note spelling)
+- **Block aboveBlock**: Reference to the block above this one, can be null
+- **Block belowBlock**: Reference to the block below this one, can be null
 
 ---
 
 <a id="block-configuration--setup-methods-uselargepieces"></a>
-#### UseLargePieces
+#### `public void UseLargePieces(int firstCollumn, int firstRow, int collumns, int rows, int randomOffset, bool windowPieces, bool muralPieces)`
 
 Configures the block to use large tile pieces for visual variety. Sets parameters
  for window and mural pieces that span multiple blocks.
 
 **Parameters:**
-- **firstCollumn** (`int`): The leftmost column of the large piece group.
-- **firstRow** (`int`): The bottom row of the large piece group.
-- **collumns** (`int`): Total number of columns the large piece spans.
-- **rows** (`int`): Total number of rows the large piece spans.
-- **randomOffset** (`int`): Random offset value for visual variation in tiling.
-- **windowPieces** (`bool`): Whether to use large window piece variations.
-- **muralPieces** (`bool`): Whether to use large mural piece variations.
+- **int firstCollumn**: The leftmost column of the large piece group.
+- **int firstRow**: The bottom row of the large piece group.
+- **int collumns**: Total number of columns the large piece spans.
+- **int rows**: Total number of rows the large piece spans.
+- **int randomOffset**: Random offset value for visual variation in tiling.
+- **bool windowPieces**: Whether to use large window piece variations.
+- **bool muralPieces**: Whether to use large mural piece variations.
 
 ---
 
@@ -809,7 +809,7 @@ Configures the block to use large tile pieces for visual variety. Sets parameter
 ### Fields
 
 <a id="block-configuration--setup-fields-aboveblock"></a>
-#### aboveBlock
+#### `public Block aboveBlock`
 
 Cached reference to the block directly above this one in the grid. Set during
  SetupBlock and used for collapse propagation, terrain matching, and determining if
@@ -819,7 +819,7 @@ Cached reference to the block directly above this one in the grid. Set during
 ---
 
 <a id="block-configuration--setup-fields-belowblock"></a>
-#### belowBlock
+#### `public Block belowBlock`
 
 Cached reference to the block directly below this one in the grid. Set during
  SetupBlock and maintains the bidirectional relationship between vertically adjacent
@@ -828,7 +828,7 @@ Cached reference to the block directly below this one in the grid. Set during
 ---
 
 <a id="block-configuration--setup-fields-bounds"></a>
-#### bounds
+#### `public Rect bounds`
 
 The rectangular bounds of this block in world space. Set during Setup to a 16x16
  unit rect at the block's position. Used for collision and spatial queries.
@@ -836,7 +836,7 @@ The rectangular bounds of this block in world space. Set during Setup to a 16x16
 ---
 
 <a id="block-configuration--setup-fields-canhavewaterdrips"></a>
-#### canHaveWaterDrips
+#### `public bool canHaveWaterDrips = true`
 
 Flag indicating whether this block can spawn water drip particle effects. When true
  and the block has no block below it, water drips can be created. Defaults to true.
@@ -845,7 +845,7 @@ Flag indicating whether this block can spawn water drip particle effects. When t
 ---
 
 <a id="block-configuration--setup-fields-canpersist"></a>
-#### canPersist
+#### `public bool canPersist = true`
 
 Determines whether this block can be saved and restored during persistence
  operations. Default is true. Set to false for temporary or non-saveable blocks.
@@ -853,7 +853,7 @@ Determines whether this block can be saved and restored during persistence
 ---
 
 <a id="block-configuration--setup-fields-collumn"></a>
-#### collumn
+#### `public int collumn = -1`
 
 The current column position of this block in the grid. Represents the X coordinate
  in the block grid system. Set during initialization based on the block's transform
@@ -864,7 +864,7 @@ The current column position of this block in the grid. Represents the X coordina
 ---
 
 <a id="block-configuration--setup-fields-groundlayer"></a>
-#### groundLayer
+#### `protected LayerMask groundLayer`
 
 Layer mask used for physics raycasts to detect ground and solid objects. Initialized
  in Awake to include "Ground", "LargeObjects", and "IndestructibleGround" layers.
@@ -873,7 +873,7 @@ Layer mask used for physics raycasts to detect ground and solid objects. Initial
 ---
 
 <a id="block-configuration--setup-fields-groundtype"></a>
-#### groundType
+#### `public GroundType groundType = GroundType.Earth`
 
 The type of terrain this block represents. Determines visual appearance, behavior,
  and interactions. Used extensively for terrain matching checks with neighbors,
@@ -883,7 +883,7 @@ The type of terrain this block represents. Determines visual appearance, behavio
 ---
 
 <a id="block-configuration--setup-fields-height"></a>
-#### height
+#### `public int height = 1`
 
 Defines the vertical grid size of the block in rows. Default value is 1. Used for
  multi-row blocks that span more than one grid position vertically.
@@ -891,7 +891,7 @@ Defines the vertical grid size of the block in rows. Default value is 1. Used fo
 ---
 
 <a id="block-configuration--setup-fields-initialcolumn"></a>
-#### initialColumn
+#### `public int initialColumn = -1`
 
 The original column position when the block was first initialized. Stores the column
  value at initialization time for reference. Set during Awake to preserve the
@@ -900,7 +900,7 @@ The original column position when the block was first initialized. Stores the co
 ---
 
 <a id="block-configuration--setup-fields-initialrow"></a>
-#### initialRow
+#### `public int initialRow`
 
 The original row position when the block was first initialized. Stores the row value
  at initialization time for reference. Set during Awake to preserve the original grid
@@ -909,7 +909,7 @@ The original row position when the block was first initialized. Stores the row v
 ---
 
 <a id="block-configuration--setup-fields-isadestroyabledoodad"></a>
-#### IsADestroyableDoodad
+#### `public bool IsADestroyableDoodad`
 
 Indicates whether this block is actually a destroyable doodad rather than a standard
  terrain block. When true, special doodad destruction logic is used instead of normal
@@ -918,7 +918,7 @@ Indicates whether this block is actually a destroyable doodad rather than a stan
 ---
 
 <a id="block-configuration--setup-fields-isalien"></a>
-#### IsAlien
+#### `public bool IsAlien`
 
 Indicates whether this block is an alien-themed block. Affects visual appearance and
  behavior. Used to determine special alien block properties and interactions.
@@ -926,7 +926,7 @@ Indicates whether this block is an alien-themed block. Affects visual appearance
 ---
 
 <a id="block-configuration--setup-fields-isbouncy"></a>
-#### IsBouncy
+#### `public bool IsBouncy`
 
 Indicates whether this block has bouncy properties. When true, units that land on or
  hit this block will bounce off it. Used for special block types like trampolines.
@@ -934,7 +934,7 @@ Indicates whether this block has bouncy properties. When true, units that land o
 ---
 
 <a id="block-configuration--setup-fields-originalposition"></a>
-#### originalPosition
+#### `protected Vector3 originalPosition`
 
 The original world position of the block when first initialized. Cached during Awake
  from the transform position. Used during the Reset method to restore the block to
@@ -943,7 +943,7 @@ The original world position of the block when first initialized. Cached during A
 ---
 
 <a id="block-configuration--setup-fields-persistthisblockinstead"></a>
-#### persistThisBlockInstead
+#### `public Block persistThisBlockInstead`
 
 Reference to an alternative block that should be persisted instead of this one. Used
  for block substitution during save/load operations. Hidden in inspector.
@@ -951,7 +951,7 @@ Reference to an alternative block that should be persisted instead of this one. 
 ---
 
 <a id="block-configuration--setup-fields-replacementblocktype"></a>
-#### replacementBlockType
+#### `public GroundType replacementBlockType = GroundType.Empty`
 
 The type of block that should replace this block when it collapses or is destroyed.
  Defaults to GroundType.Empty. Used with replaceOnCollapse to transform blocks during
@@ -960,7 +960,7 @@ The type of block that should replace this block when it collapses or is destroy
 ---
 
 <a id="block-configuration--setup-fields-replaceoncollapse"></a>
-#### replaceOnCollapse
+#### `public bool replaceOnCollapse`
 
 Whether this block should be replaced with replacementBlockType when it collapses.
  When true, the block transforms into the specified type during collapse instead of
@@ -969,7 +969,7 @@ Whether this block should be replaced with replacementBlockType when it collapse
 ---
 
 <a id="block-configuration--setup-fields-row"></a>
-#### row
+#### `public int row`
 
 The current row position of this block in the grid. Represents the Y coordinate in
  the block grid system. Set during initialization based on the block's transform
@@ -979,7 +979,7 @@ The current row position of this block in the grid. Represents the Y coordinate 
 ---
 
 <a id="block-configuration--setup-fields-size"></a>
-#### size
+#### `public int size = 1`
 
 Defines the horizontal grid size of the block in columns. Default value is 1. Used
  for multi-column blocks that span more than one grid position horizontally.
@@ -987,7 +987,7 @@ Defines the horizontal grid size of the block in columns. Default value is 1. Us
 ---
 
 <a id="block-configuration--setup-fields-soundholder"></a>
-#### soundHolder
+#### `public SoundHolder soundHolder`
 
 Container for sound effects associated with this block. Used to play defend sounds
  when hit by certain damage types (bullets, blades) and death sounds when destroyed.
@@ -1002,157 +1002,157 @@ Container for sound effects associated with this block. Used to play defend soun
 ### Properties
 
 <a id="block-neighbor-access-properties-aboveblock"></a>
-#### AboveBlock
+#### `public Block AboveBlock { get; set; }`
 
 Gets the block above this block in the grid. Uses the Map.GetBlock method to
  retrieve the block at same column, row + 1.
 
 **Returns:**
-- The neighboring block above, or null if no block exists at that position.
+- `Block`: The neighboring block above, or null if no block exists at that position.
 
 ---
 
 <a id="block-neighbor-access-properties-aboveisempty"></a>
-#### AboveIsEmpty
+#### `public bool AboveIsEmpty { get; set; }`
 
 Checks if the above neighbor position is empty. A position is considered empty if
  the AboveBlock is null or destroyed, and also verifies the row is not at the top
  edge of the map (row < Map.MapData.Height - 1).
 
 **Returns:**
-- True if there is no block above or if the above block is destroyed (and not at map edge), false otherwise.
+- `bool`: True if there is no block above or if the above block is destroyed (and not at map edge), false otherwise.
 
 ---
 
 <a id="block-neighbor-access-properties-belowblock"></a>
-#### BelowBlock
+#### `public Block BelowBlock { get; set; }`
 
 Gets the block below this block in the grid. Uses the Map.GetBlock method to
  retrieve the block at same column, row - 1.
 
 **Returns:**
-- The neighboring block below, or null if no block exists at that position.
+- `Block`: The neighboring block below, or null if no block exists at that position.
 
 ---
 
 <a id="block-neighbor-access-properties-belowisempty"></a>
-#### BelowIsEmpty
+#### `public bool BelowIsEmpty { get; set; }`
 
 Checks if the below neighbor position is empty. A position is considered empty if
  the BelowBlock is null or if the below block's destroyed flag is true.
 
 **Returns:**
-- True if there is no block below or if the below block is destroyed, false otherwise.
+- `bool`: True if there is no block below or if the below block is destroyed, false otherwise.
 
 ---
 
 <a id="block-neighbor-access-properties-isabovethesame"></a>
-#### IsAboveTheSame
+#### `public bool IsAboveTheSame { get; set; }`
 
 Determines if the block above has the same ground type as this block. Compares the
  ground types using Map.IsTerrainTheSame.
 
 **Returns:**
-- True if the above neighbor exists and has the same groundType as this block, false otherwise.
+- `bool`: True if the above neighbor exists and has the same groundType as this block, false otherwise.
 
 ---
 
 <a id="block-neighbor-access-properties-isbelowthesame"></a>
-#### IsBelowTheSame
+#### `public bool IsBelowTheSame { get; set; }`
 
 Determines if the block below has the same ground type as this block. Compares the
  ground types using Map.IsTerrainTheSame.
 
 **Returns:**
-- True if the below neighbor exists and has the same groundType as this block, false otherwise.
+- `bool`: True if the below neighbor exists and has the same groundType as this block, false otherwise.
 
 ---
 
 <a id="block-neighbor-access-properties-isleftthesame"></a>
-#### IsLeftTheSame
+#### `public bool IsLeftTheSame { get; set; }`
 
 Determines if the block to the left has the same ground type as this block. Compares
  the ground types using Map.IsTerrainTheSame.
 
 **Returns:**
-- True if the left neighbor exists and has the same groundType as this block, false otherwise.
+- `bool`: True if the left neighbor exists and has the same groundType as this block, false otherwise.
 
 ---
 
 <a id="block-neighbor-access-properties-isrightthesame"></a>
-#### IsRightTheSame
+#### `public bool IsRightTheSame { get; set; }`
 
 Determines if the block to the right has the same ground type as this block.
  Compares the ground types using Map.IsTerrainTheSame.
 
 **Returns:**
-- True if the right neighbor exists and has the same groundType as this block, false otherwise.
+- `bool`: True if the right neighbor exists and has the same groundType as this block, false otherwise.
 
 ---
 
 <a id="block-neighbor-access-properties-istopleftthesame"></a>
-#### IsTopLeftTheSame
+#### `public bool IsTopLeftTheSame { get; set; }`
 
 Determines if the block diagonally above and to the left has the same ground type as
  this block. Checks the position at column - 1, row + 1.
 
 **Returns:**
-- True if the diagonal top-left neighbor exists and has the same groundType as this block, false otherwise.
+- `bool`: True if the diagonal top-left neighbor exists and has the same groundType as this block, false otherwise.
 
 ---
 
 <a id="block-neighbor-access-properties-istoprightthesame"></a>
-#### IsTopRightTheSame
+#### `public bool IsTopRightTheSame { get; set; }`
 
 Determines if the block diagonally above and to the right has the same ground type
  as this block. Checks the position at column + 1, row + 1.
 
 **Returns:**
-- True if the diagonal top-right neighbor exists and has the same groundType as this block, false otherwise.
+- `bool`: True if the diagonal top-right neighbor exists and has the same groundType as this block, false otherwise.
 
 ---
 
 <a id="block-neighbor-access-properties-leftblock"></a>
-#### LeftBlock
+#### `public Block LeftBlock { get; set; }`
 
 Gets the block to the left of this block in the grid. Uses the Map.GetBlock method
  to retrieve the block at column - 1, same row.
 
 **Returns:**
-- The neighboring block to the left, or null if no block exists at that position.
+- `Block`: The neighboring block to the left, or null if no block exists at that position.
 
 ---
 
 <a id="block-neighbor-access-properties-leftisempty"></a>
-#### LeftIsEmpty
+#### `public bool LeftIsEmpty { get; set; }`
 
 Checks if the left neighbor position is empty. A position is considered empty if the
  LeftBlock is null or if the left block's destroyed flag is true.
 
 **Returns:**
-- True if there is no block to the left or if the left block is destroyed, false otherwise.
+- `bool`: True if there is no block to the left or if the left block is destroyed, false otherwise.
 
 ---
 
 <a id="block-neighbor-access-properties-rightblock"></a>
-#### RightBlock
+#### `public Block RightBlock { get; set; }`
 
 Gets the block to the right of this block in the grid. Uses the Map.GetBlock method
  to retrieve the block at column + 1, same row.
 
 **Returns:**
-- The neighboring block to the right, or null if no block exists at that position.
+- `Block`: The neighboring block to the right, or null if no block exists at that position.
 
 ---
 
 <a id="block-neighbor-access-properties-rightisempty"></a>
-#### RightIsEmpty
+#### `public bool RightIsEmpty { get; set; }`
 
 Checks if the right neighbor position is empty. A position is considered empty if
  the RightBlock is null or if the right block's destroyed flag is true.
 
 **Returns:**
-- True if there is no block to the right or if the right block is destroyed, false otherwise.
+- `bool`: True if there is no block to the right or if the right block is destroyed, false otherwise.
 
 ---
 
@@ -1163,21 +1163,21 @@ Checks if the right neighbor position is empty. A position is considered empty i
 ### Methods
 
 <a id="block-state--query-methods-actuallycollapse"></a>
-#### ActuallyCollapse
+#### `public virtual void ActuallyCollapse(float xI, float yI, bool collapseBlocksAround)`
 
 Executes the actual collapse of the block. Can be called via RPC from network.
  Handles protection checks, destroyable doodad special cases, visual effects based on
  collapse chance, and triggers block destruction. Protected blocks are ignored.
 
 **Parameters:**
-- **xI** (`float`): The horizontal force/impulse for collapse effects.
-- **yI** (`float`): The vertical force/impulse for collapse effects.
-- **collapseBlocksAround** (`bool`): Whether to trigger collapse checks on neighboring blocks.
+- **float xI**: The horizontal force/impulse for collapse effects.
+- **float yI**: The vertical force/impulse for collapse effects.
+- **bool collapseBlocksAround**: Whether to trigger collapse checks on neighboring blocks.
 
 ---
 
 <a id="block-state--query-methods-collapse"></a>
-#### Collapse
+#### `public virtual void Collapse(float xI, float yI, float chance)`
 
 Initiates the collapse process for the block with a given chance. Handles network
  synchronization, special damage source cases (helicopter chaingun, Satan force field
@@ -1185,14 +1185,14 @@ Initiates the collapse process for the block with a given chance. Handles networ
  destroyed and chance is greater than zero.
 
 **Parameters:**
-- **xI** (`float`): The horizontal force/impulse causing the collapse.
-- **yI** (`float`): The vertical force/impulse causing the collapse.
-- **chance** (`float`): The probability of collapse (0-1). Values less than 1 may cause partial collapse effects.
+- **float xI**: The horizontal force/impulse causing the collapse.
+- **float yI**: The vertical force/impulse causing the collapse.
+- **float chance**: The probability of collapse (0-1). Values less than 1 may cause partial collapse effects.
 
 ---
 
 <a id="block-state--query-methods-collapseforced"></a>
-#### CollapseForced
+#### `public virtual void CollapseForced(float xI, float yI, float chance)`
 
 Forces the block to collapse with default parameters. Convenience method that calls
  CollapseForced with zero forces and 100% collapse chance.
@@ -1200,21 +1200,21 @@ Forces the block to collapse with default parameters. Convenience method that ca
 ---
 
 <a id="block-state--query-methods-collapseforced"></a>
-#### CollapseForced
+#### `public virtual void CollapseForced(float xI, float yI, float chance)`
 
 Forces the block to collapse with specified parameters. Simply delegates to the
  standard Collapse method, used when collapse must happen regardless of normal
  conditions.
 
 **Parameters:**
-- **xI** (`float`): The horizontal force/impulse for the collapse.
-- **yI** (`float`): The vertical force/impulse for the collapse.
-- **chance** (`float`): The collapse chance (typically 1.0 for forced collapse).
+- **float xI**: The horizontal force/impulse for the collapse.
+- **float yI**: The vertical force/impulse for the collapse.
+- **float chance**: The collapse chance (typically 1.0 for forced collapse).
 
 ---
 
 <a id="block-state--query-methods-destroyblockinternal"></a>
-#### DestroyBlockInternal
+#### `public virtual void DestroyBlockInternal(bool CollapseBlocksAround)`
 
 Handles the internal destruction process of the block. Disables colliders, clears
  health, updates visuals, handles parachute deactivation, destroys water drips,
@@ -1222,12 +1222,12 @@ Handles the internal destruction process of the block. Disables colliders, clear
  unsticks oil particles, and optionally informs surrounding blocks.
 
 **Parameters:**
-- **CollapseBlocksAround** (`bool`): Whether to inform surrounding blocks of this block's destruction, potentially triggering their collapse.
+- **bool CollapseBlocksAround**: Whether to inform surrounding blocks of this block's destruction, potentially triggering their collapse.
 
 ---
 
 <a id="block-state--query-methods-effectscollapse"></a>
-#### EffectsCollapse
+#### `protected virtual void EffectsCollapse(float xI, float yI)`
 
 Creates visual and audio effects when the block collapses but isn't completely
  destroyed. Spawns appropriate particle effects (alien, dirt, or custom colored)
@@ -1235,27 +1235,27 @@ Creates visual and audio effects when the block collapses but isn't completely
  collapse effects when applicable.
 
 **Parameters:**
-- **xI** (`float`): The horizontal force/impulse causing the collapse, affects particle direction.
-- **yI** (`float`): The vertical force/impulse causing the collapse, affects particle direction.
+- **float xI**: The horizontal force/impulse causing the collapse, affects particle direction.
+- **float yI**: The vertical force/impulse causing the collapse, affects particle direction.
 
 ---
 
 <a id="block-state--query-methods-effectsdestroyed"></a>
-#### EffectsDestroyed
+#### `protected virtual void EffectsDestroyed(float xI, float yI, float force)`
 
 Creates visual and audio effects when the block is completely destroyed. Similar to
  EffectsCollapse but with more particles and force, indicating complete destruction
  rather than just collapse.
 
 **Parameters:**
-- **xI** (`float`): The horizontal force/impulse from the destruction source.
-- **yI** (`float`): The vertical force/impulse from the destruction source.
-- **force** (`float`): The overall force of the destruction, affects particle velocity and spread.
+- **float xI**: The horizontal force/impulse from the destruction source.
+- **float yI**: The vertical force/impulse from the destruction source.
+- **float force**: The overall force of the destruction, affects particle velocity and spread.
 
 ---
 
 <a id="block-state--query-methods-informaboveblockofcollapse"></a>
-#### InformAboveBlockOfCollapse
+#### `protected virtual void InformAboveBlockOfCollapse()`
 
 Specifically notifies the block above that this block has collapsed. Uses both grid
  lookup and raycast fallback to find blocks directly above. Shows the bottom edge of
@@ -1264,7 +1264,7 @@ Specifically notifies the block above that this block has collapsed. Uses both g
 ---
 
 <a id="block-state--query-methods-informsurroundingblocksofcollapse"></a>
-#### InformSurroundingBlocksOfCollapse
+#### `protected virtual void InformSurroundingBlocksOfCollapse()`
 
 Notifies all neighboring blocks that this block has collapsed, triggering
  appropriate visual updates. Shows edges on adjacent blocks that are now exposed and
@@ -1273,30 +1273,30 @@ Notifies all neighboring blocks that this block has collapsed, triggering
 ---
 
 <a id="block-state--query-methods-isedgeblock"></a>
-#### IsEdgeBlock
+#### `public bool IsEdgeBlock()`
 
 Determines if this block is at the edge of a structure by checking how many
  neighboring positions are occupied. Counts neighbors (including map boundaries as
  "occupied") and returns true if fewer than 4 sides have blocks.
 
 **Returns:**
-- True if the block has less than 4 occupied neighbor positions, indicating it's an edge block.
+- `bool`: True if the block has less than 4 occupied neighbor positions, indicating it's an edge block.
 
 ---
 
 <a id="block-state--query-methods-issolid"></a>
-#### IsSolid
+#### `public virtual bool IsSolid()`
 
 Virtual method that determines if this block is solid for collision purposes.
  Returns true in base implementation, can be overridden by non-solid blocks.
 
 **Returns:**
-- True indicating the block is solid, false for non-solid variants
+- `bool`: True indicating the block is solid, false for non-solid variants
 
 ---
 
 <a id="block-state--query-methods-issupported"></a>
-#### IsSupported
+#### `public virtual bool IsSupported()`
 
 Checks if this block is structurally supported and shouldn't fall. For falling
  structure blocks, verifies support by checking up to 3 blocks in each horizontal
@@ -1304,46 +1304,46 @@ Checks if this block is structurally supported and shouldn't fall. For falling
  damaged, or no supporting blocks are found within range.
 
 **Returns:**
-- True if the block has structural support, false if it should fall
+- `bool`: True if the block has structural support, false if it should fall
 
 ---
 
 <a id="block-state--query-methods-notbroken"></a>
-#### NotBroken
+#### `public virtual bool NotBroken()`
 
 Checks if this block is still intact (not broken). Returns true if health is above 0
  and the destroyed flag is false.
 
 **Returns:**
-- True if the block has health and is not destroyed, false otherwise
+- `bool`: True if the block has health and is not destroyed, false otherwise
 
 ---
 
 <a id="block-state--query-methods-notrolling"></a>
-#### NotRolling
+#### `public virtual bool NotRolling()`
 
 Virtual method that checks if the block is not rolling. Always returns true in base
  implementation, can be overridden by rolling block types.
 
 **Returns:**
-- True in base implementation, indicating the block is not rolling
+- `bool`: True in base implementation, indicating the block is not rolling
 
 ---
 
 <a id="block-state--query-methods-setactive"></a>
-#### SetActive
+#### `public virtual void SetActive(bool active)`
 
 Sets the active state of this block's GameObject. Virtual method that directly calls
  SetActive on the base GameObject. Derived blocks can override to perform additional
  activation/deactivation logic.
 
 **Parameters:**
-- **active** (`bool`): True to activate the GameObject, false to deactivate
+- **bool active**: True to activate the GameObject, false to deactivate
 
 ---
 
 <a id="block-state--query-methods-setbelowblockcollapsedvisuals"></a>
-#### SetBelowBlockCollapsedVisuals
+#### `protected virtual void SetBelowBlockCollapsedVisuals()`
 
 Updates visual state of the block below when this block collapses. Virtual method
  intended for override by derived classes that need special below-block handling.
@@ -1352,7 +1352,7 @@ Updates visual state of the block below when this block collapses. Virtual metho
 ---
 
 <a id="block-state--query-methods-setcollapsedabovevisuals"></a>
-#### SetCollapsedAboveVisuals
+#### `public virtual void SetCollapsedAboveVisuals()`
 
 Updates this block's visual state when the block above it has collapsed. Virtual
  method for derived classes to implement special visual changes. Base implementation
@@ -1361,7 +1361,7 @@ Updates this block's visual state when the block above it has collapsed. Virtual
 ---
 
 <a id="block-state--query-methods-setcollapsedvisuals"></a>
-#### SetCollapsedVisuals
+#### `protected virtual void SetCollapsedVisuals()`
 
 Sets the visual state of the block after it has collapsed. Disables the main
  renderer, hides all edge pieces and center, shows broken background visuals, hides
@@ -1371,7 +1371,7 @@ Sets the visual state of the block after it has collapsed. Disables the main
 ---
 
 <a id="block-state--query-methods-setcollapsedvisuals"></a>
-#### SetCollapsedVisuals
+#### `protected virtual void SetCollapsedVisuals()`
 
 Hides all visual components of the block when it has collapsed. Disables the
  renderer, hides all edge pieces, shows the broken background mesh, and deactivates
@@ -1380,19 +1380,19 @@ Hides all visual components of the block when it has collapsed. Disables the
 ---
 
 <a id="block-state--query-methods-setparachuteactive"></a>
-#### SetParachuteActive
+#### `public virtual void SetParachuteActive(bool active)`
 
 Sets the parachute active state for this block. Virtual method that updates the
  IsParachuteActive property. Derived blocks can override to add visual or physics
  effects when parachute state changes.
 
 **Parameters:**
-- **active** (`bool`): True to activate the parachute, false to deactivate
+- **bool active**: True to activate the parachute, false to deactivate
 
 ---
 
 <a id="block-state--query-methods-unstickoilparticles"></a>
-#### UnstickOilParticles
+#### `private void UnstickOilParticles()`
 
 Removes all oil particles that are stuck to this block. Called when the block is
  destroyed to ensure particles become unstuck and can fall/move freely. Maintains
@@ -1407,87 +1407,87 @@ Removes all oil particles that are stuck to this block. Called when the block is
 ### Methods
 
 <a id="attachment--support-methods-attachaboveblock"></a>
-#### AttachAboveBlock
+#### `public void AttachAboveBlock(Block above)`
 
 Sets the reference to the block positioned above this one in the grid. Used for
  neighbor tracking and collapse mechanics.
 
 **Parameters:**
-- **above** (`Block`): The block positioned above this one.
+- **Block above**: The block positioned above this one.
 
 ---
 
 <a id="attachment--support-methods-attachbelowblock"></a>
-#### AttachBelowBlock
+#### `public void AttachBelowBlock(Block below)`
 
 Sets the reference to the block positioned below this one in the grid. Used for
  neighbor tracking and support mechanics.
 
 **Parameters:**
-- **below** (`Block`): The block positioned below this one.
+- **Block below**: The block positioned below this one.
 
 ---
 
 <a id="attachment--support-methods-attachme"></a>
-#### AttachMe
+#### `public void AttachMe(Doodad doodad)`
 
 Attaches a transform's gameObject to this block's list of other attachments.
  Overrides the base class method to add the object to the otherAttachments list for
  tracking attached entities.
 
 **Parameters:**
-- **trans** (`Transform`): The transform whose gameObject should be attached to this block.
+- **Transform trans**: The transform whose gameObject should be attached to this block.
 
 ---
 
 <a id="attachment--support-methods-attachme"></a>
-#### AttachMe
+#### `public void AttachMe(Doodad doodad)`
 
 Attaches a slime ground cover entity to this block. The slime is added to the
  block's slimeCover list for tracking and will be destroyed when the block is
  destroyed.
 
 **Parameters:**
-- **slime** (`SlimeGroundCover`): The slime ground cover entity to attach to this block.
+- **SlimeGroundCover slime**: The slime ground cover entity to attach to this block.
 
 ---
 
 <a id="attachment--support-methods-attachme"></a>
-#### AttachMe
+#### `public void AttachMe(Doodad doodad)`
 
 Attaches a doodad to this block. Handles special cases for JiggleDoodads (added to
  separate list) and Spikes (stored in dedicated field). All doodads are added to the
  general doodadAttachments list.
 
 **Parameters:**
-- **doodad** (`Doodad`): The doodad to attach to this block.
+- **Doodad doodad**: The doodad to attach to this block.
 
 ---
 
 <a id="attachment--support-methods-crumblebridge"></a>
-#### CrumbleBridge
+#### `public override void CrumbleBridge(float chance)`
 
 Override of base class crumble bridge method. Simply calls the base implementation.
 
 **Parameters:**
-- **chance** (`float`): The crumble chance passed to base method
+- **float chance**: The crumble chance passed to base method
 
 ---
 
 <a id="attachment--support-methods-crumblebridges"></a>
-#### CrumbleBridges
+#### `protected virtual void CrumbleBridges(float chance)`
 
 Sends crumble messages to adjacent bridge blocks. Raycasts left and right to find
  connected blocks, sends "CrumbleBridge" message, or directly calls method on
  adjacent grid blocks.
 
 **Parameters:**
-- **chance** (`float`): The probability that adjacent bridges will crumble (0-1)
+- **float chance**: The probability that adjacent bridges will crumble (0-1)
 
 ---
 
 <a id="attachment--support-methods-delayedcollapseabove"></a>
-#### DelayedCollapseAbove
+#### `protected virtual void DelayedCollapseAbove()`
 
 Triggers collapse of the block above this one based on collapse chance and block
  type compatibility. Checks extensive type matching rules, transfers damage source,
@@ -1496,33 +1496,33 @@ Triggers collapse of the block above this one based on collapse chance and block
 ---
 
 <a id="attachment--support-methods-push"></a>
-#### Push
+#### `public virtual bool Push(float xINormalized)`
 
 Applies a horizontal push force to the block. Accumulates force over time and
  enables the block for updates. Base implementation doesn't move blocks but stores
  force.
 
 **Parameters:**
-- **xINormalized** (`float`): The normalized horizontal push force to apply
+- **float xINormalized**: The normalized horizontal push force to apply
 
 **Returns:**
-- Always returns false in base implementation
+- `bool`: Always returns false in base implementation
 
 ---
 
 <a id="attachment--support-methods-removeme"></a>
-#### RemoveMe
+#### `public void RemoveMe(SlimeGroundCover slime)`
 
 Removes a slime ground cover entity from this block's attachment list. Called when
  slime needs to be detached without destroying the block.
 
 **Parameters:**
-- **slime** (`SlimeGroundCover`): The slime ground cover entity to remove from this block.
+- **SlimeGroundCover slime**: The slime ground cover entity to remove from this block.
 
 ---
 
 <a id="attachment--support-methods-runcollapselogic"></a>
-#### RunCollapseLogic
+#### `protected virtual void RunCollapseLogic()`
 
 Executes post-destruction collapse behavior. Triggers collapse of block above if
  enabled, disturbs block below, crumbles adjacent bridges, and ensures
@@ -1531,7 +1531,7 @@ Executes post-destruction collapse behavior. Triggers collapse of block above if
 ---
 
 <a id="attachment--support-methods-runpushlogic"></a>
-#### RunPushLogic
+#### `private void RunPushLogic()`
 
 Gradually reduces push force over time. Decays positive and negative forces toward
  zero at 0.3 units per second, used for visual wobble effects.
@@ -1539,13 +1539,13 @@ Gradually reduces push force over time. Decays positive and negative forces towa
 ---
 
 <a id="attachment--support-methods-supportedbydoodad"></a>
-#### SupportedByDoodad
+#### `public virtual void SupportedByDoodad(Doodad doodad)`
 
 Sets the doodad that is supporting this block. Used when blocks are held up by
  doodads rather than other blocks.
 
 **Parameters:**
-- **doodad** (`Doodad`): The doodad object that is supporting this block.
+- **Doodad doodad**: The doodad object that is supporting this block.
 
 ---
 
@@ -1553,7 +1553,7 @@ Sets the doodad that is supporting this block. Used when blocks are held up by
 ### Fields
 
 <a id="attachment--support-fields-attachedobjects"></a>
-#### attachedObjects
+#### `public GameObject[] attachedObjects`
 
 Array of GameObjects attached to this block that move or are destroyed with it.
  General attachment array for objects not specific to a particular side.
@@ -1561,7 +1561,7 @@ Array of GameObjects attached to this block that move or are destroyed with it.
 ---
 
 <a id="attachment--support-fields-attachedobjectsbelow"></a>
-#### attachedObjectsBelow
+#### `public GameObject[] attachedObjectsBelow`
 
 Array of GameObjects attached below this block. These objects are positioned
  relative to the block's bottom edge.
@@ -1569,7 +1569,7 @@ Array of GameObjects attached below this block. These objects are positioned
 ---
 
 <a id="attachment--support-fields-attachedobjectsleft"></a>
-#### attachedObjectsLeft
+#### `public GameObject[] attachedObjectsLeft`
 
 Array of GameObjects attached to the left side of this block. These objects are
  positioned relative to the block's left edge.
@@ -1577,7 +1577,7 @@ Array of GameObjects attached to the left side of this block. These objects are
 ---
 
 <a id="attachment--support-fields-attachedobjectsright"></a>
-#### attachedObjectsRight
+#### `public GameObject[] attachedObjectsRight`
 
 Array of GameObjects attached to the right side of this block. These objects are
  positioned relative to the block's right edge.
@@ -1585,7 +1585,7 @@ Array of GameObjects attached to the right side of this block. These objects are
 ---
 
 <a id="attachment--support-fields-disturbed"></a>
-#### disturbed
+#### `public bool disturbed`
 
 Indicates whether this block has been disturbed from its stable state. Used by
  IsSupported method for fallingStructure blocks to determine stability.
@@ -1593,7 +1593,7 @@ Indicates whether this block has been disturbed from its stable state. Used by
 ---
 
 <a id="attachment--support-fields-doodadattachments"></a>
-#### doodadAttachments
+#### `public List<Doodad> doodadAttachments = new List<Doodad>()`
 
 List of doodad objects attached to this block. Stores references to decorative or
  functional doodads that are attached to this block. When the block collapses, it
@@ -1604,7 +1604,7 @@ List of doodad objects attached to this block. Stores references to decorative o
 ---
 
 <a id="attachment--support-fields-fallingstructure"></a>
-#### fallingStructure
+#### `public bool fallingStructure`
 
 Indicates whether this block is part of a structure that can fall when unsupported.
  When true, IsSupported checks for structural integrity and support conditions.
@@ -1612,7 +1612,7 @@ Indicates whether this block is part of a structure that can fall when unsupport
 ---
 
 <a id="attachment--support-fields-mine"></a>
-#### mine
+#### `public Mine mine`
 
 Reference to a Mine object attached to this block. Checked in DestroyBlockInternal()
  and CheckForMine() methods. When block is destroyed, calls Detonate(true) on the
@@ -1622,7 +1622,7 @@ Reference to a Mine object attached to this block. Checked in DestroyBlockIntern
 ---
 
 <a id="attachment--support-fields-spikes"></a>
-#### spikes
+#### `public Spikes spikes`
 
 Reference to a Spikes doodad specifically attached to this block. Set when
  AttachMe(Doodad) is called with a Spikes type doodad. Stored separately from general
@@ -1631,7 +1631,7 @@ Reference to a Spikes doodad specifically attached to this block. Set when
 ---
 
 <a id="attachment--support-fields-supportedby"></a>
-#### supportedBy
+#### `public Doodad supportedBy`
 
 Reference to a doodad that is supporting this block. Used to track support
  relationships between blocks and doodads. When this block collapses and has a
@@ -1648,7 +1648,7 @@ Reference to a doodad that is supporting this block. Used to track support
 ### Methods
 
 <a id="visual--rendering-methods-addblockpiece"></a>
-#### AddBlockPiece
+#### `protected BlockPiece AddBlockPiece(BlockPiece[] prefabs, bool isBackgroundMesh, bool isCentreTile)`
 
 Instantiates and configures a block piece based on its type. Background meshes are
  placed 12 units forward, centre tiles at 0.01 + foregroundCentreZOffset forward, and
@@ -1656,117 +1656,117 @@ Instantiates and configures a block piece based on its type. Background meshes a
  selects from the provided prefab array and parents the piece to this block.
 
 **Parameters:**
-- **prefabs** (`BlockPiece[]`): Array of BlockPiece prefabs to randomly select from.
-- **isBackgroundMesh** (`bool`): If true, creates a background mesh piece.
-- **isCentreTile** (`bool`): If true, creates a centre tile piece.
+- **BlockPiece[] prefabs**: Array of BlockPiece prefabs to randomly select from.
+- **bool isBackgroundMesh**: If true, creates a background mesh piece.
+- **bool isCentreTile**: If true, creates a centre tile piece.
 
 **Returns:**
-- The instantiated BlockPiece (backgroundMesh, centreObject, or a regular edge piece).
+- `BlockPiece`: The instantiated BlockPiece (backgroundMesh, centreObject, or a regular edge piece).
 
 ---
 
 <a id="visual--rendering-methods-addedgepiece"></a>
-#### AddEdgePiece
+#### `protected BlockPiece AddEdgePiece(BlockPiece[] prefabs)`
 
 Creates an edge piece positioned 6 units forward. Applies forced edge materials if
  configured, including special bloody material for BloodSeepage components. Edge
  pieces are typically used for broken block borders.
 
 **Parameters:**
-- **prefabs** (`BlockPiece[]`): Array of BlockPiece prefabs to randomly select from.
+- **BlockPiece[] prefabs**: Array of BlockPiece prefabs to randomly select from.
 
 **Returns:**
-- The instantiated edge BlockPiece with configured materials.
+- `BlockPiece`: The instantiated edge BlockPiece with configured materials.
 
 ---
 
 <a id="visual--rendering-methods-addforegrounddecorationpiece"></a>
-#### AddForegroundDecorationPiece
+#### `protected virtual BlockPiece AddForegroundDecorationPiece(BlockPiece[] prefabs, float zOffset)`
 
 Creates a foreground decoration piece positioned 3 units backward. Default wrapper
  that calls the overloaded version with -3f Z offset.
 
 **Parameters:**
-- **prefabs** (`BlockPiece[]`): Array of BlockPiece prefabs to randomly select from.
+- **BlockPiece[] prefabs**: Array of BlockPiece prefabs to randomly select from.
 
 **Returns:**
-- The instantiated decoration BlockPiece.
+- `BlockPiece`: The instantiated decoration BlockPiece.
 
 ---
 
 <a id="visual--rendering-methods-addforegrounddecorationpiece"></a>
-#### AddForegroundDecorationPiece
+#### `protected virtual BlockPiece AddForegroundDecorationPiece(BlockPiece[] prefabs, float zOffset)`
 
 Creates a foreground decoration piece at a specified Z offset. Randomly selects from
  the prefab array and parents to this block. Virtual method that can be overridden by
  derived classes.
 
 **Parameters:**
-- **prefabs** (`BlockPiece[]`): Array of BlockPiece prefabs to randomly select from.
-- **zOffset** (`float`): The Z-axis offset for positioning the piece.
+- **BlockPiece[] prefabs**: Array of BlockPiece prefabs to randomly select from.
+- **float zOffset**: The Z-axis offset for positioning the piece.
 
 **Returns:**
-- The instantiated decoration BlockPiece.
+- `BlockPiece`: The instantiated decoration BlockPiece.
 
 ---
 
 <a id="visual--rendering-methods-addforegroundpiece"></a>
-#### AddForegroundPiece
+#### `protected BlockPiece AddForegroundPiece(BlockPiece[] prefabs, float zOffset)`
 
 Creates a foreground decoration piece with a random Z offset between 1.94 and 2.0
  units forward. Wrapper method that calls AddForegroundPiece with calculated offset.
 
 **Parameters:**
-- **prefabs** (`BlockPiece[]`): Array of BlockPiece prefabs to randomly select from.
+- **BlockPiece[] prefabs**: Array of BlockPiece prefabs to randomly select from.
 
 **Returns:**
-- The instantiated foreground BlockPiece.
+- `BlockPiece`: The instantiated foreground BlockPiece.
 
 ---
 
 <a id="visual--rendering-methods-addforegroundpiece"></a>
-#### AddForegroundPiece
+#### `protected BlockPiece AddForegroundPiece(BlockPiece[] prefabs, float zOffset)`
 
 Creates a foreground piece at a specified Z offset. Randomly selects from the prefab
  array and parents to this block. Used internally by other AddForegroundPiece
  methods.
 
 **Parameters:**
-- **prefabs** (`BlockPiece[]`): Array of BlockPiece prefabs to randomly select from.
-- **zOffset** (`float`): The Z-axis offset for positioning the piece.
+- **BlockPiece[] prefabs**: Array of BlockPiece prefabs to randomly select from.
+- **float zOffset**: The Z-axis offset for positioning the piece.
 
 **Returns:**
-- The instantiated foreground BlockPiece.
+- `BlockPiece`: The instantiated foreground BlockPiece.
 
 ---
 
 <a id="visual--rendering-methods-addobject"></a>
-#### AddObject
+#### `public virtual void AddObject(BlockPiece meshObject)`
 
 Adds a BlockPiece to the list of additional objects attached to this block. These
  objects are managed separately from the standard attached objects arrays and are
  used for dynamic visual elements.
 
 **Parameters:**
-- **meshObject** (`BlockPiece`): The BlockPiece object to add to the block's addedObjects list.
+- **BlockPiece meshObject**: The BlockPiece object to add to the block's addedObjects list.
 
 ---
 
 <a id="visual--rendering-methods-bloody"></a>
-#### Bloody
+#### `public virtual void Bloody(Vector3 normal, BloodColor color)`
 
 Applies blood spray visual effects to the block from a specific direction with the
  specified color. Calls the overloaded method with fully parameter set to false for
  partial blood coverage.
 
 **Parameters:**
-- **direction** (`DirectionEnum`): The direction from which the blood is applied (Up, Down, Left, or Right).
-- **color** (`BloodColor`): The color of the blood effect (Red, Oil, Frozen, etc.).
+- **DirectionEnum direction**: The direction from which the blood is applied (Up, Down, Left, or Right).
+- **BloodColor color**: The color of the blood effect (Red, Oil, Frozen, etc.).
 
 ---
 
 <a id="visual--rendering-methods-bloody"></a>
-#### Bloody
+#### `public virtual void Bloody(Vector3 normal, BloodColor color)`
 
 Applies blood spray visual effects to the block from a specific direction with
  control over full coverage. Handles activating blood spray GameObjects, updating
@@ -1774,42 +1774,42 @@ Applies blood spray visual effects to the block from a specific direction with
  pools when appropriate, and managing blood drip particle effects.
 
 **Parameters:**
-- **direction** (`DirectionEnum`): The direction from which the blood is applied (Up, Down, Left, or Right).
-- **color** (`BloodColor`): The color of the blood effect (Red, Oil, Frozen, etc.).
-- **fully** (`bool`): Whether to apply full blood coverage. For oil, this affects pool creation threshold.
+- **DirectionEnum direction**: The direction from which the blood is applied (Up, Down, Left, or Right).
+- **BloodColor color**: The color of the blood effect (Red, Oil, Frozen, etc.).
+- **bool fully**: Whether to apply full blood coverage. For oil, this affects pool creation threshold.
 
 ---
 
 <a id="visual--rendering-methods-bloody"></a>
-#### Bloody
+#### `public virtual void Bloody(Vector3 normal, BloodColor color)`
 
 Applies blood spray effects based on a normal vector direction. Converts the vector
  to a cardinal direction and only applies blood if that side isn't already bloodied.
  Used for directional blood splatter from impacts.
 
 **Parameters:**
-- **normal** (`Vector3`): The normal vector indicating the direction of blood application.
-- **color** (`BloodColor`): The color of the blood effect.
+- **Vector3 normal**: The normal vector indicating the direction of blood application.
+- **BloodColor color**: The color of the blood effect.
 
 ---
 
 <a id="visual--rendering-methods-canbloody"></a>
-#### CanBloody
+#### `protected virtual bool CanBloody(DirectionEnum direction)`
 
 Determines if the block can receive blood spray effects from a specific direction.
  Blood can only be applied from directions where there is no solid neighboring block,
  ensuring blood only appears on exposed surfaces.
 
 **Parameters:**
-- **direction** (`DirectionEnum`): The direction from which the blood would be applied (Up, Down, Left, or Right).
+- **DirectionEnum direction**: The direction from which the blood would be applied (Up, Down, Left, or Right).
 
 **Returns:**
-- True if there is no solid block in the specified direction, false otherwise.
+- `bool`: True if there is no solid block in the specified direction, false otherwise.
 
 ---
 
 <a id="visual--rendering-methods-createdecal"></a>
-#### CreateDecal
+#### `public virtual void CreateDecal(DecalInfo decalInfo)`
 
 Creates a decal effect on the block based on the provided decal information.
  Currently only supports bloody decals, which are applied to both the block and any
@@ -1817,23 +1817,23 @@ Creates a decal effect on the block based on the provided decal information.
  before applying.
 
 **Parameters:**
-- **decalInfo** (`DecalInfo`): Contains the type of decal (only Bloody supported), direction, and blood color information.
+- **DecalInfo decalInfo**: Contains the type of decal (only Bloody supported), direction, and blood color information.
 
 ---
 
 <a id="visual--rendering-methods-createflames"></a>
-#### CreateFlames
+#### `protected virtual void CreateFlames(Vector3 direction)`
 
 Creates a flame visual effect at the block's position with specified direction
  offset. Used during burning to spawn fire particles.
 
 **Parameters:**
-- **direction** (`Vector3`): The directional offset for the flame effect, typically randomized within a 6-unit radius
+- **Vector3 direction**: The directional offset for the flame effect, typically randomized within a 6-unit radius
 
 ---
 
 <a id="visual--rendering-methods-findbackgroundblockfirstcollumn"></a>
-#### FindBackgroundBlockFirstCollumn
+#### `protected int FindBackgroundBlockFirstCollumn(int c, GroundType currentGroundType)`
 
 Finds the leftmost column of a contiguous group of background blocks with the same
  ground type. Similar to FindBigBlockFirstCollumn but checks background terrain
@@ -1841,16 +1841,16 @@ Finds the leftmost column of a contiguous group of background blocks with the sa
  infinite loops.
 
 **Parameters:**
-- **c** (`int`): The starting column to search from.
-- **currentGroundType** (`GroundType`): The ground type to match.
+- **int c**: The starting column to search from.
+- **GroundType currentGroundType**: The ground type to match.
 
 **Returns:**
-- The leftmost column index of the contiguous background block group.
+- `int`: The leftmost column index of the contiguous background block group.
 
 ---
 
 <a id="visual--rendering-methods-findbackgroundblocklastcollumn"></a>
-#### FindBackgroundBlockLastCollumn
+#### `protected int FindBackgroundBlockLastCollumn(int c, GroundType currentGroundType)`
 
 Finds the rightmost column of a contiguous group of background blocks with the same
  ground type. Similar to FindBigBlockLastCollumn but checks background terrain
@@ -1858,32 +1858,32 @@ Finds the rightmost column of a contiguous group of background blocks with the s
  infinite loops.
 
 **Parameters:**
-- **c** (`int`): The starting column to search from.
-- **currentGroundType** (`GroundType`): The ground type to match.
+- **int c**: The starting column to search from.
+- **GroundType currentGroundType**: The ground type to match.
 
 **Returns:**
-- The rightmost column index of the contiguous background block group.
+- `int`: The rightmost column index of the contiguous background block group.
 
 ---
 
 <a id="visual--rendering-methods-findbackgroundblocktoprow"></a>
-#### FindBackgroundBlockTopRow
+#### `protected int FindBackgroundBlockTopRow(int r, GroundType currentGroundType)`
 
 Finds the topmost row of a contiguous group of background blocks with the same
  ground type. Searches upward in the block's column until it finds a different ground
  type. Includes a safety counter of 200 iterations to prevent infinite loops.
 
 **Parameters:**
-- **r** (`int`): The starting row to search from.
-- **currentGroundType** (`GroundType`): The ground type to match.
+- **int r**: The starting row to search from.
+- **GroundType currentGroundType**: The ground type to match.
 
 **Returns:**
-- The topmost row index of the contiguous background block group.
+- `int`: The topmost row index of the contiguous background block group.
 
 ---
 
 <a id="visual--rendering-methods-findbigblockbottomrow"></a>
-#### FindBigBlockBottomRow
+#### `protected int FindBigBlockBottomRow(int c, int r, GroundType currentGroundType)`
 
 Finds the bottommost row of a contiguous group of blocks with the same ground type.
  Searches downward from the given position until it finds a different ground type.
@@ -1891,17 +1891,17 @@ Finds the bottommost row of a contiguous group of blocks with the same ground ty
  iterations to prevent infinite loops.
 
 **Parameters:**
-- **c** (`int`): The column to search in.
-- **r** (`int`): The starting row to search from.
-- **currentGroundType** (`GroundType`): The ground type to match.
+- **int c**: The column to search in.
+- **int r**: The starting row to search from.
+- **GroundType currentGroundType**: The ground type to match.
 
 **Returns:**
-- The bottommost row index of the contiguous block group.
+- `int`: The bottommost row index of the contiguous block group.
 
 ---
 
 <a id="visual--rendering-methods-findbigblockfirstcollumn"></a>
-#### FindBigBlockFirstCollumn
+#### `protected int FindBigBlockFirstCollumn(int c, GroundType currentGroundType)`
 
 Finds the leftmost column of a contiguous group of blocks with the same ground type.
  Searches left from the given column until it finds a different ground type or
@@ -1909,16 +1909,16 @@ Finds the leftmost column of a contiguous group of blocks with the same ground t
  safety counter of 200 iterations to prevent infinite loops.
 
 **Parameters:**
-- **c** (`int`): The starting column to search from.
-- **currentGroundType** (`GroundType`): The ground type to match.
+- **int c**: The starting column to search from.
+- **GroundType currentGroundType**: The ground type to match.
 
 **Returns:**
-- The leftmost column index of the contiguous block group.
+- `int`: The leftmost column index of the contiguous block group.
 
 ---
 
 <a id="visual--rendering-methods-findbigblocklastcollumn"></a>
-#### FindBigBlockLastCollumn
+#### `protected int FindBigBlockLastCollumn(int c, GroundType currentGroundType)`
 
 Finds the rightmost column of a contiguous group of blocks with the same ground
  type. Searches right from the given column until it finds a different ground type or
@@ -1926,16 +1926,16 @@ Finds the rightmost column of a contiguous group of blocks with the same ground
  safety counter of 200 iterations to prevent infinite loops.
 
 **Parameters:**
-- **c** (`int`): The starting column to search from.
-- **currentGroundType** (`GroundType`): The ground type to match.
+- **int c**: The starting column to search from.
+- **GroundType currentGroundType**: The ground type to match.
 
 **Returns:**
-- The rightmost column index of the contiguous block group.
+- `int`: The rightmost column index of the contiguous block group.
 
 ---
 
 <a id="visual--rendering-methods-findbigblocktoprow"></a>
-#### FindBigBlockTopRow
+#### `protected int FindBigBlockTopRow(int c, int r, GroundType currentGroundType)`
 
 Finds the topmost row of a contiguous group of blocks with the same ground type.
  Searches upward from the given position until it finds a different ground type. Used
@@ -1943,30 +1943,30 @@ Finds the topmost row of a contiguous group of blocks with the same ground type.
  iterations to prevent infinite loops.
 
 **Parameters:**
-- **c** (`int`): The column to search in.
-- **r** (`int`): The starting row to search from.
-- **currentGroundType** (`GroundType`): The ground type to match.
+- **int c**: The column to search in.
+- **int r**: The starting row to search from.
+- **GroundType currentGroundType**: The ground type to match.
 
 **Returns:**
-- The topmost row index of the contiguous block group.
+- `int`: The topmost row index of the contiguous block group.
 
 ---
 
 <a id="visual--rendering-methods-fullbloody"></a>
-#### FullBloody
+#### `public virtual void FullBloody(Vector3 normal, BloodColor color)`
 
 Applies full blood spray effects based on a normal vector direction. Similar to
  Bloody but ensures full coverage when applied. Converts the vector to a cardinal
  direction and only applies if that side isn't already bloodied.
 
 **Parameters:**
-- **normal** (`Vector3`): The normal vector indicating the direction of blood application.
-- **color** (`BloodColor`): The color of the blood effect.
+- **Vector3 normal**: The normal vector indicating the direction of blood application.
+- **BloodColor color**: The color of the blood effect.
 
 ---
 
 <a id="visual--rendering-methods-hideabove"></a>
-#### HideAbove
+#### `public void HideAbove()`
 
 Hides all visual elements on the top side of the block, including attached objects,
  blood sprays, edge pieces, and triggers doodad collapses. Sets hiddenTop flag to
@@ -1977,7 +1977,7 @@ Hides all visual elements on the top side of the block, including attached objec
 ---
 
 <a id="visual--rendering-methods-hidebackgroundmesh"></a>
-#### HideBackgroundMesh
+#### `public void HideBackgroundMesh()`
 
 Hides the background mesh visual component of this block by deactivating its
  GameObject. Used when the block needs to hide its background decoration.
@@ -1985,7 +1985,7 @@ Hides the background mesh visual component of this block by deactivating its
 ---
 
 <a id="visual--rendering-methods-hidebelow"></a>
-#### HideBelow
+#### `public void HideBelow()`
 
 Hides all visual elements on the bottom side of the block, including attached
  objects, blood sprays, and edge pieces. Sets hiddenBottom flag to true and
@@ -1995,7 +1995,7 @@ Hides all visual elements on the bottom side of the block, including attached
 ---
 
 <a id="visual--rendering-methods-hidebottomdecoration"></a>
-#### HideBottomDecoration
+#### `public virtual void HideBottomDecoration()`
 
 Virtual method to hide bottom decorations on this block. Base implementation is
  empty. Derived block types can override to control visibility of bottom decorative
@@ -2004,7 +2004,7 @@ Virtual method to hide bottom decorations on this block. Base implementation is
 ---
 
 <a id="visual--rendering-methods-hidebrokenedges"></a>
-#### HideBrokenEdges
+#### `public void HideBrokenEdges()`
 
 Hides all broken edge visuals including background and side edges. Deactivates
  backgroundEdgeBroken, updates its Z offset based on row/column position for visual
@@ -2013,7 +2013,7 @@ Hides all broken edge visuals including background and side edges. Deactivates
 ---
 
 <a id="visual--rendering-methods-hidecentre"></a>
-#### HideCentre
+#### `public void HideCentre()`
 
 Hides the center object visual component of this block by deactivating its
  GameObject. Used when the block's center visual needs to be hidden.
@@ -2021,7 +2021,7 @@ Hides the center object visual component of this block by deactivating its
 ---
 
 <a id="visual--rendering-methods-hideleft"></a>
-#### HideLeft
+#### `public void HideLeft()`
 
 Hides all visual elements on the left side of the block, including attached objects,
  blood sprays, and edge pieces. Sets hiddenLeft flag to true and deactivates all
@@ -2031,7 +2031,7 @@ Hides all visual elements on the left side of the block, including attached obje
 ---
 
 <a id="visual--rendering-methods-hideright"></a>
-#### HideRight
+#### `public void HideRight()`
 
 Hides all visual elements on the right side of the block, including attached
  objects, blood sprays, and edge pieces. Sets hiddenRight flag to true and
@@ -2041,7 +2041,7 @@ Hides all visual elements on the right side of the block, including attached
 ---
 
 <a id="visual--rendering-methods-hidesidebrokenedges"></a>
-#### HideSideBrokenEdges
+#### `public void HideSideBrokenEdges()`
 
 Hides all directional broken edge visuals (top, bottom, left, right). Deactivates
  the GameObjects for topEdgeBroken, bottomEdgeBroken, leftEdgeBroken, and
@@ -2050,7 +2050,7 @@ Hides all directional broken edge visuals (top, bottom, left, right). Deactivate
 ---
 
 <a id="visual--rendering-methods-hidetopdecorationshowtopedge"></a>
-#### HideTopDecorationShowTopEdge
+#### `public virtual void HideTopDecorationShowTopEdge()`
 
 Virtual method to hide top decorations while showing the top edge. Base
  implementation is empty. Derived block types can override to manage visibility of
@@ -2059,7 +2059,7 @@ Virtual method to hide top decorations while showing the top edge. Base
 ---
 
 <a id="visual--rendering-methods-increasedriprate"></a>
-#### IncreaseDripRate
+#### `public void IncreaseDripRate()`
 
 Increases the rate of water drips from this block by reducing the delay between
  drips. Only works if canHaveWaterDrips is true and there's no block below. If no
@@ -2069,7 +2069,7 @@ Increases the rate of water drips from this block by reducing the delay between
 ---
 
 <a id="visual--rendering-methods-makealienblockcollapseeffects"></a>
-#### MakeAlienBlockCollapseEffects
+#### `public static void MakeAlienBlockCollapseEffects(float _x, float _y, float xI, float yI, bool createParticles = true)`
 
 Creates visual effects when an alien block collapses, including green blood gushes,
  slime particles, and optional alien particles. Spawns two blood gush effects in
@@ -2077,16 +2077,16 @@ Creates visual effects when an alien block collapses, including green blood gush
  particles if createParticles is true.
 
 **Parameters:**
-- **_x** (`float`): The X position where the effects should spawn.
-- **_y** (`float`): The Y position where the effects should spawn.
-- **xI** (`float`): The horizontal velocity influence for the effects.
-- **yI** (`float`): The vertical velocity influence for the effects.
-- **createParticles** (`bool`): Whether to create alien particle effects in addition to blood and slime (default true).
+- **float _x**: The X position where the effects should spawn.
+- **float _y**: The Y position where the effects should spawn.
+- **float xI**: The horizontal velocity influence for the effects.
+- **float yI**: The vertical velocity influence for the effects.
+- **bool createParticles**: Whether to create alien particle effects in addition to blood and slime (default true).
 
 ---
 
 <a id="visual--rendering-methods-movebottomedgetoforeground"></a>
-#### MoveBottomEdgeToForeground
+#### `public virtual void MoveBottomEdgeToForeground()`
 
 Virtual method to move the bottom edge visual element to the foreground rendering
  layer. Base implementation is empty. Derived blocks can override to adjust edge
@@ -2095,7 +2095,7 @@ Virtual method to move the bottom edge visual element to the foreground renderin
 ---
 
 <a id="visual--rendering-methods-moveleftedgetoforeground"></a>
-#### MoveLeftEdgeToForeground
+#### `public virtual void MoveLeftEdgeToForeground()`
 
 Virtual method to move the left edge visual element to the foreground rendering
  layer. Base implementation is empty. Derived blocks can override to adjust edge
@@ -2104,7 +2104,7 @@ Virtual method to move the left edge visual element to the foreground rendering
 ---
 
 <a id="visual--rendering-methods-moverightedgetoforeground"></a>
-#### MoveRightEdgeToForeground
+#### `public virtual void MoveRightEdgeToForeground()`
 
 Virtual method to move the right edge visual element to the foreground rendering
  layer. Base implementation is empty. Derived blocks can override to adjust edge
@@ -2113,7 +2113,7 @@ Virtual method to move the right edge visual element to the foreground rendering
 ---
 
 <a id="visual--rendering-methods-movetopedgetoforeground"></a>
-#### MoveTopEdgeToForeground
+#### `public virtual void MoveTopEdgeToForeground()`
 
 Virtual method to move the top edge visual element to the foreground rendering
  layer. Base implementation is empty. Derived blocks can override to adjust edge
@@ -2122,21 +2122,21 @@ Virtual method to move the top edge visual element to the foreground rendering
 ---
 
 <a id="visual--rendering-methods-rustle"></a>
-#### Rustle
+#### `public virtual void Rustle(float y, float x, float xI)`
 
 Virtual method called when foliage or vegetation blocks need to animate rustling
  movement. Empty in base implementation, typically overridden by grass or bush
  blocks.
 
 **Parameters:**
-- **y** (`float`): The vertical rustling strength
-- **x** (`float`): The horizontal rustling position
-- **xI** (`float`): The horizontal rustling impulse/intensity
+- **float y**: The vertical rustling strength
+- **float x**: The horizontal rustling position
+- **float xI**: The horizontal rustling impulse/intensity
 
 ---
 
 <a id="visual--rendering-methods-showbackgroundmesh"></a>
-#### ShowBackgroundMesh
+#### `public void ShowBackgroundMesh()`
 
 Shows the background mesh visual component of this block by activating its
  GameObject. Used to reveal background decoration when the block's foreground is
@@ -2145,7 +2145,7 @@ Shows the background mesh visual component of this block by activating its
 ---
 
 <a id="visual--rendering-methods-showbottomedge"></a>
-#### ShowBottomEdge
+#### `public virtual void ShowBottomEdge()`
 
 Shows the broken edge visual on the bottom side of the block if the block is not
  destroyed. Only activates bottomEdgeBroken GameObject if the block is still intact.
@@ -2153,7 +2153,7 @@ Shows the broken edge visual on the bottom side of the block if the block is not
 ---
 
 <a id="visual--rendering-methods-showbrokenbackground"></a>
-#### ShowBrokenBackground
+#### `public virtual void ShowBrokenBackground()`
 
 Shows the broken background edge visual and hides the main renderer when the block
  is damaged. Activates the backgroundEdgeBroken GameObject and disables the block's
@@ -2162,7 +2162,7 @@ Shows the broken background edge visual and hides the main renderer when the blo
 ---
 
 <a id="visual--rendering-methods-showcentre"></a>
-#### ShowCentre
+#### `public void ShowCentre()`
 
 Shows the center object visual component of this block by activating its GameObject.
  The center object typically represents the main visual element of the block.
@@ -2170,7 +2170,7 @@ Shows the center object visual component of this block by activating its GameObj
 ---
 
 <a id="visual--rendering-methods-showleftedge"></a>
-#### ShowLeftEdge
+#### `public virtual void ShowLeftEdge()`
 
 Shows the broken edge visual on the left side of the block if the block is not
  destroyed. Only activates leftEdgeBroken GameObject if the block is still intact.
@@ -2178,7 +2178,7 @@ Shows the broken edge visual on the left side of the block if the block is not
 ---
 
 <a id="visual--rendering-methods-showrightedge"></a>
-#### ShowRightEdge
+#### `public virtual void ShowRightEdge()`
 
 Shows the broken edge visual on the right side of the block if the block is not
  destroyed. Only activates rightEdgeBroken GameObject if the block is still intact.
@@ -2186,7 +2186,7 @@ Shows the broken edge visual on the right side of the block if the block is not
 ---
 
 <a id="visual--rendering-methods-showtopedge"></a>
-#### ShowTopEdge
+#### `public virtual void ShowTopEdge()`
 
 Shows the broken edge visual on the top side of the block if the block is not
  destroyed. Only activates topEdgeBroken GameObject if the block is still intact.
@@ -2194,7 +2194,7 @@ Shows the broken edge visual on the top side of the block if the block is not
 ---
 
 <a id="visual--rendering-methods-spawnslimedrip"></a>
-#### SpawnSlimeDrip
+#### `public void SpawnSlimeDrip()`
 
 Spawns a slime drip particle effect beneath this block. Creates a new slime drip
  effect using EffectsController if one doesn't already exist. The drip is positioned
@@ -2204,7 +2204,7 @@ Spawns a slime drip particle effect beneath this block. Creates a new slime drip
 ---
 
 <a id="visual--rendering-methods-spawnwaterdrip"></a>
-#### SpawnWaterDrip
+#### `public void SpawnWaterDrip()`
 
 Spawns a water drip particle effect beneath this block. Creates a new water drip
  effect using EffectsController if one doesn't already exist. The drip is positioned
@@ -2217,7 +2217,7 @@ Spawns a water drip particle effect beneath this block. Creates a new water drip
 ### Fields
 
 <a id="visual--rendering-fields-bloodytopcounter"></a>
-#### _bloodyTopCounter
+#### `private int _bloodyTopCounter`
 
 Counts the number of times blood has been applied to the top edge. When greater than
  7 and blood color is Oil, triggers oil pool placement below the block.
@@ -2225,7 +2225,7 @@ Counts the number of times blood has been applied to the top edge. When greater 
 ---
 
 <a id="visual--rendering-fields-addedobjects"></a>
-#### addedObjects
+#### `public List<BlockPiece> addedObjects`
 
 List of additional BlockPiece objects attached to this block for decorative or
  functional purposes. Initialized with capacity 8 in OnSpawned(). Objects added via
@@ -2235,7 +2235,7 @@ List of additional BlockPiece objects attached to this block for decorative or
 ---
 
 <a id="visual--rendering-fields-backgroundedgebroken"></a>
-#### backgroundEdgeBroken
+#### `public SpriteSM backgroundEdgeBroken`
 
 SpriteSM component for the broken background edge visual. Shown via
  ShowBrokenBackground() when block is damaged, hidden in HideBrokenEdges(). Z offset
@@ -2244,7 +2244,7 @@ SpriteSM component for the broken background edge visual. Shown via
 ---
 
 <a id="visual--rendering-fields-backgroundmesh"></a>
-#### backgroundMesh
+#### `protected BlockPiece backgroundMesh`
 
 Protected reference to the background mesh BlockPiece. Created by AddBlockPiece()
  when isBackgroundMesh is true, positioned 12 units forward in Z. Shown when block is
@@ -2254,7 +2254,7 @@ Protected reference to the background mesh BlockPiece. Created by AddBlockPiece(
 ---
 
 <a id="visual--rendering-fields-blocksoftypecollumns"></a>
-#### blocksOfTypeCollumns
+#### `protected int blocksOfTypeCollumns`
 
 The total number of columns in a group of blocks of the same type. Set by
  UseLargePieces to define the width of tiled structures like buildings or walls.
@@ -2262,7 +2262,7 @@ The total number of columns in a group of blocks of the same type. Set by
 ---
 
 <a id="visual--rendering-fields-blocksoftyperows"></a>
-#### blocksOfTypeRows
+#### `protected int blocksOfTypeRows`
 
 The total number of rows in a group of blocks of the same type. Set by
  UseLargePieces to define the height of tiled structures like buildings or walls.
@@ -2270,7 +2270,7 @@ The total number of rows in a group of blocks of the same type. Set by
 ---
 
 <a id="visual--rendering-fields-bloodspraybottom"></a>
-#### bloodSprayBottom
+#### `public GameObject bloodSprayBottom`
 
 GameObject for blood spray effect on the bottom side of the block. Activated when
  Bloody() is called with DirectionEnum.Down. Contains ParticleSpawner components
@@ -2280,7 +2280,7 @@ GameObject for blood spray effect on the bottom side of the block. Activated whe
 ---
 
 <a id="visual--rendering-fields-bloodspraybottomblooddrips"></a>
-#### bloodSprayBottomBloodDrips
+#### `private ParticleSpawner[] bloodSprayBottomBloodDrips`
 
 Private array of ParticleSpawner components found in bloodSprayBottom's children.
  Cached during FirstFrame() if bloodSprayBottom exists. Used to create blood drip
@@ -2290,7 +2290,7 @@ Private array of ParticleSpawner components found in bloodSprayBottom's children
 ---
 
 <a id="visual--rendering-fields-bloodspraybottomhidden"></a>
-#### bloodSprayBottomHidden
+#### `public GameObject bloodSprayBottomHidden`
 
 GameObject for hidden blood spray on bottom side. Deactivated in HideBelow() method
  along with regular bloodSprayBottom. Provides alternative blood visuals for specific
@@ -2299,7 +2299,7 @@ GameObject for hidden blood spray on bottom side. Deactivated in HideBelow() met
 ---
 
 <a id="visual--rendering-fields-bloodspraybottompiece"></a>
-#### bloodSprayBottomPiece
+#### `public BlockPiece bloodSprayBottomPiece`
 
 BlockPiece component for additional blood effects on the bottom side. Not directly
  referenced in visible code but follows pattern of other blood spray pieces. Likely
@@ -2308,7 +2308,7 @@ BlockPiece component for additional blood effects on the bottom side. Not direct
 ---
 
 <a id="visual--rendering-fields-bloodsprayleft"></a>
-#### bloodSprayLeft
+#### `public GameObject bloodSprayLeft`
 
 GameObject for blood spray effect on the left side of the block. Activated when
  Bloody() is called with DirectionEnum.Left. Deactivated during FirstFrame()
@@ -2317,7 +2317,7 @@ GameObject for blood spray effect on the left side of the block. Activated when
 ---
 
 <a id="visual--rendering-fields-bloodspraylefthidden"></a>
-#### bloodSprayLeftHidden
+#### `public GameObject bloodSprayLeftHidden`
 
 GameObject for hidden blood spray on left side. Deactivated in HideLeft() method
  along with regular bloodSprayLeft. Provides alternative blood visuals for specific
@@ -2326,7 +2326,7 @@ GameObject for hidden blood spray on left side. Deactivated in HideLeft() method
 ---
 
 <a id="visual--rendering-fields-bloodsprayleftpiece"></a>
-#### bloodSprayLeftPiece
+#### `public BlockPiece bloodSprayLeftPiece`
 
 BlockPiece component for additional blood effects on the left side. Receives
  Bloody() calls with color and fully parameters when left side is bloodied. Cleaned
@@ -2335,7 +2335,7 @@ BlockPiece component for additional blood effects on the left side. Receives
 ---
 
 <a id="visual--rendering-fields-bloodsprayright"></a>
-#### bloodSprayRight
+#### `public GameObject bloodSprayRight`
 
 GameObject for blood spray effect on the right side of the block. Activated when
  Bloody() is called with DirectionEnum.Right. Deactivated during FirstFrame()
@@ -2344,7 +2344,7 @@ GameObject for blood spray effect on the right side of the block. Activated when
 ---
 
 <a id="visual--rendering-fields-bloodsprayrighthidden"></a>
-#### bloodSprayRightHidden
+#### `public GameObject bloodSprayRightHidden`
 
 GameObject for hidden blood spray on right side. Deactivated in HideRight() method
  along with regular bloodSprayRight. Provides alternative blood visuals for specific
@@ -2353,7 +2353,7 @@ GameObject for hidden blood spray on right side. Deactivated in HideRight() meth
 ---
 
 <a id="visual--rendering-fields-bloodsprayrightpiece"></a>
-#### bloodSprayRightPiece
+#### `public BlockPiece bloodSprayRightPiece`
 
 BlockPiece component for additional blood effects on the right side. Receives
  Bloody() calls with color and fully parameters when right side is bloodied. Cleaned
@@ -2362,7 +2362,7 @@ BlockPiece component for additional blood effects on the right side. Receives
 ---
 
 <a id="visual--rendering-fields-bloodspraytop"></a>
-#### bloodSprayTop
+#### `public GameObject bloodSprayTop`
 
 GameObject for blood spray effect on the top side of the block. Activated when
  Bloody() is called with DirectionEnum.Up. Deactivated during FirstFrame()
@@ -2372,7 +2372,7 @@ GameObject for blood spray effect on the top side of the block. Activated when
 ---
 
 <a id="visual--rendering-fields-bloodspraytophidden"></a>
-#### bloodSprayTopHidden
+#### `public GameObject bloodSprayTopHidden`
 
 GameObject for hidden blood spray on top side. Deactivated in HideAbove() method
  along with regular bloodSprayTop. Provides alternative blood visuals for specific
@@ -2381,7 +2381,7 @@ GameObject for hidden blood spray on top side. Deactivated in HideAbove() method
 ---
 
 <a id="visual--rendering-fields-bloodspraytoppiece"></a>
-#### bloodSprayTopPiece
+#### `public BlockPiece bloodSprayTopPiece`
 
 BlockPiece component for additional blood effects on the top side. Not directly
  referenced in visible code but follows pattern of other blood spray pieces. Likely
@@ -2390,7 +2390,7 @@ BlockPiece component for additional blood effects on the top side. Not directly
 ---
 
 <a id="visual--rendering-fields-bloodybottom"></a>
-#### bloodyBottom
+#### `protected bool bloodyBottom`
 
 Indicates whether the bottom edge of the block has blood visual effects applied. Set
  by Bloody() when blood hits from above (direction Down).
@@ -2398,7 +2398,7 @@ Indicates whether the bottom edge of the block has blood visual effects applied.
 ---
 
 <a id="visual--rendering-fields-bloodyleft"></a>
-#### bloodyLeft
+#### `protected bool bloodyLeft`
 
 Indicates whether the left edge of the block has blood visual effects applied. Set
  by Bloody() when blood hits from the right (direction Left).
@@ -2406,7 +2406,7 @@ Indicates whether the left edge of the block has blood visual effects applied. S
 ---
 
 <a id="visual--rendering-fields-bloodyright"></a>
-#### bloodyRight
+#### `protected bool bloodyRight`
 
 Indicates whether the right edge of the block has blood visual effects applied. Set
  by Bloody() when blood hits from the left (direction Right).
@@ -2414,7 +2414,7 @@ Indicates whether the right edge of the block has blood visual effects applied. 
 ---
 
 <a id="visual--rendering-fields-bloodytop"></a>
-#### bloodyTop
+#### `protected bool bloodyTop`
 
 Indicates whether the top edge of the block has blood visual effects applied. Set by
  Bloody() when blood hits from below (direction Up).
@@ -2422,7 +2422,7 @@ Indicates whether the top edge of the block has blood visual effects applied. Se
 ---
 
 <a id="visual--rendering-fields-bottomedge"></a>
-#### bottomEdge
+#### `public BlockPiece bottomEdge`
 
 Reference to the BlockPiece component representing the bottom edge visual of this
  block. Used for edge rendering and blood effects on the bottom side.
@@ -2430,7 +2430,7 @@ Reference to the BlockPiece component representing the bottom edge visual of thi
 ---
 
 <a id="visual--rendering-fields-bottomedgebroken"></a>
-#### bottomEdgeBroken
+#### `public GameObject bottomEdgeBroken`
 
 GameObject representing the broken bottom edge visual. Activated by ShowBottomEdge()
  when neighboring blocks are destroyed and this block remains intact. Hidden during
@@ -2439,7 +2439,7 @@ GameObject representing the broken bottom edge visual. Activated by ShowBottomEd
 ---
 
 <a id="visual--rendering-fields-centreobject"></a>
-#### centreObject
+#### `public BlockPiece centreObject`
 
 The main central visual BlockPiece of this block. Created by AddBlockPiece() when
  isCentreTile is true, positioned at 0.01f + foregroundCentreZOffset forward. Can be
@@ -2449,7 +2449,7 @@ The main central visual BlockPiece of this block. Created by AddBlockPiece() whe
 ---
 
 <a id="visual--rendering-fields-dropcustomparticlecolor"></a>
-#### dropCustomParticleColor
+#### `protected bool dropCustomParticleColor`
 
 When true, uses custom particle colors (particleColor1 and particleColor2) instead
  of default colors when spawning collapse particles.
@@ -2457,7 +2457,7 @@ When true, uses custom particle colors (particleColor1 and particleColor2) inste
 ---
 
 <a id="visual--rendering-fields-dropdirt"></a>
-#### dropDirt
+#### `public bool dropDirt = true`
 
 When true, the block spawns dirt particles when destroyed or collapsed. Checked in
  EffectsCollapse() and DestroyBlockInternal().
@@ -2465,7 +2465,7 @@ When true, the block spawns dirt particles when destroyed or collapsed. Checked 
 ---
 
 <a id="visual--rendering-fields-firstblockoftypecollumn"></a>
-#### firstBlockOfTypeCollumn
+#### `protected int firstBlockOfTypeCollumn`
 
 The starting column position for a group of blocks of the same type. Set by
  UseLargePieces for blocks that are part of larger structures. Used to calculate
@@ -2474,7 +2474,7 @@ The starting column position for a group of blocks of the same type. Set by
 ---
 
 <a id="visual--rendering-fields-firstblockoftyperow"></a>
-#### firstBlockOfTypeRow
+#### `protected int firstBlockOfTypeRow`
 
 The starting row position for a group of blocks of the same type. Set by
  UseLargePieces for blocks that are part of larger structures. Used to calculate
@@ -2483,7 +2483,7 @@ The starting row position for a group of blocks of the same type. Set by
 ---
 
 <a id="visual--rendering-fields-forcecentertilebackgroundmaterial"></a>
-#### forceCenterTileBackgroundMaterial
+#### `public Material forceCenterTileBackgroundMaterial`
 
 Optional material override for center background tiles. Applied to backgroundMesh in
  AddBackgroundPiece() if not null.
@@ -2491,7 +2491,7 @@ Optional material override for center background tiles. Applied to backgroundMes
 ---
 
 <a id="visual--rendering-fields-forcecentertileforegroundmaterial"></a>
-#### forceCenterTileForegroundMaterial
+#### `public Material forceCenterTileForegroundMaterial`
 
 Optional material override for center foreground tiles. Applied to centreObject in
  AddForegroundPiece() if not null.
@@ -2499,7 +2499,7 @@ Optional material override for center foreground tiles. Applied to centreObject 
 ---
 
 <a id="visual--rendering-fields-forceedgebloodseepageforegroundmaterial"></a>
-#### forceEdgeBloodSeepageForegroundMaterial
+#### `public Material forceEdgeBloodSeepageForegroundMaterial`
 
 Optional material override for blood seepage on edge pieces. Applied to BloodSeepage
  component's bloodyMaterial in AddForegroundPiece() and AddEdgePiece().
@@ -2507,7 +2507,7 @@ Optional material override for blood seepage on edge pieces. Applied to BloodSee
 ---
 
 <a id="visual--rendering-fields-forceedgeforegroundmaterial"></a>
-#### forceEdgeForegroundMaterial
+#### `public Material forceEdgeForegroundMaterial`
 
 Optional material override for edge foreground pieces. Applied in
  AddForegroundPiece() and AddEdgePiece() when not null.
@@ -2515,7 +2515,7 @@ Optional material override for edge foreground pieces. Applied in
 ---
 
 <a id="visual--rendering-fields-foregroundcentrezoffset"></a>
-#### foregroundCentreZOffset
+#### `public float foregroundCentreZOffset = 2f`
 
 Z-axis offset for foreground center pieces when the block is destroyed. Default is
  2.0. Used in AddForegroundCentrePiece to position destruction debris in front of the
@@ -2524,7 +2524,7 @@ Z-axis offset for foreground center pieces when the block is destroyed. Default 
 ---
 
 <a id="visual--rendering-fields-hasbloodpoolabove"></a>
-#### hasBloodPoolAbove
+#### `public bool hasBloodPoolAbove`
 
 Flag indicating whether there is a blood pool effect on top of this block. Currently
  only set but not used in any game logic within the Block class itself.
@@ -2532,7 +2532,7 @@ Flag indicating whether there is a blood pool effect on top of this block. Curre
 ---
 
 <a id="visual--rendering-fields-hasdonesecondframe"></a>
-#### hasDoneSecondFrame
+#### `protected bool hasDoneSecondFrame`
 
 Tracks whether the block has completed its second frame initialization. Set to true
  in SecondFrame() to prevent duplicate processing.
@@ -2540,7 +2540,7 @@ Tracks whether the block has completed its second frame initialization. Set to t
 ---
 
 <a id="visual--rendering-fields-hiddenbottom"></a>
-#### hiddenBottom
+#### `protected bool hiddenBottom`
 
 Indicates whether the bottom edge visuals are hidden. Set by HideBelow() to hide
  attached objects on the bottom edge when block is collapsed.
@@ -2548,7 +2548,7 @@ Indicates whether the bottom edge visuals are hidden. Set by HideBelow() to hide
 ---
 
 <a id="visual--rendering-fields-hiddenleft"></a>
-#### hiddenLeft
+#### `protected bool hiddenLeft`
 
 Indicates whether the left edge visuals are hidden. Set by HideLeft() to hide
  attached objects on the left edge when block is collapsed.
@@ -2556,7 +2556,7 @@ Indicates whether the left edge visuals are hidden. Set by HideLeft() to hide
 ---
 
 <a id="visual--rendering-fields-hiddenright"></a>
-#### hiddenRight
+#### `protected bool hiddenRight`
 
 Indicates whether the right edge visuals are hidden. Set by HideRight() to hide
  attached objects on the right edge when block is collapsed.
@@ -2564,7 +2564,7 @@ Indicates whether the right edge visuals are hidden. Set by HideRight() to hide
 ---
 
 <a id="visual--rendering-fields-hiddentop"></a>
-#### hiddenTop
+#### `protected bool hiddenTop`
 
 Indicates whether the top edge visuals are hidden. Set by HideAbove() to hide
  attached objects on the top edge when block is collapsed.
@@ -2572,7 +2572,7 @@ Indicates whether the top edge visuals are hidden. Set by HideAbove() to hide
 ---
 
 <a id="visual--rendering-fields-leftedge"></a>
-#### leftEdge
+#### `public BlockPiece leftEdge`
 
 Reference to the BlockPiece component representing the left edge visual of this
  block. Used for edge rendering when adjacent blocks are empty, blood effects
@@ -2582,7 +2582,7 @@ Reference to the BlockPiece component representing the left edge visual of this
 ---
 
 <a id="visual--rendering-fields-leftedgebroken"></a>
-#### leftEdgeBroken
+#### `public GameObject leftEdgeBroken`
 
 GameObject representing the broken left edge visual. Activated by ShowLeftEdge()
  when the left neighboring block is destroyed and this block remains intact. Hidden
@@ -2591,7 +2591,7 @@ GameObject representing the broken left edge visual. Activated by ShowLeftEdge()
 ---
 
 <a id="visual--rendering-fields-lowerleftpixelx"></a>
-#### lowerLeftPixelX
+#### `protected int lowerLeftPixelX`
 
 The X coordinate of the lower-left pixel in the sprite's texture. Cached from the
  sprite component's lowerLeftPixel.x value during Start. Used for sprite rendering
@@ -2600,7 +2600,7 @@ The X coordinate of the lower-left pixel in the sprite's texture. Cached from th
 ---
 
 <a id="visual--rendering-fields-lowerleftpixely"></a>
-#### lowerLeftPixelY
+#### `protected int lowerLeftPixelY = 16`
 
 The Y coordinate of the lower-left pixel in the sprite's texture. Cached from the
  sprite component's lowerLeftPixel.y value during Start. Used for sprite rendering
@@ -2609,7 +2609,7 @@ The Y coordinate of the lower-left pixel in the sprite's texture. Cached from th
 ---
 
 <a id="visual--rendering-fields-particlecolor1"></a>
-#### particleColor1
+#### `protected Color particleColor1`
 
 First custom color for collapse particles when dropCustomParticleColor is true.
  Passed to EffectsController.CreateDirtWhiteParticles().
@@ -2617,7 +2617,7 @@ First custom color for collapse particles when dropCustomParticleColor is true.
 ---
 
 <a id="visual--rendering-fields-particlecolor2"></a>
-#### particleColor2
+#### `protected Color particleColor2`
 
 Second custom color for collapse particles when dropCustomParticleColor is true.
  Passed to EffectsController.CreateDirtWhiteParticles().
@@ -2625,7 +2625,7 @@ Second custom color for collapse particles when dropCustomParticleColor is true.
 ---
 
 <a id="visual--rendering-fields-rightedge"></a>
-#### rightEdge
+#### `public BlockPiece rightEdge`
 
 Reference to the BlockPiece component representing the right edge visual of this
  block. Used for edge rendering when adjacent blocks are empty, blood effects
@@ -2635,7 +2635,7 @@ Reference to the BlockPiece component representing the right edge visual of this
 ---
 
 <a id="visual--rendering-fields-rightedgebroken"></a>
-#### rightEdgeBroken
+#### `public GameObject rightEdgeBroken`
 
 GameObject representing the broken right edge visual. Activated by ShowRightEdge()
  when the right neighboring block is destroyed and this block remains intact. Hidden
@@ -2644,7 +2644,7 @@ GameObject representing the broken right edge visual. Activated by ShowRightEdge
 ---
 
 <a id="visual--rendering-fields-sprite"></a>
-#### sprite
+#### `public SpriteSM sprite`
 
 Reference to the SpriteSM component attached to this block. Cached during Start and
  used for sprite manipulation, offset calculations, and visual updates throughout the
@@ -2653,7 +2653,7 @@ Reference to the SpriteSM component attached to this block. Cached during Start 
 ---
 
 <a id="visual--rendering-fields-spriteoffset"></a>
-#### spriteOffset
+#### `protected Vector3 spriteOffset`
 
 The offset vector for the sprite's position relative to the block's transform.
  Cached from the sprite component's offset during Start. Used to maintain proper
@@ -2662,7 +2662,7 @@ The offset vector for the sprite's position relative to the block's transform.
 ---
 
 <a id="visual--rendering-fields-tilingoffset"></a>
-#### tilingOffset
+#### `protected int tilingOffset`
 
 Random offset value used for texture tiling variations. Set by UseLargePieces to add
  visual variety to repeated block patterns. Helps prevent obvious tiling in large
@@ -2671,7 +2671,7 @@ Random offset value used for texture tiling variations. Set by UseLargePieces to
 ---
 
 <a id="visual--rendering-fields-topedge"></a>
-#### topEdge
+#### `public BlockPiece topEdge`
 
 Reference to the BlockPiece component representing the top edge visual of this
  block. Used for edge rendering and blood effects on the top side.
@@ -2679,7 +2679,7 @@ Reference to the BlockPiece component representing the top edge visual of this
 ---
 
 <a id="visual--rendering-fields-topedgebroken"></a>
-#### topEdgeBroken
+#### `public GameObject topEdgeBroken`
 
 GameObject representing the broken top edge visual. Activated by ShowTopEdge() when
  neighboring blocks are destroyed and this block remains intact. Hidden during
@@ -2688,7 +2688,7 @@ GameObject representing the broken top edge visual. Activated by ShowTopEdge() w
 ---
 
 <a id="visual--rendering-fields-uselargemuralpieces"></a>
-#### useLargeMuralPieces
+#### `protected bool useLargeMuralPieces`
 
 Indicates whether this block should use large mural piece prefabs when destroyed.
  Set by UseLargePieces method during block initialization. Used by derived classes to
@@ -2697,7 +2697,7 @@ Indicates whether this block should use large mural piece prefabs when destroyed
 ---
 
 <a id="visual--rendering-fields-uselargewindowpieces"></a>
-#### useLargeWindowPieces
+#### `protected bool useLargeWindowPieces`
 
 Indicates whether this block should use large window piece prefabs when destroyed.
  Set by UseLargePieces method during block initialization. Used by derived classes to
@@ -2706,7 +2706,7 @@ Indicates whether this block should use large window piece prefabs when destroye
 ---
 
 <a id="visual--rendering-fields-waterdrips"></a>
-#### waterDrips
+#### `public ParticleSpawner waterDrips`
 
 Particle spawner component for water or slime drip effects beneath the block.
  Created on demand when ShowWaterDrips or ShowSlimeDrips is called. Positioned 8
@@ -2722,32 +2722,32 @@ Particle spawner component for water or slime drip effects beneath the block.
 ### Methods
 
 <a id="environmental-interaction-methods-addslime"></a>
-#### AddSlime
+#### `public virtual void AddSlime(int slimeAmount, DirectionEnum direction)`
 
 Adds a slime ground cover attachment to this block. The slime object is added to the
  internal slimeCover list but the base implementation doesn't perform any additional
  processing.
 
 **Parameters:**
-- **slime** (`SlimeGroundCover`): The SlimeGroundCover object to attach to this block
+- **SlimeGroundCover slime**: The SlimeGroundCover object to attach to this block
 
 ---
 
 <a id="environmental-interaction-methods-addslime"></a>
-#### AddSlime
+#### `public virtual void AddSlime(int slimeAmount, DirectionEnum direction)`
 
 Adds a specified amount of slime to an existing SlimeGroundCover on the specified
  side of this block. Searches through the slimeCover list for a slime attachment
  matching the given direction and adds slime to it if found.
 
 **Parameters:**
-- **slimeAmount** (`int`): The amount of slime to add to the existing coverage
-- **direction** (`DirectionEnum`): The side of the block where the slime should be added
+- **int slimeAmount**: The amount of slime to add to the existing coverage
+- **DirectionEnum direction**: The side of the block where the slime should be added
 
 ---
 
 <a id="environmental-interaction-methods-alert"></a>
-#### Alert
+#### `public virtual void Alert()`
 
 Virtual method to alert this block, typically used to trigger AI awareness or
  environmental reactions. Base implementation is empty. Derived block types can
@@ -2756,7 +2756,7 @@ Virtual method to alert this block, typically used to trigger AI awareness or
 ---
 
 <a id="environmental-interaction-methods-bounceon"></a>
-#### BounceOn
+#### `public virtual void BounceOn()`
 
 Virtual method called when something bounces on this block. Base implementation is
  empty. Derived block types can override to implement bounce reactions such as visual
@@ -2765,111 +2765,111 @@ Virtual method called when something bounces on this block. Base implementation 
 ---
 
 <a id="environmental-interaction-methods-getslimexcentre"></a>
-#### GetSlimeXCentre
+#### `public virtual float GetSlimeXCentre(DirectionEnum direction)`
 
 Gets the X coordinate center position for slime placement on this block. Base
  implementation returns the block's X position regardless of direction. Derived
  blocks can override to provide direction-specific slime positioning.
 
 **Parameters:**
-- **direction** (`DirectionEnum`): The direction side of the block where slime is placed
+- **DirectionEnum direction**: The direction side of the block where slime is placed
 
 **Returns:**
-- The X coordinate for slime center position, defaults to block's X position
+- `float`: The X coordinate for slime center position, defaults to block's X position
 
 ---
 
 <a id="environmental-interaction-methods-getslimeycentre"></a>
-#### GetSlimeYCentre
+#### `public virtual float GetSlimeYCentre(DirectionEnum direction)`
 
 Gets the Y coordinate center position for slime placement on this block. Base
  implementation returns the block's Y position regardless of direction. Derived
  blocks can override to provide direction-specific slime positioning.
 
 **Parameters:**
-- **direction** (`DirectionEnum`): The direction side of the block where slime is placed
+- **DirectionEnum direction**: The direction side of the block where slime is placed
 
 **Returns:**
-- The Y coordinate for slime center position, defaults to block's Y position
+- `float`: The Y coordinate for slime center position, defaults to block's Y position
 
 ---
 
 <a id="environmental-interaction-methods-hasslime"></a>
-#### HasSlime
+#### `public bool HasSlime(DirectionEnum direction)`
 
 Checks whether this block has slime coverage on the specified side. Searches through
  the slimeCover list for any SlimeGroundCover attachment with a matching direction.
 
 **Parameters:**
-- **direction** (`DirectionEnum`): The side of the block to check for slime coverage
+- **DirectionEnum direction**: The side of the block to check for slime coverage
 
 **Returns:**
-- True if slime coverage exists on the specified side, false otherwise
+- `bool`: True if slime coverage exists on the specified side, false otherwise
 
 ---
 
 <a id="environmental-interaction-methods-landon"></a>
-#### LandOn
+#### `public virtual void LandOn(float yI)`
 
 Virtual method called when something lands on this block with a specified vertical
  velocity. Base implementation is empty. Derived block types can override to react to
  landing impacts based on the landing force.
 
 **Parameters:**
-- **yI** (`float`): The vertical velocity of the object landing on this block
+- **float yI**: The vertical velocity of the object landing on this block
 
 ---
 
 <a id="environmental-interaction-methods-spreadsteppedoneffects"></a>
-#### SpreadSteppedOnEffects
+#### `public virtual void SpreadSteppedOnEffects(DirectionEnum direction, int spreadCount)`
 
 Spreads step effects to neighboring blocks. Default implementation is empty,
  designed to be overridden by derived classes that want to propagate step effects
  across multiple blocks.
 
 **Parameters:**
-- **direction** (`DirectionEnum`): The direction to spread the effect.
-- **spreadCount** (`int`): The current spread distance from the source.
+- **DirectionEnum direction**: The direction to spread the effect.
+- **int spreadCount**: The current spread distance from the source.
 
 ---
 
 <a id="environmental-interaction-methods-standingonblock"></a>
-#### StandingOnBlock
+#### `public virtual void StandingOnBlock(TestVanDammeAnim tvd, float t)`
 
 Called continuously while a unit is standing on this block. Default implementation
  is empty, designed to be overridden by derived classes for blocks that react to
  prolonged contact.
 
 **Parameters:**
-- **tvd** (`TestVanDammeAnim`): The unit standing on the block.
-- **t** (`float`): The time or delta time parameter.
+- **TestVanDammeAnim tvd**: The unit standing on the block.
+- **float t**: The time or delta time parameter.
 
 ---
 
 <a id="environmental-interaction-methods-stepon"></a>
-#### StepOn
+#### `public virtual void StepOn(Grenade grenade)`
 
 Called when a unit steps on this block. Triggers visual effects on the block by
  calling SteppedOnEffects with no specific direction and zero spread.
 
 **Parameters:**
-- **unit** (`TestVanDammeAnim`): The unit that stepped on the block.
+- **TestVanDammeAnim unit**: The unit that stepped on the block.
 
 ---
 
 <a id="environmental-interaction-methods-stepon"></a>
-#### StepOn
+#### `public virtual void StepOn(Grenade grenade)`
 
 Called when a grenade lands on this block. Triggers visual effects on the block by
  calling SteppedOnEffects with no specific direction and zero spread.
 
 **Parameters:**
-- **grenade** (`Grenade`): The grenade that landed on the block.
+- **Grenade grenade**: The grenade that landed on the block.
 
 ---
 
 <a id="environmental-interaction-methods-steponblock"></a>
-#### StepOnBlock
+#### `public virtual void StepOnBlock()`
 
 Generic method called when anything steps on this block. Triggers visual effects by
  calling SteppedOnEffects with no specific direction and zero spread.
@@ -2877,7 +2877,7 @@ Generic method called when anything steps on this block. Triggers visual effects
 ---
 
 <a id="environmental-interaction-methods-steponblockforced"></a>
-#### StepOnBlockForced
+#### `public virtual void StepOnBlockForced()`
 
 Network-synchronized version of StepOnBlock that can be called via RPC. Marked with
  [AllowedRPC] attribute. Triggers visual effects by calling SteppedOnEffects with no
@@ -2886,7 +2886,7 @@ Network-synchronized version of StepOnBlock that can be called via RPC. Marked w
 ---
 
 <a id="environmental-interaction-methods-steponblockimmediate"></a>
-#### StepOnBlockImmediate
+#### `public virtual void StepOnBlockImmediate()`
 
 Immediately triggers step-on effects without any delay. Calls SteppedOnEffects with
  no specific direction and zero spread. Used when instant visual feedback is needed.
@@ -2894,15 +2894,15 @@ Immediately triggers step-on effects without any delay. Calls SteppedOnEffects w
 ---
 
 <a id="environmental-interaction-methods-steppedoneffects"></a>
-#### SteppedOnEffects
+#### `public virtual void SteppedOnEffects(DirectionEnum direction, int spreadCount)`
 
 Applies visual bump effects to all block pieces when something steps on the block.
  Iterates through all addedObjects (decorative pieces) and the topEdge piece, calling
  their Bump method to create movement/shake effects.
 
 **Parameters:**
-- **direction** (`DirectionEnum`): The direction of the impact that caused the step.
-- **spreadCount** (`int`): How many blocks the effect has spread across (used for diminishing effects).
+- **DirectionEnum direction**: The direction of the impact that caused the step.
+- **int spreadCount**: How many blocks the effect has spread across (used for diminishing effects).
 
 ---
 
@@ -2910,7 +2910,7 @@ Applies visual bump effects to all block pieces when something steps on the bloc
 ### Properties
 
 <a id="environmental-interaction-properties-isparachuteactive"></a>
-#### IsParachuteActive
+#### `public virtual bool IsParachuteActive { get; set; }`
 
 Gets or sets whether this block has an active parachute attachment. Virtual property
  that can be overridden by derived block types to implement parachute functionality
@@ -2922,7 +2922,7 @@ Gets or sets whether this block has an active parachute attachment. Virtual prop
 ### Fields
 
 <a id="environmental-interaction-fields-immunetoslime"></a>
-#### immuneToSlime
+#### `public bool immuneToSlime`
 
 Determines whether this block is immune to slime coverage effects. When true, slime
  cannot attach to or spread onto this block.
@@ -2930,7 +2930,7 @@ Determines whether this block is immune to slime coverage effects. When true, sl
 ---
 
 <a id="environmental-interaction-fields-isoily"></a>
-#### isOily
+#### `public bool isOily`
 
 Indicates whether this block is covered in oil. Oily blocks can catch fire and
  spread flames. Affects fire propagation behavior.
@@ -2938,7 +2938,7 @@ Indicates whether this block is covered in oil. Oily blocks can catch fire and
 ---
 
 <a id="environmental-interaction-fields-jiggledoodads"></a>
-#### jiggleDoodads
+#### `public List<JiggleDoodad> jiggleDoodads = new List<JiggleDoodad>()`
 
 List of jiggle doodads attached to this block. These doodads will jiggle when the
  block is disturbed. Cleared in OnSpawned and managed through attachment methods.
@@ -2946,7 +2946,7 @@ List of jiggle doodads attached to this block. These doodads will jiggle when th
 ---
 
 <a id="environmental-interaction-fields-oilpoolplaced"></a>
-#### oilPoolPlaced
+#### `public DoodadBloodPool oilPoolPlaced`
 
 Reference to oil pool doodad placed below this block when hit by oil. Set in
  Bloody() when oil counter exceeds threshold.
@@ -2954,7 +2954,7 @@ Reference to oil pool doodad placed below this block when hit by oil. Set in
 ---
 
 <a id="environmental-interaction-fields-slimecover"></a>
-#### slimeCover
+#### `public List<SlimeGroundCover> slimeCover = new List<SlimeGroundCover>()`
 
 List of slime ground cover objects attached to this block. Represents alien slime or
  other ground cover effects. Cleared in OnSpawned and managed dynamically.
@@ -2962,7 +2962,7 @@ List of slime ground cover objects attached to this block. Represents alien slim
 ---
 
 <a id="environmental-interaction-fields-stuckparticles"></a>
-#### stuckParticles
+#### `public List<DoodadOilParticle> stuckParticles = new List<DoodadOilParticle>()`
 
 List of oil particles stuck to this block. These particles can be ignited when the
  block burns. Cleared in OnSpawned and managed as oil is applied to the block.
@@ -2976,7 +2976,7 @@ List of oil particles stuck to this block. These particles can be ignited when t
 ### Methods
 
 <a id="networking--rpc-methods-disturb"></a>
-#### Disturb
+#### `public override void Disturb()`
 
 Handles disturbance of the block when called via RPC. Simply calls the base class
  Disturb implementation to trigger any physics or visual reactions.
@@ -2984,7 +2984,7 @@ Handles disturbance of the block when called via RPC. Simply calls the base clas
 ---
 
 <a id="networking--rpc-methods-disturb"></a>
-#### Disturb
+#### `public override void Disturb()`
 
 Handles the disturbance of this block, typically from explosions or other
  environmental effects. Marked with [AllowedRPC] attribute for network
@@ -2993,7 +2993,7 @@ Handles the disturbance of this block, typically from explosions or other
 ---
 
 <a id="networking--rpc-methods-disturbnetworked"></a>
-#### DisturbNetworked
+#### `public void DisturbNetworked()`
 
 Sends an RPC call to all players to disturb this block. Calls the Disturb method on
  all connected clients for synchronized physics reactions.
@@ -3001,7 +3001,7 @@ Sends an RPC call to all players to disturb this block. Calls the Disturb method
 ---
 
 <a id="networking--rpc-methods-disturbnetworked"></a>
-#### DisturbNetworked
+#### `public void DisturbNetworked()`
 
 Sends a network RPC call to disturb this block on all connected clients. Uses
  Networking.RPC to call the Disturb method across the network with PID.TargetAll.
@@ -3009,7 +3009,7 @@ Sends a network RPC call to disturb this block on all connected clients. Uses
 ---
 
 <a id="networking--rpc-methods-packstate"></a>
-#### PackState
+#### `public override UnityStream PackState(UnityStream stream)`
 
 Packs the block's state data for network synchronization. For FallingBlock instances
  that have moved from their initial position, serializes the current column, row, and
@@ -3017,15 +3017,15 @@ Packs the block's state data for network synchronization. For FallingBlock insta
  across clients.
 
 **Parameters:**
-- **stream** (`UnityStream`): The network stream to serialize the block state data into
+- **UnityStream stream**: The network stream to serialize the block state data into
 
 **Returns:**
-- The stream with the serialized state data, after calling base.PackState
+- `UnityStream`: The stream with the serialized state data, after calling base.PackState
 
 ---
 
 <a id="networking--rpc-methods-registerblockonnetwork"></a>
-#### RegisterBlockOnNetwork
+#### `public virtual void RegisterBlockOnNetwork()`
 
 Registers this block and all its child components with the networking system for
  multiplayer synchronization. Allocates deterministic IDs for the block transform,
@@ -3035,17 +3035,17 @@ Registers this block and all its child components with the networking system for
 ---
 
 <a id="networking--rpc-methods-unpackstate"></a>
-#### UnpackState
+#### `public override UnityStream UnpackState(UnityStream stream)`
 
 Unpacks network state data to restore the block's synchronized position and
  rotation. Deserializes column, row, and rotation values from the stream and applies
  them to this FallingBlock instance. Used to apply state received from other clients.
 
 **Parameters:**
-- **stream** (`UnityStream`): The network stream containing the serialized block state data
+- **UnityStream stream**: The network stream containing the serialized block state data
 
 **Returns:**
-- The stream after deserialization, from base.UnpackState
+- `UnityStream`: The stream after deserialization, from base.UnpackState
 
 ---
 
@@ -3053,7 +3053,7 @@ Unpacks network state data to restore the block's synchronized position and
 ### Fields
 
 <a id="networking--rpc-fields-replacementnid"></a>
-#### replacementNID
+#### `private NID replacementNID`
 
 Network ID allocated for the replacement block that will be created when this block
  is replaced during collapse. Pre-allocated deterministically to ensure consistent
@@ -3068,7 +3068,7 @@ Network ID allocated for the replacement block that will be created when this bl
 ### Methods
 
 <a id="unity-event-methods-ondisable"></a>
-#### OnDisable
+#### `private void OnDisable()`
 
 Unity callback when the block GameObject is disabled. Currently empty but provides a
  hook for cleanup operations.
@@ -3076,13 +3076,13 @@ Unity callback when the block GameObject is disabled. Currently empty but provid
 ---
 
 <a id="unity-event-methods-rotate"></a>
-#### Rotate
+#### `public virtual void Rotate(int direction)`
 
 Rotates the block by the specified direction. Currently empty implementation that
  can be overridden by derived block types that support rotation.
 
 **Parameters:**
-- **direction** (`int`): The direction to rotate (specific values depend on implementation).
+- **int direction**: The direction to rotate (specific values depend on implementation).
 
 ---
 
@@ -3093,7 +3093,7 @@ Rotates the block by the specified direction. Currently empty implementation tha
 ### Methods
 
 <a id="helper--utility-methods-destroy"></a>
-#### Destroy
+#### `private void Destroy()`
 
 Empty private method that serves as a placeholder. The actual destruction logic is
  handled elsewhere in the Block class. This method exists but has no implementation.
@@ -3101,32 +3101,32 @@ Empty private method that serves as a placeholder. The actual destruction logic 
 ---
 
 <a id="helper--utility-methods-psuedorandomnumber"></a>
-#### PsuedoRandomNumber
+#### `protected int PsuedoRandomNumber(int max)`
 
 Generates a pseudo-random integer between 0 and max (inclusive) based on the block's
  grid position and game seed. Uses a deterministic formula to ensure consistent
  random numbers across game sessions with the same seed.
 
 **Parameters:**
-- **max** (`int`): The maximum value for the random number (inclusive)
+- **int max**: The maximum value for the random number (inclusive)
 
 **Returns:**
-- A pseudo-random integer between 0 and max
+- `int`: A pseudo-random integer between 0 and max
 
 ---
 
 <a id="helper--utility-methods-psuedorandomvalue"></a>
-#### PsuedoRandomValue
+#### `protected float PsuedoRandomValue(float modulator)`
 
 Generates a pseudo-random value between 0 and 1 based on the block's grid position
  and game seed. Uses column * row * (seed + 1) to create deterministic random values
  that are consistent across game sessions with the same seed.
 
 **Parameters:**
-- **modulator** (`float`): The range modulator for the random value generation
+- **float modulator**: The range modulator for the random value generation
 
 **Returns:**
-- A pseudo-random float value between 0 and 1
+- `float`: A pseudo-random float value between 0 and 1
 
 ---
 
@@ -3134,7 +3134,7 @@ Generates a pseudo-random value between 0 and 1 based on the block's grid positi
 ### Fields
 
 <a id="helper--utility-fields-burnrandom"></a>
-#### burnRandom
+#### `protected Randomf burnRandom`
 
 Random number generator used for burn effects and flame particle positioning.
  Initialized in SetupRandomGenerators with a deterministic seed based on position.
@@ -3143,7 +3143,7 @@ Random number generator used for burn effects and flame particle positioning.
 ---
 
 <a id="helper--utility-fields-collapsebelow"></a>
-#### collapseBelow
+#### `protected bool collapseBelow`
 
 Unused flag intended to track whether blocks below should collapse. Not implemented
  in current code.
@@ -3151,7 +3151,7 @@ Unused flag intended to track whether blocks below should collapse. Not implemen
 ---
 
 <a id="helper--utility-fields-collapserandom"></a>
-#### collapseRandom
+#### `protected Randomf collapseRandom`
 
 Random number generator used for collapse chance calculations. Initialized in
  SetupRandomGenerators with a deterministic seed. Compared against collapseChance to
@@ -3160,7 +3160,7 @@ Random number generator used for collapse chance calculations. Initialized in
 ---
 
 <a id="helper--utility-fields-effectsrandom"></a>
-#### effectsRandom
+#### `protected Randomf effectsRandom`
 
 Random number generator reserved for visual effects. Initialized in
  SetupRandomGenerators with a deterministic seed based on position. Currently
@@ -3169,7 +3169,7 @@ Random number generator reserved for visual effects. Initialized in
 ---
 
 <a id="helper--utility-fields-groundhit"></a>
-#### groundHit
+#### `protected RaycastHit groundHit`
 
 Raycast hit result used for detecting neighboring blocks. Used in
  ShowAboveBlockBottomEdge() and CrumbleBridges() for physics queries.
@@ -3177,7 +3177,7 @@ Raycast hit result used for detecting neighboring blocks. Used in
 ---
 
 <a id="helper--utility-fields-named"></a>
-#### named
+#### `protected bool named`
 
 Tracks whether the block's GameObject name has been set with grid coordinates.
  Prevents duplicate naming in Setup() method.
@@ -3185,7 +3185,7 @@ Tracks whether the block's GameObject name has been set with grid coordinates.
 ---
 
 <a id="helper--utility-fields-pushforce"></a>
-#### pushForce
+#### `protected float pushForce`
 
 Accumulated horizontal push force applied to the block. Modified by Push() method
  and processed in RunPushLogic().
@@ -3193,7 +3193,7 @@ Accumulated horizontal push force applied to the block. Modified by Push() metho
 ---
 
 <a id="helper--utility-fields-random"></a>
-#### random
+#### `protected Randomf random`
 
 Random number generator for general block randomization. Initialized with a seed
  based on the block's position plus the networking random seed to ensure
@@ -3203,7 +3203,7 @@ Random number generator for general block randomization. Initialized with a seed
 ---
 
 <a id="helper--utility-fields-sound"></a>
-#### sound
+#### `protected Sound sound`
 
 Cached reference to Sound singleton instance. Initialized in Start() and used in
  PlayDeathSound() for audio playback.
@@ -3211,7 +3211,7 @@ Cached reference to Sound singleton instance. Initialized in Start() and used in
 ---
 
 <a id="helper--utility-fields-soundvolume"></a>
-#### soundVolume
+#### `public float soundVolume = 0.22f`
 
 Volume multiplier for block destruction sounds. Used in PlayDeathSound() with
  different multipliers based on damage type (0.15x for Unholy, 0.6x for InstaGib).
@@ -3219,7 +3219,7 @@ Volume multiplier for block destruction sounds. Used in PlayDeathSound() with
 ---
 
 <a id="helper--utility-fields-t"></a>
-#### t
+#### `protected float t`
 
 Delta time value clamped between 0 and 0.033334 seconds (approximately 30 FPS frame
  time). Updated each frame in Update method and used for time-based calculations to

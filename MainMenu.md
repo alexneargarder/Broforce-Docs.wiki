@@ -97,7 +97,7 @@
 ### Methods
 
 <a id="menu-initialization--setup-methods-awake"></a>
-#### Awake
+#### `protected override void Awake()`
 
 Initializes the main menu when the scene loads, setting up all core menu systems and
  resetting game state. Performs platform-specific setup, clears player progress data,
@@ -107,7 +107,7 @@ Initializes the main menu when the scene loads, setting up all core menu systems
 ---
 
 <a id="menu-initialization--setup-methods-delayinitializemenu"></a>
-#### DelayInitializeMenu
+#### `private IEnumerator DelayInitializeMenu()`
 
 Coroutine that delays menu initialization by 3 seconds, then checks for PlayTogether
  hosting status before initializing. If hosting PlayTogether, it checks multiplayer
@@ -115,12 +115,12 @@ Coroutine that delays menu initialization by 3 seconds, then checks for PlayToge
  InitializeMenu() after the delay.
 
 **Returns:**
-- IEnumerator for coroutine execution.
+- `IEnumerator`: IEnumerator for coroutine execution.
 
 ---
 
 <a id="menu-initialization--setup-methods-initializemenu"></a>
-#### InitializeMenu
+#### `protected void InitializeMenu()`
 
 Completes the menu initialization process after the initial delay. Activates the
  menu highlight, sets the menu as active, restores any previously saved highlight
@@ -129,7 +129,7 @@ Completes the menu initialization process after the initial delay. Activates the
 ---
 
 <a id="menu-initialization--setup-methods-setupitems"></a>
-#### SetupItems
+#### `protected override void SetupItems()`
 
 Dynamically builds the main menu items list based on build configuration and player
  progress. Adds conditional menu items like Versus, Custom Campaign, Level Editor,
@@ -140,7 +140,7 @@ Dynamically builds the main menu items list based on build configuration and pla
 ---
 
 <a id="menu-initialization--setup-methods-start"></a>
-#### Start
+#### `protected void Start()`
 
 Called at scene start to finalize initialization. Sets time scale to normal, checks
  for immediate custom campaign transition if requested, plays the Broforce
@@ -149,7 +149,7 @@ Called at scene start to finalize initialization. Sets time scale to normal, che
 ---
 
 <a id="menu-initialization--setup-methods-update"></a>
-#### Update
+#### `protected override void Update()`
 
 Main update loop that handles initialization checks, editor-specific unlock cheats
  (F5 key), click-to-start text animation effects, mouse click detection for menu
@@ -161,7 +161,7 @@ Main update loop that handles initialization checks, editor-specific unlock chea
 ### Fields
 
 <a id="menu-initialization--setup-fields-clicktostartmesh"></a>
-#### clickToStartMesh
+#### `public TextMesh clickToStartMesh`
 
 Text mesh component displaying the "click to start" prompt before the main menu is
  active.
@@ -169,7 +169,7 @@ Text mesh component displaying the "click to start" prompt before the main menu 
 ---
 
 <a id="menu-initialization--setup-fields-gamestartedthroughtmainmenu"></a>
-#### gameStartedThroughtMainMenu
+#### `public static bool gameStartedThroughtMainMenu`
 
 Static flag indicating whether the current game session was started through the main
  menu. Set to true in StartGame() method and used by other systems to determine game
@@ -178,7 +178,7 @@ Static flag indicating whether the current game session was started through the 
 ---
 
 <a id="menu-initialization--setup-fields-hasinitialized"></a>
-#### hasInitialized
+#### `protected bool hasInitialized`
 
 Tracks whether the menu has completed its initialization process, preventing input
  processing before initialization.
@@ -186,7 +186,7 @@ Tracks whether the menu has completed its initialization process, preventing inp
 ---
 
 <a id="menu-initialization--setup-fields-havecalibrated"></a>
-#### haveCalibrated
+#### `private bool haveCalibrated`
 
 Flag tracking whether initial calibration has occurred. Checked and set to true
  during the first Update() call. Purpose appears to be ensuring one-time
@@ -195,7 +195,7 @@ Flag tracking whether initial calibration has occurred. Checked and set to true
 ---
 
 <a id="menu-initialization--setup-fields-instance"></a>
-#### instance
+#### `public static MainMenu instance`
 
 Static singleton instance of the MainMenu class. Set during Start() initialization
  and used throughout the codebase for global access to main menu functionality.
@@ -204,7 +204,7 @@ Static singleton instance of the MainMenu class. Set during Start() initializati
 ---
 
 <a id="menu-initialization--setup-fields-logo"></a>
-#### logo
+#### `public GameObject logo`
 
 Reference to the game logo GameObject displayed on the main menu. Animated during
  menu transitions with scaling effects. Hidden when transitioning to submenus and
@@ -213,7 +213,7 @@ Reference to the game logo GameObject displayed on the main menu. Animated durin
 ---
 
 <a id="menu-initialization--setup-fields-networkedbuild"></a>
-#### networkedBuild
+#### `public bool networkedBuild`
 
 Indicates whether this is a networked build that should transition to the Campaign
  scene instead of the Join scene.
@@ -221,14 +221,14 @@ Indicates whether this is a networked build that should transition to the Campai
 ---
 
 <a id="menu-initialization--setup-fields-optionsmenu"></a>
-#### optionsMenu
+#### `public Menu optionsMenu`
 
 Reference to the options menu that can be accessed from the main menu.
 
 ---
 
 <a id="menu-initialization--setup-fields-starfieldanimation"></a>
-#### starFieldAnimation
+#### `public Animation starFieldAnimation`
 
 Animation component for the starfield background effect. Plays default animation on
  menu show and special "starfieldLobbyTransition" animation when transitioning to
@@ -237,7 +237,7 @@ Animation component for the starfield background effect. Plays default animation
 ---
 
 <a id="menu-initialization--setup-fields-wasshown"></a>
-#### wasShown
+#### `public static bool wasShown`
 
 Static flag indicating whether the main menu has been shown at least once during the
  current game session.
@@ -251,7 +251,7 @@ Static flag indicating whether the main menu has been shown at least once during
 ### Methods
 
 <a id="menu-navigation--state-methods-gobacktomenu"></a>
-#### GoBackToMenu
+#### `public void GoBackToMenu()`
 
 Returns to the main menu from a submenu, reactivating the main menu and playing a
  drum sound effect (attack sound at index 1 with 0.25 volume).
@@ -259,7 +259,7 @@ Returns to the main menu from a submenu, reactivating the main menu and playing 
 ---
 
 <a id="menu-navigation--state-methods-gotooptions"></a>
-#### GoToOptions
+#### `private void GoToOptions()`
 
 Transitions from the main menu to the options menu. Deactivates the main menu,
  activates the options menu, and triggers the options menu transition-in animation.
@@ -267,22 +267,22 @@ Transitions from the main menu to the options menu. Deactivates the main menu,
 ---
 
 <a id="menu-navigation--state-methods-hideroutine"></a>
-#### HideRoutine
+#### `private IEnumerator HideRoutine(bool hideLogo = true)`
 
 Coroutine that animates hiding the menu with a scaling effect over 1 second. Scales
  both the menu and optionally the logo from normal size to an enlarged size based on
  ScaleFactor, then deactivates the GameObjects when complete.
 
 **Parameters:**
-- **hideLogo** (`unknown`): Whether to also hide and scale the logo GameObject.
+- **object hideLogo**: Whether to also hide and scale the logo GameObject.
 
 **Returns:**
-- IEnumerator for coroutine execution.
+- `IEnumerator`: IEnumerator for coroutine execution.
 
 ---
 
 <a id="menu-navigation--state-methods-runinput"></a>
-#### RunInput
+#### `protected override void RunInput()`
 
 Processes input for menu navigation, disabling up/down movement when transitioning
  between menus or showing explanations. Overrides base Menu class input handling to
@@ -291,7 +291,7 @@ Processes input for menu navigation, disabling up/down movement when transitioni
 ---
 
 <a id="menu-navigation--state-methods-show"></a>
-#### Show
+#### `public void Show()`
 
 Shows the main menu by activating both the menu and logo GameObjects, then starting
  the show animation coroutine.
@@ -299,18 +299,18 @@ Shows the main menu by activating both the menu and logo GameObjects, then start
 ---
 
 <a id="menu-navigation--state-methods-showhidemenu"></a>
-#### ShowHideMenu
+#### `private void ShowHideMenu(IEnumerator showHideMethod)`
 
 Manages menu show/hide coroutines, stopping any existing coroutine before starting a
  new one to prevent animation conflicts.
 
 **Parameters:**
-- **showHideMethod** (`unknown`): The coroutine method to execute for showing or hiding the menu.
+- **object showHideMethod**: The coroutine method to execute for showing or hiding the menu.
 
 ---
 
 <a id="menu-navigation--state-methods-showroutine"></a>
-#### ShowRoutine
+#### `public IEnumerator ShowRoutine()`
 
 Coroutine that animates showing the menu with a scaling effect. Blocks input during
  animation, plays starfield animation, scales menu and logo from zero to normal size
@@ -318,19 +318,19 @@ Coroutine that animates showing the menu with a scaling effect. Blocks input dur
  complete.
 
 **Returns:**
-- IEnumerator for coroutine execution.
+- `IEnumerator`: IEnumerator for coroutine execution.
 
 ---
 
 <a id="menu-navigation--state-methods-transitiontoonlineoroffline"></a>
-#### TransitionToOnlineOrOffline
+#### `public static void TransitionToOnlineOrOffline(bool onlineAvalable)`
 
 Static method that transitions from the main menu to either the online/offline
  selection menu or directly to custom campaign/exhibition mode based on build type
  and previous menu selections.
 
 **Parameters:**
-- **onlineAvalable** (`bool`): Whether online multiplayer is available for the current platform/build.
+- **bool onlineAvalable**: Whether online multiplayer is available for the current platform/build.
 
 ---
 
@@ -338,7 +338,7 @@ Static method that transitions from the main menu to either the online/offline
 ### Fields
 
 <a id="menu-navigation--state-fields-previoushighlightindex"></a>
-#### _previousHighlightIndex
+#### `private static int _previousHighlightIndex`
 
 Static field that stores the previously highlighted menu option index. Used to
  restore menu highlight position when returning to the main menu from other screens.
@@ -347,7 +347,7 @@ Static field that stores the previously highlighted menu option index. Used to
 ---
 
 <a id="menu-navigation--state-fields-currentinput"></a>
-#### currentInput
+#### `private string currentInput = string.Empty`
 
 Accumulates keyboard input characters for cheat code detection. Characters are
  appended as typed and checked against known cheat strings. Initialized to empty
@@ -356,7 +356,7 @@ Accumulates keyboard input characters for cheat code detection. Characters are
 ---
 
 <a id="menu-navigation--state-fields-deathmatchcampaignselectmenu"></a>
-#### deathmatchCampaignSelectMenu
+#### `public Menu deathmatchCampaignSelectMenu`
 
 Reference to the deathmatch campaign selection menu UI element. Used when
  transitioning to deathmatch mode from various menu navigation paths. Activated and
@@ -365,7 +365,7 @@ Reference to the deathmatch campaign selection menu UI element. Used when
 ---
 
 <a id="menu-navigation--state-fields-explanationtime"></a>
-#### explanationTime
+#### `protected float explanationTime = -1.5f`
 
 Timestamp recording when the transition to the explanation screen began. Initialized
  to -1.5f.
@@ -373,7 +373,7 @@ Timestamp recording when the transition to the explanation screen began. Initial
 ---
 
 <a id="menu-navigation--state-fields-hasopenedwebpage"></a>
-#### hasOpenedWebPage
+#### `private bool hasOpenedWebPage`
 
 Flag preventing multiple Steam store page openings in a single session. Set to true
  after first opening the Steam store URL, preventing subsequent calls to
@@ -382,7 +382,7 @@ Flag preventing multiple Steam store page openings in a single session. Set to t
 ---
 
 <a id="menu-navigation--state-fields-scalefactor"></a>
-#### ScaleFactor
+#### `public float ScaleFactor = 1f`
 
 Scale multiplier applied during menu hide animations. Used in the HideRoutine to
  scale up the menu and logo by this factor (default 1.0) as they fade out. Affects
@@ -391,7 +391,7 @@ Scale multiplier applied during menu hide animations. Used in the HideRoutine to
 ---
 
 <a id="menu-navigation--state-fields-showhideroutine"></a>
-#### showHideRoutine
+#### `private Coroutine showHideRoutine`
 
 Coroutine reference for the current menu show/hide animation routine. Stores the
  active coroutine to allow stopping previous animations before starting new ones. Set
@@ -400,7 +400,7 @@ Coroutine reference for the current menu show/hide animation routine. Stores the
 ---
 
 <a id="menu-navigation--state-fields-transitioning"></a>
-#### transitioning
+#### `protected bool transitioning`
 
 Flag indicating the menu is currently transitioning between scenes, preventing input
  during transitions.
@@ -408,14 +408,14 @@ Flag indicating the menu is currently transitioning between scenes, preventing i
 ---
 
 <a id="menu-navigation--state-fields-transitioningtoexplanation"></a>
-#### transitioningToExplanation
+#### `protected bool transitioningToExplanation`
 
 Flag indicating the menu is transitioning to the game explanation screen.
 
 ---
 
 <a id="menu-navigation--state-fields-worldmaporarcademenu"></a>
-#### worldMapOrArcadeMenu
+#### `public Menu worldMapOrArcadeMenu`
 
 Reference to the world map or arcade mode selection menu. Used when transitioning
  from the main menu to campaign selection screens. Activated and transitioned in when
@@ -430,7 +430,7 @@ Reference to the world map or arcade mode selection menu. Used when transitionin
 ### Methods
 
 <a id="campaign--level-management-methods-customcampaign"></a>
-#### CustomCampaign
+#### `private void CustomCampaign()`
 
 Initiates transition to custom campaign menu after checking if the primary user has
  UGC restrictions. Shows an error dialog if restricted, otherwise sets up arcade
@@ -440,7 +440,7 @@ Initiates transition to custom campaign menu after checking if the primary user 
 ---
 
 <a id="campaign--level-management-methods-filmmode"></a>
-#### FilmMode
+#### `public void FilmMode()`
 
 Opens film mode for creating cinematics by activating the level editor in film mode
  and loading the FilmScene.
@@ -448,7 +448,7 @@ Opens film mode for creating cinematics by activating the level editor in film m
 ---
 
 <a id="campaign--level-management-methods-gotocampaignmenu"></a>
-#### GoToCampaignMenu
+#### `public void GoToCampaignMenu()`
 
 Transitions to the campaign selection menu (world map or arcade). In exhibition
  build mode, directly starts arcade mode instead. Otherwise deactivates main menu and
@@ -457,7 +457,7 @@ Transitions to the campaign selection menu (world map or arcade). In exhibition
 ---
 
 <a id="campaign--level-management-methods-gotocampaignmenu"></a>
-#### GoToCampaignMenu
+#### `public void GoToCampaignMenu()`
 
 Navigates to the campaign selection menu. For exhibition builds, directly starts
  arcade mode. For regular builds, transitions to the world map or arcade menu.
@@ -465,7 +465,7 @@ Navigates to the campaign selection menu. For exhibition builds, directly starts
 ---
 
 <a id="campaign--level-management-methods-leveleditor"></a>
-#### LevelEditor
+#### `public void LevelEditor()`
 
 Opens the level editor by setting up the game state for level editing mode, loading
  the last custom level, and transitioning to the campaign scene.
@@ -473,7 +473,7 @@ Opens the level editor by setting up the game state for level editing mode, load
 ---
 
 <a id="campaign--level-management-methods-loadprocgen"></a>
-#### LoadProcGen
+#### `public void LoadProcGen()`
 
 Loads the procedural generation game mode by loading persistent assets and
  transitioning to the RogueforceStartingPerk scene.
@@ -481,7 +481,7 @@ Loads the procedural generation game mode by loading persistent assets and
 ---
 
 <a id="campaign--level-management-methods-startarcade"></a>
-#### StartArcade
+#### `private void StartArcade()`
 
 Starts an arcade campaign by resetting all game state, clearing hero unlocks,
  initializing the default campaign settings, and transitioning to the online/offline
@@ -490,14 +490,14 @@ Starts an arcade campaign by resetting all game state, clearing hero unlocks,
 ---
 
 <a id="campaign--level-management-methods-startdeathmatch"></a>
-#### StartDeathMatch
+#### `public void StartDeathMatch()`
 
 Opens the deathmatch campaign selection menu and deactivates the main menu.
 
 ---
 
 <a id="campaign--level-management-methods-startexplosionrun"></a>
-#### StartExplosionRun
+#### `public void StartExplosionRun()`
 
 Starts the Explosion Run game mode (beta feature) with the DefaultExplosionRun
  campaign and displays beta feedback text.
@@ -505,7 +505,7 @@ Starts the Explosion Run game mode (beta feature) with the DefaultExplosionRun
 ---
 
 <a id="campaign--level-management-methods-startrace"></a>
-#### StartRace
+#### `public void StartRace()`
 
 Starts the Race game mode (beta feature) with the DefaultRace campaign and displays
  beta feedback text.
@@ -513,7 +513,7 @@ Starts the Race game mode (beta feature) with the DefaultRace campaign and displ
 ---
 
 <a id="campaign--level-management-methods-startsuicidehorde"></a>
-#### StartSuicideHorde
+#### `public void StartSuicideHorde()`
 
 Starts the Suicide Horde game mode (beta feature) with the SuibroTest campaign,
  forcing offline mode, and displays beta feedback text.
@@ -521,7 +521,7 @@ Starts the Suicide Horde game mode (beta feature) with the SuibroTest campaign,
 ---
 
 <a id="campaign--level-management-methods-transitiontocustomcampaign"></a>
-#### TransitionToCustomCampaign
+#### `public void TransitionToCustomCampaign()`
 
 Performs the visual transition to the custom campaign menu by playing the starfield
  lobby transition animation, activating the custom campaign menu GameObject, and
@@ -530,7 +530,7 @@ Performs the visual transition to the custom campaign menu by playing the starfi
 ---
 
 <a id="campaign--level-management-methods-transitiontoexplanation"></a>
-#### TransitionToExplanation
+#### `protected void TransitionToExplanation()`
 
 Initiates the transition to the game explanation screen by setting the
  transitioningToExplanation flag and recording the transition time.
@@ -538,7 +538,7 @@ Initiates the transition to the game explanation screen by setting the
 ---
 
 <a id="campaign--level-management-methods-transitiontogame"></a>
-#### TransitionToGame
+#### `protected void TransitionToGame()`
 
 Transitions from the main menu to the game by fading to either the Campaign scene
  (for networked builds) or the Join scene (for non-networked builds).
@@ -549,7 +549,7 @@ Transitions from the main menu to the game by fading to either the Campaign scen
 ### Fields
 
 <a id="campaign--level-management-fields-customcampaignmenu"></a>
-#### customCampaignMenu
+#### `public NewCustomCampaignMenu customCampaignMenu`
 
 Reference to the new custom campaign menu UI component. Activated when transitioning
  to custom campaign selection. GameObject is disabled during initialization and
@@ -558,7 +558,7 @@ Reference to the new custom campaign menu UI component. Activated when transitio
 ---
 
 <a id="campaign--level-management-fields-gameexplanation"></a>
-#### gameExplanation
+#### `public Text gameExplanation`
 
 Text UI element displaying beta feature explanations. Updated with beta disclaimer
  text when entering multiplayer or custom campaign features. Shows feedback request
@@ -567,7 +567,7 @@ Text UI element displaying beta feature explanations. Updated with beta disclaim
 ---
 
 <a id="campaign--level-management-fields-thankyoubetabackertext"></a>
-#### thankYouBetaBackerText
+#### `public TextMesh thankYouBetaBackerText`
 
 TextMesh component displaying thank you message to beta backers. Activated alongside
  beta feature explanations when players access multiplayer or custom campaign
@@ -582,7 +582,7 @@ TextMesh component displaying thank you message to beta backers. Activated along
 ### Methods
 
 <a id="network--multiplayer-methods-findagametojoin"></a>
-#### FindAGameToJoin
+#### `private void FindAGameToJoin()`
 
 Initiates the process of finding an online multiplayer game to join by calling
  TryToGoToLobby with Online mode.
@@ -590,7 +590,7 @@ Initiates the process of finding an online multiplayer game to join by calling
 ---
 
 <a id="network--multiplayer-methods-findalocalgametojoin"></a>
-#### FindALocalGameToJoin
+#### `private void FindALocalGameToJoin()`
 
 Initiates the process of finding a local wireless multiplayer game to join by
  calling TryToGoToLobby with LocalWireless mode.
@@ -598,7 +598,7 @@ Initiates the process of finding a local wireless multiplayer game to join by
 ---
 
 <a id="network--multiplayer-methods-hostagame"></a>
-#### HostAGame
+#### `private void HostAGame()`
 
 Initiates the process of hosting an online game by deactivating the main menu and
  opening the MakeOnlineMenu interface.
@@ -606,7 +606,7 @@ Initiates the process of hosting an online game by deactivating the main menu an
 ---
 
 <a id="network--multiplayer-methods-recreateconnectobject"></a>
-#### RecreateConnectObject
+#### `public void RecreateConnectObject()`
 
 Recreates the multiplayer connection object if not immediately going to custom
  campaign or joining through friend invite. Disconnects existing connection, destroys
@@ -616,7 +616,7 @@ Recreates the multiplayer connection object if not immediately going to custom
 ---
 
 <a id="network--multiplayer-methods-transitiontolobby"></a>
-#### TransitionToLobby
+#### `private void TransitionToLobby()`
 
 Performs the visual transition to the multiplayer lobby by playing the starfield
  lobby transition animation, opening the lobby if it exists, and hiding the main menu
@@ -625,14 +625,14 @@ Performs the visual transition to the multiplayer lobby by playing the starfield
 ---
 
 <a id="network--multiplayer-methods-trytogotolobby"></a>
-#### TryToGoToLobby
+#### `private void TryToGoToLobby(MultiplayerPlayMode mode)`
 
 Attempts to transition to the multiplayer lobby after checking the primary user's
  multiplayer status for the specified mode. Shows a "please wait" overlay during the
  asynchronous status check, then transitions to lobby on success.
 
 **Parameters:**
-- **mode** (`unknown`): The multiplayer mode to check status for (Online or LocalWireless).
+- **object mode**: The multiplayer mode to check status for (Online or LocalWireless).
 
 ---
 
@@ -640,7 +640,7 @@ Attempts to transition to the multiplayer lobby after checking the primary user'
 ### Fields
 
 <a id="network--multiplayer-fields-connectprefab"></a>
-#### connectPrefab
+#### `public Connect connectPrefab`
 
 Prefab reference for the Connect networking component. Instantiated in
  RecreateConnectObject() to establish or refresh network connections. Used when
@@ -649,7 +649,7 @@ Prefab reference for the Connect networking component. Instantiated in
 ---
 
 <a id="network--multiplayer-fields-lobby"></a>
-#### lobby
+#### `public Lobby lobby`
 
 Reference to the Lobby component handling multiplayer lobby functionality. Disabled
  during initialization, then opened via lobby.Open() when transitioning to
@@ -658,7 +658,7 @@ Reference to the Lobby component handling multiplayer lobby functionality. Disab
 ---
 
 <a id="network--multiplayer-fields-lobbygui"></a>
-#### lobbyGUI
+#### `public GameObject lobbyGUI`
 
 GameObject reference for the lobby GUI interface. Currently unused in the codebase -
  only the field declaration exists with no implementation references. Likely
@@ -673,7 +673,7 @@ GameObject reference for the lobby GUI interface. Currently unused in the codeba
 ### Methods
 
 <a id="audio-system-methods-playimpactsound"></a>
-#### PlayImpactSound
+#### `public static void PlayImpactSound()`
 
 Static method that plays the main menu impact sound effect through the Sound
  singleton at 0.25 volume if the main menu instance exists.
@@ -684,7 +684,7 @@ Static method that plays the main menu impact sound effect through the Sound
 ### Fields
 
 <a id="audio-system-fields-camerashake"></a>
-#### CameraShake
+#### `public Animation CameraShake`
 
 Animation component for camera shake effects during menu transitions. Played after
  the menu show animation completes to add impact to the menu appearance. Triggered
@@ -693,7 +693,7 @@ Animation component for camera shake effects during menu transitions. Played aft
 ---
 
 <a id="audio-system-fields-impactsound"></a>
-#### impactSound
+#### `public AudioClip impactSound`
 
 Audio clip for the impact sound effect played during menu transitions. Played
  through the Sound singleton at 0.25f volume when menus finish showing. Creates audio
@@ -708,7 +708,7 @@ Audio clip for the impact sound effect played during menu transitions. Played
 ### Methods
 
 <a id="helper--utility-methods-checkcheats"></a>
-#### CheckCheats
+#### `protected void CheckCheats()`
 
 Monitors keyboard input for letters A through Z and processes each character through
  the cheat code system by calling ProcessCharacter for each key pressed.
@@ -716,21 +716,21 @@ Monitors keyboard input for letters A through Z and processes each character thr
 ---
 
 <a id="helper--utility-methods-checkcheatstring"></a>
-#### CheckCheatString
+#### `protected bool CheckCheatString(string cheatString)`
 
 Checks if the current input string ends with the specified cheat string, performing
  a case-insensitive comparison.
 
 **Parameters:**
-- **cheatString** (`string`): The cheat code string to check against the current input.
+- **string cheatString**: The cheat code string to check against the current input.
 
 **Returns:**
-- True if the current input ends with the cheat string (case-insensitive), false otherwise.
+- `bool`: True if the current input ends with the cheat string (case-insensitive), false otherwise.
 
 ---
 
 <a id="helper--utility-methods-clearunlocks"></a>
-#### ClearUnlocks
+#### `private void ClearUnlocks()`
 
 Clears all hero unlocks through HeroUnlockController and updates the visual
  appearance of any "RESET" menu items by setting their text color to a dark gray
@@ -739,21 +739,21 @@ Clears all hero unlocks through HeroUnlockController and updates the visual
 ---
 
 <a id="helper--utility-methods-exitgame"></a>
-#### ExitGame
+#### `private void ExitGame()`
 
 Exits the game application by calling Application.Quit().
 
 ---
 
 <a id="helper--utility-methods-feedback"></a>
-#### Feedback
+#### `private void Feedback()`
 
 Opens a web browser to navigate to the Broforce game forums feedback page.
 
 ---
 
 <a id="helper--utility-methods-gotosteampage"></a>
-#### GoToSteamPage
+#### `private void GoToSteamPage()`
 
 Opens the Steam store page for Broforce in a web browser. Prevents multiple page
  opens by tracking if the page has already been opened.
@@ -761,19 +761,19 @@ Opens the Steam store page for Broforce in a web browser. Prevents multiple page
 ---
 
 <a id="helper--utility-methods-processcharacter"></a>
-#### ProcessCharacter
+#### `private void ProcessCharacter(char c)`
 
 Processes keyboard input characters for cheat code detection. Appends the character
  to the current input string and checks for various cheat codes including teabagging,
  unlock all bros, unlock all territories, and special editor modes.
 
 **Parameters:**
-- **c** (`Char`): The character input from keyboard.
+- **char c**: The character input from keyboard.
 
 ---
 
 <a id="helper--utility-methods-reload"></a>
-#### Reload
+#### `public static void Reload()`
 
 Static method that reloads the main menu scene if a main menu instance exists, using
  GameState.LoadLevel with the main menu scene name from LevelSelectionController.

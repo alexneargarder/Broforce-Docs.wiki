@@ -130,7 +130,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `protected virtual void Awake()`
 
 Initializes layer masks, barrier layers, and projectile configuration during Unity's
  Awake phase. Sets up collision layers for ground, fragile objects, and team-specific
@@ -140,7 +140,7 @@ Initializes layer masks, barrier layers, and projectile configuration during Uni
 ---
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected virtual void Start()`
 
 Initializes damage background counter with a random offset between 0 and 0.2
  seconds. This creates variation in when projectiles start damaging background
@@ -149,7 +149,7 @@ Initializes damage background counter with a random offset between 0 and 0.2
 ---
 
 <a id="unity-lifecycle--setup-methods-update"></a>
-#### Update
+#### `protected virtual void Update()`
 
 Main update loop that drives projectile behavior. Calls RunProjectile and RunLife
  methods each frame with the current delta time to process movement, collision, and
@@ -161,7 +161,7 @@ Main update loop that drives projectile behavior. Calls RunProjectile and RunLif
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-barrierlayer"></a>
-#### barrierLayer
+#### `protected LayerMask barrierLayer`
 
 Layer mask for enemy barrier detection. Set during Awake to include "MobileBarriers"
  and "IndestructibleGround" layers. Used to detect barriers that can reflect player
@@ -170,7 +170,7 @@ Layer mask for enemy barrier detection. Set during Awake to include "MobileBarri
 ---
 
 <a id="unity-lifecycle--setup-fields-fragilelayer"></a>
-#### fragileLayer
+#### `protected LayerMask fragileLayer`
 
 Layer mask for fragile/destructible object detection. Set to "DirtyHippie" layer
  during Awake. Used to detect breakable objects like doors and crates that
@@ -179,7 +179,7 @@ Layer mask for fragile/destructible object detection. Set to "DirtyHippie" layer
 ---
 
 <a id="unity-lifecycle--setup-fields-friendlybarrierlayer"></a>
-#### friendlyBarrierLayer
+#### `protected LayerMask friendlyBarrierLayer`
 
 Layer mask for player-created barrier detection. Set to "FriendlyBarriers" layer
  during Awake. Used to detect barriers that can reflect enemy projectiles, converting
@@ -188,7 +188,7 @@ Layer mask for player-created barrier detection. Set to "FriendlyBarriers" layer
 ---
 
 <a id="unity-lifecycle--setup-fields-groundlayer"></a>
-#### groundLayer
+#### `protected LayerMask groundLayer`
 
 Layer mask for ground and solid object collision detection. Set during Awake to
  include "Ground", "LargeObjects", and "FLUI" layers. Used in raycast operations to
@@ -197,7 +197,7 @@ Layer mask for ground and solid object collision detection. Set during Awake to
 ---
 
 <a id="unity-lifecycle--setup-fields-random"></a>
-#### random
+#### `protected Randomf random`
 
 Random number generator instance for deterministic projectile variations.
  Initialized in Awake with either a random seed (0-10000) or the specified seed
@@ -207,7 +207,7 @@ Random number generator instance for deterministic projectile variations.
 ---
 
 <a id="unity-lifecycle--setup-fields-seed"></a>
-#### seed
+#### `public int seed`
 
 Seed value for deterministic random number generation. Set via the SetSeed method to
  ensure synchronized projectile behavior across networked games. Used to initialize
@@ -216,7 +216,7 @@ Seed value for deterministic random number generation. Set via the SetSeed metho
 ---
 
 <a id="unity-lifecycle--setup-fields-t"></a>
-#### t
+#### `protected float t = 0.011f`
 
 Delta time value for frame-independent movement calculations. Initialized to 0.011f
  and updated each frame with clamped Time.deltaTime (maximum 0.0334f). Used
@@ -226,7 +226,7 @@ Delta time value for frame-independent movement calculations. Initialized to 0.0
 ---
 
 <a id="unity-lifecycle--setup-fields-zoffset"></a>
-#### zOffset
+#### `public float zOffset`
 
 Z-axis rendering offset for visual depth variation. Randomly set between -0.04 and
  0.04 in Awake, or can be overridden during Fire method. Applied to transform
@@ -242,36 +242,36 @@ Z-axis rendering offset for visual depth variation. Randomly set between -0.04 a
 ### Methods
 
 <a id="combat--damage-methods-bounce"></a>
-#### Bounce
+#### `protected virtual void Bounce(RaycastHit raycastHit)`
 
 Reverses the projectile's Y velocity to create a bounce effect off surfaces. Sets
  the Y velocity to its absolute value, ensuring upward movement after bounce. Updates
  projectile rotation to match new trajectory.
 
 **Parameters:**
-- **raycastHit** (`RaycastHit`): Information about the surface that was hit
+- **RaycastHit raycastHit**: Information about the surface that was hit
 
 ---
 
 <a id="combat--damage-methods-damage"></a>
-#### Damage
+#### `public virtual void Damage(int damage, DamageType damageType, float xI, float yI, float damageDelay, int newPlayerNum)`
 
 Applies damage to this projectile if it's damageable. Reduces projectile damage by
  the incoming damage amount and destroys the projectile if damage reaches zero. Only
  processes damage for projectiles marked with isDamageable flag.
 
 **Parameters:**
-- **damage** (`int`): Amount of damage to apply to the projectile
-- **damageType** (`DamageType`): Type of damage being applied
-- **xI** (`float`): X force component (unused)
-- **yI** (`float`): Y force component (unused)
-- **damageDelay** (`float`): Delay before damage is applied (unused)
-- **newPlayerNum** (`int`): Player number applying the damage (unused)
+- **int damage**: Amount of damage to apply to the projectile
+- **DamageType damageType**: Type of damage being applied
+- **float xI**: X force component (unused)
+- **float yI**: Y force component (unused)
+- **float damageDelay**: Delay before damage is applied (unused)
+- **int newPlayerNum**: Player number applying the damage (unused)
 
 ---
 
 <a id="combat--damage-methods-hitfragile"></a>
-#### HitFragile
+#### `protected virtual void HitFragile()`
 
 Processes collision with fragile/destructible objects. Uses sphere overlap to detect
  fragile objects within projectile radius and applies damage to each one found.
@@ -280,7 +280,7 @@ Processes collision with fragile/destructible objects. Uses sphere overlap to de
 ---
 
 <a id="combat--damage-methods-hitgrenades"></a>
-#### HitGrenades
+#### `protected virtual void HitGrenades()`
 
 Detects and interacts with grenades within projectile radius if canHitGrenades is
  enabled. Uses Map.KnockAndDamageGrenades to apply knockback force based on
@@ -290,7 +290,7 @@ Detects and interacts with grenades within projectile radius if canHitGrenades i
 ---
 
 <a id="combat--damage-methods-hithorizontalwalls"></a>
-#### HitHorizontalWalls
+#### `protected virtual void HitHorizontalWalls()`
 
 Specialized collision detection for wide projectiles against horizontal walls. Uses
  three parallel raycasts (center, up, down) spaced by projectileSize. Only active
@@ -299,7 +299,7 @@ Specialized collision detection for wide projectiles against horizontal walls. U
 ---
 
 <a id="combat--damage-methods-hitoil"></a>
-#### HitOil
+#### `protected void HitOil()`
 
 Checks for oil particles and oily terrain at the projectile's position. Ignites any
  oil found using EffectsController.IgniteOilParticles within a 24-unit radius. Also
@@ -308,7 +308,7 @@ Checks for oil particles and oily terrain at the projectile's position. Ignites 
 ---
 
 <a id="combat--damage-methods-hitprojectiles"></a>
-#### HitProjectiles
+#### `protected virtual void HitProjectiles()`
 
 Checks for collisions with other projectiles in the vicinity. Uses
  Map.HitProjectiles to detect and handle projectile-on-projectile interactions within
@@ -317,7 +317,7 @@ Checks for collisions with other projectiles in the vicinity. Uses
 ---
 
 <a id="combat--damage-methods-hitunits"></a>
-#### HitUnits
+#### `protected virtual void HitUnits()`
 
 Detects and damages enemy units within the projectile's area. Uses Map.HitUnits with
  projectile ownership to find valid targets. Awards deflection achievement if
@@ -326,7 +326,7 @@ Detects and damages enemy units within the projectile's area. Uses Map.HitUnits 
 ---
 
 <a id="combat--damage-methods-hitwalls"></a>
-#### HitWalls
+#### `protected virtual bool HitWalls()`
 
 Performs raycast collision detection against walls in the projectile's path. Handles
  standard wall impacts by applying damage, creating effects, and destroying the
@@ -334,12 +334,12 @@ Performs raycast collision detection against walls in the projectile's path. Han
  on impact. Returns true if wall was hit.
 
 **Returns:**
-- True if the projectile hit a wall and was destroyed, false otherwise
+- `bool`: True if the projectile hit a wall and was destroyed, false otherwise
 
 ---
 
 <a id="combat--damage-methods-hitwildlife"></a>
-#### HitWildLife
+#### `protected virtual void HitWildLife()`
 
 Checks for and damages wildlife units within the projectile's radius. Destroys the
  projectile with effects if any wildlife is hit. Uses Map.DamageWildLife to apply
@@ -348,38 +348,38 @@ Checks for and damages wildlife units within the projectile's radius. Destroys t
 ---
 
 <a id="combat--damage-methods-makesparkshower"></a>
-#### MakeSparkShower
+#### `protected virtual void MakeSparkShower(float xPos, float yPos, float showerXI, float showerYI)`
 
 Creates an intense shower of spark particles at the specified position. Generates 12
  sparks with randomized velocities based on the provided shower direction. Each spark
  has high initial velocity (250+ units) for dramatic visual effect.
 
 **Parameters:**
-- **xPos** (`float`): X position to create sparks
-- **yPos** (`float`): Y position to create sparks
-- **showerXI** (`float`): Base X velocity for spark shower direction
-- **showerYI** (`float`): Base Y velocity for spark shower direction
+- **float xPos**: X position to create sparks
+- **float yPos**: Y position to create sparks
+- **float showerXI**: Base X velocity for spark shower direction
+- **float showerYI**: Base Y velocity for spark shower direction
 
 ---
 
 <a id="combat--damage-methods-projectileapplydamagetoblock"></a>
-#### ProjectileApplyDamageToBlock
+#### `protected virtual void ProjectileApplyDamageToBlock(GameObject blockObject, int damage, DamageType type, float forceX, float forceY)`
 
 Applies damage to terrain blocks with special handling for depleted uranium perks.
  Creates a 24-radius explosion for player projectiles with depleted uranium,
  otherwise applies standard block damage. Handles oil ignition for fire damage types.
 
 **Parameters:**
-- **blockObject** (`GameObject`): The block GameObject to damage
-- **damage** (`int`): Amount of damage to apply
-- **type** (`DamageType`): Type of damage being applied
-- **forceX** (`float`): X component of impact force
-- **forceY** (`float`): Y component of impact force
+- **GameObject blockObject**: The block GameObject to damage
+- **int damage**: Amount of damage to apply
+- **DamageType type**: Type of damage being applied
+- **float forceX**: X component of impact force
+- **float forceY**: Y component of impact force
 
 ---
 
 <a id="combat--damage-methods-reflectprojectile"></a>
-#### ReflectProjectile
+#### `protected virtual bool ReflectProjectile(RaycastHit raycastHit)`
 
 Reflects the projectile off barriers with complex angle calculations and damage
  bonuses. Changes projectile ownership, adds +12 damage, plays reflection sound, and
@@ -387,22 +387,22 @@ Reflects the projectile off barriers with complex angle calculations and damage
  achievement for deflection kills. Returns false if canReflect is disabled.
 
 **Parameters:**
-- **raycastHit** (`RaycastHit`): Raycast hit information containing impact point and surface normal
+- **RaycastHit raycastHit**: Raycast hit information containing impact point and surface normal
 
 **Returns:**
-- True if projectile was successfully reflected, false if reflection is disabled
+- `bool`: True if projectile was successfully reflected, false if reflection is disabled
 
 ---
 
 <a id="combat--damage-methods-rundamagebackground"></a>
-#### RunDamageBackground
+#### `protected virtual void RunDamageBackground(float t)`
 
 Periodically damages background doodads along the projectile's path. Uses a timer
  that triggers every 0.033 seconds, checking and damaging doodads within 3 units of
  the projectile position. Only processes if affectScenery is enabled.
 
 **Parameters:**
-- **t** (`float`): Delta time for this frame
+- **float t**: Delta time for this frame
 
 ---
 
@@ -410,7 +410,7 @@ Periodically damages background doodads along the projectile's path. Uses a time
 ### Fields
 
 <a id="combat--damage-fields-damage"></a>
-#### damage
+#### `public int damage = 1`
 
 Base damage value for the projectile. Default value is 1. This is the initial damage
  setting that gets copied to damageInternal during initialization and can be modified
@@ -420,7 +420,7 @@ Base damage value for the projectile. Default value is 1. This is the initial da
 ---
 
 <a id="combat--damage-fields-damageinternal"></a>
-#### damageInternal
+#### `public int damageInternal = 1`
 
 The actual damage value used in calculations. Initially set from the damage field,
  but can be modified by fadeDamage mechanics, reflection bonuses (+12), or other
@@ -430,7 +430,7 @@ The actual damage value used in calculations. Initially set from the damage fiel
 ---
 
 <a id="combat--damage-fields-damagetype"></a>
-#### damageType
+#### `public DamageType damageType`
 
 Specifies the type of damage this projectile inflicts (e.g., Bullet, Fire,
  Explosion). Passed to all damage application methods to determine appropriate hit
@@ -440,7 +440,7 @@ Specifies the type of damage this projectile inflicts (e.g., Bullet, Fire,
 ---
 
 <a id="combat--damage-fields-fadedamage"></a>
-#### fadeDamage
+#### `public bool fadeDamage`
 
 When enabled, causes projectile damage to decrease proportionally with remaining
  life. Uses the formula damageInternal = fullDamage * (life/fullLife) to create
@@ -450,7 +450,7 @@ When enabled, causes projectile damage to decrease proportionally with remaining
 ---
 
 <a id="combat--damage-fields-firedby"></a>
-#### firedBy
+#### `public MonoBehaviour firedBy`
 
 Reference to the MonoBehaviour (usually a unit) that created this projectile. Used
  for damage attribution, preventing self-collision at spawn, and special behaviors
@@ -460,7 +460,7 @@ Reference to the MonoBehaviour (usually a unit) that created this projectile. Us
 ---
 
 <a id="combat--damage-fields-fulldamage"></a>
-#### fullDamage
+#### `protected int fullDamage = 1`
 
 Stores the original damage value at projectile initialization. Used with fadeDamage
  mechanic to calculate damage reduction over time using the formula: damage =
@@ -470,7 +470,7 @@ Stores the original damage value at projectile initialization. Used with fadeDam
 ---
 
 <a id="combat--damage-fields-playernum"></a>
-#### playerNum
+#### `public int playerNum = -1`
 
 Identifies which player fired this projectile. Value of -1 indicates enemy
  projectile, 0-3 indicates player 1-4, and 5 indicates a reflected projectile. Used
@@ -480,7 +480,7 @@ Identifies which player fired this projectile. Value of -1 indicates enemy
 ---
 
 <a id="combat--damage-fields-unithit"></a>
-#### unitHit
+#### `protected Unit unitHit`
 
 Reference to the last unit hit by this projectile. While this field exists in the
  base Projectile class, it is not actively used and is likely intended for derived
@@ -495,7 +495,7 @@ Reference to the last unit hit by this projectile. While this field exists in th
 ### Methods
 
 <a id="position--physics-methods-death"></a>
-#### Death
+#### `public virtual void Death()`
 
 Handles projectile destruction with appropriate effects. Creates visual impact
  effects at the projectile's position, plays death sound if configured, and destroys
@@ -504,19 +504,19 @@ Handles projectile destruction with appropriate effects. Creates visual impact
 ---
 
 <a id="position--physics-methods-increaselife"></a>
-#### IncreaseLife
+#### `public virtual void IncreaseLife(float m)`
 
 Extends the projectile's remaining lifetime by a multiplier. Increases both current
  life and maximum life values proportionally, allowing projectiles to travel further
  before expiring.
 
 **Parameters:**
-- **m** (`float`): Multiplier to apply to the projectile's life (e.g., 2.0 doubles remaining life)
+- **float m**: Multiplier to apply to the projectile's life (e.g., 2.0 doubles remaining life)
 
 ---
 
 <a id="position--physics-methods-makeeffects"></a>
-#### MakeEffects
+#### `protected virtual void MakeEffects(bool particles, float x, float y, bool useRayCast, Vector3 hitNormal, Vector3 hitPoint)`
 
 Creates visual effects when the projectile impacts. Generates sparks with
  physics-based trajectories, optional puff effects, and plays impact sounds. Supports
@@ -524,17 +524,17 @@ Creates visual effects when the projectile impacts. Generates sparks with
  once unless canMakeEffectsMoreThanOnce is enabled.
 
 **Parameters:**
-- **particles** (`bool`): Whether to create particle effects (currently unused)
-- **x** (`float`): X position for the effects
-- **y** (`float`): Y position for the effects
-- **useRayCast** (`bool`): Whether to use raycast hit information for effect direction
-- **hitNormal** (`Vector3`): Normal vector of the surface hit (used if useRayCast is true)
-- **hitPoint** (`Vector3`): Exact point of impact (used if useRayCast is true)
+- **bool particles**: Whether to create particle effects (currently unused)
+- **float x**: X position for the effects
+- **float y**: Y position for the effects
+- **bool useRayCast**: Whether to use raycast hit information for effect direction
+- **Vector3 hitNormal**: Normal vector of the surface hit (used if useRayCast is true)
+- **Vector3 hitPoint**: Exact point of impact (used if useRayCast is true)
 
 ---
 
 <a id="position--physics-methods-moveprojectile"></a>
-#### MoveProjectile
+#### `protected virtual void MoveProjectile()`
 
 Updates the projectile's position based on current velocity and delta time. Applies
  doubled movement when doubleSpeed is enabled, effectively moving the projectile
@@ -543,7 +543,7 @@ Updates the projectile's position based on current velocity and delta time. Appl
 ---
 
 <a id="position--physics-methods-ondestroy"></a>
-#### OnDestroy
+#### `protected override void OnDestroy()`
 
 Cleanup method called when the projectile GameObject is destroyed. Deregisters the
  projectile from the Map system and calls base class cleanup.
@@ -551,7 +551,7 @@ Cleanup method called when the projectile GameObject is destroyed. Deregisters t
 ---
 
 <a id="position--physics-methods-playdeathsound"></a>
-#### PlayDeathSound
+#### `protected virtual void PlayDeathSound()`
 
 Plays the projectile's death sound effect if a sound holder is configured. Uses the
  projectile's position and configured volume, with playback priority of 0.65.
@@ -559,19 +559,19 @@ Plays the projectile's death sound effect if a sound holder is configured. Uses 
 ---
 
 <a id="position--physics-methods-runlife"></a>
-#### RunLife
+#### `protected virtual void RunLife()`
 
 Manages projectile lifetime countdown and destruction. Decrements life by delta time
  each frame, applying damage fade if enabled. When life reaches zero or damage fades
  completely, destroys the projectile with appropriate effects.
 
 **Parameters:**
-- **t** (`float`): Delta time for this frame
+- **float t**: Delta time for this frame
 
 ---
 
 <a id="position--physics-methods-runprojectile"></a>
-#### RunProjectile
+#### `protected virtual void RunProjectile(float t)`
 
 Core projectile update method that processes movement, collision detection, and
  damage application. Handles projectile physics, checks for unit/terrain hits,
@@ -580,12 +580,12 @@ Core projectile update method that processes movement, collision detection, and
  delta time.
 
 **Parameters:**
-- **t** (`float`): Delta time for this frame
+- **float t**: Delta time for this frame
 
 ---
 
 <a id="position--physics-methods-setdoublespeed"></a>
-#### SetDoubleSpeed
+#### `public void SetDoubleSpeed()`
 
 Activates double speed mode for the projectile. Limits the projectile's life to a
  maximum of 1 second and enables the doubleSpeed flag which causes MoveProjectile to
@@ -597,7 +597,7 @@ Activates double speed mode for the projectile. Limits the projectile's life to 
 ### Properties
 
 <a id="position--physics-properties-position"></a>
-#### Position
+#### `public Vector2 Position { get; set; }`
 
 Gets or sets the projectile's 2D position. Setting the position updates both the X
  and Y coordinates and immediately applies the new position to the transform. Getting
@@ -606,7 +606,7 @@ Gets or sets the projectile's 2D position. Setting the position updates both the
 ---
 
 <a id="position--physics-properties-velocity"></a>
-#### Velocity
+#### `public Vector2 Velocity { get; set; }`
 
 Gets or sets the projectile's 2D velocity vector. Setting velocity updates both xI
  and yI components and recalculates the projectile's rotation to match the new
@@ -618,7 +618,7 @@ Gets or sets the projectile's 2D velocity vector. Setting velocity updates both 
 ### Fields
 
 <a id="position--physics-fields-affectscenery"></a>
-#### affectScenery
+#### `public bool affectScenery = true`
 
 Controls whether this projectile can damage background scenery and doodads. Default
  is true. When disabled, the projectile passes through destructible background
@@ -627,7 +627,7 @@ Controls whether this projectile can damage background scenery and doodads. Defa
 ---
 
 <a id="position--physics-fields-canhitgrenades"></a>
-#### canHitGrenades
+#### `public bool canHitGrenades = true`
 
 Determines if this projectile can interact with grenades. Default is true. When
  enabled, the projectile will knock back and potentially damage grenades it
@@ -636,7 +636,7 @@ Determines if this projectile can interact with grenades. Default is true. When
 ---
 
 <a id="position--physics-fields-canmakeeffectsmorethanonce"></a>
-#### canMakeEffectsMoreThanOnce
+#### `protected bool canMakeEffectsMoreThanOnce`
 
 When enabled, allows MakeEffects to create visual effects multiple times during the
  projectile's lifetime. Works with hasMadeEffects flag to control whether effects can
@@ -645,7 +645,7 @@ When enabled, allows MakeEffects to create visual effects multiple times during 
 ---
 
 <a id="position--physics-fields-damagebackgroundcounter"></a>
-#### damageBackgroundCounter
+#### `protected float damageBackgroundCounter`
 
 Timer controlling periodic background damage checks. Initialized with a small random
  negative value (-0.2 to 0) and increments by delta time. When positive, triggers
@@ -654,7 +654,7 @@ Timer controlling periodic background damage checks. Initialized with a small ra
 ---
 
 <a id="position--physics-fields-damagedbackground"></a>
-#### damagedBackground
+#### `protected bool damagedBackground`
 
 Flag tracking whether this projectile has already damaged background elements.
  Prevents multiple damage applications to scenery during a single projectile's
@@ -663,7 +663,7 @@ Flag tracking whether this projectile has already damaged background elements.
 ---
 
 <a id="position--physics-fields-doublespeed"></a>
-#### doubleSpeed
+#### `public bool doubleSpeed`
 
 Speed multiplier flag that doubles projectile movement when enabled. Set via
  SetDoubleSpeed method which also caps projectile life at 1 second. Applied in
@@ -672,7 +672,7 @@ Speed multiplier flag that doubles projectile movement when enabled. Set via
 ---
 
 <a id="position--physics-fields-flickpuff"></a>
-#### flickPuff
+#### `public FlickerFader flickPuff`
 
 Puff effect prefab created when the projectile damages background scenery or
  doodads. Instantiated by EffectsController.CreateProjectilePuff during background
@@ -681,7 +681,7 @@ Puff effect prefab created when the projectile damages background scenery or
 ---
 
 <a id="position--physics-fields-fulllife"></a>
-#### fullLife
+#### `protected float fullLife = 1f`
 
 Original lifetime value stored at projectile initialization. Used with fadeDamage to
  calculate damage reduction over time and preserved for any mechanics that need to
@@ -690,7 +690,7 @@ Original lifetime value stored at projectile initialization. Used with fadeDamag
 ---
 
 <a id="position--physics-fields-hashit"></a>
-#### hasHit
+#### `protected bool hasHit`
 
 Flag indicating the projectile has already hit a target. Set to true on successful
  collision to prevent multiple hit registrations from the same impact. Ensures
@@ -699,7 +699,7 @@ Flag indicating the projectile has already hit a target. Set to true on successf
 ---
 
 <a id="position--physics-fields-hasmadeeffects"></a>
-#### hasMadeEffects
+#### `protected bool hasMadeEffects`
 
 Tracks whether visual impact effects have been created. Prevents duplicate effect
  spawning unless canMakeEffectsMoreThanOnce is enabled. Set to true after first
@@ -708,7 +708,7 @@ Tracks whether visual impact effects have been created. Prevents duplicate effec
 ---
 
 <a id="position--physics-fields-isdamageable"></a>
-#### isDamageable
+#### `public bool isDamageable`
 
 Indicates whether this projectile can be damaged and destroyed by attacks. While
  this field exists in the base class, it is not actively used in the base
@@ -718,7 +718,7 @@ Indicates whether this projectile can be damaged and destroyed by attacks. While
 ---
 
 <a id="position--physics-fields-life"></a>
-#### life
+#### `public float life = 4f`
 
 Remaining lifetime of the projectile in seconds. Default value is 4 seconds.
  Decreases by delta time each frame and destroys the projectile when it reaches zero.
@@ -727,7 +727,7 @@ Remaining lifetime of the projectile in seconds. Default value is 4 seconds.
 ---
 
 <a id="position--physics-fields-projectilesize"></a>
-#### projectileSize
+#### `public float projectileSize = 8f`
 
 Collision radius of the projectile in units. Default value is 8. Used for all
  sphere-based collision checks, hit detection radii, and raycast distances. Larger
@@ -736,7 +736,7 @@ Collision radius of the projectile in units. Default value is 8. Used for all
 ---
 
 <a id="position--physics-fields-shrapnel"></a>
-#### shrapnel
+#### `public Shrapnel shrapnel`
 
 Shrapnel prefab reference for creating debris particles. While not directly used in
  the base Projectile class, this field is available for derived projectile types to
@@ -745,7 +745,7 @@ Shrapnel prefab reference for creating debris particles. While not directly used
 ---
 
 <a id="position--physics-fields-shrapnelspark"></a>
-#### shrapnelSpark
+#### `public Shrapnel shrapnelSpark`
 
 Spark shrapnel prefab reference for creating spark particles. While not directly
  used in the base Projectile class, this field is available for derived projectile
@@ -754,7 +754,7 @@ Spark shrapnel prefab reference for creating spark particles. While not directly
 ---
 
 <a id="position--physics-fields-sound"></a>
-#### sound
+#### `protected Sound sound`
 
 Lazy-initialized Sound instance for playing projectile audio effects. Created on
  demand in PlayDeathSound when the projectile is destroyed. Cached to avoid creating
@@ -763,7 +763,7 @@ Lazy-initialized Sound instance for playing projectile audio effects. Created on
 ---
 
 <a id="position--physics-fields-soundholder"></a>
-#### soundHolder
+#### `public SoundHolder soundHolder`
 
 Reference to the SoundHolder component containing this projectile's sound effects.
  Used in PlayDeathSound to play impact sounds when the projectile is destroyed.
@@ -772,7 +772,7 @@ Reference to the SoundHolder component containing this projectile's sound effect
 ---
 
 <a id="position--physics-fields-soundvolume"></a>
-#### soundVolume
+#### `public float soundVolume = 0.2f`
 
 Volume level for projectile sound effects. Default value is 0.2f (20% volume).
  Applied when playing death sounds through the sound holder to control audio levels
@@ -781,7 +781,7 @@ Volume level for projectile sound effects. Default value is 0.2f (20% volume).
 ---
 
 <a id="position--physics-fields-sparkcount"></a>
-#### sparkCount
+#### `public int sparkCount = 10`
 
 Number of spark particles created on impact. Default value is 10. Used in
  MakeEffects to determine how many sparks to generate. Different impact contexts use
@@ -790,7 +790,7 @@ Number of spark particles created on impact. Default value is 10. Used in
 ---
 
 <a id="position--physics-fields-startprojectilespeed"></a>
-#### startProjectileSpeed
+#### `protected float startProjectileSpeed = 400f`
 
 Initial speed magnitude of the projectile when fired. Default 400f but set from
  velocity vector magnitude in Fire method. Used in collision prediction calculations
@@ -799,7 +799,7 @@ Initial speed magnitude of the projectile when fired. Default 400f but set from
 ---
 
 <a id="position--physics-fields-whitepopeffect"></a>
-#### whitePopEffect
+#### `public bool whitePopEffect`
 
 Determines the type of impact effect created. When true, creates a white pop effect
  instead of the standard projectile pop effect. Used in MakeEffects to provide visual
@@ -808,7 +808,7 @@ Determines the type of impact effect created. When true, creates a white pop eff
 ---
 
 <a id="position--physics-fields-z"></a>
-#### z
+#### `public float z`
 
 The projectile's Z-axis position used for rendering depth. Updated during movement
  to maintain proper visual layering with other game objects.
@@ -822,7 +822,7 @@ The projectile's Z-axis position used for rendering depth. Updated during moveme
 ### Methods
 
 <a id="projectile-initialization--configuration-methods-fire"></a>
-#### Fire
+#### `public virtual void Fire(float newX, float newY, float xI, float yI, float _zOffset, int playerNum, MonoBehaviour FiredBy)`
 
 Primary initialization method that launches the projectile. Sets position, velocity,
  player ownership, and performs comprehensive spawn validation including collision
@@ -830,40 +830,40 @@ Primary initialization method that launches the projectile. Sets position, veloc
  projectiles and sets appropriate team materials.
 
 **Parameters:**
-- **newX** (`float`): Starting X position of the projectile
-- **newY** (`float`): Starting Y position of the projectile
-- **xI** (`float`): Initial X velocity
-- **yI** (`float`): Initial Y velocity
-- **_zOffset** (`float`): Z-axis offset for rendering depth
-- **playerNum** (`int`): Player number who fired the projectile (0-3 for players, -1 for enemies)
-- **FiredBy** (`MonoBehaviour`): Reference to the unit that fired this projectile
+- **float newX**: Starting X position of the projectile
+- **float newY**: Starting Y position of the projectile
+- **float xI**: Initial X velocity
+- **float yI**: Initial Y velocity
+- **float _zOffset**: Z-axis offset for rendering depth
+- **int playerNum**: Player number who fired the projectile (0-3 for players, -1 for enemies)
+- **MonoBehaviour FiredBy**: Reference to the unit that fired this projectile
 
 ---
 
 <a id="projectile-initialization--configuration-methods-getsuggestedspeed"></a>
-#### GetSuggestedSpeed
+#### `public virtual float GetSuggestedSpeed()`
 
 Returns the suggested default speed for projectiles, used as a baseline for velocity
  calculations. Standard projectiles return 120 units per second.
 
 **Returns:**
-- The suggested projectile speed (120f)
+- `float`: The suggested projectile speed (120f)
 
 ---
 
 <a id="projectile-initialization--configuration-methods-setdamage"></a>
-#### SetDamage
+#### `public virtual void SetDamage(int d)`
 
 Sets the projectile's damage value, updating both the internal damage tracking and
  the public damage field used for display and calculations.
 
 **Parameters:**
-- **d** (`int`): The damage value to set
+- **int d**: The damage value to set
 
 ---
 
 <a id="projectile-initialization--configuration-methods-setposition"></a>
-#### SetPosition
+#### `public virtual void SetPosition()`
 
 Updates the projectile's transform position using rounded X and Y coordinates with
  the configured z-offset for proper rendering depth.
@@ -871,7 +871,7 @@ Updates the projectile's transform position using rounded X and Y coordinates wi
 ---
 
 <a id="projectile-initialization--configuration-methods-setrotation"></a>
-#### SetRotation
+#### `protected virtual void SetRotation()`
 
 Calculates and applies rotation to the projectile's transform based on its current
  velocity. Uses atan2 to determine angle from velocity vector and converts to
@@ -880,25 +880,25 @@ Calculates and applies rotation to the projectile's transform based on its curre
 ---
 
 <a id="projectile-initialization--configuration-methods-setseed"></a>
-#### SetSeed
+#### `public void SetSeed(int newSeed)`
 
 Sets the random seed for this projectile, creating a new Randomf instance with the
  specified seed for deterministic random behavior in effects and variations.
 
 **Parameters:**
-- **newSeed** (`int`): The seed value for random number generation
+- **int newSeed**: The seed value for random number generation
 
 ---
 
 <a id="projectile-initialization--configuration-methods-setspeed"></a>
-#### SetSpeed
+#### `public override void SetSpeed(float xI, float yI)`
 
 Updates the projectile's velocity vector and recalculates its rotation to match the
  new direction of travel.
 
 **Parameters:**
-- **xI** (`float`): New X velocity component
-- **yI** (`float`): New Y velocity component
+- **float xI**: New X velocity component
+- **float yI**: New Y velocity component
 
 ---
 
@@ -906,7 +906,7 @@ Updates the projectile's velocity vector and recalculates its rotation to match 
 ### Fields
 
 <a id="projectile-initialization--configuration-fields-canreflect"></a>
-#### canReflect
+#### `public bool canReflect = true`
 
 Controls whether this projectile can be reflected by barriers. Default is true. When
  disabled, projectile ignores barrier collision checks that would normally cause
@@ -916,7 +916,7 @@ Controls whether this projectile can be reflected by barriers. Default is true. 
 ---
 
 <a id="projectile-initialization--configuration-fields-enemymaterial"></a>
-#### enemyMaterial
+#### `public Material enemyMaterial`
 
 Material applied to enemy-fired projectiles for visual team identification. Set
  through CheckFriendlyFireMaterial when playerNum is negative. Creates visual
@@ -925,7 +925,7 @@ Material applied to enemy-fired projectiles for visual team identification. Set
 ---
 
 <a id="projectile-initialization--configuration-fields-friendlymaterial"></a>
-#### friendlyMaterial
+#### `public Material friendlyMaterial`
 
 Material applied to player-fired projectiles for visual team identification. Set
  through CheckFriendlyFireMaterial when playerNum is 0 or greater. Helps players
@@ -934,7 +934,7 @@ Material applied to player-fired projectiles for visual team identification. Set
 ---
 
 <a id="projectile-initialization--configuration-fields-horizontalprojectile"></a>
-#### horizontalProjectile
+#### `public bool horizontalProjectile = true`
 
 Determines raycast behavior for collision detection. Default is true. When true,
  uses offset raycasts from projectile sides for barrier detection. When false, uses
@@ -943,7 +943,7 @@ Determines raycast behavior for collision detection. Default is true. When true,
 ---
 
 <a id="projectile-initialization--configuration-fields-iswideprojectile"></a>
-#### isWideProjectile
+#### `public bool isWideProjectile`
 
 Indicates if this is a wide projectile that requires special collision handling.
  When true, skips horizontal wall collision checks. Used in conjunction with
@@ -958,7 +958,7 @@ Indicates if this is a wide projectile that requires special collision handling.
 ### Methods
 
 <a id="collision-detection--spawn-validation-methods-checkspawnpoint"></a>
-#### CheckSpawnPoint
+#### `protected virtual void CheckSpawnPoint()`
 
 Comprehensive spawn point validation that checks for walls, doodads, return zones,
  barriers, and units at the projectile's starting position. Handles barrier
@@ -969,7 +969,7 @@ Comprehensive spawn point validation that checks for walls, doodads, return zone
 ---
 
 <a id="collision-detection--spawn-validation-methods-checkspawnpointfragile"></a>
-#### CheckSpawnPointFragile
+#### `protected virtual void CheckSpawnPointFragile()`
 
 Checks for fragile/destructible objects at spawn location using a 5-unit radius
  sphere overlap. Creates puff effects and applies damage to all fragile objects
@@ -978,7 +978,7 @@ Checks for fragile/destructible objects at spawn location using a 5-unit radius
 ---
 
 <a id="collision-detection--spawn-validation-methods-checkwallsatspawnpoint"></a>
-#### CheckWallsAtSpawnPoint
+#### `protected virtual bool CheckWallsAtSpawnPoint()`
 
 Checks for wall collisions at the projectile's spawn position using a 5-unit radius
  sphere overlap. Applies damage to any walls found (excluding the firing unit's
@@ -986,12 +986,12 @@ Checks for wall collisions at the projectile's spawn position using a 5-unit rad
  effects.
 
 **Returns:**
-- True if walls were hit and projectile was destroyed, false otherwise
+- `bool`: True if walls were hit and projectile was destroyed, false otherwise
 
 ---
 
 <a id="collision-detection--spawn-validation-methods-tryhitunitsatspawn"></a>
-#### TryHitUnitsAtSpawn
+#### `protected virtual void TryHitUnitsAtSpawn()`
 
 Attempts to damage units at the projectile's spawn location. Handles special case
  for inseminator units (alien face huggers) by targeting their host unit with double
@@ -1003,7 +1003,7 @@ Attempts to damage units at the projectile's spawn location. Handles special cas
 ### Fields
 
 <a id="collision-detection--spawn-validation-fields-raycasthit"></a>
-#### raycastHit
+#### `protected RaycastHit raycastHit`
 
 Stores the result of raycast collision detection operations. Contains hit point,
  surface normal, collider reference, and other collision data used for creating
@@ -1019,21 +1019,21 @@ Stores the result of raycast collision detection operations. Contains hit point,
 ### Methods
 
 <a id="special-projectile-behaviors-methods-avoidrect"></a>
-#### AvoidRect
+#### `public virtual void AvoidRect(Transform avoidTransform, float avoidWidth, float avoidHeight)`
 
 Virtual method for implementing projectile avoidance behavior around rectangular
  areas. Base implementation is empty - derived projectile types override this to
  steer around obstacles.
 
 **Parameters:**
-- **avoidTransform** (`Transform`): Transform of the rectangle to avoid
-- **avoidWidth** (`float`): Width of the avoidance area
-- **avoidHeight** (`float`): Height of the avoidance area
+- **Transform avoidTransform**: Transform of the rectangle to avoid
+- **float avoidWidth**: Width of the avoidance area
+- **float avoidHeight**: Height of the avoidance area
 
 ---
 
 <a id="special-projectile-behaviors-methods-checkfriendlyfirematerial"></a>
-#### CheckFriendlyFireMaterial
+#### `protected virtual void CheckFriendlyFireMaterial()`
 
 Updates the projectile's visual material based on team affiliation. Player
  projectiles (playerNum >= 0) use the friendly material if available, while enemy
@@ -1043,31 +1043,31 @@ Updates the projectile's visual material based on team affiliation. Player
 ---
 
 <a id="special-projectile-behaviors-methods-checkreturnzones"></a>
-#### CheckReturnZones
+#### `protected virtual bool CheckReturnZones()`
 
 Scans for nearby ProjectileReturnZones that can capture and reverse this projectile.
  Only captures enemy projectiles (playerNum -1) within 64 units of an active zone.
  Initiates reversal behavior when a valid zone is found.
 
 **Returns:**
-- True if the projectile was captured by a return zone, false otherwise
+- `bool`: True if the projectile was captured by a return zone, false otherwise
 
 ---
 
 <a id="special-projectile-behaviors-methods-isheldbyzone"></a>
-#### IsHeldByZone
+#### `protected virtual bool IsHeldByZone()`
 
 Checks if this projectile is currently being held and reversed by a return zone.
  Returns true when the projectile has an active zone reference and is in reversing
  state.
 
 **Returns:**
-- True if held by a return zone, false otherwise
+- `bool`: True if held by a return zone, false otherwise
 
 ---
 
 <a id="special-projectile-behaviors-methods-reverseprojectile"></a>
-#### ReverseProjectile
+#### `protected virtual void ReverseProjectile()`
 
 Initiates projectile reversal toward its firing unit. Sets reverse velocity targets
  to 80% of negative initial velocity, creating a boomerang effect. Only reverses if
@@ -1076,7 +1076,7 @@ Initiates projectile reversal toward its firing unit. Sets reverse velocity targ
 ---
 
 <a id="special-projectile-behaviors-methods-runreversing"></a>
-#### RunReversing
+#### `protected virtual void RunReversing()`
 
 Handles projectile reversal behavior when captured by return zones. Gradually
  adjusts velocity toward the zone's return point using interpolation. Destroys the
@@ -1085,16 +1085,16 @@ Handles projectile reversal behavior when captured by return zones. Gradually
 ---
 
 <a id="special-projectile-behaviors-methods-target"></a>
-#### Target
+#### `public virtual void Target(float targetX, float targetY, int playerNum)`
 
 Virtual method for implementing projectile targeting behavior. Base implementation
  is empty - guided projectile types override this to track toward specified
  coordinates.
 
 **Parameters:**
-- **targetX** (`float`): X coordinate of the target position
-- **targetY** (`float`): Y coordinate of the target position
-- **playerNum** (`int`): Player number associated with the targeting
+- **float targetX**: X coordinate of the target position
+- **float targetY**: Y coordinate of the target position
+- **int playerNum**: Player number associated with the targeting
 
 ---
 
@@ -1102,7 +1102,7 @@ Virtual method for implementing projectile targeting behavior. Base implementati
 ### Properties
 
 <a id="special-projectile-behaviors-properties-stopbeingcontrolled"></a>
-#### StopBeingControlled
+#### `public virtual bool StopBeingControlled { get; set; }`
 
 Virtual property that indicates whether the projectile should stop being controlled
  by external systems. Base implementation always returns false, but can be overridden
@@ -1114,7 +1114,7 @@ Virtual property that indicates whether the projectile should stop being control
 ### Fields
 
 <a id="special-projectile-behaviors-fields-givedeflectachievementonmookkill"></a>
-#### giveDeflectAchievementOnMookKill
+#### `public bool giveDeflectAchievementOnMookKill`
 
 When enabled, awards the "bronald_bradman" achievement if this deflected projectile
  kills an enemy. Checked in HitUnits when the projectile successfully damages a
@@ -1123,7 +1123,7 @@ When enabled, awards the "bronald_bradman" achievement if this deflected project
 ---
 
 <a id="special-projectile-behaviors-fields-helddelay"></a>
-#### heldDelay
+#### `protected float heldDelay`
 
 Random delay before reversed projectile starts moving. Set to 0-0.333 seconds when
  caught by a return zone. Decrements each frame in RunReversing, creating a brief
@@ -1132,7 +1132,7 @@ Random delay before reversed projectile starts moving. Set to 0-0.333 seconds wh
 ---
 
 <a id="special-projectile-behaviors-fields-reversexi"></a>
-#### reverseXI
+#### `protected float reverseXI`
 
 Target X velocity for projectile reversal. Set to 80% of negative current X velocity
  when reversal begins. Used in RunReversing for smooth interpolation from current to
@@ -1141,7 +1141,7 @@ Target X velocity for projectile reversal. Set to 80% of negative current X velo
 ---
 
 <a id="special-projectile-behaviors-fields-reverseyi"></a>
-#### reverseYI
+#### `protected float reverseYI`
 
 Target Y velocity for projectile reversal. Set to 80% of negative current Y velocity
  when reversal begins. Used in RunReversing for smooth interpolation from current to
@@ -1150,7 +1150,7 @@ Target Y velocity for projectile reversal. Set to 80% of negative current Y velo
 ---
 
 <a id="special-projectile-behaviors-fields-reversing"></a>
-#### reversing
+#### `protected bool reversing`
 
 Indicates the projectile is being reversed by a return zone (like Brondleman's
  ability). Set to true when captured by a ProjectileReturnZone. Triggers special
@@ -1159,7 +1159,7 @@ Indicates the projectile is being reversed by a return zone (like Brondleman's
 ---
 
 <a id="special-projectile-behaviors-fields-zone"></a>
-#### zone
+#### `protected ProjectileReturnZone zone`
 
 Reference to the ProjectileReturnZone currently controlling this projectile. Set
  when the projectile enters a return zone's area of effect. Used to determine if the
@@ -1174,7 +1174,7 @@ Reference to the ProjectileReturnZone currently controlling this projectile. Set
 ### Methods
 
 <a id="helper--utility-methods-deregisterprojectile"></a>
-#### DeregisterProjectile
+#### `protected virtual void DeregisterProjectile()`
 
 Removes this projectile from the Map's projectile tracking system, typically called
  during cleanup when the projectile is destroyed.
@@ -1182,7 +1182,7 @@ Removes this projectile from the Map's projectile tracking system, typically cal
 ---
 
 <a id="helper--utility-methods-registerprojectile"></a>
-#### RegisterProjectile
+#### `protected virtual void RegisterProjectile()`
 
 Registers this projectile with the Map's projectile tracking system, allowing it to
  be found by other game systems for collision detection and effects.

@@ -113,7 +113,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `public virtual void Awake()`
 
 Unity Awake method that initializes the sprite's mesh components and texture. Gets
  MeshFilter and MeshRenderer components, destroys any existing shared mesh, extracts
@@ -123,7 +123,7 @@ Unity Awake method that initializes the sprite's mesh components and texture. Ge
 ---
 
 <a id="unity-lifecycle--setup-methods-clear"></a>
-#### Clear
+#### `public virtual void Clear()`
 
 Resets the sprite to default state. Disables billboarding, sets color to white,
  resets offset to zero, and clears the animation complete delegate.
@@ -131,7 +131,7 @@ Resets the sprite to default state. Disables billboarding, sets color to white,
 ---
 
 <a id="unity-lifecycle--setup-methods-init"></a>
-#### Init
+#### `public virtual void Init()`
 
 Initializes the sprite mesh with vertices, UVs, colors, and triangles. Creates a new
  dynamic mesh if needed, sets up winding order, calculates UVs with bleed
@@ -141,7 +141,7 @@ Initializes the sprite mesh with vertices, UVs, colors, and triangles. Creates a
 ---
 
 <a id="unity-lifecycle--setup-methods-ondisable"></a>
-#### OnDisable
+#### `public void OnDisable()`
 
 Unity OnDisable callback that temporarily removes the sprite from the animation
  system when disabled. Preserves the animating state so it can be restored when
@@ -150,7 +150,7 @@ Unity OnDisable callback that temporarily removes the sprite from the animation
 ---
 
 <a id="unity-lifecycle--setup-methods-onenable"></a>
-#### OnEnable
+#### `public void OnEnable()`
 
 Unity OnEnable callback that re-adds the sprite to the animation system if it was
  animating when disabled. Only operates in play mode to avoid editor issues.
@@ -158,7 +158,7 @@ Unity OnEnable callback that re-adds the sprite to the animation system if it wa
 ---
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected virtual void Start()`
 
 Unity Start method that completes sprite initialization. Stores the initial UV
  rectangle, calculates pixels per UV unit from texture dimensions, and sets up the
@@ -173,7 +173,7 @@ Unity Start method that completes sprite initialization. Stores the initial UV
 ### Methods
 
 <a id="animation--sprite-systems-methods-addtoanimatedlist"></a>
-#### AddToAnimatedList
+#### `protected void AddToAnimatedList()`
 
 Adds this sprite to the global animation pump for frame updates. Starts the
  animation pump if not already running and marks the sprite as animating.
@@ -181,29 +181,29 @@ Adds this sprite to the global animation pump for frame updates. Starts the
 ---
 
 <a id="animation--sprite-systems-methods-copy"></a>
-#### Copy
+#### `public virtual void Copy(SpriteBase s)`
 
 Copies configuration from another sprite including material, texture, plane
  orientation, winding order, offset, anchor method, resize settings, pixel perfect
  flag, and color. Updates texture dimensions for UV calculations.
 
 **Parameters:**
-- **s** (`SpriteBase`): Source sprite to copy settings from
+- **SpriteBase s**: Source sprite to copy settings from
 
 ---
 
 <a id="animation--sprite-systems-methods-isanimating"></a>
-#### IsAnimating
+#### `public bool IsAnimating()`
 
 Checks whether this sprite is currently animating.
 
 **Returns:**
-- True if the sprite is in the animation update list, false otherwise.
+- `bool`: True if the sprite is in the animation update list, false otherwise.
 
 ---
 
 <a id="animation--sprite-systems-methods-pauseanim"></a>
-#### PauseAnim
+#### `public void PauseAnim()`
 
 Pauses the sprite animation by removing it from the animation update list. The
  animation state is preserved and can be resumed later.
@@ -211,7 +211,7 @@ Pauses the sprite animation by removing it from the animation update list. The
 ---
 
 <a id="animation--sprite-systems-methods-recalctexture"></a>
-#### RecalcTexture
+#### `public virtual void RecalcTexture()`
 
 Refreshes texture reference from the current material's main texture. Updates pixel
  dimensions used for UV coordinate calculations. Called when material or texture
@@ -220,7 +220,7 @@ Refreshes texture reference from the current material's main texture. Updates pi
 ---
 
 <a id="animation--sprite-systems-methods-removefromanimatedlist"></a>
-#### RemoveFromAnimatedList
+#### `protected void RemoveFromAnimatedList()`
 
 Removes this sprite from the global animation pump, stopping frame updates. Marks
  the sprite as no longer animating.
@@ -228,7 +228,7 @@ Removes this sprite from the global animation pump, stopping frame updates. Mark
 ---
 
 <a id="animation--sprite-systems-methods-reverttostatic"></a>
-#### RevertToStatic
+#### `public void RevertToStatic()`
 
 Reverts the sprite to its static (non-animated) state. Stops any active animation,
  recalculates UVs, applies bleed compensation, and optionally resizes based on
@@ -237,57 +237,57 @@ Reverts the sprite to its static (non-animated) state. Stops any active animatio
 ---
 
 <a id="animation--sprite-systems-methods-setanimcompletedelegate"></a>
-#### SetAnimCompleteDelegate
+#### `public void SetAnimCompleteDelegate(SpriteBase.AnimCompleteDelegate del)`
 
 Sets a delegate to be called when the current animation completes. Used for
  triggering events or transitioning to other animations when an animation cycle
  finishes.
 
 **Parameters:**
-- **del** (`AnimCompleteDelegate`): Delegate to invoke when animation completes, or null to clear
+- **AnimCompleteDelegate del**: Delegate to invoke when animation completes, or null to clear
 
 ---
 
 <a id="animation--sprite-systems-methods-setcolor"></a>
-#### SetColor
+#### `public void SetColor(Color c)`
 
 Sets the vertex color for all four vertices of the sprite. Color is multiplied with
  texture in the shader for tinting effects.
 
 **Parameters:**
-- **c** (`Color`): Color to apply to all vertices
+- **Color c**: Color to apply to all vertices
 
 ---
 
 <a id="animation--sprite-systems-methods-setspriteresizeddelegate"></a>
-#### SetSpriteResizedDelegate
+#### `public void SetSpriteResizedDelegate(SpriteBase.SpriteResizedDelegate del)`
 
 Sets a delegate to be called whenever the sprite is resized. Useful for updating
  dependent systems when sprite dimensions change due to UV updates or manual
  resizing.
 
 **Parameters:**
-- **del** (`SpriteResizedDelegate`): Delegate to invoke when sprite is resized, receives new width, height, and sprite reference
+- **SpriteResizedDelegate del**: Delegate to invoke when sprite is resized, receives new width, height, and sprite reference
 
 ---
 
 <a id="animation--sprite-systems-methods-stepanim"></a>
-#### StepAnim
+#### `public virtual bool StepAnim(float time)`
 
 Virtual method for advancing sprite animation by the specified time delta. Base
  implementation returns false. Derived classes override this to implement actual
  animation logic.
 
 **Parameters:**
-- **time** (`float`): Time elapsed since last animation step in seconds
+- **float time**: Time elapsed since last animation step in seconds
 
 **Returns:**
-- Always returns false in base implementation. Derived classes return true if animation continues, false if complete
+- `bool`: Always returns false in base implementation. Derived classes return true if animation continues, false if complete
 
 ---
 
 <a id="animation--sprite-systems-methods-stopanim"></a>
-#### StopAnim
+#### `public virtual void StopAnim()`
 
 Virtual method that stops the sprite animation. Base implementation is empty -
  override in derived classes to implement custom animation stopping behavior.
@@ -295,14 +295,14 @@ Virtual method that stops the sprite animation. Base implementation is empty -
 ---
 
 <a id="animation--sprite-systems-methods-transformbillboarded"></a>
-#### TransformBillboarded
+#### `public void TransformBillboarded(Transform t)`
 
 Transforms the sprite to face a specific transform (billboard effect). Currently
  empty in base class, likely implemented in derived classes for camera-facing
  sprites.
 
 **Parameters:**
-- **t** (`Transform`): Transform to face towards
+- **Transform t**: Transform to face towards
 
 ---
 
@@ -310,7 +310,7 @@ Transforms the sprite to face a specific transform (billboard effect). Currently
 ### Properties
 
 <a id="animation--sprite-systems-properties-meshrenderer"></a>
-#### MeshRenderer
+#### `public MeshRenderer MeshRenderer { get; set; }`
 
 Gets or sets the MeshRenderer component used to render this sprite. Provides direct
  access to rendering properties like materials and shadows.
@@ -321,7 +321,7 @@ Gets or sets the MeshRenderer component used to render this sprite. Provides dir
 ### Fields
 
 <a id="animation--sprite-systems-fields-animating"></a>
-#### animating
+#### `protected bool animating`
 
 Indicates whether the sprite is currently playing an animation. When true, the
  sprite is registered with the SpriteAnimationPump for regular StepAnim updates.
@@ -331,7 +331,7 @@ Indicates whether the sprite is currently playing an animation. When true, the
 ---
 
 <a id="animation--sprite-systems-fields-animcompletedelegate"></a>
-#### animCompleteDelegate
+#### `protected SpriteBase.AnimCompleteDelegate animCompleteDelegate`
 
 Delegate invoked when an animation completes playback. Set via
  SetAnimCompleteDelegate method and called by derived classes (PackedSprite,
@@ -341,7 +341,7 @@ Delegate invoked when an animation completes playback. Set via
 ---
 
 <a id="animation--sprite-systems-fields-defaultanim"></a>
-#### defaultAnim
+#### `public int defaultAnim`
 
 The index of the animation to play by default. Used in conjunction with
  playAnimOnStart to automatically begin animation playback when the sprite
@@ -351,7 +351,7 @@ The index of the animation to play by default. Used in conjunction with
 ---
 
 <a id="animation--sprite-systems-fields-framestoadvance"></a>
-#### framesToAdvance
+#### `protected int framesToAdvance`
 
 The number of animation frames to advance in the current update, calculated as
  timeSinceLastFrame / timeBetweenAnimFrames. Allows animations to catch up if
@@ -361,7 +361,7 @@ The number of animation frames to advance in the current update, calculated as
 ---
 
 <a id="animation--sprite-systems-fields-playanimonstart"></a>
-#### playAnimOnStart
+#### `public bool playAnimOnStart`
 
 When true, automatically plays the default animation when the sprite starts. Used by
  derived classes like PackedSprite and SpriteSM to trigger initial animation playback
@@ -371,7 +371,7 @@ When true, automatically plays the default animation when the sprite starts. Use
 ---
 
 <a id="animation--sprite-systems-fields-resizeddelegate"></a>
-#### resizedDelegate
+#### `protected SpriteBase.SpriteResizedDelegate resizedDelegate`
 
 Delegate invoked when the sprite is resized via SetSize method. Receives the new
  width, height, and a reference to the sprite being resized. Allows external code to
@@ -381,7 +381,7 @@ Delegate invoked when the sprite is resized via SetSize method. Receives the new
 ---
 
 <a id="animation--sprite-systems-fields-timebetweenanimframes"></a>
-#### timeBetweenAnimFrames
+#### `protected float timeBetweenAnimFrames`
 
 The duration in seconds between animation frames, calculated as 1/framerate. Used
  with timeSinceLastFrame to determine when to advance the animation. Set by derived
@@ -390,7 +390,7 @@ The duration in seconds between animation frames, calculated as 1/framerate. Use
 ---
 
 <a id="animation--sprite-systems-fields-timesincelastframe"></a>
-#### timeSinceLastFrame
+#### `protected float timeSinceLastFrame`
 
 Accumulates elapsed time since the last animation frame change. Used by derived
  animation classes to determine when to advance to the next frame based on the
@@ -405,7 +405,7 @@ Accumulates elapsed time since the last animation frame change. Used by derived
 ### Methods
 
 <a id="mesh-management-methods-calcedges"></a>
-#### CalcEdges
+#### `public void CalcEdges()`
 
 Calculates the top-left and bottom-right corner positions based on the current
  anchor method. Supports nine anchor points (corners, edges, and center) for flexible
@@ -414,7 +414,7 @@ Calculates the top-left and bottom-right corner positions based on the current
 ---
 
 <a id="mesh-management-methods-calcsize"></a>
-#### CalcSize
+#### `public void CalcSize()`
 
 Calculates sprite dimensions based on rendering mode. In pixel-perfect mode,
  calculates size from screen pixels and orthographic camera size. In auto-resize
@@ -423,7 +423,7 @@ Calculates sprite dimensions based on rendering mode. In pixel-perfect mode,
 ---
 
 <a id="mesh-management-methods-refreshvertices"></a>
-#### RefreshVertices
+#### `public void RefreshVertices()`
 
 Recalculates and updates all vertex positions with shear and skew effects applied.
  Used for creating slanted or distorted sprites while maintaining proper UV mapping.
@@ -431,52 +431,52 @@ Recalculates and updates all vertex positions with shear and skew effects applie
 ---
 
 <a id="mesh-management-methods-setsize"></a>
-#### SetSize
+#### `public void SetSize(float width, float height)`
 
 Sets the sprite size and updates vertex positions based on the current plane
  orientation. Routes to appropriate size setting method (SetSizeXY, SetSizeXZ, or
  SetSizeYZ) and invokes resize delegate if set.
 
 **Parameters:**
-- **width** (`float`): New width of the sprite in world units
-- **height** (`float`): New height of the sprite in world units
+- **float width**: New width of the sprite in world units
+- **float height**: New height of the sprite in world units
 
 ---
 
 <a id="mesh-management-methods-setsizexy"></a>
-#### SetSizeXY
+#### `protected void SetSizeXY(float w, float h)`
 
 Updates sprite vertices for XY plane orientation (standard 2D sprite facing camera).
  Calculates edge positions based on anchor point and updates all four vertices with
  proper offset application.
 
 **Parameters:**
-- **w** (`float`): Width of the sprite in world units
-- **h** (`float`): Height of the sprite in world units
+- **float w**: Width of the sprite in world units
+- **float h**: Height of the sprite in world units
 
 ---
 
 <a id="mesh-management-methods-setsizexz"></a>
-#### SetSizeXZ
+#### `protected void SetSizeXZ(float w, float h)`
 
 Updates sprite vertices for XZ plane orientation (ground/ceiling sprite). Positions
  vertices in the horizontal plane with Y as the up axis.
 
 **Parameters:**
-- **w** (`float`): Width of the sprite in world units
-- **h** (`float`): Height (depth) of the sprite in world units
+- **float w**: Width of the sprite in world units
+- **float h**: Height (depth) of the sprite in world units
 
 ---
 
 <a id="mesh-management-methods-setsizeyz"></a>
-#### SetSizeYZ
+#### `protected void SetSizeYZ(float w, float h)`
 
 Updates sprite vertices for YZ plane orientation (wall sprite facing sideways).
  Positions vertices in the YZ plane with X as the normal direction.
 
 **Parameters:**
-- **w** (`float`): Width of the sprite in world units
-- **h** (`float`): Height of the sprite in world units
+- **float w**: Width of the sprite in world units
+- **float h**: Height of the sprite in world units
 
 ---
 
@@ -484,7 +484,7 @@ Updates sprite vertices for YZ plane orientation (wall sprite facing sideways).
 ### Fields
 
 <a id="mesh-management-fields-colors"></a>
-#### colors
+#### `protected Color[] colors = new Color[4]`
 
 Array of 4 vertex colors for the sprite quad. All elements set to same color value
  by SetColor(). Allows per-vertex tinting if needed. Applied to mesh.colors for
@@ -493,7 +493,7 @@ Array of 4 vertex colors for the sprite quad. All elements set to same color val
 ---
 
 <a id="mesh-management-fields-faces"></a>
-#### faces
+#### `protected int[] faces = new int[6]`
 
 Triangle indices array defining two triangles (6 indices) that form the sprite quad.
  Order determined by SetWindingOrder() - CCW uses [0,1,3,3,1,2] and CW uses
@@ -502,7 +502,7 @@ Triangle indices array defining two triangles (6 indices) that form the sprite q
 ---
 
 <a id="mesh-management-fields-mesh"></a>
-#### mesh
+#### `protected Mesh mesh`
 
 The dynamically created Mesh object for this sprite. Created in Init() with
  MarkDynamic() for frequent updates. Stores vertices, UVs, colors, and triangle data
@@ -511,7 +511,7 @@ The dynamically created Mesh object for this sprite. Created in Init() with
 ---
 
 <a id="mesh-management-fields-meshfilter"></a>
-#### meshFilter
+#### `protected MeshFilter meshFilter`
 
 Reference to the MeshFilter component attached to this GameObject. Initialized in
  Awake() and used to assign the dynamically created mesh. Required component for
@@ -520,7 +520,7 @@ Reference to the MeshFilter component attached to this GameObject. Initialized i
 ---
 
 <a id="mesh-management-fields-meshrenderer"></a>
-#### meshRenderer
+#### `protected MeshRenderer meshRenderer`
 
 Reference to the MeshRenderer component attached to this GameObject. Initialized in
  Awake() and exposed via MeshRenderer property. Used to access material and texture
@@ -529,7 +529,7 @@ Reference to the MeshRenderer component attached to this GameObject. Initialized
 ---
 
 <a id="mesh-management-fields-normals"></a>
-#### normals
+#### `protected Vector3[] normals`
 
 Optional array of vertex normals for lighting calculations. Only created when
  createNormals is true. All normals face backward (Vector3.back) for typical 2D
@@ -538,7 +538,7 @@ Optional array of vertex normals for lighting calculations. Only created when
 ---
 
 <a id="mesh-management-fields-texture"></a>
-#### texture
+#### `protected Texture texture`
 
 Reference to the main texture used by this sprite. Retrieved from material's
  _MainTex property in Awake() and RecalcTexture(). Used for pixel-to-UV calculations
@@ -547,7 +547,7 @@ Reference to the main texture used by this sprite. Retrieved from material's
 ---
 
 <a id="mesh-management-fields-uvs"></a>
-#### uvs
+#### `protected Vector2[] uvs = new Vector2[4]`
 
 Primary UV coordinates array for the 4 sprite vertices. Updated by UpdateUVs() based
  on uvRect and winding order. Defines which part of the texture maps to each vertex.
@@ -555,7 +555,7 @@ Primary UV coordinates array for the 4 sprite vertices. Updated by UpdateUVs() b
 ---
 
 <a id="mesh-management-fields-uvs2"></a>
-#### uvs2
+#### `protected Vector2[] uvs2 = new Vector2[4]`
 
 Secondary UV coordinates array for special effects. Set by SetUV2() to standard 0-1
  quad values regardless of primary UVs. Can be used by shaders for effects
@@ -564,7 +564,7 @@ Secondary UV coordinates array for special effects. Set by SetUV2() to standard 
 ---
 
 <a id="mesh-management-fields-vertices"></a>
-#### vertices
+#### `protected Vector3[] vertices = new Vector3[4]`
 
 Array of 4 vertices defining the sprite quad corners. Updated by SetSizeXY/XZ/YZ and
  RefreshVertices() methods. Order depends on winding setting. Applied to mesh for
@@ -579,7 +579,7 @@ Array of 4 vertices defining the sprite quad corners. Updated by SetSizeXY/XZ/YZ
 ### Methods
 
 <a id="uv-coordinate-system-methods-calcuvs"></a>
-#### CalcUVs
+#### `public virtual void CalcUVs()`
 
 Virtual method for calculating UV coordinates. Base implementation is empty. Derived
  classes override this to implement specific UV calculation logic for different
@@ -588,64 +588,64 @@ Virtual method for calculating UV coordinates. Base implementation is empty. Der
 ---
 
 <a id="uv-coordinate-system-methods-pixelcoordtouvcoord"></a>
-#### PixelCoordToUVCoord
+#### `public Vector2 PixelCoordToUVCoord(int x, int y)`
 
 Converts pixel coordinates to UV coordinates with Y-axis flipping for Unity's UV
  system. Unity UVs have origin at bottom-left while textures have origin at top-left.
 
 **Parameters:**
-- **xy** (`Vector2`): Pixel coordinates to convert.
+- **Vector2 xy**: Pixel coordinates to convert.
 
 **Returns:**
-- UV coordinates with flipped Y axis.
+- `Vector2`: UV coordinates with flipped Y axis.
 
 ---
 
 <a id="uv-coordinate-system-methods-pixelcoordtouvcoord"></a>
-#### PixelCoordToUVCoord
+#### `public Vector2 PixelCoordToUVCoord(int x, int y)`
 
 Converts integer pixel coordinates to UV coordinates with Y-axis flipping for
  Unity's UV system.
 
 **Parameters:**
-- **x** (`int`): X pixel coordinate.
-- **y** (`int`): Y pixel coordinate.
+- **int x**: X pixel coordinate.
+- **int y**: Y pixel coordinate.
 
 **Returns:**
-- UV coordinates with flipped Y axis.
+- `Vector2`: UV coordinates with flipped Y axis.
 
 ---
 
 <a id="uv-coordinate-system-methods-pixelspacetouvspace"></a>
-#### PixelSpaceToUVSpace
+#### `public Vector2 PixelSpaceToUVSpace(int x, int y)`
 
 Converts pixel coordinates to UV space (0-1 range) based on texture dimensions.
 
 **Parameters:**
-- **xy** (`Vector2`): Pixel coordinates to convert.
+- **Vector2 xy**: Pixel coordinates to convert.
 
 **Returns:**
-- UV coordinates in 0-1 range, or Vector2.zero if no texture is assigned.
+- `Vector2`: UV coordinates in 0-1 range, or Vector2.zero if no texture is assigned.
 
 ---
 
 <a id="uv-coordinate-system-methods-pixelspacetouvspace"></a>
-#### PixelSpaceToUVSpace
+#### `public Vector2 PixelSpaceToUVSpace(int x, int y)`
 
 Converts integer pixel coordinates to UV space (0-1 range) based on texture
  dimensions.
 
 **Parameters:**
-- **x** (`int`): X pixel coordinate.
-- **y** (`int`): Y pixel coordinate.
+- **int x**: X pixel coordinate.
+- **int y**: Y pixel coordinate.
 
 **Returns:**
-- UV coordinates in 0-1 range.
+- `Vector2`: UV coordinates in 0-1 range.
 
 ---
 
 <a id="uv-coordinate-system-methods-setbleedcompensation"></a>
-#### SetBleedCompensation
+#### `public void SetBleedCompensation(Vector2 xy)`
 
 Applies the current bleed compensation values to adjust UV coordinates. Bleed
  compensation prevents texture bleeding by inset the UV rectangle.
@@ -653,30 +653,30 @@ Applies the current bleed compensation values to adjust UV coordinates. Bleed
 ---
 
 <a id="uv-coordinate-system-methods-setbleedcompensation"></a>
-#### SetBleedCompensation
+#### `public void SetBleedCompensation(Vector2 xy)`
 
 Sets and applies bleed compensation with specified pixel values. Bleed compensation
  prevents texture bleeding at sprite edges.
 
 **Parameters:**
-- **x** (`float`): Horizontal bleed compensation in pixels.
-- **y** (`float`): Vertical bleed compensation in pixels.
+- **float x**: Horizontal bleed compensation in pixels.
+- **float y**: Vertical bleed compensation in pixels.
 
 ---
 
 <a id="uv-coordinate-system-methods-setbleedcompensation"></a>
-#### SetBleedCompensation
+#### `public void SetBleedCompensation(Vector2 xy)`
 
 Sets and applies bleed compensation from a Vector2. Converts pixel values to UV
  space and insets the UV rectangle to prevent texture bleeding.
 
 **Parameters:**
-- **xy** (`Vector2`): Bleed compensation values in pixels (x and y).
+- **Vector2 xy**: Bleed compensation values in pixels (x and y).
 
 ---
 
 <a id="uv-coordinate-system-methods-setuv2"></a>
-#### SetUV2
+#### `public void SetUV2()`
 
 Sets secondary UV coordinates (UV2) for shader effects. Always uses normalized 0-1
  coordinates regardless of primary UV settings, useful for effects that need full
@@ -685,29 +685,29 @@ Sets secondary UV coordinates (UV2) for shader effects. Always uses normalized 0
 ---
 
 <a id="uv-coordinate-system-methods-setuvs"></a>
-#### SetUVs
+#### `public void SetUVs(Rect uv)`
 
 Sets the UV rectangle for texture mapping. Applies bleed compensation and optionally
  recalculates size for pixel-perfect or auto-resize sprites.
 
 **Parameters:**
-- **uv** (`Rect`): The UV coordinate rectangle (0-1 range).
+- **Rect uv**: The UV coordinate rectangle (0-1 range).
 
 ---
 
 <a id="uv-coordinate-system-methods-setuvsfrompixelcoords"></a>
-#### SetUVsFromPixelCoords
+#### `public void SetUVsFromPixelCoords(Rect pxCoords)`
 
 Sets UV coordinates from pixel coordinates on the texture. Converts pixel
  coordinates to UV space (0-1 range) and applies settings.
 
 **Parameters:**
-- **pxCoords** (`Rect`): Rectangle defining the sprite area in texture pixels.
+- **Rect pxCoords**: Rectangle defining the sprite area in texture pixels.
 
 ---
 
 <a id="uv-coordinate-system-methods-updateuvs"></a>
-#### UpdateUVs
+#### `public void UpdateUVs()`
 
 Updates the UV coordinates of all four vertices based on current UV rectangle and
  winding order. Handles both clockwise and counter-clockwise winding to ensure proper
@@ -719,7 +719,7 @@ Updates the UV coordinates of all four vertices based on current UV rectangle an
 ### Fields
 
 <a id="uv-coordinate-system-fields-bleedcompensationuv"></a>
-#### bleedCompensationUV
+#### `protected Vector2 bleedCompensationUV`
 
 UV space inset calculated from bleedCompensation pixel values. Used internally by
  SetBleedCompensation() to adjust uvRect boundaries, preventing texture bleeding by
@@ -728,7 +728,7 @@ UV space inset calculated from bleedCompensation pixel values. Used internally b
 ---
 
 <a id="uv-coordinate-system-fields-bottomright"></a>
-#### bottomRight
+#### `protected Vector2 bottomRight`
 
 Calculated bottom-right corner position of sprite in local space. Set by CalcEdges()
  based on sprite dimensions and anchor method. Used as reference point for vertex
@@ -737,7 +737,7 @@ Calculated bottom-right corner position of sprite in local space. Set by CalcEdg
 ---
 
 <a id="uv-coordinate-system-fields-pixelsperuv"></a>
-#### pixelsPerUV
+#### `protected Vector2 pixelsPerUV`
 
 Stores the texture dimensions as pixels per UV unit. The x component contains the
  texture width in pixels and the y component contains the texture height. This value
@@ -747,7 +747,7 @@ Stores the texture dimensions as pixels per UV unit. The x component contains th
 ---
 
 <a id="uv-coordinate-system-fields-prevuvrect"></a>
-#### prevUVRect
+#### `protected Rect prevUVRect`
 
 Previous frame's UV rectangle used for auto-resize calculations. When autoResize is
  enabled, CalcSize() compares current uvRect to this value to proportionally scale
@@ -756,7 +756,7 @@ Previous frame's UV rectangle used for auto-resize calculations. When autoResize
 ---
 
 <a id="uv-coordinate-system-fields-topleft"></a>
-#### topLeft
+#### `protected Vector2 topLeft`
 
 Calculated top-left corner position of sprite in local space. Set by CalcEdges()
  based on sprite dimensions and anchor method. Used as reference point for vertex
@@ -765,7 +765,7 @@ Calculated top-left corner position of sprite in local space. Set by CalcEdges()
 ---
 
 <a id="uv-coordinate-system-fields-uvrect"></a>
-#### uvRect
+#### `protected Rect uvRect`
 
 Rectangle defining the texture coordinates for this sprite in UV space (0-1 range).
  Modified by SetUVs(), SetUVsFromPixelCoords(), and SetBleedCompensation(). Used by
@@ -780,58 +780,58 @@ Rectangle defining the texture coordinates for this sprite in UV space (0-1 rang
 ### Methods
 
 <a id="sprite-configuration-methods-setanchor"></a>
-#### SetAnchor
+#### `public void SetAnchor(SpriteBase.ANCHOR_METHOD a)`
 
 Sets the anchor point for sprite positioning. Determines which part of the sprite
  aligns with its transform position.
 
 **Parameters:**
-- **a** (`ANCHOR_METHOD`): The anchor method defining the alignment point.
+- **ANCHOR_METHOD a**: The anchor method defining the alignment point.
 
 ---
 
 <a id="sprite-configuration-methods-setcamera"></a>
-#### SetCamera
+#### `public void SetCamera(Camera c)`
 
 Sets the camera reference for pixel-perfect calculations. Updates screen size from
  camera's pixel dimensions and recalculates sprite size to maintain pixel-perfect
  appearance.
 
 **Parameters:**
-- **c** (`Camera`): Camera to use for pixel-perfect calculations, returns immediately if null
+- **Camera c**: Camera to use for pixel-perfect calculations, returns immediately if null
 
 ---
 
 <a id="sprite-configuration-methods-setoffset"></a>
-#### SetOffset
+#### `public void SetOffset(Vector3 o)`
 
 Sets an additional position offset applied to the sprite vertices. Useful for
  fine-tuning sprite positioning.
 
 **Parameters:**
-- **o** (`Vector3`): The 3D offset to apply to sprite vertices.
+- **Vector3 o**: The 3D offset to apply to sprite vertices.
 
 ---
 
 <a id="sprite-configuration-methods-setplane"></a>
-#### SetPlane
+#### `public void SetPlane(SpriteBase.SPRITE_PLANE p)`
 
 Sets the orientation plane for the sprite mesh (XY, XZ, or YZ). Rebuilds the mesh
  vertices for the new plane orientation.
 
 **Parameters:**
-- **p** (`SPRITE_PLANE`): The sprite plane orientation to use.
+- **SPRITE_PLANE p**: The sprite plane orientation to use.
 
 ---
 
 <a id="sprite-configuration-methods-setwindingorder"></a>
-#### SetWindingOrder
+#### `public void SetWindingOrder(SpriteBase.WINDING_ORDER order)`
 
 Sets the triangle winding order for the mesh faces. Clockwise (CW) renders the front
  face, counter-clockwise (CCW) renders the back face.
 
 **Parameters:**
-- **order** (`WINDING_ORDER`): The winding order to apply (CW or CCW).
+- **WINDING_ORDER order**: The winding order to apply (CW or CCW).
 
 ---
 
@@ -839,7 +839,7 @@ Sets the triangle winding order for the mesh faces. Clockwise (CW) renders the f
 ### Fields
 
 <a id="sprite-configuration-fields-anchor"></a>
-#### anchor
+#### `public SpriteBase.ANCHOR_METHOD anchor = SpriteBase.ANCHOR_METHOD.MIDDLE_CENTER`
 
 The anchor point determining sprite alignment with its transform position. Default
  is MIDDLE_CENTER for centered sprites.
@@ -847,7 +847,7 @@ The anchor point determining sprite alignment with its transform position. Defau
 ---
 
 <a id="sprite-configuration-fields-autoresize"></a>
-#### autoResize
+#### `public bool autoResize`
 
 Enables automatic sprite resizing when UV coordinates change. When true and UV rect
  changes, sprite dimensions are scaled proportionally to maintain the same aspect
@@ -856,7 +856,7 @@ Enables automatic sprite resizing when UV coordinates change. When true and UV r
 ---
 
 <a id="sprite-configuration-fields-billboarded"></a>
-#### billboarded
+#### `public bool billboarded`
 
 Flag indicating if sprite should face the camera (billboard mode). Currently only
  set/cleared but not actively used in base implementation - likely utilized by
@@ -865,7 +865,7 @@ Flag indicating if sprite should face the camera (billboard mode). Currently onl
 ---
 
 <a id="sprite-configuration-fields-bleedcompensation"></a>
-#### bleedCompensation
+#### `public Vector2 bleedCompensation`
 
 Pixel-based inset values to prevent texture bleeding at sprite edges. Applied to UV
  coordinates to slightly shrink the sampled area.
@@ -873,7 +873,7 @@ Pixel-based inset values to prevent texture bleeding at sprite edges. Applied to
 ---
 
 <a id="sprite-configuration-fields-color"></a>
-#### color
+#### `public Color color = Color.white`
 
 Vertex color applied to all four sprite vertices for tinting. Defaults to white (no
  tint). Updated via SetColor() which applies this color to the colors array and mesh.
@@ -881,7 +881,7 @@ Vertex color applied to all four sprite vertices for tinting. Defaults to white 
 ---
 
 <a id="sprite-configuration-fields-createnormals"></a>
-#### createNormals
+#### `public bool createNormals`
 
 Controls whether mesh normals are generated. When true, creates a normals array with
  all vertices facing backward (Vector3.back) during Awake() and applies them during
@@ -890,7 +890,7 @@ Controls whether mesh normals are generated. When true, creates a normals array 
 ---
 
 <a id="sprite-configuration-fields-curcamera"></a>
-#### curCamera
+#### `protected Camera curCamera`
 
 Reference to the current camera used for pixel-perfect calculations. Set by
  SetCamera() method. Used to get orthographic size for converting between world units
@@ -899,7 +899,7 @@ Reference to the current camera used for pixel-perfect calculations. Set by
 ---
 
 <a id="sprite-configuration-fields-height"></a>
-#### height
+#### `public float height`
 
 The height of the sprite in world units. Used for mesh vertex calculation and
  size-based operations.
@@ -907,7 +907,7 @@ The height of the sprite in world units. Used for mesh vertex calculation and
 ---
 
 <a id="sprite-configuration-fields-offset"></a>
-#### offset
+#### `public Vector3 offset = default(Vector3)`
 
 3D position offset applied to all sprite vertices. Added to calculated vertex
  positions in SetSizeXY/XZ/YZ methods to shift the entire sprite mesh. Can be updated
@@ -916,7 +916,7 @@ The height of the sprite in world units. Used for mesh vertex calculation and
 ---
 
 <a id="sprite-configuration-fields-pixelperfect"></a>
-#### pixelPerfect
+#### `public bool pixelPerfect`
 
 Enables pixel-perfect sprite rendering mode. When true, sprite dimensions are
  automatically calculated based on camera orthographic size and screen dimensions to
@@ -926,7 +926,7 @@ Enables pixel-perfect sprite rendering mode. When true, sprite dimensions are
 ---
 
 <a id="sprite-configuration-fields-plane"></a>
-#### plane
+#### `public SpriteBase.SPRITE_PLANE plane`
 
 The orientation plane for the sprite mesh. Determines whether the sprite is rendered
  on the XY (default 2D), XZ (ground), or YZ plane.
@@ -934,7 +934,7 @@ The orientation plane for the sprite mesh. Determines whether the sprite is rend
 ---
 
 <a id="sprite-configuration-fields-screensize"></a>
-#### screenSize
+#### `protected static Vector2 screenSize`
 
 Static screen dimensions in pixels shared across all sprites. Updated by SetCamera()
  with camera's pixel width/height. Used in CalcSize() for pixel-perfect calculations
@@ -943,7 +943,7 @@ Static screen dimensions in pixels shared across all sprites. Updated by SetCame
 ---
 
 <a id="sprite-configuration-fields-shearamount"></a>
-#### shearAmount
+#### `public float shearAmount`
 
 Horizontal shear factor for skewing sprite vertices. Applied to top vertices when
  RefreshVertices() is called, creating a parallelogram effect by offsetting the top
@@ -952,7 +952,7 @@ Horizontal shear factor for skewing sprite vertices. Applied to top vertices whe
 ---
 
 <a id="sprite-configuration-fields-skewamount"></a>
-#### skewAmount
+#### `public float skewAmount`
 
 Vertical skew factor for tilting sprite vertices. Applied when RefreshVertices() is
  called - subtracts from top-left vertex Y and adds to top-right vertex Y, creating a
@@ -961,7 +961,7 @@ Vertical skew factor for tilting sprite vertices. Applied when RefreshVertices()
 ---
 
 <a id="sprite-configuration-fields-width"></a>
-#### width
+#### `public float width`
 
 The width of the sprite in world units. Used for mesh vertex calculation and
  size-based operations.
@@ -969,7 +969,7 @@ The width of the sprite in world units. Used for mesh vertex calculation and
 ---
 
 <a id="sprite-configuration-fields-winding"></a>
-#### winding
+#### `public SpriteBase.WINDING_ORDER winding = SpriteBase.WINDING_ORDER.CW`
 
 The triangle winding order for mesh faces. CW (clockwise) shows the front face, CCW
  (counter-clockwise) shows the back face. Default is CW.
@@ -977,7 +977,7 @@ The triangle winding order for mesh faces. CW (clockwise) shows the front face, 
 ---
 
 <a id="sprite-configuration-fields-worldunitsperscreenpixel"></a>
-#### worldUnitsPerScreenPixel
+#### `protected float worldUnitsPerScreenPixel`
 
 The conversion factor between world units and screen pixels for pixel-perfect
  rendering. Calculated as (camera orthographic size * 2) / screen height when
@@ -993,7 +993,7 @@ The conversion factor between world units and screen pixels for pixel-perfect
 ### Fields
 
 <a id="helper--utility-fields-i"></a>
-#### i
+#### `protected int i`
 
 General purpose loop iterator variable. Used by derived classes as a temporary
  variable during various operations. Not used directly in SpriteBase but provided as
@@ -1002,7 +1002,7 @@ General purpose loop iterator variable. Used by derived classes as a temporary
 ---
 
 <a id="helper--utility-fields-tempuv"></a>
-#### tempUV
+#### `protected Vector2 tempUV`
 
 Temporary UV coordinate storage used during calculations. Used in CalcSize for
  auto-resize UV ratio calculations and in SetUVsFromPixelCoords for pixel-to-UV

@@ -103,7 +103,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `protected virtual void Awake()`
 
 Initializes the shrapnel object when created or resurrected from the object pool.
  Sets up sprite references, caches original sprite values for restoration,
@@ -114,7 +114,7 @@ Initializes the shrapnel object when created or resurrected from the object pool
 ---
 
 <a id="unity-lifecycle--setup-methods-effectdie"></a>
-#### EffectDie
+#### `public virtual void EffectDie()`
 
 Handles the death of this shrapnel by attempting to return it to the object pool. If
  pooling is not available or fails, destroys the GameObject entirely. This is the
@@ -123,7 +123,7 @@ Handles the death of this shrapnel by attempting to return it to the object pool
 ---
 
 <a id="unity-lifecycle--setup-methods-effectfirstupdate"></a>
-#### EffectFirstUpdate
+#### `public virtual void EffectFirstUpdate()`
 
 Performs first-frame initialization for pooled effects. Registers with the
  ShrapnelManager for performance optimization through timeslicing, sets up physics
@@ -134,7 +134,7 @@ Performs first-frame initialization for pooled effects. Registers with the
 ---
 
 <a id="unity-lifecycle--setup-methods-effectresurrect"></a>
-#### EffectResurrect
+#### `public virtual void EffectResurrect()`
 
 Resurrects this shrapnel from the object pool, resetting all properties to their
  initial states. Clears motion values, resets sprite dimensions, removes parented
@@ -144,7 +144,7 @@ Resurrects this shrapnel from the object pool, resetting all properties to their
 ---
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected virtual void Start()`
 
 Called when the shrapnel first becomes active. Delegates initialization to
  EffectFirstUpdate for proper setup of pooled effect systems.
@@ -155,7 +155,7 @@ Called when the shrapnel first becomes active. Delegates initialization to
 ### Properties
 
 <a id="unity-lifecycle--setup-properties-donefirstupdate"></a>
-#### DoneFirstUpdate
+#### `public bool DoneFirstUpdate { get; set; }`
 
 Gets or sets whether this effect has completed its first update cycle after being
  resurrected from an object pool. Used by the pooling system to ensure one-time
@@ -166,7 +166,7 @@ Gets or sets whether this effect has completed its first update cycle after bein
 ---
 
 <a id="unity-lifecycle--setup-properties-parentpool"></a>
-#### ParentPool
+#### `public EffectPool ParentPool { get; set; }`
 
 Gets or sets the EffectPool instance that manages this pooled effect. Null when the
  effect is not pooled. Set by ResurrectForPool when retrieving from a pool. Used to
@@ -176,7 +176,7 @@ Gets or sets the EffectPool instance that manages this pooled effect. Null when 
 ---
 
 <a id="unity-lifecycle--setup-properties-poolindex"></a>
-#### PoolIndex
+#### `public int PoolIndex { get; set; }`
 
 Gets or sets the index position of this effect within its parent object pool. Set to
  -1 when the effect is not part of a pool or has been removed from pooling. Used by
@@ -186,7 +186,7 @@ Gets or sets the index position of this effect within its parent object pool. Se
 ---
 
 <a id="unity-lifecycle--setup-properties-shouldtimeslice"></a>
-#### ShouldTimeslice
+#### `public virtual bool ShouldTimeslice { get; set; }`
 
 Gets whether this shrapnel should participate in timeslicing for performance
  optimization. Default returns true, allowing the ShrapnelManager to skip updates on
@@ -199,7 +199,7 @@ Gets whether this shrapnel should participate in timeslicing for performance
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-timesliceindex"></a>
-#### timesliceIndex
+#### `public int timesliceIndex`
 
 Unique index assigned by ShrapnelManager for timeslicing optimization. Used to
  distribute update calls across multiple frames when many shrapnel particles are
@@ -214,7 +214,7 @@ Unique index assigned by ShrapnelManager for timeslicing optimization. Used to
 ### Methods
 
 <a id="position--physics-methods-applygravity"></a>
-#### ApplyGravity
+#### `protected virtual void ApplyGravity()`
 
 Applies downward acceleration to vertical velocity based on gravity settings and
  time delta. Uses curGravity multiplier which can be modified for different gravity
@@ -223,35 +223,35 @@ Applies downward acceleration to vertical velocity based on gravity settings and
 ---
 
 <a id="position--physics-methods-bounce"></a>
-#### Bounce
+#### `protected virtual void Bounce(bool bounceX, bool bounceY)`
 
 Handles physics response when colliding with surfaces. Applies bounce multipliers to
  reverse velocity, adds friction, reduces lifetime and rotation speed. Can trigger
  death effects, blood splashes, or gradual life loss based on configuration flags.
 
 **Parameters:**
-- **bounceX** (`bool`): Whether horizontal bounce occurred
-- **bounceY** (`bool`): Whether vertical bounce occurred
+- **bool bounceX**: Whether horizontal bounce occurred
+- **bool bounceY**: Whether vertical bounce occurred
 
 ---
 
 <a id="position--physics-methods-checkwallcollisions"></a>
-#### CheckWallCollisions
+#### `protected virtual void CheckWallCollisions(ref bool bounceY, ref bool bounceX, ref float yIT, ref float xIT)`
 
 Checks for collisions with terrain blocks and handles bouncing or constraint logic.
  Also manages parenting to moving platforms when moveWithRestingTransform is enabled.
  Updates bounce flags and adjusts position/velocity based on collision results.
 
 **Parameters:**
-- **bounceY** (`out bool`): Output flag indicating vertical bounce occurred
-- **bounceX** (`out bool`): Output flag indicating horizontal bounce occurred
-- **yIT** (`out float`): Reference to vertical movement delta, modified if constrained
-- **xIT** (`out float`): Reference to horizontal movement delta, modified if constrained
+- **out bool bounceY**: Output flag indicating vertical bounce occurred
+- **out bool bounceX**: Output flag indicating horizontal bounce occurred
+- **out float yIT**: Reference to vertical movement delta, modified if constrained
+- **out float xIT**: Reference to horizontal movement delta, modified if constrained
 
 ---
 
 <a id="position--physics-methods-launch"></a>
-#### Launch
+#### `public virtual void Launch(float x, float y, float xI, float yI, float _rI)`
 
 Launches the shrapnel from a specific position with initial velocity. Sets position,
  applies velocity with random variations, calculates lifetime with randomization,
@@ -260,31 +260,31 @@ Launches the shrapnel from a specific position with initial velocity. Sets posit
  simulation.
 
 **Parameters:**
-- **x** (`float`): Initial X position in world coordinates
-- **y** (`float`): Initial Y position in world coordinates
-- **xI** (`float`): Initial horizontal velocity
-- **yI** (`float`): Initial vertical velocity
+- **float x**: Initial X position in world coordinates
+- **float y**: Initial Y position in world coordinates
+- **float xI**: Initial horizontal velocity
+- **float yI**: Initial vertical velocity
 
 ---
 
 <a id="position--physics-methods-launch"></a>
-#### Launch
+#### `public virtual void Launch(float x, float y, float xI, float yI, float _rI)`
 
 Launches the shrapnel with explicit rotation speed control. Similar to the
  4-parameter version but allows direct specification of rotation speed rather than
  calculating it from velocity. Used when precise rotation control is needed.
 
 **Parameters:**
-- **x** (`float`): Initial X position in world coordinates
-- **y** (`float`): Initial Y position in world coordinates
-- **xI** (`float`): Initial horizontal velocity
-- **yI** (`float`): Initial vertical velocity
-- **_rI** (`float`): Initial rotation speed in degrees per second
+- **float x**: Initial X position in world coordinates
+- **float y**: Initial Y position in world coordinates
+- **float xI**: Initial horizontal velocity
+- **float yI**: Initial vertical velocity
+- **float _rI**: Initial rotation speed in degrees per second
 
 ---
 
 <a id="position--physics-methods-runmovement"></a>
-#### RunMovement
+#### `protected virtual void RunMovement()`
 
 Executes physics movement for this frame, including drag application, velocity
  integration, wall collision detection, and position updates. Handles special cases
@@ -294,7 +294,7 @@ Executes physics movement for this frame, including drag application, velocity
 ---
 
 <a id="position--physics-methods-setposition"></a>
-#### SetPosition
+#### `public virtual void SetPosition()`
 
 Updates the transform position and rotation based on current values. If
  rotateAtRightAngles is true or rotation speed is zero, snaps rotation to 90-degree
@@ -307,7 +307,7 @@ Updates the transform position and rotation based on current values. If
 ### Fields
 
 <a id="position--physics-fields-currandomonbounce"></a>
-#### _curRandomOnBounce
+#### `private float _curRandomOnBounce`
 
 Current amount of random horizontal velocity applied on bounce. Initialized from
  xI_randomOnBounce and reduced after each bounce. Multiplied by 0.66 after each
@@ -316,7 +316,7 @@ Current amount of random horizontal velocity applied on bounce. Initialized from
 ---
 
 <a id="position--physics-fields-bloodsplashondeath"></a>
-#### bloodSplashOnDeath
+#### `public bool bloodSplashOnDeath`
 
 When true, creates a blood splash effect when the shrapnel bounces upward off the
  ground (yI > 0). Uses the bloodColor field to determine splash color. Also calls
@@ -325,7 +325,7 @@ When true, creates a blood splash effect when the shrapnel bounces upward off th
 ---
 
 <a id="position--physics-fields-bouncem"></a>
-#### bounceM
+#### `public float bounceM = 0.4f`
 
 The bounce multiplier that controls velocity retention after impacts. Default value
  is 0.4 (40% velocity retention). Applied differently for horizontal bounces
@@ -334,7 +334,7 @@ The bounce multiplier that controls velocity retention after impacts. Default va
 ---
 
 <a id="position--physics-fields-collideswithwalls"></a>
-#### collidesWithWalls
+#### `public bool collidesWithWalls = true`
 
 Whether this shrapnel checks for and responds to collisions with walls and ground.
  When true, performs collision detection each frame and bounces off surfaces. When
@@ -343,7 +343,7 @@ Whether this shrapnel checks for and responds to collisions with walls and groun
 ---
 
 <a id="position--physics-fields-curgravity"></a>
-#### curGravity
+#### `protected float curGravity`
 
 The current gravity multiplier being applied to the shrapnel. Initialized from
  gravityM during Awake(). Used in ApplyGravity() to calculate downward acceleration,
@@ -352,7 +352,7 @@ The current gravity multiplier being applied to the shrapnel. Initialized from
 ---
 
 <a id="position--physics-fields-deathonbounce"></a>
-#### deathOnBounce
+#### `public bool deathOnBounce`
 
 When true, immediately destroys the shrapnel particle upon any collision bounce.
  Used for fragile particles that should shatter on impact. Calls Death() method when
@@ -361,7 +361,7 @@ When true, immediately destroys the shrapnel particle upon any collision bounce.
 ---
 
 <a id="position--physics-fields-destroyinsidewalls"></a>
-#### destroyInsideWalls
+#### `public bool destroyInsideWalls = true`
 
 Controls whether the shrapnel is immediately destroyed when inside wall colliders.
  Default is true for automatic cleanup. Checked during RunMovement() to prevent
@@ -370,7 +370,7 @@ Controls whether the shrapnel is immediately destroyed when inside wall collider
 ---
 
 <a id="position--physics-fields-drag"></a>
-#### drag
+#### `public float drag`
 
 Air resistance factor applied to velocity each frame. When greater than 0, reduces
  both X and Y velocity by (velocity * drag * deltaTime). Used to simulate air
@@ -379,7 +379,7 @@ Air resistance factor applied to velocity each frame. When greater than 0, reduc
 ---
 
 <a id="position--physics-fields-frictionm"></a>
-#### frictionM
+#### `public float frictionM = 1f`
 
 Friction multiplier applied to horizontal velocity when bouncing off the ground.
  Default value is 1.0. When the shrapnel bounces vertically, the X velocity is
@@ -388,7 +388,7 @@ Friction multiplier applied to horizontal velocity when bouncing off the ground.
 ---
 
 <a id="position--physics-fields-gravitym"></a>
-#### gravityM
+#### `public float gravityM = 1f`
 
 Gravity strength multiplier for this shrapnel instance. Default value is 1.0 for
  normal gravity. Applied to the standard gravity acceleration of 500 units/second².
@@ -397,7 +397,7 @@ Gravity strength multiplier for this shrapnel instance. Default value is 1.0 for
 ---
 
 <a id="position--physics-fields-groundlayer"></a>
-#### groundLayer
+#### `protected LayerMask groundLayer`
 
 Layer mask containing the ground collision layers (Ground and IndestructibleGround).
  Set during EffectFirstUpdate() and used for raycasting when moveWithRestingTransform
@@ -406,7 +406,7 @@ Layer mask containing the ground collision layers (Ground and IndestructibleGrou
 ---
 
 <a id="position--physics-fields-lifelossm"></a>
-#### lifeLossM
+#### `public float lifeLossM = 0.2f`
 
 The percentage of starting life lost when the shrapnel bounces, if lifeLossOnBounce
  is enabled. Default value is 0.2 (20% life loss per bounce). Applied in Bounce()
@@ -415,7 +415,7 @@ The percentage of starting life lost when the shrapnel bounces, if lifeLossOnBou
 ---
 
 <a id="position--physics-fields-lifelossonbounce"></a>
-#### lifeLossOnBounce
+#### `public bool lifeLossOnBounce`
 
 Determines whether the shrapnel loses life when bouncing off surfaces. When true,
  bouncing reduces the shrapnel's life by a percentage of its start life. Works in
@@ -424,7 +424,7 @@ Determines whether the shrapnel loses life when bouncing off surfaces. When true
 ---
 
 <a id="position--physics-fields-movewithrestingtransform"></a>
-#### moveWithRestingTransform
+#### `public bool moveWithRestingTransform`
 
 Enables the shrapnel to move with surfaces it lands on, such as moving platforms or
  vehicles. When true, CheckWallCollisions() performs raycasts to detect surfaces
@@ -433,7 +433,7 @@ Enables the shrapnel to move with surfaces it lands on, such as moving platforms
 ---
 
 <a id="position--physics-fields-parentedcollider"></a>
-#### parentedCollider
+#### `protected Collider parentedCollider`
 
 Reference to a collider that the shrapnel is currently resting on or attached to.
  Used for platform attachment mechanics. When set, the shrapnel moves with the
@@ -442,7 +442,7 @@ Reference to a collider that the shrapnel is currently resting on or attached to
 ---
 
 <a id="position--physics-fields-parentedposition"></a>
-#### parentedPosition
+#### `protected Vector3 parentedPosition`
 
 Stores the position of the parented collider's transform when attachment occurs.
  Used to calculate relative movement. Updated in CheckWallCollisions() when the
@@ -451,7 +451,7 @@ Stores the position of the parented collider's transform when attachment occurs.
 ---
 
 <a id="position--physics-fields-r"></a>
-#### r
+#### `public float r`
 
 Current rotation angle in degrees. Updated each frame by adding rI * deltaTime when
  shrapnelControlsMotion is true, creating spinning motion for debris particles.
@@ -459,7 +459,7 @@ Current rotation angle in degrees. Updated each frame by adding rI * deltaTime w
 ---
 
 <a id="position--physics-fields-randommotion"></a>
-#### randomMotion
+#### `public bool randomMotion`
 
 Enables chaotic random velocity changes each frame to simulate erratic particle
  movement. When true, adds random values between -6 and 6 (multiplied by
@@ -469,7 +469,7 @@ Enables chaotic random velocity changes each frame to simulate erratic particle
 ---
 
 <a id="position--physics-fields-randommotionm"></a>
-#### randomMotionM
+#### `public float randomMotionM = 1f`
 
 Multiplier for random motion intensity when randomMotion is enabled. Default is 1.0.
  Higher values create more erratic movement. Also affects the damping rate - velocity
@@ -478,7 +478,7 @@ Multiplier for random motion intensity when randomMotion is enabled. Default is 
 ---
 
 <a id="position--physics-fields-ri"></a>
-#### rI
+#### `public float rI`
 
 Rotation speed in degrees per second. Set during Launch based on horizontal velocity
  direction, a random value, and the rotationSpeedMultiplier. Gradually reduced by
@@ -487,7 +487,7 @@ Rotation speed in degrees per second. Set during Launch based on horizontal velo
 ---
 
 <a id="position--physics-fields-rotateatrightangles"></a>
-#### rotateAtRightAngles
+#### `public bool rotateAtRightAngles = true`
 
 When true, constrains rotation to 90-degree increments for pixel-art style
  rendering. Also enables position rounding to integer values for crisp pixel-perfect
@@ -496,7 +496,7 @@ When true, constrains rotation to 90-degree increments for pixel-art style
 ---
 
 <a id="position--physics-fields-rotationspeedmultiplier"></a>
-#### rotationSpeedMultiplier
+#### `public float rotationSpeedMultiplier = 1f`
 
 Multiplier applied to the rotation speed when the shrapnel is launched. Used to
  scale the base rotation speed calculation. When Launch() is called, this multiplier
@@ -506,7 +506,7 @@ Multiplier applied to the rotation speed when the shrapnel is launched. Used to
 ---
 
 <a id="position--physics-fields-seesawcounter"></a>
-#### seeSawCounter
+#### `protected float seeSawCounter`
 
 Internal counter that tracks the current phase of the see-saw oscillation.
  Incremented each frame by (deltaTime * seeSawSpeed) and used as input to sine
@@ -516,7 +516,7 @@ Internal counter that tracks the current phase of the see-saw oscillation.
 ---
 
 <a id="position--physics-fields-seesawfalling"></a>
-#### seeSawFalling
+#### `public bool seeSawFalling`
 
 Enables a pendulum-like swaying motion as the particle falls. When true, applies
  damping to velocity and adds sinusoidal horizontal movement based on fall speed.
@@ -526,7 +526,7 @@ Enables a pendulum-like swaying motion as the particle falls. When true, applies
 ---
 
 <a id="position--physics-fields-seesawintesity"></a>
-#### seeSawIntesity
+#### `public float seeSawIntesity = 1f`
 
 Controls the horizontal swing amplitude when seeSawFalling is enabled. Default is
  1.0. Applied as a multiplier to the base swing force of 300 units/second. Only
@@ -535,7 +535,7 @@ Controls the horizontal swing amplitude when seeSawFalling is enabled. Default i
 ---
 
 <a id="position--physics-fields-seesawspeed"></a>
-#### seeSawSpeed
+#### `protected float seeSawSpeed = 1f`
 
 Controls the oscillation frequency of see-saw falling motion. Initialized to a
  random value between 8 and 13 in EffectFirstUpdate(). Higher values create faster
@@ -544,7 +544,7 @@ Controls the oscillation frequency of see-saw falling motion. Initialized to a
 ---
 
 <a id="position--physics-fields-shrapnelcontrolsmotion"></a>
-#### shrapnelControlsMotion
+#### `public bool shrapnelControlsMotion = true`
 
 Determines whether the shrapnel class controls movement directly (true) or delegates
  to Unity's Rigidbody physics (false). When false, a Rigidbody component is added
@@ -553,7 +553,7 @@ Determines whether the shrapnel class controls movement directly (true) or deleg
 ---
 
 <a id="position--physics-fields-size"></a>
-#### size
+#### `public float size = 3f`
 
 Collision size radius for the shrapnel particle in world units. Used for wall
  collision detection and determining when the shrapnel is inside walls. Also used to
@@ -562,7 +562,7 @@ Collision size radius for the shrapnel particle in world units. Used for wall
 ---
 
 <a id="position--physics-fields-xirandomonbounce"></a>
-#### xI_randomOnBounce
+#### `public float xI_randomOnBounce`
 
 The maximum horizontal velocity variation applied when bouncing. Controls how much
  random horizontal movement is added after impacts. Copied to _curRandomOnBounce
@@ -571,7 +571,7 @@ The maximum horizontal velocity variation applied when bouncing. Controls how mu
 ---
 
 <a id="position--physics-fields-zoffset"></a>
-#### zOffset
+#### `public float zOffset`
 
 The Z-axis offset for positioning the shrapnel in 3D space. Initialized with a small
  random value (0-0.05) to create visual depth variation. Applied to
@@ -587,14 +587,14 @@ The Z-axis offset for positioning the shrapnel in 3D space. Initialized with a s
 ### Methods
 
 <a id="animation--sprite-systems-methods-setcolor"></a>
-#### SetColor
+#### `public void SetColor(Color shrapnelColor)`
 
 Sets the sprite color for this shrapnel. If called before first update, the color is
  cached and applied during initialization to ensure it persists through pooling
  operations.
 
 **Parameters:**
-- **shrapnelColor** (`Color`): The color to apply to the sprite renderer
+- **Color shrapnelColor**: The color to apply to the sprite renderer
 
 ---
 
@@ -602,7 +602,7 @@ Sets the sprite color for this shrapnel. If called before first update, the colo
 ### Fields
 
 <a id="animation--sprite-systems-fields-originalspritecolor"></a>
-#### _originalSpriteColor
+#### `private Color _originalSpriteColor = Color.white`
 
 Stores the original color of the sprite component before any modifications. Default
  is Color.white. Cached during Awake() and used to restore the sprite to its original
@@ -611,7 +611,7 @@ Stores the original color of the sprite component before any modifications. Defa
 ---
 
 <a id="animation--sprite-systems-fields-originalspritedimy"></a>
-#### _originalSpriteDimY
+#### `private float _originalSpriteDimY = 2f`
 
 Stores the original Y pixel dimension of the sprite. Default is 2.0. Used to set
  spritePixelHeight for UV-based fade animations where different sprite regions
@@ -620,7 +620,7 @@ Stores the original Y pixel dimension of the sprite. Default is 2.0. Used to set
 ---
 
 <a id="animation--sprite-systems-fields-originalspriteheight"></a>
-#### _originalSpriteHeight
+#### `private float _originalSpriteHeight = 1f`
 
 Stores the original height of the sprite before any scaling effects. Default is 1.0.
  Used alongside _originalSpriteWidth to maintain the sprite's original aspect ratio
@@ -629,7 +629,7 @@ Stores the original height of the sprite before any scaling effects. Default is 
 ---
 
 <a id="animation--sprite-systems-fields-originalspritewidth"></a>
-#### _originalSpriteWidth
+#### `private float _originalSpriteWidth = 1f`
 
 Stores the original width of the sprite before any scaling effects. Default is 1.0.
  Used to restore the sprite to its original size when the shrapnel is resurrected
@@ -638,7 +638,7 @@ Stores the original width of the sprite before any scaling effects. Default is 1
 ---
 
 <a id="animation--sprite-systems-fields-spritevaluescached"></a>
-#### _spriteValuesCached
+#### `private bool _spriteValuesCached`
 
 Tracks whether the original sprite values have been cached. Prevents redundant
  caching of sprite properties. Set to true after first caching _originalSpriteColor,
@@ -647,7 +647,7 @@ Tracks whether the original sprite values have been cached. Prevents redundant
 ---
 
 <a id="animation--sprite-systems-fields-fades"></a>
-#### fades
+#### `public bool fades`
 
 When true, the sprite's alpha transparency fades from fully opaque to fully
  transparent over the particle's lifetime. Calculates alpha as (life / startLife).
@@ -656,7 +656,7 @@ When true, the sprite's alpha transparency fades from fully opaque to fully
 ---
 
 <a id="animation--sprite-systems-fields-fadeuvs"></a>
-#### fadeUVs
+#### `public bool fadeUVs`
 
 When true, cycles through different UV coordinates on the sprite sheet based on
  remaining lifetime. Uses spritePixelHeight to offset UV coordinates in 4 stages:
@@ -666,7 +666,7 @@ When true, cycles through different UV coordinates on the sprite sheet based on
 ---
 
 <a id="animation--sprite-systems-fields-lifem"></a>
-#### lifeM
+#### `public float lifeM = 1f`
 
 Base lifetime multiplier for the shrapnel particle. Default is 1.0. Applied to the
  calculated lifetime in Launch() methods. Higher values make particles last longer
@@ -675,7 +675,7 @@ Base lifetime multiplier for the shrapnel particle. Default is 1.0. Applied to t
 ---
 
 <a id="animation--sprite-systems-fields-randomlifem"></a>
-#### randomLifeM
+#### `public float randomLifeM = 1f`
 
 Controls the amount of random variation in particle lifetime. Default is 1.0. In the
  4-parameter Launch(), adds random variation between -0.5 and 0.5 seconds multiplied
@@ -685,7 +685,7 @@ Controls the amount of random variation in particle lifetime. Default is 1.0. In
 ---
 
 <a id="animation--sprite-systems-fields-setcoloratstart"></a>
-#### setColorAtStart
+#### `protected bool setColorAtStart`
 
 Flag indicating whether a custom color was set via SetColor() that should be
  reapplied after pooling resurrection. This field is set to true when SetColor() is
@@ -697,7 +697,7 @@ Flag indicating whether a custom color was set via SetColor() that should be
 ---
 
 <a id="animation--sprite-systems-fields-shrink"></a>
-#### shrink
+#### `public bool shrink = true`
 
 When true, the sprite gradually shrinks to zero size over the particle's lifetime.
  Uses spriteWidthI and spriteHeightI to calculate the shrink rate. Default is true.
@@ -706,7 +706,7 @@ When true, the sprite gradually shrinks to zero size over the particle's lifetim
 ---
 
 <a id="animation--sprite-systems-fields-sprite"></a>
-#### sprite
+#### `protected SpriteSM sprite`
 
 Reference to the SpriteSM component used for rendering the shrapnel's visual
  appearance. Cached during Awake() and used throughout the lifecycle for color
@@ -715,7 +715,7 @@ Reference to the SpriteSM component used for rendering the shrapnel's visual
 ---
 
 <a id="animation--sprite-systems-fields-spriteheight"></a>
-#### spriteHeight
+#### `protected float spriteHeight = 2f`
 
 Current height of the sprite in world units. Initialized from the sprite component's
  height in Launch() and modified over time when shrink is enabled. Used to
@@ -724,7 +724,7 @@ Current height of the sprite in world units. Initialized from the sprite compone
 ---
 
 <a id="animation--sprite-systems-fields-spriteheighti"></a>
-#### spriteHeightI
+#### `protected float spriteHeightI`
 
 Rate of height change per second when shrink is enabled. Calculated as
  (-spriteHeight / life) to ensure the sprite reaches zero size when the particle
@@ -734,7 +734,7 @@ Rate of height change per second when shrink is enabled. Calculated as
 ---
 
 <a id="animation--sprite-systems-fields-spritepixelheight"></a>
-#### spritePixelHeight
+#### `protected int spritePixelHeight = 2`
 
 Height of each sprite frame in pixels on the texture atlas. Used with fadeUVs to
  calculate UV coordinate offsets for displaying different animation frames.
@@ -743,7 +743,7 @@ Height of each sprite frame in pixels on the texture atlas. Used with fadeUVs to
 ---
 
 <a id="animation--sprite-systems-fields-spritewidth"></a>
-#### spriteWidth
+#### `protected float spriteWidth = 2f`
 
 Current width of the sprite in world units. Initialized from the sprite component's
  width in Launch() and modified over time when shrink is enabled. Used to dynamically
@@ -752,7 +752,7 @@ Current width of the sprite in world units. Initialized from the sprite componen
 ---
 
 <a id="animation--sprite-systems-fields-spritewidthi"></a>
-#### spriteWidthI
+#### `protected float spriteWidthI`
 
 Rate of width change per second when shrink is enabled. Calculated as (-spriteWidth
  / life) to ensure the sprite reaches zero size when the particle dies. Applied each
@@ -767,7 +767,7 @@ Rate of width change per second when shrink is enabled. Calculated as (-spriteWi
 ### Methods
 
 <a id="core-system-methods-death"></a>
-#### Death
+#### `public virtual void Death()`
 
 Marks the shrapnel as dead and triggers cleanup through EffectDie. Can be called
  directly or via RPC for networked destruction. Sets isDead flag to prevent multiple
@@ -776,7 +776,7 @@ Marks the shrapnel as dead and triggers cleanup through EffectDie. Can be called
 ---
 
 <a id="core-system-methods-forcedeathrpc"></a>
-#### ForceDeathRPC
+#### `public void ForceDeathRPC()`
 
 Sends a network RPC to destroy this shrapnel on all connected clients. Ensures
  synchronized particle removal in multiplayer scenarios.
@@ -784,7 +784,7 @@ Sends a network RPC to destroy this shrapnel on all connected clients. Ensures
 ---
 
 <a id="core-system-methods-runlife"></a>
-#### RunLife
+#### `protected virtual void RunLife()`
 
 Decrements lifetime by frame delta and triggers Death when expired. Simple countdown
  system that ensures shrapnel doesn't persist indefinitely, maintaining performance
@@ -793,7 +793,7 @@ Decrements lifetime by frame delta and triggers Death when expired. Simple count
 ---
 
 <a id="core-system-methods-shouldrunthisframe"></a>
-#### ShouldRunThisFrame
+#### `protected bool ShouldRunThisFrame()`
 
 Determines if this shrapnel should update this frame based on timeslicing
  optimization. When many particles are active, distributes updates across multiple
@@ -803,7 +803,7 @@ Determines if this shrapnel should update this frame based on timeslicing
 ---
 
 <a id="core-system-methods-update"></a>
-#### Update
+#### `protected virtual bool Update()`
 
 Main update loop handling all shrapnel behavior. Performs timeslicing checks,
  calculates time delta with compensation, handles both manual and Rigidbody physics,
@@ -817,7 +817,7 @@ Main update loop handling all shrapnel behavior. Performs timeslicing checks,
 ### Properties
 
 <a id="core-system-properties-shouldkillifnotvisible"></a>
-#### ShouldKillIfNotVisible
+#### `public virtual bool ShouldKillIfNotVisible { get; set; }`
 
 Gets or sets whether this shrapnel should automatically die when it moves
  off-screen. Defaults to true in Awake for performance optimization. When true,
@@ -832,7 +832,7 @@ Gets or sets whether this shrapnel should automatically die when it moves
 ### Fields
 
 <a id="core-system-fields-shrapnelmanager"></a>
-#### _shrapnelManager
+#### `private ShrapnelManager _shrapnelManager`
 
 Cached reference to the global ShrapnelManager singleton that manages timeslicing
  and pooling for performance. Retrieved during EffectFirstUpdate() and used to
@@ -841,7 +841,7 @@ Cached reference to the global ShrapnelManager singleton that manages timeslicin
 ---
 
 <a id="core-system-fields-bloodcolor"></a>
-#### bloodColor
+#### `private readonly BloodColor bloodColor`
 
 The color of blood effects created when this shrapnel impacts surfaces with
  bloodSplashOnDeath enabled. Readonly field that determines which blood splash effect
@@ -850,7 +850,7 @@ The color of blood effects created when this shrapnel impacts surfaces with
 ---
 
 <a id="core-system-fields-isdead"></a>
-#### isDead
+#### `protected bool isDead`
 
 Tracks whether the shrapnel has died and is ready for cleanup or pooling. Set to
  true by Death() method. Prevents redundant death calls and ensures proper cleanup
@@ -859,7 +859,7 @@ Tracks whether the shrapnel has died and is ready for cleanup or pooling. Set to
 ---
 
 <a id="core-system-fields-life"></a>
-#### life
+#### `public float life`
 
 Remaining lifetime in seconds before automatic destruction. Decremented each frame
  and triggers Death when reaching zero. Can be reduced by collisions, environmental
@@ -868,7 +868,7 @@ Remaining lifetime in seconds before automatic destruction. Decremented each fra
 ---
 
 <a id="core-system-fields-random"></a>
-#### random
+#### `protected Randomf random`
 
 The deterministic random number generator instance used for all randomness in the
  shrapnel's behavior. Initialized during Awake() with either the fixed seed or a
@@ -877,7 +877,7 @@ The deterministic random number generator instance used for all randomness in th
 ---
 
 <a id="core-system-fields-randomizeseed"></a>
-#### RandomizeSeed
+#### `public bool RandomizeSeed`
 
 When true, generates a random seed value during Awake() instead of using the fixed
  seed value. Randomizes the seed to a value between 0 and 999,999,999 for varied
@@ -886,7 +886,7 @@ When true, generates a random seed value during Awake() instead of using the fix
 ---
 
 <a id="core-system-fields-seed"></a>
-#### seed
+#### `public int seed = 10`
 
 The random seed used to initialize the Randomf instance for deterministic
  randomness. Default value is 10. Can be overridden by RandomizeSeed flag to use a
@@ -895,7 +895,7 @@ The random seed used to initialize the Randomf instance for deterministic
 ---
 
 <a id="core-system-fields-startlife"></a>
-#### startLife
+#### `protected float startLife = 1f`
 
 Original lifetime value set during Launch, used for calculating fade ratios and
  other time-based effects. Preserved throughout the shrapnel's existence for
@@ -904,7 +904,7 @@ Original lifetime value set during Launch, used for calculating fade ratios and
 ---
 
 <a id="core-system-fields-t"></a>
-#### t
+#### `protected float t`
 
 Delta time value for the current frame, adjusted for time slicing. Clamped between 0
  and 0.133 seconds to prevent large time jumps. When time slicing is active, this

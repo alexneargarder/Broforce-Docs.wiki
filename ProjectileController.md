@@ -55,7 +55,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `private void Awake()`
 
 Unity's Awake method that initializes mathematical lookup tables when the
  ProjectileController is first created.
@@ -66,7 +66,7 @@ Unity's Awake method that initializes mathematical lookup tables when the
 ### Properties
 
 <a id="unity-lifecycle--setup-properties-instance"></a>
-#### instance
+#### `public static ProjectileController instance { get; set; }`
 
 Gets the singleton instance of ProjectileController. Uses lazy initialization to
  find or create the instance when first accessed.
@@ -77,7 +77,7 @@ Gets the singleton instance of ProjectileController. Uses lazy initialization to
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-inst"></a>
-#### inst
+#### `private static ProjectileController inst`
 
 Private static field that stores the singleton instance of ProjectileController.
 
@@ -90,201 +90,201 @@ Private static field that stores the singleton instance of ProjectileController.
 ### Methods
 
 <a id="projectile-spawning-methods-spawngrenadelocally"></a>
-#### SpawnGrenadeLocally
+#### `public static Grenade SpawnGrenadeLocally(Grenade grenadePrefab, MonoBehaviour firedBy, float x, float y, float radius, float force, float xI, float yI, int playerNum, int seed)`
 
 Spawns a grenade locally without network synchronization. Sets up the grenade with
  physics parameters and launches it.
 
 **Parameters:**
-- **grenadePrefab** (`Grenade`): The grenade prefab to instantiate.
-- **firedBy** (`MonoBehaviour`): The MonoBehaviour that threw this grenade.
-- **x** (`float`): The X position to spawn the grenade.
-- **y** (`float`): The Y position to spawn the grenade.
-- **radius** (`float`): The explosion radius of the grenade (passed to SetupGrenade but actual usage depends on grenade type).
-- **force** (`float`): The explosion force of the grenade (passed to SetupGrenade but actual usage depends on grenade type).
-- **xI** (`float`): The initial X velocity of the grenade.
-- **yI** (`float`): The initial Y velocity of the grenade.
-- **playerNum** (`int`): The player number who owns this grenade.
-- **seed** (`int`): Random seed for deterministic grenade behavior.
+- **Grenade grenadePrefab**: The grenade prefab to instantiate.
+- **MonoBehaviour firedBy**: The MonoBehaviour that threw this grenade.
+- **float x**: The X position to spawn the grenade.
+- **float y**: The Y position to spawn the grenade.
+- **float radius**: The explosion radius of the grenade (passed to SetupGrenade but actual usage depends on grenade type).
+- **float force**: The explosion force of the grenade (passed to SetupGrenade but actual usage depends on grenade type).
+- **float xI**: The initial X velocity of the grenade.
+- **float yI**: The initial Y velocity of the grenade.
+- **int playerNum**: The player number who owns this grenade.
+- **int seed**: Random seed for deterministic grenade behavior.
 
 **Returns:**
-- The spawned Grenade instance.
+- `Grenade`: The spawned Grenade instance.
 
 ---
 
 <a id="projectile-spawning-methods-spawngrenadeovernetwork"></a>
-#### SpawnGrenadeOverNetwork
+#### `public static Grenade SpawnGrenadeOverNetwork(Grenade grenadePrefab, MonoBehaviour firedBy, float x, float y, float radius, float force, float xI, float yI, int playerNum, float lifeM = 1f)`
 
 Spawns a grenade across the network for multiplayer synchronization. Creates the
  grenade and sends RPCs to set it up and launch it on all clients. Note: Network
  functionality may not work reliably in mods.
 
 **Parameters:**
-- **grenadePrefab** (`Grenade`): The grenade prefab to instantiate.
-- **firedBy** (`MonoBehaviour`): The MonoBehaviour that threw this grenade.
-- **x** (`float`): The X position to spawn the grenade.
-- **y** (`float`): The Y position to spawn the grenade.
-- **radius** (`float`): The explosion radius (usage depends on grenade type).
-- **force** (`float`): The explosion force (usage depends on grenade type).
-- **xI** (`float`): The initial X velocity of the grenade.
-- **yI** (`float`): The initial Y velocity of the grenade.
-- **playerNum** (`int`): The player number who owns this grenade.
-- **lifeM** (`float`): Life multiplier for the grenade. Values less than 1 reduce the grenade's fuse time.
+- **Grenade grenadePrefab**: The grenade prefab to instantiate.
+- **MonoBehaviour firedBy**: The MonoBehaviour that threw this grenade.
+- **float x**: The X position to spawn the grenade.
+- **float y**: The Y position to spawn the grenade.
+- **float radius**: The explosion radius (usage depends on grenade type).
+- **float force**: The explosion force (usage depends on grenade type).
+- **float xI**: The initial X velocity of the grenade.
+- **float yI**: The initial Y velocity of the grenade.
+- **int playerNum**: The player number who owns this grenade.
+- **float lifeM**: Life multiplier for the grenade. Values less than 1 reduce the grenade's fuse time.
 
 **Returns:**
-- The spawned Grenade instance.
+- `Grenade`: The spawned Grenade instance.
 
 ---
 
 <a id="projectile-spawning-methods-spawnlaserbeamlocally"></a>
-#### SpawnLaserBeamLocally
+#### `public static LaserBeam SpawnLaserBeamLocally(LaserBeam prefab, MonoBehaviour FiredBy, float x, float y, float z, float angle, float duration, float rotateSpeed, int playerNum)`
 
 Spawns a laser beam locally without network synchronization. Creates a laser beam
  with specified angle and rotation parameters.
 
 **Parameters:**
-- **prefab** (`LaserBeam`): The laser beam prefab to instantiate.
-- **FiredBy** (`MonoBehaviour`): The MonoBehaviour that created this laser beam.
-- **x** (`float`): The X position to spawn the laser beam.
-- **y** (`float`): The Y position to spawn the laser beam.
-- **z** (`float`): The Z position to spawn the laser beam.
-- **angle** (`float`): The initial angle of the laser beam in degrees.
-- **duration** (`float`): How long the laser beam should last in seconds.
-- **rotateSpeed** (`float`): The rotation speed of the laser beam in degrees per second.
-- **playerNum** (`int`): The player number who owns this laser beam.
+- **LaserBeam prefab**: The laser beam prefab to instantiate.
+- **MonoBehaviour FiredBy**: The MonoBehaviour that created this laser beam.
+- **float x**: The X position to spawn the laser beam.
+- **float y**: The Y position to spawn the laser beam.
+- **float z**: The Z position to spawn the laser beam.
+- **float angle**: The initial angle of the laser beam in degrees.
+- **float duration**: How long the laser beam should last in seconds.
+- **float rotateSpeed**: The rotation speed of the laser beam in degrees per second.
+- **int playerNum**: The player number who owns this laser beam.
 
 **Returns:**
-- The spawned LaserBeam instance.
+- `LaserBeam`: The spawned LaserBeam instance.
 
 ---
 
 <a id="projectile-spawning-methods-spawnlaserbeamovernetwork"></a>
-#### SpawnLaserBeamOverNetwork
+#### `public static LaserBeam SpawnLaserBeamOverNetwork(LaserBeam prefab, MonoBehaviour FiredBy, float x, float y, float z, float duration, Transform target, bool synced, int playerNum, bool executeImmediately)`
 
 Spawns a laser beam across the network for multiplayer synchronization. Can target a
  specific transform. Note: Network functionality may not work reliably in mods.
 
 **Parameters:**
-- **prefab** (`LaserBeam`): The laser beam prefab to instantiate.
-- **FiredBy** (`MonoBehaviour`): The MonoBehaviour that created this laser beam.
-- **x** (`float`): The X position to spawn the laser beam.
-- **y** (`float`): The Y position to spawn the laser beam.
-- **z** (`float`): The Z position to spawn the laser beam.
-- **duration** (`float`): How long the laser beam should last in seconds.
-- **target** (`Transform`): Optional transform for the laser to track/target.
-- **synced** (`bool`): Whether to enable continuous network synchronization.
-- **playerNum** (`int`): The player number who owns this laser beam.
-- **executeImmediately** (`bool`): Whether to execute the network commands immediately.
+- **LaserBeam prefab**: The laser beam prefab to instantiate.
+- **MonoBehaviour FiredBy**: The MonoBehaviour that created this laser beam.
+- **float x**: The X position to spawn the laser beam.
+- **float y**: The Y position to spawn the laser beam.
+- **float z**: The Z position to spawn the laser beam.
+- **float duration**: How long the laser beam should last in seconds.
+- **Transform target**: Optional transform for the laser to track/target.
+- **bool synced**: Whether to enable continuous network synchronization.
+- **int playerNum**: The player number who owns this laser beam.
+- **bool executeImmediately**: Whether to execute the network commands immediately.
 
 **Returns:**
-- The spawned LaserBeam instance.
+- `LaserBeam`: The spawned LaserBeam instance.
 
 ---
 
 <a id="projectile-spawning-methods-spawnprojectilelocally"></a>
-#### SpawnProjectileLocally
+#### `public static Projectile SpawnProjectileLocally(Projectile prefab, MonoBehaviour FiredBy, float x, float y, float xI, float yI, bool synced, int playerNum, bool AddTemporaryPlayerTarget, bool executeImmediately, float _zOffset)`
 
 Spawns a projectile locally without network synchronization. This is the simplest
  overload for local projectile creation.
 
 **Parameters:**
-- **projectilePrefab** (`Projectile`): The projectile prefab to instantiate.
-- **FiredBy** (`MonoBehaviour`): The MonoBehaviour that fired this projectile (usually the character or weapon).
-- **x** (`float`): The X position to spawn the projectile.
-- **y** (`float`): The Y position to spawn the projectile.
-- **xI** (`float`): The initial X velocity of the projectile.
-- **yI** (`float`): The initial Y velocity of the projectile.
-- **playerNum** (`int`): The player number who owns this projectile.
+- **Projectile projectilePrefab**: The projectile prefab to instantiate.
+- **MonoBehaviour FiredBy**: The MonoBehaviour that fired this projectile (usually the character or weapon).
+- **float x**: The X position to spawn the projectile.
+- **float y**: The Y position to spawn the projectile.
+- **float xI**: The initial X velocity of the projectile.
+- **float yI**: The initial Y velocity of the projectile.
+- **int playerNum**: The player number who owns this projectile.
 
 **Returns:**
-- The spawned Projectile instance.
+- `Projectile`: The spawned Projectile instance.
 
 ---
 
 <a id="projectile-spawning-methods-spawnprojectilelocally"></a>
-#### SpawnProjectileLocally
+#### `public static Projectile SpawnProjectileLocally(Projectile prefab, MonoBehaviour FiredBy, float x, float y, float xI, float yI, bool synced, int playerNum, bool AddTemporaryPlayerTarget, bool executeImmediately, float _zOffset)`
 
 Spawns a projectile locally with additional z-offset control. The
  AddTemporaryPlayerTarget parameter appears to be unused in this overload.
 
 **Parameters:**
-- **prefab** (`Projectile`): The projectile prefab to instantiate.
-- **FiredBy** (`MonoBehaviour`): The MonoBehaviour that fired this projectile.
-- **x** (`float`): The X position to spawn the projectile.
-- **y** (`float`): The Y position to spawn the projectile.
-- **xI** (`float`): The initial X velocity of the projectile.
-- **yI** (`float`): The initial Y velocity of the projectile.
-- **playerNum** (`int`): The player number who owns this projectile.
-- **AddTemporaryPlayerTarget** (`bool`): Unused parameter in this overload.
-- **_zOffset** (`float`): The Z-axis offset for the projectile spawn position.
+- **Projectile prefab**: The projectile prefab to instantiate.
+- **MonoBehaviour FiredBy**: The MonoBehaviour that fired this projectile.
+- **float x**: The X position to spawn the projectile.
+- **float y**: The Y position to spawn the projectile.
+- **float xI**: The initial X velocity of the projectile.
+- **float yI**: The initial Y velocity of the projectile.
+- **int playerNum**: The player number who owns this projectile.
+- **bool AddTemporaryPlayerTarget**: Unused parameter in this overload.
+- **float _zOffset**: The Z-axis offset for the projectile spawn position.
 
 **Returns:**
-- The spawned Projectile instance.
+- `Projectile`: The spawned Projectile instance.
 
 ---
 
 <a id="projectile-spawning-methods-spawnprojectilelocally"></a>
-#### SpawnProjectileLocally
+#### `public static Projectile SpawnProjectileLocally(Projectile prefab, MonoBehaviour FiredBy, float x, float y, float xI, float yI, bool synced, int playerNum, bool AddTemporaryPlayerTarget, bool executeImmediately, float _zOffset)`
 
 Spawns a projectile locally with all available parameters. The synced,
  AddTemporaryPlayerTarget, and executeImmediately parameters appear to be unused in
  local spawning.
 
 **Parameters:**
-- **prefab** (`Projectile`): The projectile prefab to instantiate.
-- **FiredBy** (`MonoBehaviour`): The MonoBehaviour that fired this projectile.
-- **x** (`float`): The X position to spawn the projectile.
-- **y** (`float`): The Y position to spawn the projectile.
-- **xI** (`float`): The initial X velocity of the projectile.
-- **yI** (`float`): The initial Y velocity of the projectile.
-- **synced** (`bool`): Unused parameter in local spawning.
-- **playerNum** (`int`): The player number who owns this projectile.
-- **AddTemporaryPlayerTarget** (`bool`): Unused parameter in local spawning.
-- **executeImmediately** (`bool`): Unused parameter in local spawning.
-- **_zOffset** (`float`): The Z-axis offset for the projectile spawn position.
+- **Projectile prefab**: The projectile prefab to instantiate.
+- **MonoBehaviour FiredBy**: The MonoBehaviour that fired this projectile.
+- **float x**: The X position to spawn the projectile.
+- **float y**: The Y position to spawn the projectile.
+- **float xI**: The initial X velocity of the projectile.
+- **float yI**: The initial Y velocity of the projectile.
+- **bool synced**: Unused parameter in local spawning.
+- **int playerNum**: The player number who owns this projectile.
+- **bool AddTemporaryPlayerTarget**: Unused parameter in local spawning.
+- **bool executeImmediately**: Unused parameter in local spawning.
+- **float _zOffset**: The Z-axis offset for the projectile spawn position.
 
 **Returns:**
-- The spawned Projectile instance.
+- `Projectile`: The spawned Projectile instance.
 
 ---
 
 <a id="projectile-spawning-methods-spawnprojectileovernetwork"></a>
-#### SpawnProjectileOverNetwork
+#### `public static Projectile SpawnProjectileOverNetwork(Projectile prefab, MonoBehaviour FiredBy, float x, float y, float xI, float yI, bool synced, int playerNum, bool AddTemporaryPlayerTarget, bool executeImmediately, float _zOffset)`
 
 Spawns a projectile across the network for multiplayer synchronization. Creates the
  projectile and sends RPCs to synchronize its state across all players. Note: Network
  functionality may not work reliably in mods.
 
 **Parameters:**
-- **prefab** (`Projectile`): The projectile prefab to instantiate.
-- **FiredBy** (`MonoBehaviour`): The MonoBehaviour that fired this projectile.
-- **x** (`float`): The X position to spawn the projectile.
-- **y** (`float`): The Y position to spawn the projectile.
-- **xI** (`float`): The initial X velocity of the projectile.
-- **yI** (`float`): The initial Y velocity of the projectile.
-- **synced** (`bool`): Whether to enable continuous network synchronization for this projectile.
-- **playerNum** (`int`): The player number who owns this projectile.
-- **AddTemporaryPlayerTarget** (`bool`): Whether to add this projectile as a temporary target for the specified player.
-- **executeImmediately** (`bool`): Whether to execute the network commands immediately or queue them.
-- **_zOffset** (`float`): The Z-axis offset for the projectile spawn position.
+- **Projectile prefab**: The projectile prefab to instantiate.
+- **MonoBehaviour FiredBy**: The MonoBehaviour that fired this projectile.
+- **float x**: The X position to spawn the projectile.
+- **float y**: The Y position to spawn the projectile.
+- **float xI**: The initial X velocity of the projectile.
+- **float yI**: The initial Y velocity of the projectile.
+- **bool synced**: Whether to enable continuous network synchronization for this projectile.
+- **int playerNum**: The player number who owns this projectile.
+- **bool AddTemporaryPlayerTarget**: Whether to add this projectile as a temporary target for the specified player.
+- **bool executeImmediately**: Whether to execute the network commands immediately or queue them.
+- **float _zOffset**: The Z-axis offset for the projectile spawn position.
 
 **Returns:**
-- The spawned Projectile instance.
+- `Projectile`: The spawned Projectile instance.
 
 ---
 
 <a id="projectile-spawning-methods-summonportalnetworked"></a>
-#### SummonPortalNetworked
+#### `public static void SummonPortalNetworked(WarlockPortal portalPrefab, int seenPlayerNum, Vector2 spawnPos, float delay)`
 
 Spawns a warlock portal across the network with a delay. Only creates the portal if
  spawnPos is not Vector2.zero. Note: Network functionality may not work reliably in
  mods.
 
 **Parameters:**
-- **portalPrefab** (`WarlockPortal`): The warlock portal prefab to instantiate.
-- **seenPlayerNum** (`int`): The player number associated with this portal.
-- **spawnPos** (`Vector2`): The position to spawn the portal. Portal is not created if this is Vector2.zero.
-- **delay** (`float`): Delay in seconds before the portal activates.
+- **WarlockPortal portalPrefab**: The warlock portal prefab to instantiate.
+- **int seenPlayerNum**: The player number associated with this portal.
+- **Vector2 spawnPos**: The position to spawn the portal. Portal is not created if this is Vector2.zero.
+- **float delay**: Delay in seconds before the portal activates.
 
 ---
 
@@ -295,42 +295,42 @@ Spawns a warlock portal across the network with a delay. Only creates the portal
 ### Methods
 
 <a id="projectile-return-system-methods-checkreturnzone"></a>
-#### CheckReturnZone
+#### `public static bool CheckReturnZone(float x, float y, ref int playerNum, ref ProjectileReturnZone returnZone, ref MonoBehaviour zoneFiredBy)`
 
 Checks if a position is within any registered return zone. If found, updates the
  projectile ownership and provides zone information. Return zones only affect
  projectiles from different players.
 
 **Parameters:**
-- **x** (`float`): The X position to check.
-- **y** (`float`): The Y position to check.
-- **playerNum** (`out int`): The current player number of the projectile. Updated to the zone's player number if a zone is found.
-- **returnZone** (`out ProjectileReturnZone`): Output parameter that receives the ProjectileReturnZone if one is found at the position.
-- **zoneFiredBy** (`out MonoBehaviour`): Output parameter that receives the MonoBehaviour that created the return zone.
+- **float x**: The X position to check.
+- **float y**: The Y position to check.
+- **out int playerNum**: The current player number of the projectile. Updated to the zone's player number if a zone is found.
+- **out ProjectileReturnZone returnZone**: Output parameter that receives the ProjectileReturnZone if one is found at the position.
+- **out MonoBehaviour zoneFiredBy**: Output parameter that receives the MonoBehaviour that created the return zone.
 
 **Returns:**
-- True if a return zone was found at the position, false otherwise.
+- `bool`: True if a return zone was found at the position, false otherwise.
 
 ---
 
 <a id="projectile-return-system-methods-registerreturnzone"></a>
-#### RegisterReturnZone
+#### `public static void RegisterReturnZone(ProjectileReturnZone zone)`
 
 Registers a projectile return zone with the controller. Return zones can capture and
  redirect projectiles that enter their area.
 
 **Parameters:**
-- **zone** (`ProjectileReturnZone`): The ProjectileReturnZone to register.
+- **ProjectileReturnZone zone**: The ProjectileReturnZone to register.
 
 ---
 
 <a id="projectile-return-system-methods-removereturnzone"></a>
-#### RemoveReturnZone
+#### `public static void RemoveReturnZone(ProjectileReturnZone zone)`
 
 Removes a previously registered projectile return zone from the controller.
 
 **Parameters:**
-- **zone** (`ProjectileReturnZone`): The ProjectileReturnZone to unregister.
+- **ProjectileReturnZone zone**: The ProjectileReturnZone to unregister.
 
 ---
 
@@ -338,7 +338,7 @@ Removes a previously registered projectile return zone from the controller.
 ### Fields
 
 <a id="projectile-return-system-fields-returnzones"></a>
-#### returnZones
+#### `public List<ProjectileReturnZone> returnZones = new List<ProjectileReturnZone>()`
 
 List of all currently active projectile return zones. These zones can capture and
  redirect projectiles that enter their radius.
@@ -352,32 +352,32 @@ List of all currently active projectile return zones. These zones can capture an
 ### Methods
 
 <a id="prefab-management-methods-getairstrikegrenadeprefab"></a>
-#### GetAirstrikeGrenadePrefab
+#### `public static Grenade GetAirstrikeGrenadePrefab()`
 
 Gets the airstrike grenade prefab used for calling in aerial bombardments.
 
 **Returns:**
-- The airstrike Grenade prefab.
+- `Grenade`: The airstrike Grenade prefab.
 
 ---
 
 <a id="prefab-management-methods-getalienpheromonegrenadeprefab"></a>
-#### GetAlienPheromoneGrenadePrefab
+#### `public static Grenade GetAlienPheromoneGrenadePrefab()`
 
 Gets the alien pheromone grenade prefab used for alien-related mechanics.
 
 **Returns:**
-- The alien pheromone Grenade prefab.
+- `Grenade`: The alien pheromone Grenade prefab.
 
 ---
 
 <a id="prefab-management-methods-getmechdropgrenadeprefab"></a>
-#### GetMechDropGrenadePrefab
+#### `public static Grenade GetMechDropGrenadePrefab()`
 
 Gets the mech drop grenade prefab used for deploying mechs.
 
 **Returns:**
-- The mech drop Grenade prefab.
+- `Grenade`: The mech drop Grenade prefab.
 
 ---
 
@@ -385,7 +385,7 @@ Gets the mech drop grenade prefab used for deploying mechs.
 ### Fields
 
 <a id="prefab-management-fields-airstrikegrenade"></a>
-#### airstrikeGrenade
+#### `public Grenade airstrikeGrenade`
 
 The grenade prefab for airstrike special abilities. Used by character abilities and
  perks to call in aerial bombardment at marked locations. Can be spawned with
@@ -396,7 +396,7 @@ The grenade prefab for airstrike special abilities. Used by character abilities 
 ---
 
 <a id="prefab-management-fields-alienpheromonegrenade"></a>
-#### alienPheromoneGrenade
+#### `public Grenade alienPheromoneGrenade`
 
 The grenade prefab for alien pheromone biological warfare. Creates pheromone effects
  that influence alien enemy behavior when detonated. Available as pocketed special
@@ -407,7 +407,7 @@ The grenade prefab for alien pheromone biological warfare. Creates pheromone eff
 ---
 
 <a id="prefab-management-fields-allgrenadeprefabs"></a>
-#### allGrenadePrefabs
+#### `public List<Grenade> allGrenadePrefabs = new List<Grenade>()`
 
 Unity Inspector field containing references to all grenade prefabs in the game. Not
  referenced in code but likely populated via Unity Editor for cataloging, validation,
@@ -417,7 +417,7 @@ Unity Inspector field containing references to all grenade prefabs in the game. 
 ---
 
 <a id="prefab-management-fields-allprojectileprefabs"></a>
-#### allProjectilePrefabs
+#### `public List<Projectile> allProjectilePrefabs = new List<Projectile>()`
 
 Unity Inspector field containing references to all projectile prefabs in the game.
  Not referenced in code but likely populated via Unity Editor for cataloging,
@@ -426,28 +426,28 @@ Unity Inspector field containing references to all projectile prefabs in the gam
 ---
 
 <a id="prefab-management-fields-assasinationtargetprefab"></a>
-#### assasinationTargetPrefab
+#### `public MatildaTarget assasinationTargetPrefab`
 
 The assassination target prefab used by Matilda for marking elimination targets.
 
 ---
 
 <a id="prefab-management-fields-brobocop"></a>
-#### brobocop
+#### `public Projectile brobocop`
 
 The projectile prefab specifically used by Brobocop character.
 
 ---
 
 <a id="prefab-management-fields-brogummersnipertargetprefab"></a>
-#### broGummerSniperTargetPrefab
+#### `public RobrocopTargetingSystem broGummerSniperTargetPrefab`
 
 The specialized sniper targeting system prefab used by Bro Gummer.
 
 ---
 
 <a id="prefab-management-fields-fireballbombardment"></a>
-#### fireBallBombardment
+#### `public Projectile fireBallBombardment`
 
 The projectile prefab used for fireball bombardment attacks. Used in
  TimePressureBombardment for Rogueforce procedural generation mode to create
@@ -457,7 +457,7 @@ The projectile prefab used for fireball bombardment attacks. Used in
 ---
 
 <a id="prefab-management-fields-goldenlightprojectile"></a>
-#### goldenLightProjectile
+#### `public Projectile goldenLightProjectile`
 
 The golden light projectile prefab, likely used for special holy or light-based
  attacks by specific characters or abilities.
@@ -465,7 +465,7 @@ The golden light projectile prefab, likely used for special holy or light-based
 ---
 
 <a id="prefab-management-fields-mechdropgrenade"></a>
-#### mechDropGrenade
+#### `public Grenade mechDropGrenade`
 
 The grenade prefab for mech deployment special ability. Acts as a beacon that spawns
  a combat mech on detonation. Part of the pocketed special ammo system - players can
@@ -476,35 +476,35 @@ The grenade prefab for mech deployment special ability. Acts as a beacon that sp
 ---
 
 <a id="prefab-management-fields-remoterocketprefab"></a>
-#### remoteRocketPrefab
+#### `public Rocket remoteRocketPrefab`
 
 The prefab for remote-controlled rockets that can be guided by the player.
 
 ---
 
 <a id="prefab-management-fields-shellbombardment"></a>
-#### shellBombardment
+#### `public Projectile shellBombardment`
 
 The projectile prefab used for artillery shell bombardment attacks.
 
 ---
 
 <a id="prefab-management-fields-targetprefab"></a>
-#### targetPrefab
+#### `public FollowingObject targetPrefab`
 
 A general-purpose following object prefab that can track targets.
 
 ---
 
 <a id="prefab-management-fields-targetsystemprefab"></a>
-#### targetSystemPrefab
+#### `public RobrocopTargetingSystem targetSystemPrefab`
 
 The targeting system prefab used by Robocop for locking onto enemies.
 
 ---
 
 <a id="prefab-management-fields-teleporttargetprefab"></a>
-#### teleportTargetPrefab
+#### `public RemoteTeleportTarget teleportTargetPrefab`
 
 The remote teleport target prefab used for marking teleportation destinations in
  teleportation-based abilities and mechanics.

@@ -49,7 +49,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-awake"></a>
-#### Awake
+#### `protected void Awake()`
 
 Unity Awake lifecycle method that initializes the singleton instance and configures
  post-processing effects based on quality settings. Sets up the global instance
@@ -59,7 +59,7 @@ Unity Awake lifecycle method that initializes the singleton instance and configu
 ---
 
 <a id="unity-lifecycle--setup-methods-update"></a>
-#### Update
+#### `protected void Update()`
 
 Unity Update lifecycle method that maintains camera synchronization. Ensures all
  cameras maintain matching aspect ratios and orthographic sizes with the main camera.
@@ -75,7 +75,7 @@ Unity Update lifecycle method that maintains camera synchronization. Ensures all
 ### Properties
 
 <a id="camera-management-properties-maincam"></a>
-#### MainCam
+#### `public static Camera MainCam { get; set; }`
 
 Gets the main camera used for rendering. This property provides static access to
  either the instance's mainCamera if available, or falls back to Camera.main with
@@ -88,7 +88,7 @@ Gets the main camera used for rendering. This property provides static access to
 ### Fields
 
 <a id="camera-management-fields-backgroundcamera"></a>
-#### backgroundCamera
+#### `public Camera backgroundCamera`
 
 Camera dedicated to rendering background elements. Part of the multi-camera layered
  rendering system that allows separate control over background visuals.
@@ -96,7 +96,7 @@ Camera dedicated to rendering background elements. Part of the multi-camera laye
 ---
 
 <a id="camera-management-fields-displacementcamera"></a>
-#### displacementCamera
+#### `public Camera displacementCamera`
 
 Camera used for displacement mapping effects. Works in conjunction with
  displacementScript to create visual distortion effects. Disabled when
@@ -105,7 +105,7 @@ Camera used for displacement mapping effects. Works in conjunction with
 ---
 
 <a id="camera-management-fields-distortioncamera"></a>
-#### distortionCamera
+#### `public Camera distortionCamera`
 
 Camera for rendering distortion effects. Part of the post-processing pipeline and is
  disabled when ScreenPostFXLevel is less than 1 to improve performance on lower-end
@@ -114,7 +114,7 @@ Camera for rendering distortion effects. Part of the post-processing pipeline an
 ---
 
 <a id="camera-management-fields-effectsamera"></a>
-#### effectsamera
+#### `public Camera effectsamera`
 
 Camera dedicated to rendering special effects. Note the typo in the field name
  (effectsamera instead of effectsCamera) is preserved from the original code.
@@ -122,7 +122,7 @@ Camera dedicated to rendering special effects. Note the typo in the field name
 ---
 
 <a id="camera-management-fields-foliagecamera"></a>
-#### foliageCamera
+#### `public Camera foliageCamera`
 
 Camera responsible for rendering foliage and plant elements. This separate camera
  allows for specialized rendering of vegetation with different settings or effects.
@@ -130,7 +130,7 @@ Camera responsible for rendering foliage and plant elements. This separate camer
 ---
 
 <a id="camera-management-fields-groundcamera"></a>
-#### groundCamera
+#### `public Camera groundCamera`
 
 Camera for rendering ground and terrain elements. Part of the layered rendering
  system that separates terrain from other visual elements.
@@ -138,7 +138,7 @@ Camera for rendering ground and terrain elements. Part of the layered rendering
 ---
 
 <a id="camera-management-fields-instance"></a>
-#### instance
+#### `public static CameraController instance`
 
 Singleton instance of the CameraController. Set during Awake() to provide global
  access to the camera management system. This allows other systems to access camera
@@ -147,7 +147,7 @@ Singleton instance of the CameraController. Set during Awake() to provide global
 ---
 
 <a id="camera-management-fields-lightingcamera"></a>
-#### lightingCamera
+#### `public Camera lightingCamera`
 
 Camera used for rendering lighting effects. This dedicated camera enables special
  lighting passes and effects to be composited into the final image.
@@ -155,7 +155,7 @@ Camera used for rendering lighting effects. This dedicated camera enables specia
 ---
 
 <a id="camera-management-fields-maincamera"></a>
-#### mainCamera
+#### `public Camera mainCamera`
 
 Reference to the main rendering camera. This is the primary camera that renders the
  main game view and serves as the reference for synchronizing orthographic sizes
@@ -164,7 +164,7 @@ Reference to the main rendering camera. This is the primary camera that renders 
 ---
 
 <a id="camera-management-fields-skycamera"></a>
-#### skyCamera
+#### `public Camera skyCamera`
 
 Camera for rendering sky and atmospheric elements. Its orthographic size is
  specially adjusted based on the SamRaimiEffectM value to create dynamic sky effects.
@@ -172,7 +172,7 @@ Camera for rendering sky and atmospheric elements. Its orthographic size is
 ---
 
 <a id="camera-management-fields-uicamera"></a>
-#### uiCamera
+#### `public Camera uiCamera`
 
 Camera dedicated to rendering UI elements. This separation ensures UI renders on top
  of game elements and isn't affected by game camera effects.
@@ -180,7 +180,7 @@ Camera dedicated to rendering UI elements. This separation ensures UI renders on
 ---
 
 <a id="camera-management-fields-uigameplaycamera"></a>
-#### uiGameplayCamera
+#### `public Camera uiGameplayCamera`
 
 Camera for rendering gameplay-related UI elements. Separate from the main UI camera
  to allow different rendering settings for in-game UI versus menu UI.
@@ -188,7 +188,7 @@ Camera for rendering gameplay-related UI elements. Separate from the main UI cam
 ---
 
 <a id="camera-management-fields-watercamera"></a>
-#### waterCamera
+#### `public Camera waterCamera`
 
 Camera specifically for rendering water effects and surfaces. Allows specialized
  water rendering techniques to be applied separately from other elements.
@@ -202,7 +202,7 @@ Camera specifically for rendering water effects and surfaces. Allows specialized
 ### Properties
 
 <a id="camera-configuration-properties-defaulthalfwidth"></a>
-#### DefaultHalfWidth
+#### `public static float DefaultHalfWidth { get; set; }`
 
 Gets the default half-width value used for calculating the default orthographic
  size. This constant value (227f) represents half the horizontal view width in world
@@ -211,7 +211,7 @@ Gets the default half-width value used for calculating the default orthographic
 ---
 
 <a id="camera-configuration-properties-defaultorthographicsize"></a>
-#### DefaultOrthographicSize
+#### `public static float DefaultOrthographicSize { get; set; }`
 
 Gets the default orthographic size calculated from the default half-width and
  current screen aspect ratio. This provides a consistent base size regardless of
@@ -220,7 +220,7 @@ Gets the default orthographic size calculated from the default half-width and
 ---
 
 <a id="camera-configuration-properties-orthographicsize"></a>
-#### OrthographicSize
+#### `public static float OrthographicSize { get; set; }`
 
 Gets or sets the orthographic size for all cameras in the system. When set,
  synchronizes the orthographic size across all 11 cameras (with special handling for
@@ -236,7 +236,7 @@ Gets or sets the orthographic size for all cameras in the system. When set,
 ### Properties
 
 <a id="visual-effects-properties-samraimieffectm"></a>
-#### SamRaimiEffectM
+#### `public static float SamRaimiEffectM { get; set; }`
 
 Gets or sets the interpolation factor for the "Sam Raimi effect" (named after the
  filmmaker known for dynamic camera work). This value (0-1) controls special sky
@@ -246,7 +246,7 @@ Gets or sets the interpolation factor for the "Sam Raimi effect" (named after th
 ---
 
 <a id="visual-effects-properties-screenpostfxlevel"></a>
-#### ScreenPostFXLevel
+#### `public static int ScreenPostFXLevel { get; set; }`
 
 Gets or sets the post-processing effects quality level. This value is stored in
  PlayerOptions and determines which visual effects are enabled. Values less than 1
@@ -258,7 +258,7 @@ Gets or sets the post-processing effects quality level. This value is stored in
 ### Fields
 
 <a id="visual-effects-fields-displacementscript"></a>
-#### displacementScript
+#### `public DisplacementCamera displacementScript`
 
 Reference to the DisplacementCamera component that handles displacement mapping
  effects. This script is disabled when ScreenPostFXLevel is less than 1 during
@@ -267,7 +267,7 @@ Reference to the DisplacementCamera component that handles displacement mapping
 ---
 
 <a id="visual-effects-fields-imagedistortionscript"></a>
-#### imageDistortionScript
+#### `public ImageRefractionEffect imageDistortionScript`
 
 Reference to the ImageRefractionEffect component that creates image
  distortion/refraction effects. Disabled when ScreenPostFXLevel is less than 1 to
@@ -276,7 +276,7 @@ Reference to the ImageRefractionEffect component that creates image
 ---
 
 <a id="visual-effects-fields-samraimieffectm"></a>
-#### samRaimiEffectM
+#### `private static float samRaimiEffectM`
 
 Private static backing field for the SamRaimiEffectM property. Stores the
  interpolation value (0-1) used to create dynamic sky camera effects inspired by Sam
@@ -291,14 +291,14 @@ Private static backing field for the SamRaimiEffectM property. Stores the
 ### Methods
 
 <a id="helper--utility-methods-getcamerasforgif"></a>
-#### GetCamerasForGIF
+#### `public List<Camera> GetCamerasForGIF()`
 
 Creates a list containing only the background camera for GIF capture purposes. This
  method is used by the GIF recording system to capture simplified footage, focusing
  only on the background layer rather than the full multi-camera composite.
 
 **Returns:**
-- A new List containing only the backgroundCamera reference.
+- `List<Camera>`: A new List containing only the backgroundCamera reference.
 
 ---
 
@@ -306,7 +306,7 @@ Creates a list containing only the background camera for GIF capture purposes. T
 ### Fields
 
 <a id="helper--utility-fields-cachedframe"></a>
-#### cachedFrame
+#### `private static int cachedFrame = -1`
 
 Stores the frame number when Camera.main was last cached. Used in the MainCam
  property getter to optimize performance by preventing repeated Camera.main lookups
@@ -316,7 +316,7 @@ Stores the frame number when Camera.main was last cached. Used in the MainCam
 ---
 
 <a id="helper--utility-fields-curcameramain"></a>
-#### CurCameraMain
+#### `private static Camera CurCameraMain`
 
 Cached reference to Camera.main used by the MainCam property. This caching mechanism
  works with cachedFrame to avoid the performance cost of repeatedly accessing

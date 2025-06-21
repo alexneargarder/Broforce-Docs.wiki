@@ -119,7 +119,7 @@
 ### Methods
 
 <a id="unity-lifecycle--setup-methods-fixedupdate"></a>
-#### FixedUpdate
+#### `private void FixedUpdate()`
 
 Runs burn logic at fixed time intervals. Handles all burning-related mechanics
  including damage over time, flame particle creation, unit burning propagation, and
@@ -128,7 +128,7 @@ Runs burn logic at fixed time intervals. Handles all burning-related mechanics
 ---
 
 <a id="unity-lifecycle--setup-methods-start"></a>
-#### Start
+#### `protected override void Start()`
 
 Initializes the doodad's sprite components and sets up collision states. Gets the
  sprite component and stores initial sprite pixel dimensions for damage state
@@ -139,7 +139,7 @@ Initializes the doodad's sprite components and sets up collision states. Gets th
 ---
 
 <a id="unity-lifecycle--setup-methods-update"></a>
-#### Update
+#### `protected override void Update()`
 
 Main update loop handling damage delay timing, shaking behavior before falling, and
  physics for falling objects. Processes shaking animation when about to fall (using
@@ -154,7 +154,7 @@ Main update loop handling damage delay timing, shaking behavior before falling, 
 ### Properties
 
 <a id="unity-lifecycle--setup-properties-falling"></a>
-#### Falling
+#### `public bool Falling { get; set; }`
 
 Gets whether this doodad is currently falling or shaking before falling. Returns
  true if the doodad is actively falling due to gravity or is in the pre-fall shaking
@@ -166,7 +166,7 @@ Gets whether this doodad is currently falling or shaking before falling. Returns
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-collidersdamaged"></a>
-#### collidersDamaged
+#### `public GameObject collidersDamaged`
 
 GameObject containing the colliders active when the doodad is in its damaged state.
  Initially set inactive in Start(), then activated in Hurt() when damage is first
@@ -177,7 +177,7 @@ GameObject containing the colliders active when the doodad is in its damaged sta
 ---
 
 <a id="unity-lifecycle--setup-fields-collidersdestroyed"></a>
-#### collidersDestroyed
+#### `public GameObject collidersDestroyed`
 
 GameObject containing the colliders active when the doodad is in its destroyed
  state. Initially set inactive in Start(), then activated in Death() when the doodad
@@ -187,7 +187,7 @@ GameObject containing the colliders active when the doodad is in its destroyed
 ---
 
 <a id="unity-lifecycle--setup-fields-colliderspristine"></a>
-#### collidersPristine
+#### `public GameObject collidersPristine`
 
 GameObject containing the colliders active when the doodad is in its undamaged
  pristine state. Set active in Start() when initialized, then deactivated when the
@@ -197,7 +197,7 @@ GameObject containing the colliders active when the doodad is in its undamaged
 ---
 
 <a id="unity-lifecycle--setup-fields-heightinblocks"></a>
-#### heightInBlocks
+#### `public int heightInBlocks = 1`
 
 The height of this doodad in blocks (16 pixel units). Used for fire spreading and
  particle generation across the full height.
@@ -205,7 +205,7 @@ The height of this doodad in blocks (16 pixel units). Used for fire spreading an
 ---
 
 <a id="unity-lifecycle--setup-fields-prinstinechildren"></a>
-#### prinstineChildren
+#### `public GameObject[] prinstineChildren`
 
 Array of child GameObjects that are visible only when the doodad is in its pristine
  undamaged state. All objects in this array are deactivated when the doodad takes any
@@ -215,7 +215,7 @@ Array of child GameObjects that are visible only when the doodad is in its prist
 ---
 
 <a id="unity-lifecycle--setup-fields-snaptoground"></a>
-#### SnapToGround
+#### `public bool SnapToGround`
 
 When true, automatically positions the doodad on the ground during Start(). Sets Y
  position to groundHeight + 8 pixels.
@@ -223,7 +223,7 @@ When true, automatically positions the doodad on the ground during Start(). Sets
 ---
 
 <a id="unity-lifecycle--setup-fields-sprite"></a>
-#### sprite
+#### `public SpriteSM sprite`
 
 Reference to the SpriteSM component that handles the visual representation of the
  doodad. Used to change sprite frames to show damage states (pristine, damaged,
@@ -233,7 +233,7 @@ Reference to the SpriteSM component that handles the visual representation of th
 ---
 
 <a id="unity-lifecycle--setup-fields-spriteinitialx"></a>
-#### spriteInitialX
+#### `protected float spriteInitialX`
 
 The initial X pixel coordinate of the sprite's lower left corner. Stored during
  Start to serve as the base offset for calculating damaged and destroyed sprite
@@ -243,7 +243,7 @@ The initial X pixel coordinate of the sprite's lower left corner. Stored during
 ---
 
 <a id="unity-lifecycle--setup-fields-spritepixelwidth"></a>
-#### spritePixelWidth
+#### `protected int spritePixelWidth = 64`
 
 The width in pixels of each damage state frame in the sprite sheet. Defaults to 64
  pixels. Used to calculate sprite offsets when transitioning between pristine,
@@ -253,7 +253,7 @@ The width in pixels of each damage state frame in the sprite sheet. Defaults to 
 ---
 
 <a id="unity-lifecycle--setup-fields-widthinblocks"></a>
-#### widthInBlocks
+#### `public int widthInBlocks = 1`
 
 The width of this doodad in blocks (16 pixel units). Used for ground detection,
  collapse calculations, and particle generation.
@@ -267,7 +267,7 @@ The width of this doodad in blocks (16 pixel units). Used for ground detection,
 ### Methods
 
 <a id="combat--damage-methods-burn"></a>
-#### Burn
+#### `public virtual void Burn(DamageObject damgeObject)`
 
 Applies fire damage to the doodad and manages its burning state. For flammable
  objects, sets burn time to 8 seconds and accumulates burn damage that can trigger
@@ -277,12 +277,12 @@ Applies fire damage to the doodad and manages its burning state. For flammable
  so.
 
 **Parameters:**
-- **damgeObject** (`DamageObject`): The damage object containing fire damage information and damage amount to apply
+- **DamageObject damgeObject**: The damage object containing fire damage information and damage amount to apply
 
 ---
 
 <a id="combat--damage-methods-burncollapsepoint"></a>
-#### BurnCollapsePoint
+#### `protected int BurnCollapsePoint()`
 
 Calculates the burn damage threshold at which a burning doodad will collapse.
  Returns the doodad's maximum health multiplied by 3, meaning the doodad can
@@ -290,12 +290,12 @@ Calculates the burn damage threshold at which a burning doodad will collapse.
  damage.
 
 **Returns:**
-- The burn damage value that will trigger a collapse (health * 3)
+- `int`: The burn damage value that will trigger a collapse (health * 3)
 
 ---
 
 <a id="combat--damage-methods-createbloodondeath"></a>
-#### CreateBloodOnDeath
+#### `protected virtual void CreateBloodOnDeath()`
 
 Creates red blood particle effects when the doodad dies. This virtual method spawns
  20 blood particles at the doodad's position with the particle velocity influenced by
@@ -305,7 +305,7 @@ Creates red blood particle effects when the doodad dies. This virtual method spa
 ---
 
 <a id="combat--damage-methods-createexplosion"></a>
-#### CreateExplosion
+#### `protected virtual void CreateExplosion()`
 
 Creates an explosion effect when the doodad is destroyed. This method generates a
  visual explosion centered on the doodad with size based on its width and height,
@@ -317,7 +317,7 @@ Creates an explosion effect when the doodad is destroyed. This method generates 
 ---
 
 <a id="combat--damage-methods-createflames"></a>
-#### CreateFlames
+#### `private void CreateFlames(Vector3 direction)`
 
 Creates flame visual effects across the entire surface of the burning doodad. Spawns
  flames at each block position (16x16 units) that the doodad occupies, with the flame
@@ -325,12 +325,12 @@ Creates flame visual effects across the entire surface of the burning doodad. Sp
  burningFlamesScatterDistance for visual variation.
 
 **Parameters:**
-- **direction** (`Vector3`): Random direction offset to scatter the flame positions for more realistic fire effects
+- **Vector3 direction**: Random direction offset to scatter the flame positions for more realistic fire effects
 
 ---
 
 <a id="combat--damage-methods-createleafburstdamaged"></a>
-#### CreateLeafBurstDamaged
+#### `protected virtual void CreateLeafBurstDamaged()`
 
 Creates a small leaf particle effect when vegetation doodads are damaged. Generates
  20 leaves spreading from the center with minimal upward velocity (5 units + 30% of
@@ -339,7 +339,7 @@ Creates a small leaf particle effect when vegetation doodads are damaged. Genera
 ---
 
 <a id="combat--damage-methods-createleafburstdeath"></a>
-#### CreateLeafBurstDeath
+#### `protected virtual void CreateLeafBurstDeath()`
 
 Creates a large leaf particle effect when vegetation doodads are destroyed.
  Generates leaves with no initial spread but significant upward velocity (50 units +
@@ -349,7 +349,7 @@ Creates a large leaf particle effect when vegetation doodads are destroyed.
 ---
 
 <a id="combat--damage-methods-createwoodparticleburst"></a>
-#### CreateWoodParticleBurst
+#### `protected virtual void CreateWoodParticleBurst()`
 
 Creates wood debris particles when wooden doodads are destroyed. Generates 24 wood
  fragments spreading from the center with upward velocity between 0-140 units and
@@ -358,7 +358,7 @@ Creates wood debris particles when wooden doodads are destroyed. Generates 24 wo
 ---
 
 <a id="combat--damage-methods-damage"></a>
-#### Damage
+#### `public override bool Damage(DamageObject damageObject)`
 
 Processes damage to the doodad and manages state transitions. Handles alien blood
  effects if configured, scorches the sprite for fire damage, manages health reduction
@@ -367,31 +367,31 @@ Processes damage to the doodad and manages state transitions. Handles alien bloo
  collapses chain anchors. Returns true if the damage resulted in death.
 
 **Parameters:**
-- **damageObject** (`DamageObject`): The damage information including amount, type, and force direction
+- **DamageObject damageObject**: The damage information including amount, type, and force direction
 
 **Returns:**
-- True if the doodad was destroyed, false otherwise
+- `bool`: True if the doodad was destroyed, false otherwise
 
 ---
 
 <a id="combat--damage-methods-damageoptional"></a>
-#### DamageOptional
+#### `public override bool DamageOptional(DamageObject damageObject, ref bool showBulletHit)`
 
 Optional damage entry point that always shows bullet hit effects. Clears the
  waitForDamageToFall flag and delegates to the main Damage method. Always sets
  showBulletHit to true.
 
 **Parameters:**
-- **damageObject** (`DamageObject`): The damage information including amount, type, and force direction
-- **showBulletHit** (`out bool`): Always set to true to display bullet impact effects
+- **DamageObject damageObject**: The damage information including amount, type, and force direction
+- **out bool showBulletHit**: Always set to true to display bullet impact effects
 
 **Returns:**
-- True if the damage was processed, false otherwise
+- `bool`: True if the damage was processed, false otherwise
 
 ---
 
 <a id="combat--damage-methods-death"></a>
-#### Death
+#### `public override void Death()`
 
 Handles the complete destruction of the doodad. Marks as dead and registers with
  game systems, deactivates pristine/damaged colliders and activates destroyed
@@ -403,7 +403,7 @@ Handles the complete destruction of the doodad. Marks as dead and registers with
 ---
 
 <a id="combat--damage-methods-hurt"></a>
-#### Hurt
+#### `protected virtual void Hurt()`
 
 Transitions the doodad from pristine to damaged state. Changes the sprite offset to
  show damage visuals (shifts sprite by damageOffsetWidth or spritePixelWidth),
@@ -414,7 +414,7 @@ Transitions the doodad from pristine to damaged state. Changes the sprite offset
 ---
 
 <a id="combat--damage-methods-makeeffectsdamaged"></a>
-#### MakeEffectsDamaged
+#### `protected virtual void MakeEffectsDamaged()`
 
 Creates visual effects when the doodad is damaged but not destroyed. Generates
  effects based on lastDamageObject force values including leaf bursts for tree-type
@@ -424,7 +424,7 @@ Creates visual effects when the doodad is damaged but not destroyed. Generates
 ---
 
 <a id="combat--damage-methods-makeeffectsdeath"></a>
-#### MakeEffectsDeath
+#### `protected virtual void MakeEffectsDeath()`
 
 Creates comprehensive visual and audio effects when the doodad is destroyed.
  Disables colliders, drops gibs if configured, creates material-specific particles
@@ -436,7 +436,7 @@ Creates comprehensive visual and audio effects when the doodad is destroyed.
 ---
 
 <a id="combat--damage-methods-runburnlogic"></a>
-#### RunBurnLogic
+#### `private void RunBurnLogic()`
 
 Executes the burning logic for flammable, heatable, or explosive doodads during
  FixedUpdate. For flammable objects, it decrements burn time, creates flame effects
@@ -449,7 +449,7 @@ Executes the burning logic for flammable, heatable, or explosive doodads during
 ---
 
 <a id="combat--damage-methods-setalightlocal"></a>
-#### SetAlight_Local
+#### `public virtual void SetAlight_Local()`
 
 Sets a flammable doodad on fire locally without networking. If the doodad is not
  dead and is flammable, sets the burn time to 8 seconds and ensures burn damage is at
@@ -462,7 +462,7 @@ Sets a flammable doodad on fire locally without networking. If the doodad is not
 ### Fields
 
 <a id="combat--damage-fields-acceptdamagecalls"></a>
-#### acceptDamageCalls
+#### `public bool acceptDamageCalls = true`
 
 Controls whether this doodad can receive damage. When false, Damage() returns
  immediately without processing.
@@ -470,7 +470,7 @@ Controls whether this doodad can receive damage. When false, Damage() returns
 ---
 
 <a id="combat--damage-fields-burncounter"></a>
-#### burnCounter
+#### `public float burnCounter`
 
 Timer for spreading fire to surrounding blocks. Triggers block burning every 3
  seconds while the doodad burns.
@@ -478,7 +478,7 @@ Timer for spreading fire to surrounding blocks. Triggers block burning every 3
 ---
 
 <a id="combat--damage-fields-burndamage"></a>
-#### burnDamage
+#### `public int burnDamage`
 
 Accumulated fire damage that increases while burning. When it exceeds
  BurnCollapsePoint() (health * 3), triggers destruction.
@@ -486,7 +486,7 @@ Accumulated fire damage that increases while burning. When it exceeds
 ---
 
 <a id="combat--damage-fields-burningflamesscatterdistance"></a>
-#### burningFlamesScatterDistance
+#### `public float burningFlamesScatterDistance = 6f`
 
 Maximum random offset for flame particle positions in pixels. Creates visual
  variation in fire effects. Default is 6 pixels.
@@ -494,7 +494,7 @@ Maximum random offset for flame particle positions in pixels. Creates visual
 ---
 
 <a id="combat--damage-fields-burntime"></a>
-#### burnTime
+#### `public float burnTime`
 
 Remaining burn duration in seconds. While positive, the doodad burns with fire
  effects and damage spreading.
@@ -502,7 +502,7 @@ Remaining burn duration in seconds. While positive, the doodad burns with fire
 ---
 
 <a id="combat--damage-fields-burnunitscounter"></a>
-#### burnUnitsCounter
+#### `public float burnUnitsCounter`
 
 Timer for burning nearby units. Triggers unit burning every 0.25 seconds while the
  doodad burns.
@@ -510,7 +510,7 @@ Timer for burning nearby units. Triggers unit burning every 0.25 seconds while t
 ---
 
 <a id="combat--damage-fields-cannotbetotallydestroyed"></a>
-#### cannotBeTotallyDestroyed
+#### `public bool cannotBeTotallyDestroyed`
 
 Unused field. May have been intended to prevent complete destruction, but has no
  implementation in the code.
@@ -518,7 +518,7 @@ Unused field. May have been intended to prevent complete destruction, but has no
 ---
 
 <a id="combat--damage-fields-changespritetoshowdamage"></a>
-#### changeSpriteToShowDamage
+#### `public bool changeSpriteToShowDamage = true`
 
 Determines whether the sprite visual should change to show damage states. When true
  (default), the sprite's lowerLeftPixel is adjusted to show damaged or destroyed
@@ -528,7 +528,7 @@ Determines whether the sprite visual should change to show damage states. When t
 ---
 
 <a id="combat--damage-fields-createbarbedwireparticlesondeath"></a>
-#### createBarbedWireParticlesOnDeath
+#### `public bool createBarbedWireParticlesOnDeath`
 
 When true, creates barbed wire particle effects when the doodad is destroyed. Spawns
  15 barbed wire particles scattered across the doodad's dimensions with upward
@@ -537,7 +537,7 @@ When true, creates barbed wire particle effects when the doodad is destroyed. Sp
 ---
 
 <a id="combat--damage-fields-createbloodondeath"></a>
-#### createBloodOnDeath
+#### `public bool createBloodOnDeath`
 
 When true, creates blood particle effects when the doodad is damaged, destroyed, or
  collapses. Calls the CreateBloodOnDeath method to spawn red blood particles. Used
@@ -546,7 +546,7 @@ When true, creates blood particle effects when the doodad is damaged, destroyed,
 ---
 
 <a id="combat--damage-fields-createglassfragmentsondeath"></a>
-#### createGlassFragmentsOnDeath
+#### `public bool createGlassFragmentsOnDeath = true`
 
 When true (default), creates glass shard particle effects when the doodad is damaged
  or destroyed. The number and velocity of shards varies based on whether the doodad
@@ -555,7 +555,7 @@ When true (default), creates glass shard particle effects when the doodad is dam
 ---
 
 <a id="combat--damage-fields-createleavesondeath"></a>
-#### CreateLeavesOnDeath
+#### `public bool CreateLeavesOnDeath`
 
 When true, creates leaf burst particle effects when the doodad is damaged or
  destroyed. Calls CreateLeafBurstDamaged on damage and CreateLeafBurstDeath on
@@ -564,7 +564,7 @@ When true, creates leaf burst particle effects when the doodad is damaged or
 ---
 
 <a id="combat--damage-fields-createmetalparticlesondeath"></a>
-#### createmetalParticlesOnDeath
+#### `public bool createmetalParticlesOnDeath`
 
 When true, creates metal particle effects when the doodad is destroyed. Spawns 24
  metal particles scattered across the doodad's width and height with upward velocity
@@ -573,7 +573,7 @@ When true, creates metal particle effects when the doodad is destroyed. Spawns 2
 ---
 
 <a id="combat--damage-fields-createsandparticlesonfall"></a>
-#### createSandParticlesOnFall
+#### `public bool createSandParticlesOnFall`
 
 When true, creates sand particle effects when the doodad lands after falling. Spawns
  30 sand particles at the landing position with horizontal spread of 48 units and
@@ -582,7 +582,7 @@ When true, creates sand particle effects when the doodad lands after falling. Sp
 ---
 
 <a id="combat--damage-fields-createsparksondeath"></a>
-#### createSparksOnDeath
+#### `public bool createSparksOnDeath`
 
 When true, creates spark particle effects when the doodad is destroyed. Spawns 30
  spark particles scattered across half the doodad's width with short lifespans
@@ -591,7 +591,7 @@ When true, creates spark particle effects when the doodad is destroyed. Spawns 3
 ---
 
 <a id="combat--damage-fields-createwoodparticlesondeath"></a>
-#### createWoodParticlesOnDeath
+#### `public bool createWoodParticlesOnDeath`
 
 When true, creates wood particle effects when the doodad is destroyed. Triggers
  CreateWoodParticleBurst method which spawns 24 wood particles with similar physics
@@ -600,7 +600,7 @@ When true, creates wood particle effects when the doodad is destroyed. Triggers
 ---
 
 <a id="combat--damage-fields-damageoffsetwidth"></a>
-#### damageOffsetWidth
+#### `public float damageOffsetWidth`
 
 Custom pixel offset width for damage state transitions. When non-zero, this value is
  used instead of spritePixelWidth to calculate the sprite offset for damaged and
@@ -610,7 +610,7 @@ Custom pixel offset width for damage state transitions. When non-zero, this valu
 ---
 
 <a id="combat--damage-fields-deregisterdoodadondeath"></a>
-#### deregisterDoodadOnDeath
+#### `public bool deregisterDoodadOnDeath = true`
 
 When true, removes this doodad from the map's destroyable doodad list upon death.
  Default is true.
@@ -618,7 +618,7 @@ When true, removes this doodad from the map's destroyable doodad list upon death
 ---
 
 <a id="combat--damage-fields-destroyondeath"></a>
-#### destroyOnDeath
+#### `public bool destroyOnDeath`
 
 When true, the sprite's lower left pixel is shifted to show the destroyed sprite
  variant in Death(). When false (default behavior), the doodad remains visible after
@@ -628,7 +628,7 @@ When true, the sprite's lower left pixel is shifted to show the destroyed sprite
 ---
 
 <a id="combat--damage-fields-explosive"></a>
-#### explosive
+#### `public bool explosive`
 
 When true, fire damage immediately triggers a damage call instead of starting a
  burn. Used for volatile objects.
@@ -636,7 +636,7 @@ When true, fire damage immediately triggers a damage call instead of starting a
 ---
 
 <a id="combat--damage-fields-fallonreceivinganydamage"></a>
-#### fallOnReceivingAnyDamage
+#### `public bool fallOnReceivingAnyDamage`
 
 When true, causes the doodad to start falling immediately upon taking any damage.
  Checked in Damage() method - if true, collapses any attached chain anchor and calls
@@ -645,7 +645,7 @@ When true, causes the doodad to start falling immediately upon taking any damage
 ---
 
 <a id="combat--damage-fields-flamable"></a>
-#### flamable
+#### `public bool flamable`
 
 Determines if this doodad can catch fire when damaged by fire. Enables full burning
  behavior with spreading and flame effects.
@@ -653,7 +653,7 @@ Determines if this doodad can catch fire when damaged by fire. Enables full burn
 ---
 
 <a id="combat--damage-fields-flamecounter"></a>
-#### flameCounter
+#### `public float flameCounter`
 
 Timer for creating visual flame particles. Generates flame effects approximately
  every 0.05 seconds while burning.
@@ -661,7 +661,7 @@ Timer for creating visual flame particles. Generates flame effects approximately
 ---
 
 <a id="combat--damage-fields-heatable"></a>
-#### heatable
+#### `public bool heatable`
 
 Allows the doodad to heat up from fire damage without actually burning. Used for
  metal objects that conduct heat.
@@ -669,7 +669,7 @@ Allows the doodad to heat up from fire damage without actually burning. Used for
 ---
 
 <a id="combat--damage-fields-isdamaged"></a>
-#### isDamaged
+#### `protected bool isDamaged`
 
 Protected flag indicating whether this doodad has taken damage but is not yet
  destroyed. Set to true in Hurt() when first damaged, and checked in SubMergesUnit()
@@ -679,7 +679,7 @@ Protected flag indicating whether this doodad has taken damage but is not yet
 ---
 
 <a id="combat--damage-fields-makealienbloodonhit"></a>
-#### makeAlienBloodOnHit
+#### `public bool makeAlienBloodOnHit`
 
 When true, creates green alien blood effects when the doodad takes damage. Used for
  organic alien structures.
@@ -687,7 +687,7 @@ When true, creates green alien blood effects when the doodad takes damage. Used 
 ---
 
 <a id="combat--damage-fields-scorchdamage"></a>
-#### scorchDamage
+#### `private float scorchDamage = 1f`
 
 Controls sprite darkening when tintScorchedSprite is true. Starts at 1.0 (no tint)
  and decreases with fire damage.
@@ -695,7 +695,7 @@ Controls sprite darkening when tintScorchedSprite is true. Starts at 1.0 (no tin
 ---
 
 <a id="combat--damage-fields-screenshakeamountonfall"></a>
-#### screenShakeAmountOnFall
+#### `public float screenShakeAmountOnFall = 0.3f`
 
 The intensity of screen shake when this doodad hits the ground after falling.
  Default value is 0.3. Passed to SortOfFollow.Shake() in the Land() method. Higher
@@ -704,7 +704,7 @@ The intensity of screen shake when this doodad hits the ground after falling.
 ---
 
 <a id="combat--damage-fields-settled"></a>
-#### settled
+#### `protected bool settled = true`
 
 Indicates whether the doodad has settled after falling or is stable. Defaults to
  true. Set to false when the doodad begins falling or shaking. Reset to true when the
@@ -713,7 +713,7 @@ Indicates whether the doodad has settled after falling or is stable. Defaults to
 ---
 
 <a id="combat--damage-fields-shakebeforefalling"></a>
-#### shakeBeforeFalling
+#### `public bool shakeBeforeFalling = true`
 
 Determines whether the doodad should shake for 0.3 seconds before falling. When true
  (default), adds a visual warning before the doodad falls. The shake is triggered
@@ -722,7 +722,7 @@ Determines whether the doodad should shake for 0.3 seconds before falling. When 
 ---
 
 <a id="combat--damage-fields-shaketime"></a>
-#### shakeTime
+#### `protected float shakeTime`
 
 Time remaining for the shaking animation before falling. When greater than 0, the
  doodad shakes horizontally using a sine wave pattern. Decrements each frame, and
@@ -732,7 +732,7 @@ Time remaining for the shaking animation before falling. When greater than 0, th
 ---
 
 <a id="combat--damage-fields-takedamageonfall"></a>
-#### takeDamageOnFall
+#### `public bool takeDamageOnFall = true`
 
 When true, the doodad will call Death() if it hits the ground with sufficient
  velocity (yI < -40). Checked in the Update() falling logic when the doodad lands
@@ -741,7 +741,7 @@ When true, the doodad will call Death() if it hits the ground with sufficient
 ---
 
 <a id="combat--damage-fields-tintscorchedsprite"></a>
-#### tintScorchedSprite
+#### `public bool tintScorchedSprite`
 
 When true, fire damage progressively darkens the sprite to show scorching. Uses
  scorchDamage to control tint darkness.
@@ -749,7 +749,7 @@ When true, fire damage progressively darkens the sprite to show scorching. Uses
 ---
 
 <a id="combat--damage-fields-waitfordamagetofall"></a>
-#### waitForDamageToFall
+#### `public bool waitForDamageToFall`
 
 When true, prevents the doodad from falling even if falling is true, until it takes
  damage. Reset to false in both Damage() and DamageOptional() methods, and in
@@ -759,7 +759,7 @@ When true, prevents the doodad from falling even if falling is true, until it ta
 ---
 
 <a id="combat--damage-fields-willexplode"></a>
-#### willExplode
+#### `public bool willExplode = true`
 
 Determines whether this doodad creates an explosion when destroyed. When true in
  MakeEffectsDeath(), calls CreateExplosion() which creates explosion effects, burns
@@ -775,7 +775,7 @@ Determines whether this doodad creates an explosion when destroyed. When true in
 ### Methods
 
 <a id="position--physics-methods-bounce"></a>
-#### Bounce
+#### `protected virtual void Bounce()`
 
 Resets the doodad's falling state after landing. Sets vertical velocity to zero,
  marks as settled (no longer falling), and clears the falling flag. Can be overridden
@@ -784,7 +784,7 @@ Resets the doodad's falling state after landing. Sets vertical velocity to zero,
 ---
 
 <a id="position--physics-methods-disturb"></a>
-#### Disturb
+#### `public override void Disturb()`
 
 Disturbs the doodad, potentially causing it to fall. Calls the base class Disturb
  method first, then if fallOnDisturb is true, triggers any attached chain anchor to
@@ -795,7 +795,7 @@ Disturbs the doodad, potentially causing it to fall. Calls the base class Distur
 ---
 
 <a id="position--physics-methods-getgroundheight"></a>
-#### GetGroundHeight
+#### `protected virtual void GetGroundHeight()`
 
 Calculates the highest ground point beneath the doodad using raycasts. Casts rays
  downward at 16-unit intervals across the doodad's width, finds the highest hit point
@@ -806,22 +806,22 @@ Calculates the highest ground point beneath the doodad using raycasts. Casts ray
 ---
 
 <a id="position--physics-methods-groundbelowinadiquate"></a>
-#### GroundBelowInadiquate
+#### `protected virtual bool GroundBelowInadiquate(float hitRatio)`
 
 Determines if the ground support beneath the doodad is insufficient. Returns true if
  50% or less of the doodad's width has solid ground support, indicating unstable
  foundation that should be crushed.
 
 **Parameters:**
-- **hitRatio** (`float`): Ratio of successful ground hits to total width in blocks (0.0 to 1.0)
+- **float hitRatio**: Ratio of successful ground hits to total width in blocks (0.0 to 1.0)
 
 **Returns:**
-- True if ground support is inadequate (50% or less), false otherwise
+- `bool`: True if ground support is inadequate (50% or less), false otherwise
 
 ---
 
 <a id="position--physics-methods-hitunits"></a>
-#### HitUnits
+#### `protected virtual void HitUnits()`
 
 Checks for and damages units beneath the falling doodad. Only active during edit
  mode or when falling. Attempts to crush units with two different damage values (15
@@ -831,7 +831,7 @@ Checks for and damages units beneath the falling doodad. Only active during edit
 ---
 
 <a id="position--physics-methods-land"></a>
-#### Land
+#### `protected virtual void Land()`
 
 Handles all effects and mechanics when a falling doodad hits the ground. Creates
  sand particles if configured, fires plasma projectiles in multiple directions if
@@ -843,31 +843,31 @@ Handles all effects and mechanics when a falling doodad hits the ground. Creates
 ---
 
 <a id="position--physics-methods-runxmovement"></a>
-#### RunXMovement
+#### `protected virtual void RunXMovement(float t)`
 
 Updates the doodad's horizontal position based on X velocity. Calculates movement
  distance from velocity and deltaTime, then adds it to current X position. Used for
  horizontal movement when falling or being pushed.
 
 **Parameters:**
-- **t** (`float`): Delta time for this frame
+- **float t**: Delta time for this frame
 
 ---
 
 <a id="position--physics-methods-setposition"></a>
-#### SetPosition
+#### `protected virtual void SetPosition(float xOffset)`
 
 Sets the doodad's transform position with an optional X offset. Updates the
  GameObject transform to the current X + offset and Y coordinates. Typically used to
  apply shake effects.
 
 **Parameters:**
-- **xOffset** (`float`): Horizontal offset to add to base position, usually for shake effects
+- **float xOffset**: Horizontal offset to add to base position, usually for shake effects
 
 ---
 
 <a id="position--physics-methods-setxy"></a>
-#### SetXY
+#### `public override void SetXY(float x, float y)`
 
 Sets the position of the doodad and marks it as needing a position update. Calls the
  base SetXY method to update the internal position, then sets xyDirty to true to
@@ -875,8 +875,8 @@ Sets the position of the doodad and marks it as needing a position update. Calls
  ensures position changes are properly synchronized with the visual representation.
 
 **Parameters:**
-- **x** (`float`): The new X coordinate for the doodad
-- **y** (`float`): The new Y coordinate for the doodad
+- **float x**: The new X coordinate for the doodad
+- **float y**: The new Y coordinate for the doodad
 
 ---
 
@@ -884,7 +884,7 @@ Sets the position of the doodad and marks it as needing a position update. Calls
 ### Fields
 
 <a id="position--physics-fields-bottomleftoffset"></a>
-#### bottomLeftOffset
+#### `public Vector3 bottomLeftOffset`
 
 Vector3 offset from the transform position to the bottom-left corner of the doodad.
  Used in GetGroundHeight() as the starting point for ground detection raycasts across
@@ -893,7 +893,7 @@ Vector3 offset from the transform position to the bottom-left corner of the dood
 ---
 
 <a id="position--physics-fields-canfall"></a>
-#### canFall
+#### `public bool canFall = true`
 
 Master flag controlling whether this doodad can fall at all. When false, prevents
  all falling behavior in Update() and StartFalling(). When true (default), allows
@@ -902,7 +902,7 @@ Master flag controlling whether this doodad can fall at all. When false, prevent
 ---
 
 <a id="position--physics-fields-falling"></a>
-#### falling
+#### `public bool falling`
 
 Indicates whether this doodad is currently falling. Set to true by StartFalling(),
  in Death(), and when shakeTime expires. Set to false in Bounce() when landing. The
@@ -911,7 +911,7 @@ Indicates whether this doodad is currently falling. Set to true by StartFalling(
 ---
 
 <a id="position--physics-fields-groundheight"></a>
-#### groundHeight
+#### `protected float groundHeight`
 
 The Y position of the ground below this doodad, calculated by GetGroundHeight()
  using raycasts. Updated each frame when falling to determine landing position. Used
@@ -921,7 +921,7 @@ The Y position of the ground below this doodad, calculated by GetGroundHeight()
 ---
 
 <a id="position--physics-fields-previousxoffset"></a>
-#### previousXOffset
+#### `private float previousXOffset = -1f`
 
 Cached horizontal shake offset from previous frame. Used to detect when position
  needs updating due to shake changes.
@@ -929,7 +929,7 @@ Cached horizontal shake offset from previous frame. Used to detect when position
 ---
 
 <a id="position--physics-fields-raycasthit"></a>
-#### raycastHit
+#### `protected RaycastHit raycastHit`
 
 Primary RaycastHit used for ground detection in GetGroundHeight(). Stores the result
  of downward raycasts from each block width position to find the highest ground
@@ -939,7 +939,7 @@ Primary RaycastHit used for ground detection in GetGroundHeight(). Stores the re
 ---
 
 <a id="position--physics-fields-raycasthitleft"></a>
-#### raycastHitLeft
+#### `protected RaycastHit raycastHitLeft`
 
 Currently unused RaycastHit field. Likely intended for additional ground detection
  on the left side of multi-block wide doodads, but not implemented in current code.
@@ -947,7 +947,7 @@ Currently unused RaycastHit field. Likely intended for additional ground detecti
 ---
 
 <a id="position--physics-fields-raycasthitright"></a>
-#### raycastHitRight
+#### `protected RaycastHit raycastHitRight`
 
 Currently unused RaycastHit field. Likely intended for additional ground detection
  on the right side of multi-block wide doodads, but not implemented in current code.
@@ -955,7 +955,7 @@ Currently unused RaycastHit field. Likely intended for additional ground detecti
 ---
 
 <a id="position--physics-fields-topleftoffset"></a>
-#### topLeftOffset
+#### `public Vector3 topLeftOffset`
 
 Vector3 offset from the transform position to the top-left corner of the doodad.
  Used in TryCollapseAbove() as the starting point for upward raycasts to detect and
@@ -964,7 +964,7 @@ Vector3 offset from the transform position to the top-left corner of the doodad.
 ---
 
 <a id="position--physics-fields-xydirty"></a>
-#### xyDirty
+#### `protected bool xyDirty`
 
 Flag indicating the position has changed and needs to be updated this frame. Set
  when physics or external changes occur.
@@ -978,7 +978,7 @@ Flag indicating the position has changed and needs to be updated this frame. Set
 ### Methods
 
 <a id="environmental-interaction-methods-collapse"></a>
-#### Collapse
+#### `public override void Collapse()`
 
 Handles collapse mechanics for the doodad with different behaviors based on state.
  If the doodad can fall and isn't already falling, broadcasts StartFalling via RPC.
@@ -989,18 +989,18 @@ Handles collapse mechanics for the doodad with different behaviors based on stat
 ---
 
 <a id="environmental-interaction-methods-oncollisionenter"></a>
-#### OnCollisionEnter
+#### `protected virtual void OnCollisionEnter(Collision collisio)`
 
 Unity collision callback for when the doodad collides with other objects. Currently
  empty but virtual, allowing derived classes to implement custom collision responses.
 
 **Parameters:**
-- **collisio** (`Collision`): The collision data from Unity's physics system
+- **Collision collisio**: The collision data from Unity's physics system
 
 ---
 
 <a id="environmental-interaction-methods-startfalling"></a>
-#### StartFalling
+#### `public void StartFalling(bool forceDisturbAbove)`
 
 Initiates the falling sequence for this doodad. Sets the falling flag if canFall is
  true, and optionally triggers collapse of objects above. If shakeBeforeFalling is
@@ -1008,24 +1008,24 @@ Initiates the falling sequence for this doodad. Sets the falling flag if canFall
  shaking completes.
 
 **Parameters:**
-- **forceDisturbAbove** (`bool`): If true, immediately triggers collapse of objects above regardless of shake settings
+- **bool forceDisturbAbove**: If true, immediately triggers collapse of objects above regardless of shake settings
 
 ---
 
 <a id="environmental-interaction-methods-submergesunit"></a>
-#### SubMergesUnit
+#### `public override bool SubMergesUnit()`
 
 Determines if units can partially merge with this doodad for visual depth. Returns
  true (allowing merging) only when the doodad is pristine - neither dead nor damaged.
  Used for visual layering of units behind environmental objects.
 
 **Returns:**
-- True if units can merge with this doodad, false if damaged or dead
+- `bool`: True if units can merge with this doodad, false if damaged or dead
 
 ---
 
 <a id="environmental-interaction-methods-trycollapseabove"></a>
-#### TryCollapseAbove
+#### `protected virtual void TryCollapseAbove()`
 
 Attempts to trigger falling or collapse of doodads and blocks directly above this
  one. Only executes if CollapseDoodadsAboveWhenDestroyed is true. Casts rays upward
@@ -1040,7 +1040,7 @@ Attempts to trigger falling or collapse of doodads and blocks directly above thi
 ### Fields
 
 <a id="environmental-interaction-fields-collapsedoodadsabovewhendestroyed"></a>
-#### CollapseDoodadsAboveWhenDestroyed
+#### `public bool CollapseDoodadsAboveWhenDestroyed`
 
 When true, triggers collapse of doodads directly above this one when destroyed or
  shaking. Creates chain reaction collapses.
@@ -1048,7 +1048,7 @@ When true, triggers collapse of doodads directly above this one when destroyed o
 ---
 
 <a id="environmental-interaction-fields-collapseonlanding"></a>
-#### collapseOnLanding
+#### `public bool collapseOnLanding = true`
 
 When true, automatically triggers Collapse() when the doodad lands after falling.
  Default is true.
@@ -1056,7 +1056,7 @@ When true, automatically triggers Collapse() when the doodad lands after falling
 ---
 
 <a id="environmental-interaction-fields-crushunitsandterrain"></a>
-#### crushUnitsAndTerrain
+#### `public bool crushUnitsAndTerrain`
 
 Enables crushing damage to units below when falling. When true in HitUnits(),
  performs two damage checks using Map.HitUnits() with DamageType.Crush. Only applies
@@ -1066,7 +1066,7 @@ Enables crushing damage to units below when falling. When true in HitUnits(),
 ---
 
 <a id="environmental-interaction-fields-destroydoodadonfall"></a>
-#### destroyDoodadOnFall
+#### `public bool destroyDoodadOnFall`
 
 When true, immediately destroys the GameObject when the doodad lands after falling.
  Checked in Land() method and calls UnityEngine.Object.Destroy(gameObject). Used for
@@ -1075,7 +1075,7 @@ When true, immediately destroys the GameObject when the doodad lands after falli
 ---
 
 <a id="environmental-interaction-fields-dontcrushoncedestroyed"></a>
-#### dontCrushOnceDestroyed
+#### `public bool dontCrushOnceDestroyed`
 
 Modifies crushing behavior when crushUnitsAndTerrain is true. When this is true,
  crushing damage only occurs if the doodad is not dead (!isDead). When false,
@@ -1085,7 +1085,7 @@ Modifies crushing behavior when crushUnitsAndTerrain is true. When this is true,
 ---
 
 <a id="environmental-interaction-fields-fallondisturb"></a>
-#### fallOnDisturb
+#### `public bool fallOnDisturb`
 
 When true, causes the doodad to start falling when Disturb() is called. Collapses
  any attached chain anchor, sets waitForDamageToFall to false, and calls
@@ -1095,7 +1095,7 @@ When true, causes the doodad to start falling when Disturb() is called. Collapse
 ---
 
 <a id="environmental-interaction-fields-plasmaprojectile"></a>
-#### plasmaProjectile
+#### `public Projectile plasmaProjectile`
 
 The projectile prefab used when shootPlasmaBoltsOnGroundImpact is true. Spawned 6
  times in Land() method with different velocities (±100, ±200, ±300 X velocity) from
@@ -1104,7 +1104,7 @@ The projectile prefab used when shootPlasmaBoltsOnGroundImpact is true. Spawned 
 ---
 
 <a id="environmental-interaction-fields-shootplasmaboltsongroundimpact"></a>
-#### shootPlasmaBoltsOnGroundImpact
+#### `public bool shootPlasmaBoltsOnGroundImpact`
 
 When true, spawns 6 plasma projectiles in different directions upon landing. Set to
  false after firing in Land(). Uses the plasmaProjectile field as the projectile

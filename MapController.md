@@ -43,7 +43,7 @@
 ### Fields
 
 <a id="unity-lifecycle--setup-fields-explosionprefab"></a>
-#### explosionPrefab
+#### `public HiddenExplosives explosionPrefab`
 
 The prefab used for creating hidden explosive effects. Referenced by various game
  systems for spawning explosion effects.
@@ -57,176 +57,176 @@ The prefab used for creating hidden explosive effects. Referenced by various gam
 ### Methods
 
 <a id="combat--damage-methods-burngroundlocal"></a>
-#### BurnGround_Local
+#### `public static void BurnGround_Local(float range, float x, float y, int groundLayer)`
 
 Burns ground in a circular pattern using raycasts from a central point. Creates 24
  rays in a circular pattern to detect and burn ground objects within range. The
  position is snapped to a 16-unit grid for consistent burning patterns.
 
 **Parameters:**
-- **range** (`float`): The maximum distance for the burn rays.
-- **x** (`float`): The X coordinate of the burn center (snapped to 16-unit grid).
-- **y** (`float`): The Y coordinate of the burn center (snapped to 16-unit grid).
-- **groundLayer** (`int`): The layer mask for ground detection (currently unused in the implementation).
+- **float range**: The maximum distance for the burn rays.
+- **float x**: The X coordinate of the burn center (snapped to 16-unit grid).
+- **float y**: The Y coordinate of the burn center (snapped to 16-unit grid).
+- **int groundLayer**: The layer mask for ground detection (currently unused in the implementation).
 
 ---
 
 <a id="combat--damage-methods-burnunitsaroundnotnetworked"></a>
-#### BurnUnitsAround_NotNetworked
+#### `public static void BurnUnitsAround_NotNetworked(MonoBehaviour firedBy, int playerNum, int damage, float range, float x, float y, bool penetrates, bool setGroundAlight)`
 
 Burns units in an area without network synchronization by delegating to
  Map.BurnUnitsAround_Local. Used for fire damage effects that don't need to be
  replicated.
 
 **Parameters:**
-- **firedBy** (`MonoBehaviour`): The entity that started the fire.
-- **playerNum** (`int`): The player number who caused the burning.
-- **damage** (`int`): The amount of damage to deal.
-- **range** (`float`): The radius of the burn effect.
-- **x** (`float`): The X coordinate of the burn center.
-- **y** (`float`): The Y coordinate of the burn center.
-- **penetrates** (`bool`): Whether the fire penetrates through objects.
-- **setGroundAlight** (`bool`): Whether to set the ground on fire.
+- **MonoBehaviour firedBy**: The entity that started the fire.
+- **int playerNum**: The player number who caused the burning.
+- **int damage**: The amount of damage to deal.
+- **float range**: The radius of the burn effect.
+- **float x**: The X coordinate of the burn center.
+- **float y**: The Y coordinate of the burn center.
+- **bool penetrates**: Whether the fire penetrates through objects.
+- **bool setGroundAlight**: Whether to set the ground on fire.
 
 ---
 
 <a id="combat--damage-methods-damagelocal"></a>
-#### Damage_Local
+#### `public static void Damage_Local(MonoBehaviour damageSender, GameObject damageReciever, int damage, DamageType type, float forceX, float forceY, float x, float y)`
 
 Applies damage to an object locally without network synchronization. Similar to
  Damage_Networked but only affects the local client. Includes additional special case
  handling for Tank damage sources.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The entity causing the damage.
-- **damageReciever** (`GameObject`): The object receiving the damage.
-- **damage** (`int`): The amount of damage to deal.
-- **type** (`DamageType`): The type of damage being dealt.
-- **forceX** (`float`): The horizontal force to apply.
-- **forceY** (`float`): The vertical force to apply.
-- **x** (`float`): The X coordinate where damage occurs.
-- **y** (`float`): The Y coordinate where damage occurs.
+- **MonoBehaviour damageSender**: The entity causing the damage.
+- **GameObject damageReciever**: The object receiving the damage.
+- **int damage**: The amount of damage to deal.
+- **DamageType type**: The type of damage being dealt.
+- **float forceX**: The horizontal force to apply.
+- **float forceY**: The vertical force to apply.
+- **float x**: The X coordinate where damage occurs.
+- **float y**: The Y coordinate where damage occurs.
 
 ---
 
 <a id="combat--damage-methods-damagenetworked"></a>
-#### Damage_Networked
+#### `public static void Damage_Networked(MonoBehaviour damageSender, GameObject damageReciever, int damage, DamageType type, float forceX, float forceY, float x, float y)`
 
 Applies damage to an object with network synchronization based on damage policies.
  This method enforces damage rules between different entity types and handles special
  cases for certain damage sources.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The entity causing the damage.
-- **damageReciever** (`GameObject`): The object receiving the damage.
-- **damage** (`int`): The amount of damage to deal.
-- **type** (`DamageType`): The type of damage being dealt.
-- **forceX** (`float`): The horizontal force to apply.
-- **forceY** (`float`): The vertical force to apply.
-- **x** (`float`): The X coordinate where damage occurs.
-- **y** (`float`): The Y coordinate where damage occurs.
+- **MonoBehaviour damageSender**: The entity causing the damage.
+- **GameObject damageReciever**: The object receiving the damage.
+- **int damage**: The amount of damage to deal.
+- **DamageType type**: The type of damage being dealt.
+- **float forceX**: The horizontal force to apply.
+- **float forceY**: The vertical force to apply.
+- **float x**: The X coordinate where damage occurs.
+- **float y**: The Y coordinate where damage occurs.
 
 ---
 
 <a id="combat--damage-methods-damageblock"></a>
-#### DamageBlock
+#### `public static void DamageBlock(MonoBehaviour damageSender, Block b, int damage, DamageType damageType, float forceX, float forceY)`
 
 Damages a specific block with network synchronization. This is a convenience method
  that wraps Damage_Networked for block-specific damage.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The entity causing the damage.
-- **b** (`Block`): The block to damage.
-- **damage** (`int`): The amount of damage to deal.
-- **damageType** (`DamageType`): The type of damage being dealt.
-- **forceX** (`float`): The horizontal force to apply.
-- **forceY** (`float`): The vertical force to apply.
+- **MonoBehaviour damageSender**: The entity causing the damage.
+- **Block b**: The block to damage.
+- **int damage**: The amount of damage to deal.
+- **DamageType damageType**: The type of damage being dealt.
+- **float forceX**: The horizontal force to apply.
+- **float forceY**: The vertical force to apply.
 
 ---
 
 <a id="combat--damage-methods-damageground"></a>
-#### DamageGround
+#### `public static bool DamageGround(MonoBehaviour damageSender, int damage, DamageType damageType, float width, float height, float x, float y, bool debugDraw, Collider[] ignoreTheseColliders = null)`
 
 Damages ground and damageable objects within a spherical area with network
  synchronization. This is the standard method for dealing environmental damage that
  should be replicated to all players.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The entity causing the damage.
-- **damage** (`int`): The amount of damage to deal.
-- **damageType** (`DamageType`): The type of damage being dealt.
-- **range** (`float`): The diameter of the damage area (internally halved for radius calculation).
-- **x** (`float`): The X coordinate of the damage center.
-- **y** (`float`): The Y coordinate of the damage center.
-- **ignoreTheseColliders** (`Collider[]`): Optional array of colliders to exclude from damage.
-- **groundLayerStrict** (`bool`): If true, only damages ground layer objects; if false, damages both ground and damageable objects.
+- **MonoBehaviour damageSender**: The entity causing the damage.
+- **int damage**: The amount of damage to deal.
+- **DamageType damageType**: The type of damage being dealt.
+- **float range**: The diameter of the damage area (internally halved for radius calculation).
+- **float x**: The X coordinate of the damage center.
+- **float y**: The Y coordinate of the damage center.
+- **Collider[] ignoreTheseColliders**: Optional array of colliders to exclude from damage.
+- **bool groundLayerStrict**: If true, only damages ground layer objects; if false, damages both ground and damageable objects.
 
 **Returns:**
-- True if any objects were damaged, false otherwise.
+- `bool`: True if any objects were damaged, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-damageground"></a>
-#### DamageGround
+#### `public static bool DamageGround(MonoBehaviour damageSender, int damage, DamageType damageType, float width, float height, float x, float y, bool debugDraw, Collider[] ignoreTheseColliders = null)`
 
 Damages ground and damageable objects within a rectangular area with network
  synchronization. Uses a larger sphere check for initial object detection, then
  filters by rectangular bounds for precise area damage.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The entity causing the damage.
-- **damage** (`int`): The amount of damage to deal.
-- **damageType** (`DamageType`): The type of damage being dealt.
-- **width** (`float`): The width of the damage rectangle (automatically increased by 8 units internally).
-- **height** (`float`): The height of the damage rectangle (automatically increased by 8 units internally).
-- **x** (`float`): The X coordinate of the damage center.
-- **y** (`float`): The Y coordinate of the damage center.
-- **debugDraw** (`bool`): If true, enables debug drawing (currently no implementation).
-- **ignoreTheseColliders** (`Collider[]`): Optional array of colliders to exclude from damage.
+- **MonoBehaviour damageSender**: The entity causing the damage.
+- **int damage**: The amount of damage to deal.
+- **DamageType damageType**: The type of damage being dealt.
+- **float width**: The width of the damage rectangle (automatically increased by 8 units internally).
+- **float height**: The height of the damage rectangle (automatically increased by 8 units internally).
+- **float x**: The X coordinate of the damage center.
+- **float y**: The Y coordinate of the damage center.
+- **bool debugDraw**: If true, enables debug drawing (currently no implementation).
+- **Collider[] ignoreTheseColliders**: Optional array of colliders to exclude from damage.
 
 **Returns:**
-- True if any objects were damaged, false otherwise.
+- `bool`: True if any objects were damaged, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-damagegroundlocal"></a>
-#### DamageGroundLocal
+#### `public static bool DamageGroundLocal(MonoBehaviour damageSender, int damage, DamageType damageType, float range, float x, float y, Collider[] ignoreTheseColliders = null, bool strictlyGround = false)`
 
 Damages ground and damageable objects within a spherical area locally without
  network synchronization. Primarily used for client-side damage effects that don't
  need to be replicated across the network.
 
 **Parameters:**
-- **damageSender** (`MonoBehaviour`): The entity causing the damage.
-- **damage** (`int`): The amount of damage to deal.
-- **damageType** (`DamageType`): The type of damage being dealt.
-- **range** (`float`): The diameter of the damage area (internally halved for radius calculation).
-- **x** (`float`): The X coordinate of the damage center.
-- **y** (`float`): The Y coordinate of the damage center.
-- **ignoreTheseColliders** (`Collider[]`): Optional array of colliders to exclude from damage.
-- **strictlyGround** (`bool`): If true, only damages ground layer objects; if false, damages both ground and damageable objects.
+- **MonoBehaviour damageSender**: The entity causing the damage.
+- **int damage**: The amount of damage to deal.
+- **DamageType damageType**: The type of damage being dealt.
+- **float range**: The diameter of the damage area (internally halved for radius calculation).
+- **float x**: The X coordinate of the damage center.
+- **float y**: The Y coordinate of the damage center.
+- **Collider[] ignoreTheseColliders**: Optional array of colliders to exclude from damage.
+- **bool strictlyGround**: If true, only damages ground layer objects; if false, damages both ground and damageable objects.
 
 **Returns:**
-- True if any objects were damaged, false otherwise.
+- `bool`: True if any objects were damaged, false otherwise.
 
 ---
 
 <a id="combat--damage-methods-isindestructibleground"></a>
-#### IsIndestructibleGround
+#### `public static bool IsIndestructibleGround(float range, float x, float y, Collider[] ignoreTheseColliders = null, bool groundLayerStrict = false)`
 
 Checks if there is any indestructible ground (blocks with health greater than 200)
  within the specified spherical area. Used to determine if an area contains terrain
  that cannot be destroyed.
 
 **Parameters:**
-- **range** (`float`): The diameter of the check area (internally halved for radius calculation).
-- **x** (`float`): The X coordinate of the check center.
-- **y** (`float`): The Y coordinate of the check center.
-- **ignoreTheseColliders** (`Collider[]`): Optional array of colliders to exclude from the check.
-- **groundLayerStrict** (`bool`): If true, only checks ground layer objects; if false, checks both ground and damageable objects.
+- **float range**: The diameter of the check area (internally halved for radius calculation).
+- **float x**: The X coordinate of the check center.
+- **float y**: The Y coordinate of the check center.
+- **Collider[] ignoreTheseColliders**: Optional array of colliders to exclude from the check.
+- **bool groundLayerStrict**: If true, only checks ground layer objects; if false, checks both ground and damageable objects.
 
 **Returns:**
-- True if any indestructible ground is found, false otherwise.
+- `bool`: True if any indestructible ground is found, false otherwise.
 
 ---
 
@@ -237,44 +237,44 @@ Checks if there is any indestructible ground (blocks with health greater than 20
 ### Methods
 
 <a id="position--physics-methods-sendrollblockrpc"></a>
-#### SendRollBlockRPC
+#### `public static void SendRollBlockRPC(FallingBlock block, int direction)`
 
 Sends network RPCs to synchronize a falling block being rolled by a player. First
  sets the player pushing the block, then sends the roll direction to all clients.
 
 **Parameters:**
-- **block** (`FallingBlock`): The falling block being rolled.
-- **direction** (`int`): The direction of the roll (typically -1 or 1).
+- **FallingBlock block**: The falling block being rolled.
+- **int direction**: The direction of the roll (typically -1 or 1).
 
 ---
 
 <a id="position--physics-methods-setblockbeingpushedbyplayer"></a>
-#### SetBlockBeingPushedByPlayer
+#### `private void SetBlockBeingPushedByPlayer(Block block, PID player, float timeStamp)`
 
 Sets which player is currently pushing a falling block, used for network ownership
  tracking. Only updates if the provided timestamp is earlier than the existing
  timestamp.
 
 **Parameters:**
-- **block** (`Block`): The block being pushed (must be a FallingBlock).
-- **player** (`PID`): The player ID pushing the block.
-- **timeStamp** (`float`): The timestamp of when the push started.
+- **Block block**: The block being pushed (must be a FallingBlock).
+- **PID player**: The player ID pushing the block.
+- **float timeStamp**: The timestamp of when the push started.
 
 ---
 
 <a id="position--physics-methods-settleblockrpc"></a>
-#### SettleBlockRPC
+#### `public static void SettleBlockRPC(Block block, float X, float Y, int colOffset, float final_zAngle)`
 
 Handles the network RPC for settling a falling block after it has been rolled. Only
  processes the settlement if the RPC sender matches the player who pushed the block
  or if no player is assigned.
 
 **Parameters:**
-- **block** (`Block`): The block to settle (must be a FallingBlock).
-- **X** (`float`): The final X position for the block.
-- **Y** (`float`): The final Y position for the block.
-- **colOffset** (`int`): The column offset for settlement.
-- **final_zAngle** (`float`): The final Z-axis rotation angle.
+- **Block block**: The block to settle (must be a FallingBlock).
+- **float X**: The final X position for the block.
+- **float Y**: The final Y position for the block.
+- **int colOffset**: The column offset for settlement.
+- **float final_zAngle**: The final Z-axis rotation angle.
 
 ---
 
@@ -285,185 +285,185 @@ Handles the network RPC for settling a falling block after it has been rolled. O
 ### Methods
 
 <a id="entity-spawning-methods-spawndronenetworked"></a>
-#### SpawnDrone_Networked
+#### `public static Drone SpawnDrone_Networked(Drone dronePrefab, BroBase followBro, float x, float y, float xI, float yI)`
 
 Spawns a drone with network synchronization that follows a specific hero character.
  The drone is linked to a BroBase instance for following behavior.
 
 **Parameters:**
-- **dronePrefab** (`Drone`): The drone prefab to instantiate.
-- **followBro** (`BroBase`): The hero character the drone should follow.
-- **x** (`float`): The X coordinate to spawn at.
-- **y** (`float`): The Y coordinate to spawn at.
-- **xI** (`float`): The initial horizontal velocity.
-- **yI** (`float`): The initial vertical velocity.
+- **Drone dronePrefab**: The drone prefab to instantiate.
+- **BroBase followBro**: The hero character the drone should follow.
+- **float x**: The X coordinate to spawn at.
+- **float y**: The Y coordinate to spawn at.
+- **float xI**: The initial horizontal velocity.
+- **float yI**: The initial vertical velocity.
 
 **Returns:**
-- The spawned drone instance.
+- `Drone`: The spawned drone instance.
 
 ---
 
 <a id="entity-spawning-methods-spawnmooklocal"></a>
-#### SpawnMook_Local
+#### `public static Mook SpawnMook_Local(Mook mookPrefab, float x, float y, float xI, float yI, bool tumble, bool useParachuteDelay, bool useParachute, bool onFire, bool isAlert)`
 
 Spawns a mook locally without network synchronization. Used for client-side mook
  spawning that doesn't need to be replicated.
 
 **Parameters:**
-- **mookPrefab** (`Mook`): The mook prefab to instantiate.
-- **x** (`float`): The X coordinate to spawn at.
-- **y** (`float`): The Y coordinate to spawn at.
-- **xI** (`float`): The initial horizontal velocity.
-- **yI** (`float`): The initial vertical velocity.
-- **tumble** (`bool`): Whether the mook should tumble on spawn.
-- **useParachuteDelay** (`bool`): Whether to delay parachute deployment.
-- **useParachute** (`bool`): Whether the mook should use a parachute.
-- **onFire** (`bool`): Whether the mook spawns on fire.
-- **isAlert** (`bool`): Whether the mook spawns in an alert state.
+- **Mook mookPrefab**: The mook prefab to instantiate.
+- **float x**: The X coordinate to spawn at.
+- **float y**: The Y coordinate to spawn at.
+- **float xI**: The initial horizontal velocity.
+- **float yI**: The initial vertical velocity.
+- **bool tumble**: Whether the mook should tumble on spawn.
+- **bool useParachuteDelay**: Whether to delay parachute deployment.
+- **bool useParachute**: Whether the mook should use a parachute.
+- **bool onFire**: Whether the mook spawns on fire.
+- **bool isAlert**: Whether the mook spawns in an alert state.
 
 **Returns:**
-- The spawned mook instance.
+- `Mook`: The spawned mook instance.
 
 ---
 
 <a id="entity-spawning-methods-spawnmooknetworked"></a>
-#### SpawnMook_Networked
+#### `public static Mook SpawnMook_Networked(Mook mookPrefab, float x, float y, float xI, float yI, bool tumble, bool useParachuteDelay, bool useParachute, bool onFire, bool isAlert)`
 
 Spawns a mook with network synchronization. Creates the mook on all connected
  clients and synchronizes its spawn state including alert status.
 
 **Parameters:**
-- **mookPrefab** (`Mook`): The mook prefab to instantiate.
-- **x** (`float`): The X coordinate to spawn at.
-- **y** (`float`): The Y coordinate to spawn at.
-- **xI** (`float`): The initial horizontal velocity.
-- **yI** (`float`): The initial vertical velocity.
-- **tumble** (`bool`): Whether the mook should tumble on spawn.
-- **useParachuteDelay** (`bool`): Whether to delay parachute deployment.
-- **useParachute** (`bool`): Whether the mook should use a parachute.
-- **onFire** (`bool`): Whether the mook spawns on fire.
-- **isAlert** (`bool`): Whether the mook spawns in an alert state.
+- **Mook mookPrefab**: The mook prefab to instantiate.
+- **float x**: The X coordinate to spawn at.
+- **float y**: The Y coordinate to spawn at.
+- **float xI**: The initial horizontal velocity.
+- **float yI**: The initial vertical velocity.
+- **bool tumble**: Whether the mook should tumble on spawn.
+- **bool useParachuteDelay**: Whether to delay parachute deployment.
+- **bool useParachute**: Whether the mook should use a parachute.
+- **bool onFire**: Whether the mook spawns on fire.
+- **bool isAlert**: Whether the mook spawns in an alert state.
 
 **Returns:**
-- The spawned mook instance.
+- `Mook`: The spawned mook instance.
 
 ---
 
 <a id="entity-spawning-methods-spawnmookjumpingnetworked"></a>
-#### SpawnMookJumping_Networked
+#### `public static Mook SpawnMookJumping_Networked(Mook mookPrefab, float x, float y, float xI, float yI, bool forceJump, bool tumble, bool onFire, bool isAlert, bool panicSound, bool laughSound)`
 
 Spawns a mook in a jumping state with network synchronization. Includes additional
  parameters for forced jumping and sound effects on spawn.
 
 **Parameters:**
-- **mookPrefab** (`Mook`): The mook prefab to instantiate.
-- **x** (`float`): The X coordinate to spawn at.
-- **y** (`float`): The Y coordinate to spawn at.
-- **xI** (`float`): The initial horizontal velocity.
-- **yI** (`float`): The initial vertical velocity.
-- **forceJump** (`bool`): Whether to force the mook to jump on spawn.
-- **tumble** (`bool`): Whether the mook should tumble.
-- **onFire** (`bool`): Whether the mook spawns on fire.
-- **isAlert** (`bool`): Whether the mook spawns in an alert state.
-- **panicSound** (`bool`): Whether to play panic sound on spawn.
-- **laughSound** (`bool`): Whether to play laugh sound on spawn.
+- **Mook mookPrefab**: The mook prefab to instantiate.
+- **float x**: The X coordinate to spawn at.
+- **float y**: The Y coordinate to spawn at.
+- **float xI**: The initial horizontal velocity.
+- **float yI**: The initial vertical velocity.
+- **bool forceJump**: Whether to force the mook to jump on spawn.
+- **bool tumble**: Whether the mook should tumble.
+- **bool onFire**: Whether the mook spawns on fire.
+- **bool isAlert**: Whether the mook spawns in an alert state.
+- **bool panicSound**: Whether to play panic sound on spawn.
+- **bool laughSound**: Whether to play laugh sound on spawn.
 
 **Returns:**
-- The spawned mook instance.
+- `Mook`: The spawned mook instance.
 
 ---
 
 <a id="entity-spawning-methods-spawnresourcenetworked"></a>
-#### SpawnResource_Networked
+#### `public static void SpawnResource_Networked(string resourceName, float x, float y, string tag = null)`
 
 Spawns a resource by name with network synchronization. Uses the
  InstantiationController to resolve legacy resource names to prefabs.
 
 **Parameters:**
-- **resourceName** (`string`): The legacy resource name to spawn.
-- **x** (`float`): The X coordinate to spawn at.
-- **y** (`float`): The Y coordinate to spawn at.
-- **tag** (`string`): Optional tag to assign to the spawned object for later reference (converted to uppercase).
+- **string resourceName**: The legacy resource name to spawn.
+- **float x**: The X coordinate to spawn at.
+- **float y**: The Y coordinate to spawn at.
+- **string tag**: Optional tag to assign to the spawned object for later reference (converted to uppercase).
 
 ---
 
 <a id="entity-spawning-methods-spawnresourcenetworkedblock"></a>
-#### SpawnResource_Networked_Block
+#### `public static void SpawnResource_Networked_Block(GameObject prefab, float x, float y, string tag = null)`
 
 Spawns a block-based resource with network synchronization. Handles block
  initialization, immediate step-on notifications, and optional tagging for later
  reference.
 
 **Parameters:**
-- **prefab** (`GameObject`): The block prefab to instantiate.
-- **x** (`float`): The X coordinate to spawn at.
-- **y** (`float`): The Y coordinate to spawn at.
-- **tag** (`string`): Optional tag to assign to the spawned object for later reference (converted to uppercase).
+- **GameObject prefab**: The block prefab to instantiate.
+- **float x**: The X coordinate to spawn at.
+- **float y**: The Y coordinate to spawn at.
+- **string tag**: Optional tag to assign to the spawned object for later reference (converted to uppercase).
 
 ---
 
 <a id="entity-spawning-methods-spawntestvandammenetworked"></a>
-#### SpawnTestVanDamme_Networked
+#### `public static TestVanDammeAnim SpawnTestVanDamme_Networked(TestVanDammeAnim vanDamPrefab, float x, float y, float xI, float yI, bool tumble, bool useParachuteDelay, bool useParachute, bool onFire)`
 
 Spawns a TestVanDammeAnim (hero character) with network synchronization. Creates the
  character on all connected clients and synchronizes its spawn state.
 
 **Parameters:**
-- **vanDamPrefab** (`TestVanDammeAnim`): The TestVanDammeAnim prefab to instantiate.
-- **x** (`float`): The X coordinate to spawn at.
-- **y** (`float`): The Y coordinate to spawn at.
-- **xI** (`float`): The initial horizontal velocity.
-- **yI** (`float`): The initial vertical velocity.
-- **tumble** (`bool`): Whether the character should tumble on spawn.
-- **useParachuteDelay** (`bool`): Whether to delay parachute deployment.
-- **useParachute** (`bool`): Whether the character should use a parachute.
-- **onFire** (`bool`): Whether the character spawns on fire.
+- **TestVanDammeAnim vanDamPrefab**: The TestVanDammeAnim prefab to instantiate.
+- **float x**: The X coordinate to spawn at.
+- **float y**: The Y coordinate to spawn at.
+- **float xI**: The initial horizontal velocity.
+- **float yI**: The initial vertical velocity.
+- **bool tumble**: Whether the character should tumble on spawn.
+- **bool useParachuteDelay**: Whether to delay parachute deployment.
+- **bool useParachute**: Whether the character should use a parachute.
+- **bool onFire**: Whether the character spawns on fire.
 
 **Returns:**
-- The spawned TestVanDammeAnim instance.
+- `TestVanDammeAnim`: The spawned TestVanDammeAnim instance.
 
 ---
 
 <a id="entity-spawning-methods-spawnvehiclenetworked"></a>
-#### SpawnVehicle_Networked
+#### `public static Tank SpawnVehicle_Networked(Tank vehiclePrefab, float x, float y, float xI, float yI, bool isAlert)`
 
 Spawns a vehicle (tank) with network synchronization. Creates the vehicle on all
  connected clients with synchronized movement and alert state.
 
 **Parameters:**
-- **vehiclePrefab** (`Tank`): The tank prefab to instantiate.
-- **x** (`float`): The X coordinate to spawn at.
-- **y** (`float`): The Y coordinate to spawn at.
-- **xI** (`float`): The initial horizontal velocity.
-- **yI** (`float`): The initial vertical velocity.
-- **isAlert** (`bool`): Whether the vehicle spawns in an alert state.
+- **Tank vehiclePrefab**: The tank prefab to instantiate.
+- **float x**: The X coordinate to spawn at.
+- **float y**: The Y coordinate to spawn at.
+- **float xI**: The initial horizontal velocity.
+- **float yI**: The initial vertical velocity.
+- **bool isAlert**: Whether the vehicle spawns in an alert state.
 
 **Returns:**
-- The spawned tank instance.
+- `Tank`: The spawned tank instance.
 
 ---
 
 <a id="entity-spawning-methods-spawnvillagernetworked"></a>
-#### SpawnVillager_Networked
+#### `public static Villager SpawnVillager_Networked(Villager villagerPrefab, float x, float y, float xI, float yI, bool tumble, bool useParachuteDelay, bool useParachute, bool onFire, bool isAlert, int armedPlayerNum)`
 
 Spawns a villager with network synchronization. Includes support for armed villagers
  that can be associated with a specific player.
 
 **Parameters:**
-- **villagerPrefab** (`Villager`): The villager prefab to instantiate.
-- **x** (`float`): The X coordinate to spawn at.
-- **y** (`float`): The Y coordinate to spawn at.
-- **xI** (`float`): The initial horizontal velocity.
-- **yI** (`float`): The initial vertical velocity.
-- **tumble** (`bool`): Whether the villager should tumble on spawn.
-- **useParachuteDelay** (`bool`): Whether to delay parachute deployment.
-- **useParachute** (`bool`): Whether the villager should use a parachute.
-- **onFire** (`bool`): Whether the villager spawns on fire.
-- **isAlert** (`bool`): Whether the villager spawns in an alert state.
-- **armedPlayerNum** (`int`): The player number if this is an armed villager, or -1 for unarmed.
+- **Villager villagerPrefab**: The villager prefab to instantiate.
+- **float x**: The X coordinate to spawn at.
+- **float y**: The Y coordinate to spawn at.
+- **float xI**: The initial horizontal velocity.
+- **float yI**: The initial vertical velocity.
+- **bool tumble**: Whether the villager should tumble on spawn.
+- **bool useParachuteDelay**: Whether to delay parachute deployment.
+- **bool useParachute**: Whether the villager should use a parachute.
+- **bool onFire**: Whether the villager spawns on fire.
+- **bool isAlert**: Whether the villager spawns in an alert state.
+- **int armedPlayerNum**: The player number if this is an armed villager, or -1 for unarmed.
 
 **Returns:**
-- The spawned villager instance.
+- `Villager`: The spawned villager instance.
 
 ---
 
@@ -471,7 +471,7 @@ Spawns a villager with network synchronization. Includes support for armed villa
 ### Fields
 
 <a id="entity-spawning-fields-currentactivedeadmooksinscene"></a>
-#### currentActiveDeadMooksInScene
+#### `public static int currentActiveDeadMooksInScene`
 
 Tracks the current number of active dead mooks (animated corpses or death animations
  still playing). Used to manage visual corpse limits and performance.
@@ -479,7 +479,7 @@ Tracks the current number of active dead mooks (animated corpses or death animat
 ---
 
 <a id="entity-spawning-fields-currentactivemooksinscene"></a>
-#### currentActiveMooksInScene
+#### `public static int currentActiveMooksInScene`
 
 Tracks the current number of active (alive) mooks in the scene. Used by spawn
  systems to manage enemy population and by the alarm system for threat assessment.
@@ -487,7 +487,7 @@ Tracks the current number of active (alive) mooks in the scene. Used by spawn
 ---
 
 <a id="entity-spawning-fields-currentdeadmooksinscene"></a>
-#### currentDeadMooksInScene
+#### `public static int currentDeadMooksInScene`
 
 Tracks the current number of dead mooks in the scene. Used for cleanup and
  performance management of corpses.
