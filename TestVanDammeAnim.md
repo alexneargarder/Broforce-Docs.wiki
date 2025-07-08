@@ -959,7 +959,8 @@ Unity lifecycle method that initializes TestVanDammeAnim. Sets up sprite systems
 <a id="unity-lifecycle--setup-methods-fixedupdate"></a>
 #### `protected virtual void FixedUpdate()`
 
-Unity fixed update method that runs oil test checking at fixed intervals.
+Unity fixed update method that checks if the unit has exited oil areas at fixed
+ intervals.
 
 ---
 
@@ -1007,7 +1008,7 @@ Registers this unit with the Map system for game tracking and management.
 #### `public override void RunSync()`
 
 Network synchronization method that updates the unit's position. Calls base
- synchronization and updates position based on current transform.
+ synchronization and updates the transform position based on current X/Y coordinates.
 
 ---
 
@@ -1735,9 +1736,8 @@ World position where this unit died (default Vector3.zero). Stored for respawn
 <a id="combat--damage-fields-impaledbychainsaw"></a>
 #### `protected bool impaledByChainSaw`
 
-Flag indicating the unit was killed by chainsaw impalement. Currently not actively
- used in the codebase. May have been intended for special chainsaw death animations
- or to prevent certain post-death effects.
+Indicates if character is impaled by a chainsaw. Field is declared but not used in
+ TestVanDammeAnim.
 
 ---
 
@@ -1795,9 +1795,9 @@ Tracks whether the current melee attack has successfully connected with a target
 <a id="combat--damage-fields-projectiletime"></a>
 #### `protected float projectileTime`
 
-Cooldown timer preventing immediate detonation of remote projectiles after firing.
- Set to 0.3 seconds when firing remote explosives. Prevents accidental
- self-destruction by requiring a brief delay before detonation is allowed.
+Timestamp preventing immediate detonation of remote projectiles after firing. Set to
+ Time.time when firing remote explosives. Prevents accidental self-destruction by
+ requiring 0.56 seconds to elapse before detonation is allowed.
 
 ---
 
@@ -1822,10 +1822,8 @@ Reference to a projectile currently under remote control by this character. When
 <a id="combat--damage-fields-skinnedmookonmyback"></a>
 #### `public SkinnedMook skinnedMookOnMyBack`
 
-Reference to a SkinnedMook enemy that has jumped onto this unit's back. When set,
- reduces movement speed by 50%, prevents dashing and wall climbing, and marks the
- unit as having "baggage". The attached enemy can be removed by melee attacks or
- death.
+Tracks whether character has a skinned mook attached. When true, reduces horizontal
+ movement speed by 5% (multiplies by 0.95).
 
 ---
 
@@ -2046,8 +2044,8 @@ Executes leftward air dash with two-phase implementation. Delay phase: stops
 
 Executes rightward air dash with two-phase implementation. Delay phase: stops
  vertical movement and adds slight leftward anticipation movement. Dash phase:
- triggers animation change, plays dash sound, creates leftward poof effect, and calls
- SetAirDashRightSpeed.
+ triggers animation change, plays dash sound, creates rightward poof effect, and
+ calls SetAirDashRightSpeed.
 
 ---
 
@@ -2309,8 +2307,8 @@ Previous frame's quaternary special ability state. Used for edge detection to
 <a id="position--physics-methods-addparenteddiff"></a>
 #### `protected virtual void AddParentedDiff(float xDiff, float yDiff)`
 
-Adds positional differences to the character's coordinates based on parent movement,
- with special handling for different parent types.
+Adds positional differences to the character's coordinates. Only applies differences
+ if the unit is owned locally or synchronization is disabled.
 
 **Parameters:**
 - **float xDiff**: The horizontal position difference to apply.
@@ -2347,8 +2345,10 @@ Virtual method placeholder for air jump/double jump mechanics. Empty in base cla
 <a id="position--physics-methods-applyfallinggravity"></a>
 #### `protected virtual void ApplyFallingGravity()`
 
-Orchestrates gravity application based on character state, delegating to specialized
- gravity methods for parachute, quicksand, or normal conditions.
+Applies gravity based on character state. Skips gravity during chimney flips when
+ constrained or while climbing ladders. Applies specialized gravity for parachute
+ (17% when falling, 33% when rising, plus horizontal damping), quicksand, or normal
+ conditions.
 
 ---
 
@@ -2363,8 +2363,9 @@ Applies standard gravity with modifiers for fluid submersion and high-five boost
 <a id="position--physics-methods-applyquicksandgravity"></a>
 #### `protected virtual void ApplyQuicksandGravity()`
 
-Applies special gravity behavior in quicksand, clamping velocities and creating a
- floating effect with different sink rates for alive versus dead characters.
+Applies special gravity behavior in quicksand. Clamps Y velocity between -80 and 50,
+ then smoothly transitions velocity toward -2 units/sec for alive characters or -1
+ unit/sec for dead characters.
 
 ---
 
@@ -2743,9 +2744,10 @@ Detects if there's a wall at head height (Y position + 17 units) using raycastin
 <a id="position--physics-methods-jump"></a>
 #### `protected virtual void Jump(bool wallJump)`
 
-Handles all jump mechanics including wall jumps, grace jumping, and special surface
- interactions. Adjusts jump force based on surface type (barbed wire reduces to 80%,
- bouncy blocks increase to 190%) and inherits velocity from moving platforms.
+Handles all jump mechanics including wall jumps and special surface interactions.
+ Sets jump force to 80% when surrounded by barbed wire, 190% for bouncy blocks during
+ grace period, or normal jump force otherwise. Inherits velocity from moving
+ platforms. Wall jumps reset horizontal velocity and trigger climb animations.
 
 **Parameters:**
 - **bool wallJump**: If true, performs a wall jump with horizontal velocity reset and climb sound/animation.
@@ -3608,8 +3610,10 @@ Movement speed when in level editor noclip mode. Default value of 200 units per
 <a id="position--physics-fields-oldjumpforce"></a>
 #### `private float oldJumpForce = -1f`
 
-Unused field that was likely intended to store the original jump force during
- temporary modifications. Initialized to -1 but never used in implementation.
+Stores the original jump force value when temporarily modifying jump force for
+ attack moves. Initialized to -1. Set in UseAttackJumpForceForSeconds() and restored
+ in ResetToOriginalJumpForce(). The -1 value indicates no temporary modification is
+ active.
 
 ---
 
@@ -3985,8 +3989,8 @@ Handles downward air dash animation with specific sprite frames and timing.
 <a id="animation--sprite-systems-methods-animatechimneyflip"></a>
 #### `protected virtual void AnimateChimneyFlip()`
 
-Handles chimney flip animation sequence for wall-to-wall traversal between narrow
- spaces.
+Handles chimney flip animation, which is the animation that plays when you jump
+ towards a corner and go up and over it.
 
 ---
 
@@ -4009,8 +4013,9 @@ Handles animation for holding high-five gesture with proper timing and visual
 <a id="animation--sprite-systems-methods-animatehighfiverelease"></a>
 #### `protected virtual void AnimateHighFiveRelease()`
 
-Handles animation for releasing/completing high-five gesture with celebration
- effects.
+Handles animation for releasing/completing high-five gesture. Creates high five
+ effects when successfulHighFive is true at frame 4. Uses different frame rates based
+ on useNewHighFivingFrames flag.
 
 ---
 
@@ -4161,7 +4166,9 @@ Handles animation for throwing held objects like grenades or mooks. Sets throwin
 <a id="animation--sprite-systems-methods-animatezipline"></a>
 #### `protected virtual void AnimateZipline()`
 
-Handles zipline traversal animation with movement-based sprite selection and timing.
+Handles zipline traversal animation with movement-based sprite selection. Creates
+ blood particles for gut ziplines or grinding sparks for regular ziplines when
+ sliding. Deactivates gun during horizontal movement, activates it when stationary.
 
 ---
 
@@ -4231,20 +4238,20 @@ Gets the MeshRenderer component attached to this GameObject. Uses lazy
 <a id="animation--sprite-systems-fields-frozengunmaterial"></a>
 #### `protected Material _frozenGunMaterial`
 
-Cached material for frozen gun appearance. Currently not actively used in
- TestVanDammeAnim - the Freeze method creates materials directly. May be used by
- derived classes or reserved for optimization to avoid material creation during
- gameplay.
+Cached material for frozen gun appearance. Created on-demand in the Freeze method
+ when the character is frozen, using the frozen shader with ice-blue color values.
+ Applied to the gun sprite renderer to give the weapon a frozen visual effect
+ matching the character's frozen state.
 
 ---
 
 <a id="animation--sprite-systems-fields-frozenmaterial"></a>
 #### `protected Material _frozenMaterial`
 
-Cached material for frozen appearance. Currently not actively used in
- TestVanDammeAnim - the Freeze method creates materials directly. May be used by
- derived classes or reserved for optimization to avoid material creation during
- gameplay.
+Cached material for frozen appearance. Created on-demand in the Freeze method when
+ the character is frozen, using the "Unlit/Depth Cutout With Image - Frozen" shader
+ with ice-blue color values (0.094f, 0.388f, 0.718f). Applied to the character's
+ renderer to display the frozen visual effect.
 
 ---
 
@@ -5311,8 +5318,8 @@ Called when this hero kills another unit. Virtual method intended for override t
 #### `public float counter { get; set; }`
 
 Gets or sets the animation frame timing counter. This counter accumulates delta time
- and triggers the next animation frame when it exceeds the frameRate threshold
- (0.0334 seconds).
+ and triggers the next animation frame when it exceeds the frameRate threshold, which
+ varies based on the current animation.
 
 ---
 
@@ -6980,9 +6987,9 @@ Determines damage type when hitting doors. When true, sends DamageType.Crush to
 <a id="environmental-interaction-fields-canchimneyflip"></a>
 #### `public bool canChimneyFlip`
 
-Enables chimney flip ability - jumping between two close walls. When true, character
- can perform wall jumps in narrow vertical spaces. Provides advanced movement option
- for certain characters. Currently not actively used in the base implementation.
+Indicates whether character can perform chimney flip maneuver. Set by wall detection
+ logic when appropriate conditions are met. Used in ConstrainToWalls to trigger
+ chimney flip animations.
 
 ---
 
@@ -7314,10 +7321,11 @@ Plays burning/fire damage sound effect with randomized pitch. Lazy loads the sou
 <a id="audio-system-methods-playchestburstsound"></a>
 #### `public void PlayChestBurstSound(float pitch)`
 
-Plays alien chest burst sound effect at character position with specified pitch.
+Plays alien chest burst sound effect at character position. Note: The pitch
+ parameter is currently unused - sound always plays at 1.0f pitch.
 
 **Parameters:**
-- **float pitch**: Pitch modifier for the sound effect
+- **float pitch**: Pitch modifier for the sound effect (currently unused)
 
 ---
 
@@ -7374,8 +7382,8 @@ Plays a death gargle sound effect during character death. Uses pitch shift for
 <a id="audio-system-methods-playdeathsound"></a>
 #### `protected virtual void PlayDeathSound()`
 
-Plays death sound effects with volume adjusted based on sound availability. Reduces
- volume to 50% if no hit sounds are available.
+Plays death sound effects using hit sounds array. Volume is reduced to 50% when no
+ hit sounds are available (empty array).
 
 ---
 
@@ -7849,7 +7857,7 @@ Timestamp of the last laughter/taunt sound played. Used to prevent laughter soun
 #### `private float _lastResurectionSoundTime`
 
 Timestamp of the last resurrection sound played. Used to prevent resurrection sound
- spam by enforcing a minimum 1-second delay between plays. Ensures audio doesn't
+ spam by enforcing a minimum 2-second delay between plays. Ensures audio doesn't
  overlap during rapid revival attempts.
 
 ---
@@ -7965,11 +7973,11 @@ Attaches the character to a helicopter for level exit sequences. Adds the hero t
  positions them relative to the helicopter, and adjusts facing direction.
 
 **Parameters:**
-- **float ladderXPos**: The ladder X position reference
+- **float ladderXPos**: The ladder X position reference (unused)
 - **Helicopter helicopter**: The helicopter instance to attach to
 
 **Returns:**
-- `float`: Updated ladder X position after attachment
+- `float`: The helicopter's X position plus 13 units
 
 ---
 
@@ -8002,7 +8010,7 @@ Gets the unit currently being piloted by this character.
 #### `private void GrabHelicopterLadder()`
 
 Placeholder method for grabbing the helicopter ladder. Currently has no
- implementation but serves as a virtual method hook for derived classes.
+ implementation.
 
 ---
 
@@ -8215,7 +8223,8 @@ Reports the character's death type to the statistics system for analytics tracki
 #### `public override UnityStream PackState(UnityStream stream)`
 
 Serializes character state for network synchronization. Packs piloted unit, action
- state, and health. For heroes, also includes player number and hero type.
+ state, and health. For heroes, also includes player number, hero type, and piloted
+ unit again (serialized twice for heroes).
 
 **Parameters:**
 - **UnityStream stream**: The network stream to write data to
@@ -8336,9 +8345,10 @@ General purpose time counter field. Currently has no specific usage in
 <a id="helper--utility-fields-spawnfailsafetimer"></a>
 #### `private float _spawnFailSafeTimer`
 
-Network synchronization failsafe timer for spawn validation. Counts up for 2 seconds
- after spawning to detect position mismatches in multiplayer. If position remains at
- origin after timeout, triggers forced position sync to resolve spawn failures.
+Network synchronization failsafe timer for spawn validation. Initialized with random
+ value 0-0.5 seconds, then counts up. When reaching 1 second, checks if hero is too
+ far from the rightmost hero (>1.3x camera width). If so, teleports to rightmost
+ hero's position to resolve spawn failures.
 
 ---
 
@@ -8556,18 +8566,16 @@ RPC method that executes insemination recovery. Removes face hugger, resets
 <a id="alien-infection-system-fields-alienbursterprefab"></a>
 #### `public Unit alienBursterPrefab`
 
-Prefab reference for the alien creature that bursts from the unit's chest after
- insemination. Spawned when inseminatedCounter reaches its threshold, creating the
- dramatic chest-bursting death sequence. The spawned alien becomes an enemy unit.
+Unit prefab spawned when alien burst occurs from inseminated character.
 
 ---
 
 <a id="alien-infection-system-fields-inseminatedbylocalunit"></a>
 #### `private bool inseminatedByLocalUnit`
 
-Tracks whether the insemination was performed by a locally-controlled unit.
- Currently not actively used in the codebase. May have been intended for network
- synchronization or scoring purposes in the alien infection system.
+Tracks whether alien insemination occurred from local player's unit. Used for
+ network synchronization to ensure consistent alien spawn behavior across clients.
+ Determines whether local machine spawns the alien burster in BurstChest method.
 
 ---
 
@@ -8593,9 +8601,8 @@ Timer tracking the insemination process while a face hugger is attached. Increme
 <a id="alien-infection-system-fields-inseminationframe"></a>
 #### `protected int inseminationFrame`
 
-Frame counter for insemination animation or timing. Currently not actively used in
- the codebase. May have been intended for synchronizing insemination visual effects
- or for network replication of the infection state.
+Animation frame counter for alien face hugger attachment. Tracks animation
+ progression during insemination sequence.
 
 ---
 
@@ -8815,8 +8822,9 @@ Evaluates conditions for air dash availability and triggers dash if conditions a
 <a id="acid-coverage-system-methods-checkhighfive"></a>
 #### `protected virtual void CheckHighFive()`
 
-Checks for nearby characters available for high-five interactions and manages
- high-five initiation timing.
+Checks conditions for high-five interactions with nearby players. Validates
+ proximity and state requirements, triggering high-five boost when conditions are
+ met.
 
 ---
 
@@ -8831,8 +8839,9 @@ Covers TestVanDammeAnim in acid if not invulnerable and eligible. Sends RPC to a
 <a id="acid-coverage-system-methods-coverinacidrpc"></a>
 #### `protected virtual void CoverInAcidRPC()`
 
-RPC method that applies acid coverage effects. Changes materials, handles
- alien-specific reactions, and initiates acid damage systems.
+Network RPC method for acid coverage effects. Applies acid visual effects, excluding
+ Alien units entirely. Called remotely to synchronize acid state across network
+ players.
 
 ---
 
@@ -9087,8 +9096,9 @@ Indicates if the high-five speed boost is currently active. When true, character
 <a id="acid-coverage-system-fields-highfiveboostm"></a>
 #### `protected float highFiveBoostM = 1.4f`
 
-Speed multiplier applied during high-five boost. Default value of 1.4 provides a 40%
- speed increase. Applied by dividing movement calculations by this value.
+Movement speed multiplier during high-five boost state. Applied by multiplying delta
+ time calculations when boost is active, effectively increasing animation and
+ movement speed.
 
 ---
 
@@ -9277,8 +9287,9 @@ RPC method that executes the kick sequence. Shows kick bubble, starts kick routi
 <a id="kick-system-methods-showkickbubble"></a>
 #### `private void ShowKickBubble()`
 
-Creates and displays the kick player bubble UI above the character. Sets up bubble
- parenting and restarts bubble animation.
+Creates kick player bubble UI if it doesn't exist, positions it above character,
+ parents it to transform, and refreshes Y start position. If bubble already exists
+ but is hidden, restarts the bubble animation.
 
 ---
 

@@ -2283,9 +2283,9 @@ Creates extremely dark black smoke plume particles. Uses a pitch black variant w
 <a id="combat--damage-methods-createplumeparticle"></a>
 #### `public static void CreatePlumeParticle(float x, float y, float z, float force, float xI, float yI, float lifeM, float sizeM)`
 
-Creates standard gray smoke plume particles at z-depth 0. This is a convenience
+Creates standard dark gray smoke plume particles at z-depth 0. This is a convenience
  overload that calls the full version with default z positioning for standard smoke
- effects.
+ effects. The smoke plumes have flames mixed in.
 
 **Parameters:**
 - **float x**: The x-coordinate where the plume originates
@@ -2301,10 +2301,11 @@ Creates standard gray smoke plume particles at z-depth 0. This is a convenience
 <a id="combat--damage-methods-createplumeparticle"></a>
 #### `public static void CreatePlumeParticle(float x, float y, float z, float force, float xI, float yI, float lifeM, float sizeM)`
 
-Creates standard gray smoke plume particles with full control. Automatically selects
- between small and large plume variants based on size multiplier (threshold at 2).
- Randomly picks between two texture variations for each size category. Large plumes
- have their size halved for proper scaling.
+Creates standard dark gray smoke plume particles with full control. Automatically
+ selects between small and large plume variants based on size multiplier (threshold
+ at 2). Randomly picks between two texture variations for each size category. Large
+ plumes have their size halved for proper scaling. The smoke plumes have flames mixed
+ in.
 
 **Parameters:**
 - **float x**: The x-coordinate where the plume originates
@@ -2321,9 +2322,10 @@ Creates standard gray smoke plume particles with full control. Automatically sel
 <a id="combat--damage-methods-createplumes"></a>
 #### `public static void CreatePlumes(float x, float y, int count, float radius, float force, float xI, float yI)`
 
-Creates multiple smoke plume shrapnel effects in a circular pattern. Uses
+Creates multiple smoke plume effects in a circular pattern. Uses
  CreateShrapnelCircle internally to distribute smoke plumes evenly around the origin
- point, useful for large explosions or smoke grenades.
+ point, useful for large explosions or smoke grenades. The plumes look like dark gray
+ smoke with a bit of flames mixed in.
 
 **Parameters:**
 - **float x**: The x-coordinate of the plume origin

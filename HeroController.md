@@ -313,26 +313,31 @@
     - [characterReference](#inner-class-herodefinition-fields-characterreference)
     - [name](#inner-class-herodefinition-fields-name)
 - [Inner Class HeroSetupKeyPair](#inner-class-herosetupkeypair)
-  - [Methods](#inner-class-herosetupkeypair-methods)
-    - [GetPlayerNums](#inner-class-herosetupkeypair-methods-getplayernums)
   - [Fields](#inner-class-herosetupkeypair-fields)
-    - [_playersToDrop](#inner-class-herosetupkeypair-fields-playerstodrop)
     - [data](#inner-class-herosetupkeypair-fields-data)
-    - [deathmatchSpawnQueue](#inner-class-herosetupkeypair-fields-deathmatchspawnqueue)
     - [enumName](#inner-class-herosetupkeypair-fields-enumname)
-    - [heroAlreadyChosenTypes](#inner-class-herosetupkeypair-fields-heroalreadychosentypes)
-    - [heroList](#inner-class-herosetupkeypair-fields-herolist)
-    - [playerDeathOrder](#inner-class-herosetupkeypair-fields-playerdeathorder)
+- [Player Management Section](#player-management-section)
+  - [Methods](#player-management-section-methods)
+    - [GetPlayerNums](#player-management-section-methods-getplayernums)
+  - [Fields](#player-management-section-fields)
+    - [_playersToDrop](#player-management-section-fields-playerstodrop)
+    - [deathmatchSpawnQueue](#player-management-section-fields-deathmatchspawnqueue)
+    - [heroList](#player-management-section-fields-herolist)
+    - [playerDeathOrder](#player-management-section-fields-playerdeathorder)
+- [Player Status Section](#player-status-section)
+  - [Fields](#player-status-section-fields)
+    - [heroAlreadyChosenTypes](#player-status-section-fields-heroalreadychosentypes)
 - [Rescue System Section](#rescue-system-section)
   - [Fields](#rescue-system-section-fields)
     - [hiddenExplosives](#rescue-system-section-fields-hiddenexplosives)
     - [rescueBros](#rescue-system-section-fields-rescuebros)
 - [Camera System Section](#camera-system-section)
-  - [Methods](#camera-system-section-methods)
-    - [ConvertHeroArrayToIntArray](#camera-system-section-methods-convertheroarraytointarray)
-    - [ConvertIntArrayToHeroArray](#camera-system-section-methods-convertintarraytoheroarray)
   - [Fields](#camera-system-section-fields)
     - [extraFollowPositions](#camera-system-section-fields-extrafollowpositions)
+- [Serialization Section](#serialization-section)
+  - [Methods](#serialization-section-methods)
+    - [ConvertHeroArrayToIntArray](#serialization-section-methods-convertheroarraytointarray)
+    - [ConvertIntArrayToHeroArray](#serialization-section-methods-convertintarraytoheroarray)
 
 <a id="unity-lifecycle--setup"></a>
 ## Unity Lifecycle & Setup
@@ -3812,10 +3817,33 @@ Display name of the hero in the HeroDefinition data structure. Used for UI displ
 <a id="inner-class-herosetupkeypair"></a>
 ## Inner Class HeroSetupKeyPair
 
-<a id="inner-class-herosetupkeypair-methods"></a>
+<a id="inner-class-herosetupkeypair-fields"></a>
+### Fields
+
+<a id="inner-class-herosetupkeypair-fields-data"></a>
+#### `object data`
+
+The HeroDefinition data in the key-value pair structure. Contains the actual hero
+ configuration including name, prefab reference, and avatar material for the
+ associated HeroType.
+
+---
+
+<a id="inner-class-herosetupkeypair-fields-enumname"></a>
+#### `string enumName`
+
+The HeroType enum value in the key-value pair structure. Maps the enum to its
+ corresponding HeroDefinition data for serialization and configuration management.
+
+---
+
+<a id="player-management-section"></a>
+## Player Management Section
+
+<a id="player-management-section-methods"></a>
 ### Methods
 
-<a id="inner-class-herosetupkeypair-methods-getplayernums"></a>
+<a id="player-management-section-methods-getplayernums"></a>
 #### `public static List<int> GetPlayerNums(PID playerID)`
 
 Gets all player numbers associated with a specific player ID. Iterates through all 4
@@ -3830,10 +3858,10 @@ Gets all player numbers associated with a specific player ID. Iterates through a
 
 ---
 
-<a id="inner-class-herosetupkeypair-fields"></a>
+<a id="player-management-section-fields"></a>
 ### Fields
 
-<a id="inner-class-herosetupkeypair-fields-playerstodrop"></a>
+<a id="player-management-section-fields-playerstodrop"></a>
 #### `private static List<int> _playersToDrop = new List<int>()`
 
 Static list of player numbers flagged to be dropped from the game. Players are added
@@ -3842,16 +3870,7 @@ Static list of player numbers flagged to be dropped from the game. Players are a
 
 ---
 
-<a id="inner-class-herosetupkeypair-fields-data"></a>
-#### `object data`
-
-The HeroDefinition data in the key-value pair structure. Contains the actual hero
- configuration including name, prefab reference, and avatar material for the
- associated HeroType.
-
----
-
-<a id="inner-class-herosetupkeypair-fields-deathmatchspawnqueue"></a>
+<a id="player-management-section-fields-deathmatchspawnqueue"></a>
 #### `private List<int> deathmatchSpawnQueue = new List<int>()`
 
 Queue of player numbers waiting to spawn in deathmatch mode. When multiple players
@@ -3861,25 +3880,7 @@ Queue of player numbers waiting to spawn in deathmatch mode. When multiple playe
 
 ---
 
-<a id="inner-class-herosetupkeypair-fields-enumname"></a>
-#### `string enumName`
-
-The HeroType enum value in the key-value pair structure. Maps the enum to its
- corresponding HeroDefinition data for serialization and configuration management.
-
----
-
-<a id="inner-class-herosetupkeypair-fields-heroalreadychosentypes"></a>
-#### `protected static List<HeroType> heroAlreadyChosenTypes = new List<HeroType>()`
-
-Static list tracking which hero types have already been selected during the current
- game session. Used to prevent duplicate hero selection when spawning new characters,
- ensuring variety. The list is trimmed when it grows too large relative to active
- players.
-
----
-
-<a id="inner-class-herosetupkeypair-fields-herolist"></a>
+<a id="player-management-section-fields-herolist"></a>
 #### `public List<HeroController.HeroSetupKeyPair> heroList = new List<HeroController.HeroSetupKeyPair>()`
 
 Serializable list of hero setup data using the HeroSetupKeyPair inner class. This
@@ -3889,12 +3890,28 @@ Serializable list of hero setup data using the HeroSetupKeyPair inner class. Thi
 
 ---
 
-<a id="inner-class-herosetupkeypair-fields-playerdeathorder"></a>
+<a id="player-management-section-fields-playerdeathorder"></a>
 #### `public List<int> playerDeathOrder = new List<int>()`
 
 Tracks the order in which players died during the current game session. Used by the
  rescue system to determine which player should be revived when a rescue bro is
  collected. Earlier deaths get priority for revival. Synced across network.
+
+---
+
+<a id="player-status-section"></a>
+## Player Status Section
+
+<a id="player-status-section-fields"></a>
+### Fields
+
+<a id="player-status-section-fields-heroalreadychosentypes"></a>
+#### `protected static List<HeroType> heroAlreadyChosenTypes = new List<HeroType>()`
+
+Static list tracking which hero types have already been selected during the current
+ game session. Used to prevent duplicate hero selection when spawning new characters,
+ ensuring variety. The list is trimmed when it grows too large relative to active
+ players.
 
 ---
 
@@ -3925,10 +3942,25 @@ List of all active rescue bros in the current level. Rescue bros register themse
 <a id="camera-system-section"></a>
 ## Camera System Section
 
-<a id="camera-system-section-methods"></a>
+<a id="camera-system-section-fields"></a>
+### Fields
+
+<a id="camera-system-section-fields-extrafollowpositions"></a>
+#### `protected static List<Transform> extraFollowPositions = new List<Transform>()`
+
+Static list of additional transform positions for the camera to follow beyond player
+ characters. Objects can register via TryFollow and unregister via StopFollowing.
+ Camera system checks these positions when determining view bounds and focus area.
+
+---
+
+<a id="serialization-section"></a>
+## Serialization Section
+
+<a id="serialization-section-methods"></a>
 ### Methods
 
-<a id="camera-system-section-methods-convertheroarraytointarray"></a>
+<a id="serialization-section-methods-convertheroarraytointarray"></a>
 #### `public static int[] ConvertHeroArrayToIntArray(HeroType[] heroArray)`
 
 Converts an array of HeroType enums to an array of integers for serialization. Uses
@@ -3943,7 +3975,7 @@ Converts an array of HeroType enums to an array of integers for serialization. U
 
 ---
 
-<a id="camera-system-section-methods-convertintarraytoheroarray"></a>
+<a id="serialization-section-methods-convertintarraytoheroarray"></a>
 #### `public static HeroType[] ConvertIntArrayToHeroArray(int[] intArray)`
 
 Converts an array of integers back to an array of HeroType enums after
@@ -3956,17 +3988,5 @@ Converts an array of integers back to an array of HeroType enums after
 
 **Returns:**
 - `HeroType[]`: Array of HeroType enums restored from the integers.
-
----
-
-<a id="camera-system-section-fields"></a>
-### Fields
-
-<a id="camera-system-section-fields-extrafollowpositions"></a>
-#### `protected static List<Transform> extraFollowPositions = new List<Transform>()`
-
-Static list of additional transform positions for the camera to follow beyond player
- characters. Objects can register via TryFollow and unregister via StopFollowing.
- Camera system checks these positions when determining view bounds and focus area.
 
 ---
