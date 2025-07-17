@@ -267,7 +267,7 @@ Transitions from the main menu to the options menu. Deactivates the main menu,
 ---
 
 <a id="menu-navigation--state-methods-hideroutine"></a>
-#### `private IEnumerator HideRoutine(bool hideLogo = true)`
+#### `void HideRoutine()`
 
 Coroutine that animates hiding the menu with a scaling effect over 1 second. Scales
  both the menu and optionally the logo from normal size to an enlarged size based on
@@ -277,7 +277,7 @@ Coroutine that animates hiding the menu with a scaling effect over 1 second. Sca
 - **object hideLogo**: Whether to also hide and scale the logo GameObject.
 
 **Returns:**
-- `IEnumerator`: IEnumerator for coroutine execution.
+- IEnumerator for coroutine execution.
 
 ---
 
@@ -299,7 +299,7 @@ Shows the main menu by activating both the menu and logo GameObjects, then start
 ---
 
 <a id="menu-navigation--state-methods-showhidemenu"></a>
-#### `private void ShowHideMenu(IEnumerator showHideMethod)`
+#### `void ShowHideMenu()`
 
 Manages menu show/hide coroutines, stopping any existing coroutine before starting a
  new one to prevent animation conflicts.
@@ -625,7 +625,7 @@ Performs the visual transition to the multiplayer lobby by playing the starfield
 ---
 
 <a id="network--multiplayer-methods-trytogotolobby"></a>
-#### `private void TryToGoToLobby(MultiplayerPlayMode mode)`
+#### `void TryToGoToLobby()`
 
 Attempts to transition to the multiplayer lobby after checking the primary user's
  multiplayer status for the specified mode. Shows a "please wait" overlay during the

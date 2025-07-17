@@ -243,7 +243,7 @@ Initiates a fade transition to the next scene. Blocks input during the fade, set
  the transition.
 
 **Parameters:**
-- **string nextScene**: Optional scene name to load. If empty, uses the scene stored in GameState.sceneToLoad.
+- **string nextScene = ""**: Optional scene name to load. If empty, uses the scene stored in GameState.sceneToLoad.
 
 ---
 
@@ -267,7 +267,7 @@ Loads the specified level or scene, handling all necessary setup including netwo
  method for transitioning between game scenes.
 
 **Parameters:**
-- **string nextScene**: Optional scene name to load. If empty, uses the scene stored in GameState.sceneToLoad.
+- **string nextScene = ""**: Optional scene name to load. If empty, uses the scene stored in GameState.sceneToLoad.
 
 ---
 

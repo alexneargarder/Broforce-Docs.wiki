@@ -119,7 +119,7 @@ Gets a list of all currently unlocked heroes available for selection. Filters ou
  etc.) and optionally excludes heroes that haven't been played yet.
 
 **Parameters:**
-- **bool ignoreYetToBeSeenHeroes**: If true, excludes newly unlocked heroes that haven't been played yet.
+- **bool ignoreYetToBeSeenHeroes = false**: If true, excludes newly unlocked heroes that haven't been played yet.
 
 **Returns:**
 - `List<HeroType>`: A list of HeroType values representing all unlocked and available heroes.

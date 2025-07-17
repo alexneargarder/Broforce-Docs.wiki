@@ -800,14 +800,14 @@ Determines the visual trail style for this grenade. FireTrail creates spark
 ### Methods
 
 <a id="audio-system-methods-playdeathsound"></a>
-#### `protected virtual void PlayDeathSound(float v)`
+#### `protected virtual void PlayDeathSound()`
 
 Plays the grenade explosion sound effect at the default volume of 0.7.
 
 ---
 
 <a id="audio-system-methods-playdeathsound"></a>
-#### `protected virtual void PlayDeathSound(float v)`
+#### `void PlayDeathSound(float v)`
 
 Plays the grenade explosion sound effect at the specified volume level.
 

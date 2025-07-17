@@ -371,7 +371,7 @@ Applies self-damage when colliding with other mooks at high velocity. Deals 4 kn
 ---
 
 <a id="combat--damage-methods-death"></a>
-#### `public override void Death(float xI, float yI, DamageObject damage)`
+#### `public void Death()`
 
 Triggers immediate death with randomized minimal knockback and default damage. Plays
  death sound and applies standard death processing.
@@ -379,7 +379,7 @@ Triggers immediate death with randomized minimal knockback and default damage. P
 ---
 
 <a id="combat--damage-methods-death"></a>
-#### `public override void Death(float xI, float yI, DamageObject damage)`
+#### `void Death(float xI, float yI, DamageObject damage)`
 
 Processes mook death with knockback and damage information. Handles door
  unregistration, statistics notification, enemy death events, dead mook counter
@@ -447,7 +447,7 @@ Fires the mook's weapon projectile with muzzle flash effect. Sets gun animation
 ---
 
 <a id="combat--damage-methods-gib"></a>
-#### `public void Gib()`
+#### `void Gib(DamageType damageType, float xI, float yI)`
 
 Destroys the mook with gibbing effects and handles death notifications. Manages kill
  attribution, statistics, and door cleanup on gibbing. Ensures proper credit for
@@ -789,7 +789,7 @@ Constrains movement against fragile barriers unless the mook can pass through th
  alert.
 
 **Parameters:**
-- **out float xIT**: Reference to horizontal movement delta that will be constrained.
+- **ref float xIT**: Reference to horizontal movement delta that will be constrained.
 - **float radius**: Collision radius for barrier detection.
 
 ---
@@ -802,7 +802,7 @@ Constrains movement against mook-specific barriers only when burning or blind. U
  cause them to collide with these obstacles.
 
 **Parameters:**
-- **out float xIT**: Reference to horizontal movement delta that will be constrained.
+- **ref float xIT**: Reference to horizontal movement delta that will be constrained.
 - **float radius**: Collision radius for barrier detection.
 
 ---
@@ -1026,7 +1026,7 @@ Executes physics-based movement with high-velocity wall impact detection. If mov
 ---
 
 <a id="position--physics-methods-setposition"></a>
-#### `public override void SetPosition()`
+#### `void SetPosition(Vector3 pos)`
 
 Sets the mook's position with special handling for door-exiting state. Door-exiting
  mooks use rounded coordinates and fixed Z position of 14, while normal mooks use
@@ -1662,7 +1662,7 @@ The type classification of this mook, used to identify different enemy variants 
 ### Methods
 
 <a id="status-effects-methods-blind"></a>
-#### `public override void Blind()`
+#### `void Blind(float time)`
 
 Blinds the mook for specified duration, disorienting movement and combat. Updates
  blind timer to maximum of current and new duration, triggers AI blindness, sets
@@ -1708,7 +1708,7 @@ Checks if the mook is currently affected by blindness status effect.
 ---
 
 <a id="status-effects-methods-panic"></a>
-#### `public override void Panic(int direction, float time, bool forgetPlayer)`
+#### `public override void Panic(bool forgetPlayer)`
 
 Initiates panic state if not restrained or tumbling and not frozen. Attempts to
  trigger AI panic behavior and sets minimum 0.1 second blind time to ensure visual
@@ -1720,7 +1720,7 @@ Initiates panic state if not restrained or tumbling and not frozen. Attempts to
 ---
 
 <a id="status-effects-methods-panic"></a>
-#### `public override void Panic(int direction, float time, bool forgetPlayer)`
+#### `public override void Panic(float time, bool forgetPlayer)`
 
 Initiates timed panic state if not restrained or tumbling and not frozen. Attempts
  AI panic and sets blind time to maximum of current blind time or specified duration
@@ -1747,7 +1747,7 @@ Initiates directional timed panic if not restrained or tumbling and not frozen. 
 ---
 
 <a id="status-effects-methods-panicai"></a>
-#### `protected virtual bool PanicAI(int direction, bool forgetPlayer)`
+#### `protected virtual bool PanicAI(bool forgetPlayer)`
 
 Attempts to trigger AI panic state using current walk direction if alive, not
  tumbling/somersaulting, has AI controller, and not frozen. Returns true if panic was

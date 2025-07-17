@@ -221,9 +221,8 @@ Creates and initializes the player's HUD interface. Instantiates the PlayerHUD
 #### `private void Start()`
 
 Performs initial player setup after instantiation. Verifies network connection, sets
- initial lives based on game mode, requests player data from server if not host, and
- sets up perks. Handles special cases for hardcore mode, deathmatch, and procedural
- generation modes.
+ lives for specific game modes (ProcGen, DeathMatch, BroDown) and dropped out
+ scenarios, and requests player data from server if not host.
 
 ---
 
@@ -289,9 +288,8 @@ Adds one life to the player's life count. Only executes for the local player,
 
 Removes a life from the player based on the current game mode rules. In hardcore
  mode, moves the hero from available to dead list and may force level restart. In
- ProcGen mode, decrements global lives and may trigger level failure. In campaign
- mode, also clears any active flex powers. Updates lives differently for each game
- mode.
+ campaign mode, decrements Lives by 1 and clears any active flex powers if the player
+ has one. In all other game modes, simply decrements Lives by 1.
 
 ---
 
@@ -362,16 +360,16 @@ Retrieves input state for all control actions from the appropriate source. If us
  player.
 
 **Parameters:**
-- **out bool up**: Output parameter set to true if up direction is pressed.
-- **out bool down**: Output parameter set to true if down direction is pressed.
-- **out bool left**: Output parameter set to true if left direction is pressed.
-- **out bool right**: Output parameter set to true if right direction is pressed.
-- **out bool fire**: Output parameter set to true if fire button is pressed.
-- **out bool buttonJump**: Output parameter set to true if jump button is pressed.
-- **out bool special**: Output parameter set to true if special/grenade button is pressed.
-- **out bool highFive**: Output parameter set to true if high five button is pressed.
-- **out bool buttonGesture**: Output parameter set to true if gesture button is pressed.
-- **out bool sprint**: Output parameter set to true if sprint button is pressed.
+- **ref bool up**: Output parameter set to true if up direction is pressed.
+- **ref bool down**: Output parameter set to true if down direction is pressed.
+- **ref bool left**: Output parameter set to true if left direction is pressed.
+- **ref bool right**: Output parameter set to true if right direction is pressed.
+- **ref bool fire**: Output parameter set to true if fire button is pressed.
+- **ref bool buttonJump**: Output parameter set to true if jump button is pressed.
+- **ref bool special**: Output parameter set to true if special/grenade button is pressed.
+- **ref bool highFive**: Output parameter set to true if high five button is pressed.
+- **ref bool buttonGesture**: Output parameter set to true if gesture button is pressed.
+- **ref bool sprint**: Output parameter set to true if sprint button is pressed.
 
 ---
 
@@ -670,7 +668,7 @@ Prefab reference for the standard player HUD interface. Used as a template to
 ### Methods
 
 <a id="score--statistics-methods-reportgib"></a>
-#### `public void ReportGib(Unit gibbedUnit)`
+#### `public void ReportGib(KillData killData, DamageObject damageObject)`
 
 Reports when this player gibs (completely destroys) an enemy for perk triggering. If
  the character is alive, triggers the OnEnemyGibbed perk event with player inventory
@@ -710,27 +708,27 @@ Reports a kill made by this player's character for statistics and perk triggerin
 ---
 
 <a id="score--statistics-methods-triggerperkevent"></a>
-#### `public void TriggerPerkEvent(PerkTriggerController.PerkEvent eventType, TestVanDammeAnim bro, CheckPoint checkPoint)`
+#### `public void TriggerPerkEvent(PerkTriggerController.PerkEvent eventType, TestVanDammeAnim bro)`
 
 Triggers a perk event for this player with just the hero as context. Passes the
  event type, player's inventory items, and hero reference to the perk trigger
  controller. Used for hero-specific events like spawning, death, or ability usage.
 
 **Parameters:**
-- **PerkEvent eventType**: The type of perk event to trigger.
+- **PerkTriggerController.PerkEvent eventType**: The type of perk event to trigger.
 - **TestVanDammeAnim bro**: The hero character associated with this event.
 
 ---
 
 <a id="score--statistics-methods-triggerperkevent"></a>
-#### `public void TriggerPerkEvent(PerkTriggerController.PerkEvent eventType, TestVanDammeAnim bro, CheckPoint checkPoint)`
+#### `public void TriggerPerkEvent(PerkTriggerController.PerkEvent eventType, TestVanDammeAnim bro, Mook mook)`
 
 Triggers a perk event for this player with hero and mook context. Passes the event
  type, player's inventory items, hero, and mook references to the perk trigger
  controller. Used for combat events involving specific enemy interactions.
 
 **Parameters:**
-- **PerkEvent eventType**: The type of perk event to trigger.
+- **PerkTriggerController.PerkEvent eventType**: The type of perk event to trigger.
 - **TestVanDammeAnim bro**: The hero character associated with this event.
 - **Mook mook**: The mook (enemy) involved in this event.
 
@@ -745,7 +743,7 @@ Triggers a perk event for this player with hero and checkpoint context. Passes t
  checkpoints.
 
 **Parameters:**
-- **PerkEvent eventType**: The type of perk event to trigger.
+- **PerkTriggerController.PerkEvent eventType**: The type of perk event to trigger.
 - **TestVanDammeAnim bro**: The hero character associated with this event.
 - **CheckPoint checkPoint**: The checkpoint involved in this event.
 
@@ -804,11 +802,11 @@ Checks if the player has an active character in the game world. Returns true onl
 #### `public Vector3 GetCharacterPosition()`
 
 Gets the current position of the player's character. Returns the character's
- transform position if alive, otherwise returns the last known player follow
- position.
+ transform position if it exists, otherwise returns Vector3.zero. Special handling
+ for Snake Broskin's active grenade hologram and piloted units.
 
 **Returns:**
-- `Vector3`: The character's current position or last known position if dead.
+- `Vector3`: The character's current position or Vector3.zero if no character exists.
 
 ---
 
@@ -873,7 +871,7 @@ Checks if the player's character is currently invulnerable. Returns the invulner
 ---
 
 <a id="game-state--flow-methods-isnearbyactivatedcheckpoint"></a>
-#### `public bool IsNearbyActivatedCheckPoint(ref bool spawnViaAirdrop)`
+#### `public bool IsNearbyActivatedCheckPoint(ref Vector2 pos, ref bool spawnViaAirdrop)`
 
 Checks if the player's character is near an activated checkpoint and gets the
  checkpoint position. Delegates to Map.IsNearActivatedCheckPoint using the
@@ -881,8 +879,8 @@ Checks if the player's character is near an activated checkpoint and gets the
  found.
 
 **Parameters:**
-- **out Vector2 pos**: Output parameter that receives the checkpoint position if one is found nearby.
-- **out bool spawnViaAirdrop**: Output parameter that indicates if the checkpoint requires air drop spawning.
+- **ref Vector2 pos**: Output parameter that receives the checkpoint position if one is found nearby.
+- **ref bool spawnViaAirdrop**: Output parameter that indicates if the checkpoint requires air drop spawning.
 
 **Returns:**
 - `bool`: True if near an activated checkpoint, false otherwise.
@@ -897,7 +895,7 @@ Checks if the player's character is near an activated checkpoint without retriev
  the checkpoint position.
 
 **Parameters:**
-- **out bool spawnViaAirdrop**: Output parameter that indicates if the checkpoint requires air drop spawning.
+- **ref bool spawnViaAirdrop**: Output parameter that indicates if the checkpoint requires air drop spawning.
 
 **Returns:**
 - `bool`: True if near an activated checkpoint, false otherwise.
@@ -1104,7 +1102,7 @@ Adds a flex power pickup to the player's inventory. Flex powers are temporary
 
 **Parameters:**
 - **PickupType pickup**: The type of flex power pickup to add (e.g., FlexInvulnerability, FlexAirJump, FlexTeleport, FlexGoldenLight).
-- **bool forced**: If true, replaces any existing flex power. If false, only adds if no flex power is currently active.
+- **bool forced = true**: If true, replaces any existing flex power. If false, only adds if no flex power is currently active.
 
 ---
 
@@ -1164,7 +1162,7 @@ Sets a flex power to be automatically applied when the player respawns. Stores t
 
 **Parameters:**
 - **PickupType pickup**: The flex power pickup type to grant on respawn.
-- **bool respawnWithFlexPower**: Unused parameter in current implementation.
+- **bool respawnWithFlexPower = false**: Unused parameter in current implementation.
 
 ---
 
@@ -1180,7 +1178,7 @@ Gets the player's currently active flex power type. Retrieves the flex power fro
 ---
 
 <a id="character--hero-control-methods-hasflexpower"></a>
-#### `public bool HasFlexPower()`
+#### `void HasFlexPower(PickupType flexType)`
 
 Checks if the player currently has a specific type of flex power. Compares the
  player's current flex power in PlayerInventory against the specified type.
@@ -1189,7 +1187,7 @@ Checks if the player currently has a specific type of flex power. Compares the
 - **PickupType flexType**: The flex power type to check for.
 
 **Returns:**
-- `bool`: True if the player has the specified flex power type, false otherwise.
+- True if the player has the specified flex power type, false otherwise.
 
 ---
 
@@ -1253,7 +1251,7 @@ Initiates the respawn process for the player's hero. Sets awaitingHeroTypeFromSe
  that only executes for the local player.
 
 **Parameters:**
-- **bool swappingBro**: If true, indicates this is a hero swap rather than a death respawn.
+- **bool swappingBro = false**: If true, indicates this is a hero swap rather than a death respawn.
 
 ---
 
@@ -1292,7 +1290,7 @@ RPC method that sets the spawn position and state for a hero character. Applies 
 
 **Parameters:**
 - **TestVanDammeAnim bro**: The hero character being spawned.
-- **SpawnType spawnType**: The type of spawn scenario being used.
+- **Player.SpawnType spawnType**: The type of spawn scenario being used.
 - **bool spawnViaAirDrop**: Whether the hero should spawn with a parachute.
 - **Vector3 pos**: The world position where the hero should spawn.
 
@@ -1381,8 +1379,7 @@ The current hero character (TestVanDammeAnim) instance controlled by this player
 
 Private field storing a flex power type to be automatically granted when the player
  spawns a new hero. Set by ForceRespawnWithFlexPower and checked during
- InstantiateHero to apply the power immediately after spawning. Reset to
- PickupType.None after use.
+ InstantiateHero to apply the power immediately after spawning.
 
 ---
 

@@ -733,7 +733,7 @@ Checks if the block should be marked as destroyed based on its collider state or
  health is 0 or less, then calls DoEnabling to update the block's state.
 
 **Parameters:**
-- **Collider col**: Optional collider to check. If null, retrieves the collider from this GameObject.
+- **Collider col = null**: Optional collider to check. If null, retrieves the collider from this GameObject.
 
 ---
 
@@ -1192,7 +1192,7 @@ Initiates the collapse process for the block with a given chance. Handles networ
 ---
 
 <a id="block-state--query-methods-collapseforced"></a>
-#### `public virtual void CollapseForced(float xI, float yI, float chance)`
+#### `public virtual void CollapseForced()`
 
 Forces the block to collapse with default parameters. Convenience method that calls
  CollapseForced with zero forces and 100% collapse chance.
@@ -1200,7 +1200,7 @@ Forces the block to collapse with default parameters. Convenience method that ca
 ---
 
 <a id="block-state--query-methods-collapseforced"></a>
-#### `public virtual void CollapseForced(float xI, float yI, float chance)`
+#### `void CollapseForced(float xI, float yI, float chance)`
 
 Forces the block to collapse with specified parameters. Simply delegates to the
  standard Collapse method, used when collapse must happen regardless of normal
@@ -1429,7 +1429,7 @@ Sets the reference to the block positioned below this one in the grid. Used for
 ---
 
 <a id="attachment--support-methods-attachme"></a>
-#### `public void AttachMe(Doodad doodad)`
+#### `public override void AttachMe(Transform trans)`
 
 Attaches a transform's gameObject to this block's list of other attachments.
  Overrides the base class method to add the object to the otherAttachments list for
@@ -1441,7 +1441,7 @@ Attaches a transform's gameObject to this block's list of other attachments.
 ---
 
 <a id="attachment--support-methods-attachme"></a>
-#### `public void AttachMe(Doodad doodad)`
+#### `public void AttachMe(SlimeGroundCover slime)`
 
 Attaches a slime ground cover entity to this block. The slime is added to the
  block's slimeCover list for tracking and will be destroyed when the block is
@@ -1681,7 +1681,7 @@ Creates an edge piece positioned 6 units forward. Applies forced edge materials 
 ---
 
 <a id="visual--rendering-methods-addforegrounddecorationpiece"></a>
-#### `protected virtual BlockPiece AddForegroundDecorationPiece(BlockPiece[] prefabs, float zOffset)`
+#### `protected virtual BlockPiece AddForegroundDecorationPiece(BlockPiece[] prefabs)`
 
 Creates a foreground decoration piece positioned 3 units backward. Default wrapper
  that calls the overloaded version with -3f Z offset.
@@ -1711,7 +1711,7 @@ Creates a foreground decoration piece at a specified Z offset. Randomly selects 
 ---
 
 <a id="visual--rendering-methods-addforegroundpiece"></a>
-#### `protected BlockPiece AddForegroundPiece(BlockPiece[] prefabs, float zOffset)`
+#### `protected BlockPiece AddForegroundPiece(BlockPiece[] prefabs)`
 
 Creates a foreground decoration piece with a random Z offset between 1.94 and 2.0
  units forward. Wrapper method that calls AddForegroundPiece with calculated offset.
@@ -1753,7 +1753,7 @@ Adds a BlockPiece to the list of additional objects attached to this block. Thes
 ---
 
 <a id="visual--rendering-methods-bloody"></a>
-#### `public virtual void Bloody(Vector3 normal, BloodColor color)`
+#### `public virtual void Bloody(DirectionEnum direction, BloodColor color)`
 
 Applies blood spray visual effects to the block from a specific direction with the
  specified color. Calls the overloaded method with fully parameter set to false for
@@ -1766,7 +1766,7 @@ Applies blood spray visual effects to the block from a specific direction with t
 ---
 
 <a id="visual--rendering-methods-bloody"></a>
-#### `public virtual void Bloody(Vector3 normal, BloodColor color)`
+#### `public virtual void Bloody(DirectionEnum direction, BloodColor color, bool fully)`
 
 Applies blood spray visual effects to the block from a specific direction with
  control over full coverage. Handles activating blood spray GameObjects, updating
@@ -2081,7 +2081,7 @@ Creates visual effects when an alien block collapses, including green blood gush
 - **float _y**: The Y position where the effects should spawn.
 - **float xI**: The horizontal velocity influence for the effects.
 - **float yI**: The vertical velocity influence for the effects.
-- **bool createParticles**: Whether to create alien particle effects in addition to blood and slime (default true).
+- **bool createParticles = true**: Whether to create alien particle effects in addition to blood and slime (default true).
 
 ---
 
@@ -2722,7 +2722,7 @@ Particle spawner component for water or slime drip effects beneath the block.
 ### Methods
 
 <a id="environmental-interaction-methods-addslime"></a>
-#### `public virtual void AddSlime(int slimeAmount, DirectionEnum direction)`
+#### `public void AddSlime(SlimeGroundCover slime)`
 
 Adds a slime ground cover attachment to this block. The slime object is added to the
  internal slimeCover list but the base implementation doesn't perform any additional
@@ -2847,7 +2847,7 @@ Called continuously while a unit is standing on this block. Default implementati
 ---
 
 <a id="environmental-interaction-methods-stepon"></a>
-#### `public virtual void StepOn(Grenade grenade)`
+#### `public virtual void StepOn(TestVanDammeAnim unit)`
 
 Called when a unit steps on this block. Triggers visual effects on the block by
  calling SteppedOnEffects with no specific direction and zero spread.

@@ -247,7 +247,7 @@ Marks this satchel pack as being swallowed by another game object. Stores a
 ---
 
 <a id="special-abilities-methods-trysticktounit"></a>
-#### `public virtual void TryStickToUnit(Unit unit, bool _stickToDeadUnit = false)`
+#### `protected virtual void TryStickToUnit()`
 
 Attempts to stick the satchel pack to any living unit at its current position. Only
  executes if stickyToUnits is enabled, no unit is already stuck to, and this is the
@@ -257,7 +257,7 @@ Attempts to stick the satchel pack to any living unit at its current position. O
 ---
 
 <a id="special-abilities-methods-trysticktounit"></a>
-#### `public virtual void TryStickToUnit(Unit unit, bool _stickToDeadUnit = false)`
+#### `void TryStickToUnit(Unit unit, bool _stickToDeadUnit)`
 
 Attempts to stick the satchel pack to a specific unit with optional dead unit
  sticking. If successful, plays the stuck sound effect, calculates the local

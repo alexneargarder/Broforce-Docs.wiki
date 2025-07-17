@@ -497,7 +497,7 @@ Gets the secondary fire (special ability) upgrade level for a specific player.
 ---
 
 <a id="character-state--effects-methods-onebrousesteroids"></a>
-#### `public static void OneBroUseSteroids(int playerNum, float duration, bool timeSlowColors, bool highFiveSlowDown, float timeSlowDuration)`
+#### `public static void OneBroUseSteroids(int playerNum)`
 
 Activates steroid power-up for a single player with default settings. Applies
  networked steroid effect, Time Bro boost for 0.5 seconds, global time slow, and
@@ -564,7 +564,7 @@ Sets all heroes within a specified range of a position to invulnerable state. Ch
 - **float y**: Y coordinate of the center position.
 - **float range**: Radius of the effect area.
 - **float duration**: Duration in seconds for the invulnerability effect.
-- **bool showHalo**: Whether to display a visual halo effect on affected heroes.
+- **bool showHalo = false**: Whether to display a visual halo effect on affected heroes.
 
 ---
 
@@ -868,7 +868,7 @@ Detects if any controller is pressing the join game button (fire key). Excludes
  controllerNum reference with the pressing controller's ID.
 
 **Parameters:**
-- **out int controllerNum**: Output parameter that receives the controller number pressing fire.
+- **ref int controllerNum**: Output parameter that receives the controller number pressing fire.
 
 **Returns:**
 - `bool`: True if a valid controller pressed the join button; otherwise, false.
@@ -898,7 +898,7 @@ Gets the localized color name for a specific player number. Returns translated
  to "WHITE" for invalid player numbers.
 
 **Parameters:**
-- **string playerNum**: The player number to get color name for.
+- **int playerNum**: The player number to get color name for.
 
 **Returns:**
 - `string`: The localized color name string.
@@ -944,8 +944,8 @@ Determines the next hero type for a player based on game mode and availability.
 
 **Parameters:**
 - **int playerNum**: The player requesting a hero.
-- **System.Collections.Generic.List{HeroType} unlockedBros**: List of all unlocked hero types.
-- **System.Collections.Generic.List{HeroType} yetToBeSeenUnlockedHereos**: Heroes unlocked but not yet played.
+- **List<HeroType> unlockedBros**: List of all unlocked hero types.
+- **List<HeroType> yetToBeSeenUnlockedHereos**: Heroes unlocked but not yet played.
 - **bool ignoreYetToBeSeenHeroes**: Whether to skip unseen hero prioritization.
 
 **Returns:**
@@ -1955,7 +1955,7 @@ Updates the local death order array to match the authoritative version from the
 ### Methods
 
 <a id="player-detection-methods-canseeplayer"></a>
-#### `public static bool CanSeePlayer(float x, float y, float xRange, float yRange, ref int seenPlayerNum)`
+#### `public static bool CanSeePlayer(float x, float y, int xDirection, float xRange, float yRange, ref int seenPlayerNum)`
 
 Performs a line of sight check for players in a specific direction. Uses raycasting
  to ensure no obstacles block the view. Checks both players and their owned units
@@ -1967,7 +1967,7 @@ Performs a line of sight check for players in a specific direction. Uses raycast
 - **int xDirection**: Direction to check (-1 for left, 1 for right).
 - **float xRange**: Maximum horizontal distance for line of sight.
 - **float yRange**: Maximum vertical distance for line of sight.
-- **out int seenPlayerNum**: Output parameter for the player number if seen.
+- **ref int seenPlayerNum**: Output parameter for the player number if seen.
 
 **Returns:**
 - `bool`: True if a player is visible in the specified direction; otherwise, false.
@@ -1975,7 +1975,7 @@ Performs a line of sight check for players in a specific direction. Uses raycast
 ---
 
 <a id="player-detection-methods-canseeplayer"></a>
-#### `public static bool CanSeePlayer(float x, float y, float xRange, float yRange, ref int seenPlayerNum)`
+#### `public static bool CanSeePlayer(float x, float y, int xDirection, int yDirection, float xRange, float yRange, ref int seenPlayerNum)`
 
 Line of sight check with both X and Y direction constraints. Most restrictive
  visibility check that requires the target to be in the correct quadrant and have an
@@ -1988,7 +1988,7 @@ Line of sight check with both X and Y direction constraints. Most restrictive
 - **int yDirection**: Vertical direction (-1 for down, 1 for up).
 - **float xRange**: Maximum horizontal distance for line of sight.
 - **float yRange**: Maximum vertical distance for line of sight.
-- **out int seenPlayerNum**: Output parameter for the player number if seen.
+- **ref int seenPlayerNum**: Output parameter for the player number if seen.
 
 **Returns:**
 - `bool`: True if a player is visible in the specified quadrant; otherwise, false.
@@ -1996,7 +1996,7 @@ Line of sight check with both X and Y direction constraints. Most restrictive
 ---
 
 <a id="player-detection-methods-canseeplayer"></a>
-#### `public static bool CanSeePlayer(float x, float y, float xRange, float yRange, ref int seenPlayerNum)`
+#### `public static bool CanSeePlayer(int lookForPlayerNum, float x, float y)`
 
 Checks if a specific player is visible from a given position. Uses raycasting to
  verify line of sight is not blocked by terrain or obstacles. Considers stealth mode
@@ -2024,7 +2024,7 @@ Omnidirectional line of sight check for any player within range. Checks all livi
 - **float y**: Y coordinate to check from.
 - **float xRange**: Maximum horizontal distance for line of sight.
 - **float yRange**: Maximum vertical distance for line of sight.
-- **out int seenPlayerNum**: Output parameter for the nearest visible player number.
+- **ref int seenPlayerNum**: Output parameter for the nearest visible player number.
 
 **Returns:**
 - `bool`: True if any player is visible within range; otherwise, false.
@@ -2050,7 +2050,7 @@ Finds the truly nearest player using combined X and Y distance. More accurate th
 ---
 
 <a id="player-detection-methods-getnearestplayer"></a>
-#### `public static bool GetNearestPlayer(float x, float y, float xRange, float yRange, ref int currentNearest)`
+#### `public static int GetNearestPlayer(float x, float y, float xRange, float yRange)`
 
 Finds the nearest player within a specified rectangular range. Returns the player
  index of the closest player within the range or -1 if no players are found. Uses
@@ -2063,7 +2063,7 @@ Finds the nearest player within a specified rectangular range. Returns the playe
 - **float yRange**: Maximum vertical distance to search.
 
 **Returns:**
-- `bool`: Player index (0-3) of nearest player or -1 if none in range.
+- `int`: Player index (0-3) of nearest player or -1 if none in range.
 
 ---
 
@@ -2079,7 +2079,7 @@ Finds the nearest player within range and updates the current nearest reference.
 - **float y**: Y coordinate to search from.
 - **float xRange**: Maximum horizontal distance to search.
 - **float yRange**: Maximum vertical distance to search.
-- **out int currentNearest**: Reference to current nearest player, updated if closer found.
+- **ref int currentNearest**: Reference to current nearest player, updated if closer found.
 
 **Returns:**
 - `bool`: True if a closer player was found; otherwise, false.
@@ -2087,7 +2087,7 @@ Finds the nearest player within range and updates the current nearest reference.
 ---
 
 <a id="player-detection-methods-getnearestplayerpos"></a>
-#### `public static Vector3 GetNearestPlayerPos(float x, float y, ref int playerNum)`
+#### `public static Vector3 GetNearestPlayerPos(float x, float y)`
 
 Finds the position of the nearest living player to the specified coordinates.
  Returns the player's position as a Vector3 or a far-away position (1000, 1000, 0) if
@@ -2112,7 +2112,7 @@ Finds the position of the nearest living player and returns their player number.
 **Parameters:**
 - **float x**: X coordinate to search from.
 - **float y**: Y coordinate to search from.
-- **out int playerNum**: Output parameter for the nearest player's number.
+- **ref int playerNum**: Output parameter for the nearest player's number.
 
 **Returns:**
 - `Vector3`: Vector3 position of the nearest player or (1000, 1000, 0) if none found.
@@ -2120,15 +2120,15 @@ Finds the position of the nearest living player and returns their player number.
 ---
 
 <a id="player-detection-methods-getplayerpos"></a>
-#### `public static Vector3 GetPlayerPos(int playerNum)`
+#### `public static void GetPlayerPos(int playerNum, ref float xPos, ref float yPos)`
 
 Gets the position of a specific player through reference parameters. If the player
  doesn't exist or isn't alive, returns (-1000, -1000) as an invalid position marker.
 
 **Parameters:**
 - **int playerNum**: The player number to get position for.
-- **out float xPos**: Output parameter that receives the player's X position.
-- **out float yPos**: Output parameter that receives the player's Y position.
+- **ref float xPos**: Output parameter that receives the player's X position.
+- **ref float yPos**: Output parameter that receives the player's Y position.
 
 ---
 
@@ -2187,19 +2187,19 @@ Gets the player number of a random living player. Useful for AI that needs to ta
 ---
 
 <a id="player-detection-methods-getrandomplayerpos"></a>
-#### `public static Vector3 GetRandomPlayerPos()`
+#### `void GetRandomPlayerPos(ref float xPos, ref float yPos, ref int playerNum)`
 
 Gets the position of a random living player through reference parameters. Randomly
  selects from all alive players and returns their position and player number. Returns
  false if no players are alive.
 
 **Parameters:**
-- **out float xPos**: Output parameter for the selected player's X position.
-- **out float yPos**: Output parameter for the selected player's Y position.
-- **out int playerNum**: Output parameter for the selected player's number.
+- **ref float xPos**: Output parameter for the selected player's X position.
+- **ref float yPos**: Output parameter for the selected player's Y position.
+- **ref int playerNum**: Output parameter for the selected player's number.
 
 **Returns:**
-- `Vector3`: True if a living player was found; otherwise, false.
+- True if a living player was found; otherwise, false.
 
 ---
 
@@ -2235,7 +2235,7 @@ Checks if any player other than the specified player is within range. Used for c
 ---
 
 <a id="player-detection-methods-isplayernearby"></a>
-#### `public static bool IsPlayerNearby(int playerNum, float x, float y, ref float xRange, float yRange, ref float targetX, ref float targetY)`
+#### `public static bool IsPlayerNearby(float x, float y, float xRange, float yRange, ref float playerX, ref float playerY, ref int seenPlayer)`
 
 Checks if any player is within the specified range and returns their position.
  Updates reference parameters with the nearest player's coordinates and player
@@ -2246,9 +2246,9 @@ Checks if any player is within the specified range and returns their position.
 - **float y**: Y coordinate to check from.
 - **float xRange**: Horizontal detection range.
 - **float yRange**: Vertical detection range.
-- **out float playerX**: Output parameter for found player's X position.
-- **out float playerY**: Output parameter for found player's Y position.
-- **out int seenPlayer**: Output parameter for found player's number.
+- **ref float playerX**: Output parameter for found player's X position.
+- **ref float playerY**: Output parameter for found player's Y position.
+- **ref int seenPlayer**: Output parameter for found player's number.
 
 **Returns:**
 - `bool`: True if a player is found within range; otherwise, false.
@@ -2256,7 +2256,7 @@ Checks if any player is within the specified range and returns their position.
 ---
 
 <a id="player-detection-methods-isplayernearby"></a>
-#### `public static bool IsPlayerNearby(int playerNum, float x, float y, ref float xRange, float yRange, ref float targetX, ref float targetY)`
+#### `public static bool IsPlayerNearby(float x, float y, int xDirection, float xRange, float yRange, ref float playerX, ref float playerY, ref int seenPlayerNum)`
 
 Directional player detection that checks for players in a specific direction. Only
  detects players in the direction specified by xDirection parameter and returns their
@@ -2268,9 +2268,9 @@ Directional player detection that checks for players in a specific direction. On
 - **int xDirection**: Direction to check (-1 for left, 1 for right).
 - **float xRange**: Horizontal detection range in the specified direction.
 - **float yRange**: Vertical detection range.
-- **out float playerX**: Output parameter for found player's X position.
-- **out float playerY**: Output parameter for found player's Y position.
-- **out int seenPlayerNum**: Output parameter for found player's number.
+- **ref float playerX**: Output parameter for found player's X position.
+- **ref float playerY**: Output parameter for found player's Y position.
+- **ref int seenPlayerNum**: Output parameter for found player's number.
 
 **Returns:**
 - `bool`: True if a player is found in the specified direction; otherwise, false.
@@ -2278,7 +2278,7 @@ Directional player detection that checks for players in a specific direction. On
 ---
 
 <a id="player-detection-methods-isplayernearby"></a>
-#### `public static bool IsPlayerNearby(int playerNum, float x, float y, ref float xRange, float yRange, ref float targetX, ref float targetY)`
+#### `public static bool IsPlayerNearby(float x, float y, float xRange, float yRange)`
 
 Basic proximity check to determine if any player is within the specified rectangular
  range. Simple boolean check without returning player information.
@@ -2295,7 +2295,7 @@ Basic proximity check to determine if any player is within the specified rectang
 ---
 
 <a id="player-detection-methods-isplayernearby"></a>
-#### `public static bool IsPlayerNearby(int playerNum, float x, float y, ref float xRange, float yRange, ref float targetX, ref float targetY)`
+#### `public static bool IsPlayerNearby(float x, float y, int xDirection, float xRange, float yRange)`
 
 Directional proximity check that only detects players in the specified direction.
  Used for directional attacks, line of sight checks, and facing-dependent
@@ -2314,7 +2314,7 @@ Directional proximity check that only detects players in the specified direction
 ---
 
 <a id="player-detection-methods-isplayernearby"></a>
-#### `public static bool IsPlayerNearby(int playerNum, float x, float y, ref float xRange, float yRange, ref float targetX, ref float targetY)`
+#### `public static bool IsPlayerNearby(float x, float y, int xDirection, float xRange, float yRange, ref int seenPlayerNum)`
 
 Directional player detection that finds players in a specific direction and returns
  their player number. Only detects players whose position relative to the check point
@@ -2326,7 +2326,7 @@ Directional player detection that finds players in a specific direction and retu
 - **int xDirection**: Direction to check (-1 for left, 1 for right).
 - **float xRange**: Horizontal detection range in the specified direction.
 - **float yRange**: Vertical detection range.
-- **out int seenPlayerNum**: Output parameter for found player's number.
+- **ref int seenPlayerNum**: Output parameter for found player's number.
 
 **Returns:**
 - `bool`: True if a player is found in the specified direction; otherwise, false.
@@ -2334,21 +2334,21 @@ Directional player detection that finds players in a specific direction and retu
 ---
 
 <a id="player-detection-methods-isplayernearby"></a>
-#### `public static bool IsPlayerNearby(int playerNum, float x, float y, ref float xRange, float yRange, ref float targetX, ref float targetY)`
+#### `public static bool IsPlayerNearby(float x, float y, int xDirection, float xRange, float yRange, ref float playerX, ref float playerY, ref int seenPlayerNum)`
 
 Checks if a specific player is nearby in a given direction and returns their
  position. Updates the xRange parameter and target position references if the player
  is found within the directional constraints.
 
 **Parameters:**
-- **int playerNum**: The specific player number to check for.
+- **float playerNum**: The specific player number to check for.
 - **float x**: X coordinate to check from.
-- **float y**: Y coordinate to check from.
-- **int xDirection**: Direction to check (-1 for left, 1 for right).
-- **out float xRange**: Reference to horizontal range, updated based on player distance.
-- **float yRange**: Vertical detection range.
-- **out float targetX**: Output parameter for the player's X position if found.
-- **out float targetY**: Output parameter for the player's Y position if found.
+- **int y**: Y coordinate to check from.
+- **float xDirection**: Direction to check (-1 for left, 1 for right).
+- **float xRange**: Reference to horizontal range, updated based on player distance.
+- **ref float yRange**: Vertical detection range.
+- **ref float targetX**: Output parameter for the player's X position if found.
+- **ref int targetY**: Output parameter for the player's Y position if found.
 
 **Returns:**
 - `bool`: True if the specified player is found in range and direction; otherwise, false.
@@ -2356,7 +2356,7 @@ Checks if a specific player is nearby in a given direction and returns their
 ---
 
 <a id="player-detection-methods-isplayernearby"></a>
-#### `public static bool IsPlayerNearby(int playerNum, float x, float y, ref float xRange, float yRange, ref float targetX, ref float targetY)`
+#### `public static bool IsPlayerNearby(int playerNum, float x, float y, int xDirection, int yDirection, ref float xRange, float yRange, ref float targetX, ref float targetY)`
 
 Checks if a specific player is nearby with both X and Y direction constraints. Most
  restrictive proximity check that requires the player to be in the correct quadrant
@@ -2368,10 +2368,10 @@ Checks if a specific player is nearby with both X and Y direction constraints. M
 - **float y**: Y coordinate to check from.
 - **int xDirection**: Horizontal direction (-1 for left, 1 for right).
 - **int yDirection**: Vertical direction (-1 for down, 1 for up).
-- **out float xRange**: Reference to horizontal range, updated based on player distance.
+- **ref float xRange**: Reference to horizontal range, updated based on player distance.
 - **float yRange**: Vertical detection range.
-- **out float targetX**: Output parameter for the player's X position if found.
-- **out float targetY**: Output parameter for the player's Y position if found.
+- **ref float targetX**: Output parameter for the player's X position if found.
+- **ref float targetY**: Output parameter for the player's Y position if found.
 
 **Returns:**
 - `bool`: True if the player is found in the specified quadrant; otherwise, false.
@@ -2379,20 +2379,20 @@ Checks if a specific player is nearby with both X and Y direction constraints. M
 ---
 
 <a id="player-detection-methods-isplayernearby"></a>
-#### `public static bool IsPlayerNearby(int playerNum, float x, float y, ref float xRange, float yRange, ref float targetX, ref float targetY)`
+#### `public static bool IsPlayerNearby(float x, float y, float xRange, float yRange, ref float playerX, ref float playerY, ref int seenPlayer)`
 
 Checks if a specific player is within range without direction constraints. Updates
  the xRange parameter and returns the player's position through reference parameters
  if found.
 
 **Parameters:**
-- **int playerNum**: The specific player number to check for.
+- **float playerNum**: The specific player number to check for.
 - **float x**: X coordinate to check from.
 - **float y**: Y coordinate to check from.
-- **out float xRange**: Reference to horizontal range, updated based on player distance.
-- **float yRange**: Vertical detection range.
-- **out float targetX**: Output parameter for the player's X position if found.
-- **out float targetY**: Output parameter for the player's Y position if found.
+- **float xRange**: Reference to horizontal range, updated based on player distance.
+- **ref float yRange**: Vertical detection range.
+- **ref float targetX**: Output parameter for the player's X position if found.
+- **ref int targetY**: Output parameter for the player's Y position if found.
 
 **Returns:**
 - `bool`: True if the specified player is within range; otherwise, false.
@@ -2400,7 +2400,7 @@ Checks if a specific player is within range without direction constraints. Updat
 ---
 
 <a id="player-detection-methods-isplayerthisway"></a>
-#### `public static bool IsPlayerThisWay(float x, float y, int xDirection, ref int seenPlayerNum)`
+#### `public static bool IsPlayerThisWay(int playerNum, float x, float y, int xDirection)`
 
 Checks if a specific player is positioned in the given direction from a point. Used
  for directional AI decisions and determining relative player positions.
@@ -2417,7 +2417,7 @@ Checks if a specific player is positioned in the given direction from a point. U
 ---
 
 <a id="player-detection-methods-isplayerthisway"></a>
-#### `public static bool IsPlayerThisWay(float x, float y, int xDirection, ref int seenPlayerNum)`
+#### `public static bool IsPlayerThisWay(float x, float y, int xDirection)`
 
 Checks if any player is positioned in the given direction from a point. Searches all
  playing players to find if any are in the specified direction. Used for AI
@@ -2434,17 +2434,17 @@ Checks if any player is positioned in the given direction from a point. Searches
 ---
 
 <a id="player-detection-methods-isplayerthisway"></a>
-#### `public static bool IsPlayerThisWay(float x, float y, int xDirection, ref int seenPlayerNum)`
+#### `public static bool IsPlayerThisWay(int playerNum, float x, float y, int xDirection)`
 
 Checks if any player is in the given direction and returns the nearest one. Finds
  the closest player in the specified direction based on absolute X distance and
  updates the seenPlayerNum reference with their index.
 
 **Parameters:**
-- **float x**: X coordinate to check from.
+- **int x**: X coordinate to check from.
 - **float y**: Y coordinate to check from.
-- **int xDirection**: Direction to check (-1 for left, 1 for right).
-- **out int seenPlayerNum**: Output parameter for the nearest player's number in that direction.
+- **float xDirection**: Direction to check (-1 for left, 1 for right).
+- **int seenPlayerNum**: Output parameter for the nearest player's number in that direction.
 
 **Returns:**
 - `bool`: True if a player is found in the direction; otherwise, false.
@@ -3046,8 +3046,8 @@ Checks if any player is near an activated checkpoint and returns the checkpoint
  checkpoint. Used for respawn location determination.
 
 **Parameters:**
-- **out Vector2 pos**: Reference parameter that receives the checkpoint position if found.
-- **out bool spawnViaAirdrop**: Reference parameter that indicates if spawn should be via airdrop.
+- **ref Vector2 pos**: Reference parameter that receives the checkpoint position if found.
+- **ref bool spawnViaAirdrop**: Reference parameter that indicates if spawn should be via airdrop.
 
 **Returns:**
 - `bool`: True if a player is near an activated checkpoint; otherwise, false.
@@ -3235,10 +3235,10 @@ Adds a position to the camera view extents calculation. Updates the minimum and
 
 **Parameters:**
 - **Vector3 pos**: The position to include in the extents.
-- **out float minX**: Reference to minimum X bound, updated if pos.x is smaller.
-- **out float maxX**: Reference to maximum X bound, updated if pos.x is larger.
-- **out float minY**: Reference to minimum Y bound, updated if pos.y is smaller.
-- **out float maxY**: Reference to maximum Y bound, updated if pos.y is larger.
+- **ref float minX**: Reference to minimum X bound, updated if pos.x is smaller.
+- **ref float maxX**: Reference to maximum X bound, updated if pos.x is larger.
+- **ref float minY**: Reference to minimum Y bound, updated if pos.y is smaller.
+- **ref float maxY**: Reference to maximum Y bound, updated if pos.y is larger.
 
 ---
 
@@ -3255,7 +3255,7 @@ Determines if a position can be followed by the camera while keeping it within
 - **float maxX**: Current maximum X bound of the camera.
 - **float minY**: Current minimum Y bound of the camera.
 - **float maxY**: Current maximum Y bound of the camera.
-- **float requiredBuffer**: Buffer distance from screen edges (default 24).
+- **float requiredBuffer = 24f**: Buffer distance from screen edges (default 24).
 
 **Returns:**
 - `bool`: True if the position can be followed within bounds; otherwise, false.
@@ -3284,7 +3284,7 @@ Calculates the optimal camera follow position based on all active players, extra
  in view. Updates the position parameter by reference.
 
 **Parameters:**
-- **out Vector3 pos**: Reference parameter that receives the calculated follow position.
+- **ref Vector3 pos**: Reference parameter that receives the calculated follow position.
 
 **Returns:**
 - `bool`: True if a valid follow position was calculated; otherwise, false.

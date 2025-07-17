@@ -129,7 +129,7 @@ Spawns a grenade across the network for multiplayer synchronization. Creates the
 - **float xI**: The initial X velocity of the grenade.
 - **float yI**: The initial Y velocity of the grenade.
 - **int playerNum**: The player number who owns this grenade.
-- **float lifeM**: Life multiplier for the grenade. Values less than 1 reduce the grenade's fuse time.
+- **float lifeM = 1f**: Life multiplier for the grenade. Values less than 1 reduce the grenade's fuse time.
 
 **Returns:**
 - `Grenade`: The spawned Grenade instance.
@@ -182,7 +182,7 @@ Spawns a laser beam across the network for multiplayer synchronization. Can targ
 ---
 
 <a id="projectile-spawning-methods-spawnprojectilelocally"></a>
-#### `public static Projectile SpawnProjectileLocally(Projectile prefab, MonoBehaviour FiredBy, float x, float y, float xI, float yI, bool synced, int playerNum, bool AddTemporaryPlayerTarget, bool executeImmediately, float _zOffset)`
+#### `public static Projectile SpawnProjectileLocally(Projectile projectilePrefab, MonoBehaviour FiredBy, float x, float y, float xI, float yI, int playerNum)`
 
 Spawns a projectile locally without network synchronization. This is the simplest
  overload for local projectile creation.
@@ -202,7 +202,7 @@ Spawns a projectile locally without network synchronization. This is the simples
 ---
 
 <a id="projectile-spawning-methods-spawnprojectilelocally"></a>
-#### `public static Projectile SpawnProjectileLocally(Projectile prefab, MonoBehaviour FiredBy, float x, float y, float xI, float yI, bool synced, int playerNum, bool AddTemporaryPlayerTarget, bool executeImmediately, float _zOffset)`
+#### `public static Projectile SpawnProjectileLocally(Projectile prefab, MonoBehaviour FiredBy, float x, float y, float xI, float yI, int playerNum, bool AddTemporaryPlayerTarget, float _zOffset)`
 
 Spawns a projectile locally with additional z-offset control. The
  AddTemporaryPlayerTarget parameter appears to be unused in this overload.
@@ -304,9 +304,9 @@ Checks if a position is within any registered return zone. If found, updates the
 **Parameters:**
 - **float x**: The X position to check.
 - **float y**: The Y position to check.
-- **out int playerNum**: The current player number of the projectile. Updated to the zone's player number if a zone is found.
-- **out ProjectileReturnZone returnZone**: Output parameter that receives the ProjectileReturnZone if one is found at the position.
-- **out MonoBehaviour zoneFiredBy**: Output parameter that receives the MonoBehaviour that created the return zone.
+- **ref int playerNum**: The current player number of the projectile. Updated to the zone's player number if a zone is found.
+- **ref ProjectileReturnZone returnZone**: Output parameter that receives the ProjectileReturnZone if one is found at the position.
+- **ref MonoBehaviour zoneFiredBy**: Output parameter that receives the MonoBehaviour that created the return zone.
 
 **Returns:**
 - `bool`: True if a return zone was found at the position, false otherwise.

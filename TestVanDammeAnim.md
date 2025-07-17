@@ -1144,8 +1144,8 @@ Handles special plasma/vaporization death effects when plasma damage is 1 or
  Returns true if plasma death occurred.
 
 **Parameters:**
-- **out float xGibI**: Reference to horizontal gib velocity, modified for plasma deaths
-- **out float yGibI**: Reference to vertical gib velocity, modified for plasma deaths
+- **ref float xGibI**: Reference to horizontal gib velocity, modified for plasma deaths
+- **ref float yGibI**: Reference to vertical gib velocity, modified for plasma deaths
 
 **Returns:**
 - `bool`: True if plasma death effects were triggered, false otherwise
@@ -1211,8 +1211,8 @@ Handles bounce damage differently based on whether the unit is a player or enemy
  the damage type to Crush.
 
 **Parameters:**
-- **out DamageType damageType**: Reference to the damage type, may be changed to Crush
-- **out int damage**: Reference to the damage amount, set to 0 for players in non-competitive modes
+- **ref DamageType damageType**: Reference to the damage type, may be changed to Crush
+- **ref int damage**: Reference to the damage amount, set to 0 for players in non-competitive modes
 
 ---
 
@@ -2533,7 +2533,7 @@ Limits vertical velocity during wall dragging to control sliding speed. Prevents
  upward movement and clamps minimum falling speed to -40 units.
 
 **Parameters:**
-- **out float yIT**: Reference to vertical velocity to be clamped
+- **ref float yIT**: Reference to vertical velocity to be clamped
 
 ---
 
@@ -2639,7 +2639,7 @@ Virtual method called when character collides with right wall. Empty implementat
 ---
 
 <a id="position--physics-methods-isgroundbelow"></a>
-#### `protected bool IsGroundBelow(float maxDistance)`
+#### `protected bool IsGroundBelow()`
 
 Simple ground detection with fixed 5-unit range using two raycasts from left and
  right foot positions.
@@ -2650,7 +2650,7 @@ Simple ground detection with fixed 5-unit range using two raycasts from left and
 ---
 
 <a id="position--physics-methods-isgroundbelow"></a>
-#### `protected bool IsGroundBelow(float maxDistance)`
+#### `void IsGroundBelow(float maxDistance)`
 
 Parameterized ground detection with variable range using two raycasts from foot
  positions.
@@ -2659,7 +2659,7 @@ Parameterized ground detection with variable range using two raycasts from foot
 - **float maxDistance**: Maximum distance to check for ground below the character.
 
 **Returns:**
-- `bool`: True if either foot detects ground within the specified distance.
+- True if either foot detects ground within the specified distance.
 
 ---
 
@@ -2918,7 +2918,7 @@ Changes the character's action state to jumping with health validation. Normal m
  using special ability.
 
 **Parameters:**
-- **bool forced**: If true, bypasses the check for already being in jump state (but still requires health > 0).
+- **bool forced = false**: If true, bypasses the check for already being in jump state (but still requires health > 0).
 
 ---
 
@@ -4640,7 +4640,7 @@ Sets the visual appearance when the character is frozen. Deactivates the gun spr
 ---
 
 <a id="character-state--effects-methods-blind"></a>
-#### `public override void Blind()`
+#### `void Blind(float time)`
 
 Stuns the character for a specified duration, applying a blindness effect that
  prevents all actions. In DeathMatch mode, heroes receive a 70% reduction in stun
@@ -4742,15 +4742,15 @@ Copies control inputs from one unit to another, primarily used for zombie contro
 
 **Parameters:**
 - **TestVanDammeAnim zombie**: The source unit to copy inputs from
-- **out float zombieDelay**: Delay timer reference (not modified by this method)
-- **out bool up**: Up input state to set
-- **out bool down**: Down input state to set
-- **out bool left**: Left input state to set
-- **out bool right**: Right input state to set
-- **out bool fire**: Fire input state to set
-- **out bool buttonJump**: Jump input state to set
-- **out bool special**: Special input state to set
-- **out bool highFive**: High-five input state to set
+- **ref float zombieDelay**: Delay timer reference (not modified by this method)
+- **ref bool up**: Up input state to set
+- **ref bool down**: Down input state to set
+- **ref bool left**: Left input state to set
+- **ref bool right**: Right input state to set
+- **ref bool fire**: Fire input state to set
+- **ref bool buttonJump**: Jump input state to set
+- **ref bool special**: Special input state to set
+- **ref bool highFive**: High-five input state to set
 
 ---
 
@@ -4997,7 +4997,7 @@ Restarts the player protection bubble display with default settings. Uses player
 ---
 
 <a id="character-state--effects-methods-restartbubble"></a>
-#### `protected virtual void RestartBubble()`
+#### `void RestartBubble(float time)`
 
 Restarts the player protection bubble with a specified duration timer. Only
  functions in campaign mode and checks HUD visibility and chat state before
@@ -5101,8 +5101,8 @@ Makes the character invulnerable to damage for the specified duration. Can
 
 **Parameters:**
 - **float time**: Duration of invulnerability in seconds
-- **bool restartBubble**: Whether to show the protection bubble (default true)
-- **bool showHalo**: Whether to show a halo effect (default false)
+- **bool restartBubble = true**: Whether to show the protection bubble (default true)
+- **bool showHalo = false**: Whether to show a halo effect (default false)
 
 ---
 
@@ -5197,7 +5197,7 @@ Stops the player protection bubble display for the specific player number (0-3).
 ---
 
 <a id="character-state--effects-methods-stun"></a>
-#### `public override void Stun(float time)`
+#### `public override void Stun()`
 
 Applies a stun effect with default duration of 0.33 seconds. Calls the overloaded
  Stun method with the default time value.
@@ -5205,7 +5205,7 @@ Applies a stun effect with default duration of 0.33 seconds. Calls the overloade
 ---
 
 <a id="character-state--effects-methods-stun"></a>
-#### `public override void Stun(float time)`
+#### `void Stun(float time)`
 
 Applies a stun effect for the specified duration. Stops character movement, sets
  stun timer, resets blind counter if negative, and calculates vocal delay for stun
@@ -6082,7 +6082,7 @@ Handles the high-five/melee button press with complex interaction priority logic
  players. Prioritizes interactions based on game mode, proximity, and current state.
 
 **Parameters:**
-- **bool forceHighFive**: Forces a high-five attempt regardless of other potential interactions
+- **bool forceHighFive = false**: Forces a high-five attempt regardless of other potential interactions
 
 ---
 
@@ -6583,7 +6583,7 @@ Comprehensive trap detection system. Checks for acid pools, barbed wire, spikes,
  hazards.
 
 **Parameters:**
-- **float yIT**: Y velocity reference that may be modified by trap interactions
+- **ref float yIT**: Y velocity reference that may be modified by trap interactions
 
 ---
 
@@ -6602,7 +6602,7 @@ Handles collision detection with ceilings and manages chimney flip mechanics whe
  the character hits walls and ceilings simultaneously.
 
 **Parameters:**
-- **out float yIT**: Reference to the vertical movement delta that will be constrained.
+- **ref float yIT**: Reference to the vertical movement delta that will be constrained.
 
 **Returns:**
 - `bool`: True if a ceiling constraint was applied; otherwise, false.
@@ -6616,7 +6616,7 @@ Constrains the character's vertical movement to prevent falling through the floo
  handling landing transitions and ground snapping.
 
 **Parameters:**
-- **out float yIT**: Reference to the vertical movement delta that will be constrained.
+- **ref float yIT**: Reference to the vertical movement delta that will be constrained.
 
 **Returns:**
 - `bool`: True if the character was constrained to the floor; otherwise, false.
@@ -6631,7 +6631,7 @@ Handles collision and destruction of fragile barriers like doors and glass. Send
  points, and handles special door opening mechanics for living players.
 
 **Parameters:**
-- **out float xIT**: Reference to horizontal velocity, may be modified if constrained by barrier
+- **ref float xIT**: Reference to horizontal velocity, may be modified if constrained by barrier
 - **float radius**: The collision detection radius
 
 ---
@@ -6643,7 +6643,7 @@ Prevents movement through enemy barriers while allowing friendly units to pass. 
  player numbers to determine if a barrier should block movement.
 
 **Parameters:**
-- **out float xIT**: Reference to horizontal velocity, set to 0 if blocked by enemy barrier
+- **ref float xIT**: Reference to horizontal velocity, set to 0 if blocked by enemy barrier
 - **float radius**: The collision detection radius
 
 ---
@@ -6658,8 +6658,8 @@ Complex wall collision detection and constraint system that prevents the charact
  pushing.
 
 **Parameters:**
-- **out float yIT**: Reference to vertical velocity, modified if wall climbing or dragging occurs
-- **out float xIT**: Reference to horizontal velocity, modified if movement is constrained by walls
+- **ref float yIT**: Reference to vertical velocity, modified if wall climbing or dragging occurs
+- **ref float xIT**: Reference to horizontal velocity, modified if movement is constrained by walls
 
 **Returns:**
 - `bool`: True if the character was constrained by a wall, false otherwise
@@ -6723,7 +6723,7 @@ Comprehensive victory zone detection that checks if the character has reached th
  completion.
 
 **Parameters:**
-- **out float ladderXPos**: Reference to ladder X position, modified if attaching to helicopter
+- **ref float ladderXPos**: Reference to ladder X position, modified if attaching to helicopter
 
 **Returns:**
 - `bool`: True if the character is in the finish/victory zone
@@ -6731,13 +6731,13 @@ Comprehensive victory zone detection that checks if the character has reached th
 ---
 
 <a id="environmental-interaction-methods-isoverladder"></a>
-#### `protected virtual bool IsOverLadder(float xOffset, ref float ladderXPos)`
+#### `protected virtual bool IsOverLadder(ref float ladderXPos)`
 
 Checks if the character is positioned over a ladder. Resets jump-related timers and
  manages ladder block notifications when on a ladder.
 
 **Parameters:**
-- **out float ladderXPos**: Outputs the X position of the detected ladder
+- **ref float ladderXPos**: Outputs the X position of the detected ladder
 
 **Returns:**
 - `bool`: True if positioned over a ladder
@@ -6753,7 +6753,7 @@ Checks if the character is over a ladder with a horizontal offset. Handles ladde
 
 **Parameters:**
 - **float xOffset**: Horizontal offset for ladder detection
-- **out float ladderXPos**: Outputs the X position of the detected ladder
+- **ref float ladderXPos**: Outputs the X position of the detected ladder
 
 **Returns:**
 - `bool`: True if a ladder is detected at the offset position
@@ -7234,7 +7234,7 @@ Checks if character can play laughter sounds based on available sound assets.
 Plays secondary attack sound effect for special combat actions.
 
 **Parameters:**
-- **float volume**: Volume level for the sound effect (default 0.35)
+- **float volume = 0.35f**: Volume level for the sound effect (default 0.35)
 
 ---
 
@@ -7244,7 +7244,7 @@ Plays secondary attack sound effect for special combat actions.
 Plays tertiary attack sound effect for advanced combat actions.
 
 **Parameters:**
-- **float volume**: Volume level for the sound effect (default 1.0)
+- **float volume = 1f**: Volume level for the sound effect (default 1.0)
 
 ---
 
@@ -7254,20 +7254,20 @@ Plays tertiary attack sound effect for advanced combat actions.
 Plays quaternary attack sound effect with custom volume and pitch settings.
 
 **Parameters:**
-- **float volume**: Volume level for the sound effect (default 1.0)
-- **float pitch**: Base pitch modifier (default 0.9)
+- **float volume = 1f**: Volume level for the sound effect (default 1.0)
+- **float pitch = 0.9f**: Base pitch modifier (default 0.9)
 
 ---
 
 <a id="audio-system-methods-playattacksound"></a>
-#### `protected virtual void PlayAttackSound(float v)`
+#### `protected virtual void PlayAttackSound()`
 
 Plays primary attack sound effect with default volume (0.3).
 
 ---
 
 <a id="audio-system-methods-playattacksound"></a>
-#### `protected virtual void PlayAttackSound(float v)`
+#### `void PlayAttackSound(float v)`
 
 Plays primary attack sound effect with specified volume.
 
@@ -7402,8 +7402,8 @@ Plays dizzy/stunned sound effect with pitch randomization in ±0.05 range plus
  character-specific pitch shift for natural variation.
 
 **Parameters:**
-- **float volume**: Volume level for the sound effect (default 0.33)
-- **float pitch**: Base pitch value with ±0.05 random variation applied (default 1.0)
+- **float volume = 0.33f**: Volume level for the sound effect (default 0.33)
+- **float pitch = 1f**: Base pitch value with ±0.05 random variation applied (default 1.0)
 
 **Returns:**
 - `AudioSource`: AudioSource component playing the sound
@@ -7418,7 +7418,7 @@ Plays sound effect for exiting a ladder (reuses jump sound).
 ---
 
 <a id="audio-system-methods-playfalldamagesound"></a>
-#### `protected virtual void PlayFallDamageSound(float v)`
+#### `protected virtual void PlayFallDamageSound()`
 
 Plays a fall damage impact sound effect. Convenience method that calls the
  overloaded version with 0.4 volume.
@@ -7426,7 +7426,7 @@ Plays a fall damage impact sound effect. Convenience method that calls the
 ---
 
 <a id="audio-system-methods-playfalldamagesound"></a>
-#### `protected virtual void PlayFallDamageSound(float v)`
+#### `void PlayFallDamageSound(float v)`
 
 Plays a fall damage impact sound effect with specified volume. Used when the
  character takes damage from falling.
@@ -7443,7 +7443,7 @@ Plays a falling or air movement sound effect. Returns the AudioSource to allow
  external manipulation of the playing sound.
 
 **Parameters:**
-- **float v**: Volume for the sound effect (default 0.3)
+- **float v = 0.3f**: Volume for the sound effect (default 0.3)
 
 **Returns:**
 - `AudioSource`: The AudioSource playing the fall sound
@@ -7474,7 +7474,7 @@ Virtual method for playing flex sound. Empty implementation that can be overridd
 ---
 
 <a id="audio-system-methods-playfootstepsound"></a>
-#### `protected virtual void PlayFootStepSound(float v, float p)`
+#### `void PlayFootStepSound(AudioClip[] clips, float v, float p)`
 
 Core footstep sound playing method with player versus NPC audio optimization.
  Players hear full volume while NPCs play at 50% volume and only when visible on
@@ -7525,7 +7525,7 @@ Plays hit reaction sounds with conditional logic based on health state. If alive
  plays effort sounds. Scales volume to 0.37 for hurt sounds.
 
 **Parameters:**
-- **float v**: Base volume for the sound effect (default 0.4)
+- **float v = 0.4f**: Base volume for the sound effect (default 0.4)
 
 ---
 
@@ -7536,7 +7536,7 @@ Directly plays a hurt sound effect when the character takes damage. Updates the 
  hit sound time to enforce cooldown between hurt sounds.
 
 **Parameters:**
-- **float v**: Volume for the sound effect (default 0.3)
+- **float v = 0.3f**: Volume for the sound effect (default 0.3)
 
 ---
 
@@ -7591,7 +7591,7 @@ Plays panic sound effect with randomized pitch variation for distressed characte
 ---
 
 <a id="audio-system-methods-playpowerupsound"></a>
-#### `public void PlayPowerUpSound(float volume, float pitch)`
+#### `public void PlayPowerUpSound(float volume)`
 
 Plays power-up sound effect with specified volume and default pitch.
 
@@ -7626,7 +7626,7 @@ Plays resurrection sound effect with 2-second cooldown when character is revived
  respawns.
 
 **Parameters:**
-- **float volume**: Volume level for the sound effect (default 0.3)
+- **float volume = 0.3f**: Volume level for the sound effect (default 0.3)
 
 ---
 
@@ -7639,7 +7639,7 @@ Plays the appropriate landing sound effect when completing a roll, with volume b
 ---
 
 <a id="audio-system-methods-playspecial2sound"></a>
-#### `public virtual void PlaySpecial2Sound(float volume, float pitch)`
+#### `public virtual void PlaySpecial2Sound(float pitch)`
 
 Plays special ability 2 sound effect with specified pitch. Default overload that
  calls the volume/pitch variant.
@@ -7661,7 +7661,7 @@ Plays special ability 2 sound effect with custom volume and pitch settings.
 ---
 
 <a id="audio-system-methods-playspecial3sound"></a>
-#### `public virtual AudioSource PlaySpecial3Sound(float v, float pitch)`
+#### `public virtual AudioSource PlaySpecial3Sound(float v)`
 
 Plays special ability 3 sound effect with specified volume and default pitch.
 
@@ -7708,14 +7708,14 @@ Plays special attack sound effect with specified volume.
 ---
 
 <a id="audio-system-methods-playspecialsound"></a>
-#### `public virtual void PlaySpecialSound(float volume, float pitch)`
+#### `public virtual void PlaySpecialSound()`
 
 Plays special ability sound effect with default volume (0.8) and pitch (1.0).
 
 ---
 
 <a id="audio-system-methods-playspecialsound"></a>
-#### `public virtual void PlaySpecialSound(float volume, float pitch)`
+#### `void PlaySpecialSound(float volume)`
 
 Plays special ability sound effect with specified volume and default pitch.
 
@@ -7725,7 +7725,7 @@ Plays special ability sound effect with specified volume and default pitch.
 ---
 
 <a id="audio-system-methods-playspecialsound"></a>
-#### `public virtual void PlaySpecialSound(float volume, float pitch)`
+#### `void PlaySpecialSound(float volume, float pitch, bool bypassReverb)`
 
 Plays special ability sound effect with full control over volume, pitch, and reverb
  settings.
@@ -7738,7 +7738,7 @@ Plays special ability sound effect with full control over volume, pitch, and rev
 ---
 
 <a id="audio-system-methods-playspecialsound"></a>
-#### `public virtual void PlaySpecialSound(float volume, float pitch)`
+#### `void PlaySpecialSound(float volume, float pitch)`
 
 Plays special ability sound effect with specified volume and pitch.
 
@@ -7777,7 +7777,7 @@ Plays light throwing sound effect for objects like grenades or light weapons.
 ---
 
 <a id="audio-system-methods-playyeahsound"></a>
-#### `public virtual void PlayYeahSound(float volume, float pitch, bool bypassReverb)`
+#### `public virtual void PlayYeahSound(float volume)`
 
 Plays celebration "yeah" sound effect with specified volume. Delegates to power-up
  sound system.
@@ -7807,7 +7807,7 @@ Plays an electrical zapping sound effect when the character is electrocuted. Use
  randomized pitch between 0.95 and 1.05 for variation.
 
 **Parameters:**
-- **float v**: Volume for the sound effect (default 0.25)
+- **float v = 0.25f**: Volume for the sound effect (default 0.25)
 
 ---
 
@@ -8902,7 +8902,7 @@ Checks if character is currently performing any gesture animation by verifying t
 ---
 
 <a id="acid-coverage-system-methods-playfootstepsound"></a>
-#### `protected virtual void PlayFootStepSound(float v, float p)`
+#### `protected virtual void PlayFootStepSound()`
 
 Plays surface-appropriate footstep sounds with default volume and pitch settings
  (0.4 volume, 1.0 pitch).
@@ -8910,7 +8910,7 @@ Plays surface-appropriate footstep sounds with default volume and pitch settings
 ---
 
 <a id="acid-coverage-system-methods-playfootstepsound"></a>
-#### `protected virtual void PlayFootStepSound(float v, float p)`
+#### `void PlayFootStepSound(float v, float p)`
 
 Plays surface-specific footstep sounds based on current environment and character
  state. Automatically selects appropriate sound arrays for quicksand, ladder
@@ -8932,7 +8932,7 @@ Plays environment-specific footstep sounds for grass and blood surfaces with tim
  doodads.
 
 **Parameters:**
-- **bool checkTimer**: Whether to respect the grass delay timer to prevent audio spam. If false, plays sound immediately regardless of timer
+- **bool checkTimer = false**: Whether to respect the grass delay timer to prevent audio spam. If false, plays sound immediately regardless of timer
 
 **Returns:**
 - `bool`: True if a sound was played, false otherwise
@@ -8988,7 +8988,7 @@ Sets and manages gesture animation state with frame reset and multiplayer
  achievement when all 4 players perform gestures simultaneously.
 
 **Parameters:**
-- **Gestures gesture**: The gesture type to animate (None, Salute, Wave, Point, Flex, Thrust, KneeDrop, Shhh)
+- **GestureElement.Gestures gesture**: The gesture type to animate (None, Salute, Wave, Point, Flex, Thrust, KneeDrop, Shhh)
 
 ---
 

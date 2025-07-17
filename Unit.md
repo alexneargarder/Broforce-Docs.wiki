@@ -1268,7 +1268,7 @@ The Z-axis offset applied when the unit is submerged in a blood pool. Defaults t
 ### Methods
 
 <a id="status-effects-methods-blind"></a>
-#### `public virtual void Blind()`
+#### `void Blind(float time)`
 
 Applies a blind status effect to the unit for the specified duration. Base
  implementation is empty. Override in derived classes to implement vision impairment
@@ -1348,7 +1348,7 @@ Checks whether the unit is currently incapacitated and unable to act. Base
 ---
 
 <a id="status-effects-methods-panic"></a>
-#### `public virtual void Panic(int direction, float time, bool forgetPlayer)`
+#### `public virtual void Panic(bool forgetPlayer)`
 
 Causes the unit to panic, affecting its AI behavior. Base implementation is empty.
  Override in derived classes to implement panic behavior.
@@ -1359,7 +1359,7 @@ Causes the unit to panic, affecting its AI behavior. Base implementation is empt
 ---
 
 <a id="status-effects-methods-panic"></a>
-#### `public virtual void Panic(int direction, float time, bool forgetPlayer)`
+#### `public virtual void Panic(float time, bool forgetPlayer)`
 
 Causes the unit to panic for a specified duration. Base implementation is empty.
  Override in derived classes to implement timed panic behavior.
@@ -1393,7 +1393,7 @@ Allows the unit to recover from alien insemination status. Base implementation i
 ---
 
 <a id="status-effects-methods-stun"></a>
-#### `public virtual void Stun()`
+#### `void Stun(float time)`
 
 Applies a stun status effect to the unit for the specified duration, preventing
  actions. Base implementation is empty. Override in derived classes to implement stun
@@ -1670,7 +1670,7 @@ Remote procedure call for synchronizing unit revival across the network. Calls t
 ---
 
 <a id="unit-management-methods-setcanparachute"></a>
-#### `public virtual void SetCanParachute(bool canParachute)`
+#### `public virtual void SetCanParachute()`
 
 Enables the unit's ability to use a parachute. Calls SetCanParachute(true)
  internally.
@@ -1678,7 +1678,7 @@ Enables the unit's ability to use a parachute. Calls SetCanParachute(true)
 ---
 
 <a id="unit-management-methods-setcanparachute"></a>
-#### `public virtual void SetCanParachute(bool canParachute)`
+#### `void SetCanParachute(bool canParachute)`
 
 Sets whether the unit can use a parachute. Base implementation is empty. Override in
  derived classes to implement parachute capability toggling.

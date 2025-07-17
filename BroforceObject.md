@@ -70,7 +70,7 @@ Virtual method for setting the object's velocity. Base implementation is empty -
 ---
 
 <a id="position--physics-methods-setxy"></a>
-#### `public void SetXY(Transform t)`
+#### `public virtual void SetXY(float x, float y)`
 
 Updates the internal X and Y coordinate fields directly without modifying the
  transform position. This method only updates the backing fields for the X and Y

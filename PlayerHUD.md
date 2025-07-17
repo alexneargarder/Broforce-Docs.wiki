@@ -546,7 +546,7 @@ Updates the fuel gauge display to show current fuel level. Hides all grenade ico
 ---
 
 <a id="player-state-display-methods-setgrenadematerials"></a>
-#### `private void SetGrenadeMaterials(Material mat)`
+#### `public void SetGrenadeMaterials(PockettedSpecialAmmoType type)`
 
 Updates grenade icons to display special ammo type icons instead of standard
  grenades. Resets grenade offset to 0 and sets appropriate icon material based on the
@@ -560,7 +560,7 @@ Updates grenade icons to display special ammo type icons instead of standard
 ---
 
 <a id="player-state-display-methods-setgrenadematerials"></a>
-#### `private void SetGrenadeMaterials(Material mat)`
+#### `public void SetGrenadeMaterials(HeroType type)`
 
 Updates all grenade icon materials to match the specified hero type. Each bro has
  unique grenade/special icons that match their theme. Handles special cases like

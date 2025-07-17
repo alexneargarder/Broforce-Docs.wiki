@@ -303,7 +303,7 @@ Handles damage application with visual state changes based on health thresholds.
 
 **Parameters:**
 - **DamageObject damageObject**: The damage information including force and damage amount
-- **out bool showBulletHit**: Output parameter set to true when visual damage feedback should be shown
+- **ref bool showBulletHit**: Output parameter set to true when visual damage feedback should be shown
 
 **Returns:**
 - `bool`: True if the doodad was destroyed by this damage
@@ -613,7 +613,7 @@ Width of the doodad in world units, used for collision detection and effect
 ### Methods
 
 <a id="environmental-interaction-methods-applyforce"></a>
-#### `public virtual void ApplyForce(float xI)`
+#### `public virtual void ApplyForce(float _x, float _y, float _xI, float _yI)`
 
 Applies force effects to the doodad from a specific position. Base implementation
  does nothing, allowing derived classes to implement custom force reactions.
@@ -627,7 +627,7 @@ Applies force effects to the doodad from a specific position. Base implementatio
 ---
 
 <a id="environmental-interaction-methods-applyforce"></a>
-#### `public virtual void ApplyForce(float xI)`
+#### `public virtual void ApplyForce(float _x, float _y, float _xI, float _yI, float forceM)`
 
 Applies force effects with interpolation between the force origin and doodad
  position. Used by grass doodads to create realistic force propagation effects.
@@ -642,7 +642,7 @@ Applies force effects with interpolation between the force origin and doodad
 ---
 
 <a id="environmental-interaction-methods-applyforce"></a>
-#### `public virtual void ApplyForce(float xI)`
+#### `public virtual void ApplyForce(float _xI, float _yI, float force)`
 
 Applies directional force with a specific intensity multiplier. Commonly used for
  wind and explosion effects on vegetation.
@@ -841,7 +841,7 @@ List of other doodads that are connected to this one. When this doodad collapses
 ### Methods
 
 <a id="status-effects-methods-bloody"></a>
-#### `public virtual void Bloody(DecalInfo decal)`
+#### `public virtual void Bloody()`
 
 Applies blood effects to the doodad if it's configured to show blood and hasn't
  already been bloodied. Changes the material to bloodyMaterial, removes the doodad
@@ -851,7 +851,7 @@ Applies blood effects to the doodad if it's configured to show blood and hasn't
 ---
 
 <a id="status-effects-methods-bloody"></a>
-#### `public virtual void Bloody(DecalInfo decal)`
+#### `void Bloody(DecalInfo decal)`
 
 Applies blood effects based on ground decal information. Only processes blood if
  onlyBloodyFromGround is true and the decal position falls within the doodad's

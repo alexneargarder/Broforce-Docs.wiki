@@ -653,7 +653,7 @@ Attracts the AI to a specific world position, typically used for distractions. S
 ---
 
 <a id="ai-awareness-methods-blind"></a>
-#### `public virtual void Blind(float time)`
+#### `public virtual void Blind()`
 
 Blinds the AI for a random duration between 1-1.85 seconds. Clears the action queue,
  forgets any seen enemy, adds a wait action, and sets mental state to Alerted.
@@ -661,7 +661,7 @@ Blinds the AI for a random duration between 1-1.85 seconds. Clears the action qu
 ---
 
 <a id="ai-awareness-methods-blind"></a>
-#### `public virtual void Blind(float time)`
+#### `void Blind(float time)`
 
 Blinds the AI for a specific duration. Clears the action queue, forgets any seen
  enemy, adds a wait action for the specified time, and sets mental state to Alerted.
@@ -739,8 +739,8 @@ Calculates the distance to the currently tracked enemy player if one exists. Set
  from the mook to the tracked player.
 
 **Parameters:**
-- **out float xRange**: Output parameter for horizontal distance to the player
-- **out float yRange**: Output parameter for vertical distance to the player (positive if player is above)
+- **ref float xRange**: Output parameter for horizontal distance to the player
+- **ref float yRange**: Output parameter for vertical distance to the player (positive if player is above)
 
 **Returns:**
 - `bool`: True if a player is being tracked and range was calculated, false otherwise
@@ -1036,18 +1036,18 @@ Checks if the action queue contains any action of the specified type. Searches
 ---
 
 <a id="helper--utility-methods-addaction"></a>
-#### `public void AddAction(EnemyActionType type, GridPoint point, float duration)`
+#### `protected void AddAction(ActionObject action, global::QueueMode queueMode)`
 
 Adds an action to the action queue with specified queue mode behavior.
 
 **Parameters:**
 - **ActionObject action**: The action object to add to the queue
-- **QueueMode queueMode**: Determines how the action is added: Clear (replaces queue), First (insert at beginning), Last (append), or AfterCurrent (insert after first action)
+- **global::QueueMode queueMode**: Determines how the action is added: Clear (replaces queue), First (insert at beginning), Last (append), or AfterCurrent (insert after first action)
 
 ---
 
 <a id="helper--utility-methods-addaction"></a>
-#### `public void AddAction(EnemyActionType type, GridPoint point, float duration)`
+#### `protected void AddAction(ActionObject action)`
 
 Adds an action to the end of the action queue.
 
@@ -1057,7 +1057,7 @@ Adds an action to the end of the action queue.
 ---
 
 <a id="helper--utility-methods-addaction"></a>
-#### `public void AddAction(EnemyActionType type, GridPoint point, float duration)`
+#### `protected void AddAction(EnemyActionType type)`
 
 Creates and adds an action of the specified type with default duration (0.0334f).
 
@@ -1067,18 +1067,18 @@ Creates and adds an action of the specified type with default duration (0.0334f)
 ---
 
 <a id="helper--utility-methods-addaction"></a>
-#### `public void AddAction(EnemyActionType type, GridPoint point, float duration)`
+#### `protected void AddAction(ActionObject action, global::QueueMode queueMode)`
 
 Creates and adds an action of the specified type with the specified queue mode.
 
 **Parameters:**
-- **EnemyActionType type**: The type of action to create
-- **QueueMode Qmode**: The queue mode determining how the action is added to the queue
+- **ActionObject type**: The type of action to create
+- **global::QueueMode Qmode**: The queue mode determining how the action is added to the queue
 
 ---
 
 <a id="helper--utility-methods-addaction"></a>
-#### `public void AddAction(EnemyActionType type, GridPoint point, float duration)`
+#### `public void AddAction(EnemyActionType type, float duration)`
 
 Creates and adds an action of the specified type with custom duration.
 
@@ -1089,19 +1089,19 @@ Creates and adds an action of the specified type with custom duration.
 ---
 
 <a id="helper--utility-methods-addaction"></a>
-#### `public void AddAction(EnemyActionType type, GridPoint point, float duration)`
+#### `protected void AddAction(EnemyActionType type, float duration, global::QueueMode Qmode)`
 
 Creates and adds an action with specified type, duration, and queue mode.
 
 **Parameters:**
 - **EnemyActionType type**: The type of action to create
 - **float duration**: The duration in seconds for the action
-- **QueueMode Qmode**: The queue mode determining how the action is added
+- **global::QueueMode Qmode**: The queue mode determining how the action is added
 
 ---
 
 <a id="helper--utility-methods-addaction"></a>
-#### `public void AddAction(EnemyActionType type, GridPoint point, float duration)`
+#### `public virtual void AddAction(EnemyActionType type, GridPoint point)`
 
 Creates and adds an action with a target grid point location.
 
@@ -1112,14 +1112,14 @@ Creates and adds an action with a target grid point location.
 ---
 
 <a id="helper--utility-methods-addaction"></a>
-#### `public void AddAction(EnemyActionType type, GridPoint point, float duration)`
+#### `protected void AddAction(EnemyActionType type, float duration, global::QueueMode Qmode)`
 
 Creates and adds an action with target location and specified queue mode.
 
 **Parameters:**
 - **EnemyActionType type**: The type of action to create
-- **GridPoint point**: The target grid point for the action
-- **QueueMode Qmode**: The queue mode determining how the action is added
+- **float point**: The target grid point for the action
+- **global::QueueMode Qmode**: The queue mode determining how the action is added
 
 ---
 
@@ -1561,17 +1561,17 @@ Processes the current action queue and sets input flags based on the next action
  control inputs.
 
 **Parameters:**
-- **out bool left**: Set to true when the AI should move left
-- **out bool right**: Set to true when the AI should move right
-- **out bool up**: Set to true when the AI should move up
-- **out bool down**: Set to true when the AI should move down (also used for hiding in grass)
-- **out bool jump**: Set to true when the AI should jump
-- **out bool fire**: Set to true when the AI should fire its weapon
-- **out bool special1**: Set to true when the AI should use special ability 1
-- **out bool special2**: Set to true when the AI should use special ability 2
-- **out bool special3**: Set to true when the AI should use special ability 3
-- **out bool special4**: Set to true when the AI should use special ability 4
-- **out bool climbButton**: Set to true when the AI should climb
+- **ref bool left**: Set to true when the AI should move left
+- **ref bool right**: Set to true when the AI should move right
+- **ref bool up**: Set to true when the AI should move up
+- **ref bool down**: Set to true when the AI should move down (also used for hiding in grass)
+- **ref bool jump**: Set to true when the AI should jump
+- **ref bool fire**: Set to true when the AI should fire its weapon
+- **ref bool special1**: Set to true when the AI should use special ability 1
+- **ref bool special2**: Set to true when the AI should use special ability 2
+- **ref bool special3**: Set to true when the AI should use special ability 3
+- **ref bool special4**: Set to true when the AI should use special ability 4
+- **ref bool climbButton**: Set to true when the AI should climb
 
 ---
 
@@ -1625,10 +1625,10 @@ Handles hover input generation for AI units capable of hovering. Base implementa
  is empty.
 
 **Parameters:**
-- **out bool left**: Hover left input flag
-- **out bool right**: Hover right input flag
-- **out bool up**: Hover up input flag
-- **out bool down**: Hover down input flag
+- **ref bool left**: Hover left input flag
+- **ref bool right**: Hover right input flag
+- **ref bool up**: Hover up input flag
+- **ref bool down**: Hover down input flag
 - **ActionObject currentAction**: The current hover action being processed
 
 ---
@@ -1640,16 +1640,16 @@ Handles input generation for the Jump action. Sets movement direction based on
  facing and activates jump.
 
 **Parameters:**
-- **out bool left**: Set to true if the unit is facing left (negative scale.x)
-- **out bool right**: Set to true if the unit is facing right (positive scale.x)
-- **out bool up**: Movement up flag (not modified)
-- **out bool down**: Movement down flag (not modified)
-- **out bool jump**: Always set to true to perform the jump
-- **out bool fire**: Fire input flag (not modified)
-- **out bool special1**: Special ability 1 flag (not modified)
-- **out bool special2**: Special ability 2 flag (not modified)
-- **out bool special3**: Special ability 3 flag (not modified)
-- **out bool special4**: Special ability 4 flag (not modified)
+- **ref bool left**: Set to true if the unit is facing left (negative scale.x)
+- **ref bool right**: Set to true if the unit is facing right (positive scale.x)
+- **ref bool up**: Movement up flag (not modified)
+- **ref bool down**: Movement down flag (not modified)
+- **ref bool jump**: Always set to true to perform the jump
+- **ref bool fire**: Fire input flag (not modified)
+- **ref bool special1**: Special ability 1 flag (not modified)
+- **ref bool special2**: Special ability 2 flag (not modified)
+- **ref bool special3**: Special ability 3 flag (not modified)
+- **ref bool special4**: Special ability 4 flag (not modified)
 
 ---
 
@@ -1660,10 +1660,10 @@ Handles movement input generation when the current action is Move type. Sets
  left/right flags based on target position.
 
 **Parameters:**
-- **out bool left**: Set to true if the unit needs to move left to reach target
-- **out bool right**: Set to true if the unit needs to move right to reach target
-- **out bool up**: Movement up flag (not modified by this method)
-- **out bool down**: Movement down flag (not modified by this method)
+- **ref bool left**: Set to true if the unit needs to move left to reach target
+- **ref bool right**: Set to true if the unit needs to move right to reach target
+- **ref bool up**: Movement up flag (not modified by this method)
+- **ref bool down**: Movement down flag (not modified by this method)
 - **ActionObject currentAction**: The current action containing the target grid point to move to
 
 ---
@@ -1675,16 +1675,16 @@ Handles input generation for the Stomp action. Sets movement direction and down
  input for stomping.
 
 **Parameters:**
-- **out bool left**: Set to true if the unit is facing left
-- **out bool right**: Set to true if the unit is facing right
-- **out bool up**: Movement up flag (not modified)
-- **out bool down**: Always set to true for stomping action
-- **out bool jump**: Jump input flag (not modified)
-- **out bool fire**: Fire input flag (not modified)
-- **out bool special1**: Special ability 1 flag (not modified)
-- **out bool special2**: Special ability 2 flag (not modified)
-- **out bool special3**: Special ability 3 flag (not modified)
-- **out bool special4**: Special ability 4 flag (not modified)
+- **ref bool left**: Set to true if the unit is facing left
+- **ref bool right**: Set to true if the unit is facing right
+- **ref bool up**: Movement up flag (not modified)
+- **ref bool down**: Always set to true for stomping action
+- **ref bool jump**: Jump input flag (not modified)
+- **ref bool fire**: Fire input flag (not modified)
+- **ref bool special1**: Special ability 1 flag (not modified)
+- **ref bool special2**: Special ability 2 flag (not modified)
+- **ref bool special3**: Special ability 3 flag (not modified)
+- **ref bool special4**: Special ability 4 flag (not modified)
 
 ---
 

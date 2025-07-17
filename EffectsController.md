@@ -716,7 +716,7 @@ Creates a background blood spray effect that moves with velocity. This effect
 ---
 
 <a id="combat--damage-methods-createbackgroundflameparticle"></a>
-#### `public static void CreateBackgroundFlameParticle(float x, float y, float z)`
+#### `public static void CreateBackgroundFlameParticle(float x, float y)`
 
 Creates a background flame particle at default depth. Randomly selects from four
  flame sheet variations for visual variety. Calls the z-parameter overload with z =
@@ -812,7 +812,7 @@ Creates arterial blood spurting effects with directional spray. Randomly selects
 - **BloodColor color**: The blood color type for the effect
 - **float x**: The x-coordinate in world space
 - **float y**: The y-coordinate in world space
-- **int direction**: Direction of spray: negative = left, positive = right, 0 = upward
+- **int direction = 0**: Direction of spray: negative = left, positive = right, 0 = upward
 
 ---
 
@@ -859,7 +859,7 @@ Creates a comprehensive blood gush effect combining multiple elements. Randomly
 ---
 
 <a id="combat--damage-methods-createbloodparticles"></a>
-#### `public static void CreateBloodParticles(BloodColor color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
+#### `public static void CreateBloodParticles(BloodColor color, float x, float y, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
 
 Creates blood particle effects at the specified position with z-coordinate of 1.
  This is a convenience overload that delegates to the full version with default
@@ -901,7 +901,7 @@ Creates a complete blood splatter effect using multiple particle sizes. Distribu
 ---
 
 <a id="combat--damage-methods-createbloodparticlesbig"></a>
-#### `public static void CreateBloodParticlesBig(BloodColor color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
+#### `public static void CreateBloodParticlesBig(BloodColor color, float x, float y, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
 
 Creates large blood particle effects at the specified position with z-coordinate of
  1. This is a convenience overload that delegates to the full version with default
@@ -944,7 +944,7 @@ Creates large blood particle effects with color-specific emitters. Selects
 ---
 
 <a id="combat--damage-methods-createbloodparticlesdots"></a>
-#### `public static void CreateBloodParticlesDots(BloodColor color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI, float scaleM)`
+#### `public static void CreateBloodParticlesDots(BloodColor color, float x, float y, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI, float scaleM)`
 
 Creates blood dot particle effects at the specified position with z-coordinate of 1.
  This is a convenience overload that delegates to the full version with default
@@ -1005,7 +1005,7 @@ Creates a blood drip particle effect at a random position within the specified
 ---
 
 <a id="combat--damage-methods-createbloodparticlessmall"></a>
-#### `public static void CreateBloodParticlesSmall(BloodColor color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
+#### `public static void CreateBloodParticlesSmall(BloodColor color, float x, float y, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
 
 Creates small blood particle effects at the specified position with z-coordinate of
  1. This is a convenience overload that delegates to the full version with default
@@ -1111,7 +1111,7 @@ Creates tiny blood splash effects for minimal impacts. Randomly selects between 
 ---
 
 <a id="combat--damage-methods-createboneparticles"></a>
-#### `public static void CreateBoneParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI)`
+#### `public static void CreateBoneParticles(float x, float y, int count, float offsetRadius, float force, float xI, float yI)`
 
 Creates bone debris particles. Identical implementation to CreateGreySandParticles,
  combining bone dots at 1.4x force with small bone particles for skeletal destruction
@@ -1248,7 +1248,7 @@ Creates white-tinted dirt particles with two color variations. Combines dirt dot
 ---
 
 <a id="combat--damage-methods-createdoodadgib"></a>
-#### `public static void CreateDoodadGib(SpriteSM baseSprite, DoodadPiece doodadGibPrefab, Material material, float x, float y, float xForce, float yForce, float xI, float yI, int flipDirection)`
+#### `public static void CreateDoodadGib(SpriteSM baseSprite, DoodadGibsType gibType, Material material, float x, float y, float xForce, float yForce, float xI, float yI, int flipDirection)`
 
 Creates environmental debris based on DoodadGibsType enum. Special handling for
  SmallMolotov type which burns ground and damages units on impact. Falls back to
@@ -1291,7 +1291,7 @@ Creates environmental debris with explicit prefab specification. Copies all spri
 ---
 
 <a id="combat--damage-methods-createdustparticles"></a>
-#### `public static void CreateDustParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI, Color color)`
+#### `public static void CreateDustParticles(float x, float y, int count, float offsetRadius, float force, float xI, float yI)`
 
 Creates simple dust particles using the default dirt dots emitter. This convenience
  method forwards to the emitter-based overload for standard dust cloud effects with
@@ -1309,7 +1309,7 @@ Creates simple dust particles using the default dirt dots emitter. This convenie
 ---
 
 <a id="combat--damage-methods-createdustparticles"></a>
-#### `public static void CreateDustParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI, Color color)`
+#### `public static void CreateDustParticles(float x, float y, int count, float offsetRadius, float force, float xI, float yI, Color color)`
 
 Creates dust particles with a specified color. This wrapper method uses the default
  dirt dots emitter but applies the provided color instead of random dirt colors for
@@ -1328,7 +1328,7 @@ Creates dust particles with a specified color. This wrapper method uses the defa
 ---
 
 <a id="combat--damage-methods-createdustparticlesrow"></a>
-#### `public static void CreateDustParticlesRow(ParticleEmitter emitter, float x, float y, int count, float offsetXRadius, float xForce, float yForce, float xI, float yI, Color color)`
+#### `public static void CreateDustParticlesRow(float x, float y, int count, float offsetRadius, float xForce, float yForce, float xI, float yI, Color color)`
 
 Creates dust particles in a horizontal row pattern with custom color. This wrapper
  uses the default dirt dots emitter and forwards to the emitter-based row creation
@@ -1361,7 +1361,7 @@ Creates an alien egg bursting effect at the specified 3D position. Used when ali
 ---
 
 <a id="combat--damage-methods-createexplosion"></a>
-#### `public static void CreateExplosion(float x, float y, float offsetXRadius, float offsetYRadius, float disturbRange, float delayM, float puffSpeed, float shakeM, float volume, bool groundWave, bool complexExplosion, int sparkCount = 40, bool whitePop = true)`
+#### `public static void CreateExplosion(float x, float y, float offsetXRadius, float offsetYRadius, float disturbRange, float delayM, float puffSpeed, float shakeM, float volume, bool groundWave)`
 
 Creates standard explosion effects with customizable parameters. Delegates to the
  full explosion method with default values for complex explosions (true), spark count
@@ -1401,8 +1401,8 @@ Creates comprehensive explosion effects with full parameter control. Includes sh
 - **float volume**: The explosion sound volume
 - **bool groundWave**: Whether to create a ground shockwave effect
 - **bool complexExplosion**: Whether to spawn additional explosion parts
-- **int sparkCount**: The number of spark particles to create
-- **bool whitePop**: Whether to include the white flash effect
+- **int sparkCount = 40**: The number of spark particles to create
+- **bool whitePop = true**: Whether to include the white flash effect
 
 ---
 
@@ -1445,7 +1445,7 @@ Creates explosion particles at a fixed z-depth of 32. Currently ignores the size
 ---
 
 <a id="combat--damage-methods-createfire"></a>
-#### `public static FlickerFader CreateFire(float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static void CreateFire(float x, float y, float z, int count, float range, float delay, float force, Vector3 velocity)`
 
 Creates multiple fire effects distributed randomly within a circular area. Each fire
  has randomized delay and velocity based on its position relative to the center. Used
@@ -1533,7 +1533,7 @@ Creates flame particle effects with occasional fire sparks. Always creates a fla
 ---
 
 <a id="combat--damage-methods-createflameparticle"></a>
-#### `public static void CreateFlameParticle(float x, float y, float z)`
+#### `public static void CreateFlameParticle(float x, float y)`
 
 Creates standard flame lick particles at default background depth. Calls the
  z-parameter overload with z = -12 for consistent background flame placement.
@@ -1559,7 +1559,7 @@ Creates standard flame lick particles with custom z-depth. Uses the FlameLicks
 ---
 
 <a id="combat--damage-methods-creategib"></a>
-#### `public static void CreateGib(Gib gibPrefab, Material material, float centerX, float centerY, float hitX, float hitY, float xForce, float yForce, float xI, float yI, int flipDirection)`
+#### `public static void CreateGib(Gib gibPrefab, Material material, float centerX, float centerY, float xForce, float yForce, float xI, float yI, int flipDirection)`
 
 Creates a single gib instance with material and flip control. Sets up the gib's
  sprite with rotation settings from the prefab and launches it based on its local
@@ -1601,7 +1601,7 @@ Creates a single gib with hit position parameters. Currently identical to the
 ---
 
 <a id="combat--damage-methods-creategibs"></a>
-#### `public static void CreateGibs(GibHolder gibs, int count, float x, float y, float xForce, float yForce, float xI, float yI, int flipDirection)`
+#### `public static void CreateGibs(GibHolder gibs, float centerX, float centerY, float hitX, float hitY, float xForce, float yForce, float xI, float yI)`
 
 Creates gibs with center offset calculation for directional launching. Calculates
  launch vectors based on the difference between hit position and center position,
@@ -1621,7 +1621,7 @@ Creates gibs with center offset calculation for directional launching. Calculate
 ---
 
 <a id="combat--damage-methods-creategibs"></a>
-#### `public static void CreateGibs(GibHolder gibs, int count, float x, float y, float xForce, float yForce, float xI, float yI, int flipDirection)`
+#### `public static void CreateGibs(GibHolder gibs, Material material, float x, float y, float xForce, float yForce, float xI, float yI)`
 
 Creates gibs with explicit material override. Forces all created gibs to use the
  specified material regardless of their prefab settings, useful for themed
@@ -1640,7 +1640,7 @@ Creates gibs with explicit material override. Forces all created gibs to use the
 ---
 
 <a id="combat--damage-methods-creategibs"></a>
-#### `public static void CreateGibs(GibHolder gibs, int count, float x, float y, float xForce, float yForce, float xI, float yI, int flipDirection)`
+#### `public static void CreateGibs(GibHolder gibs, float x, float y, float xForce, float yForce, float xI, float yI)`
 
 Creates gibs using each child's original material. The standard gib creation method
  that preserves the visual appearance defined in the prefabs while applying physics
@@ -1658,7 +1658,7 @@ Creates gibs using each child's original material. The standard gib creation met
 ---
 
 <a id="combat--damage-methods-creategibs"></a>
-#### `public static void CreateGibs(GibHolder gibs, int count, float x, float y, float xForce, float yForce, float xI, float yI, int flipDirection)`
+#### `public static void CreateGibs(GibHolder gibs, int count, float x, float y, float xForce, float yForce, float xI, float yI)`
 
 Creates a limited number of gibs with default flip direction. Allows control over
  the maximum number of gibs created, useful for performance management or specific
@@ -1735,7 +1735,7 @@ Creates glass shattering effects with particle shards, sound, and environmental
 - **float shakeM**: The camera shake intensity multiplier
 - **float shakeSpeedM**: The camera shake speed multiplier
 - **float volume**: The sound effect volume
-- **float sizeM**: The size multiplier for glass shard particles
+- **float sizeM = 1f**: The size multiplier for glass shard particles
 
 ---
 
@@ -1865,7 +1865,7 @@ Creates a massive shockwave effect with optional aerial waves. The huge variant 
 - **float x**: The x-coordinate of the wave center
 - **float y**: The y-coordinate of the wave center
 - **float range**: The maximum expansion distance of the wave
-- **bool createWavesInAir**: Whether to create additional aerial wave effects
+- **bool createWavesInAir = false**: Whether to create additional aerial wave effects
 
 **Returns:**
 - `ExplosionGroundWave`: The created ExplosionGroundWave component
@@ -1903,7 +1903,7 @@ Creates a laser burn effect that can attach to a GameObject. The burn effect fol
 ---
 
 <a id="combat--damage-methods-createleafburst"></a>
-#### `public static void CreateLeafBurst(float x, float y, float z, int count, float range, float xI, float yI, float force)`
+#### `public static void CreateLeafBurst(float x, float y, float z, int count, float range, float xI, float yI, float force, Color leafColor)`
 
 Creates foliage destruction effects with colored leaf particles. Distributes leaves
  between two prefab types as shrapnel-style particles. Used when vegetation is
@@ -1998,7 +1998,7 @@ Creates a large melee weapon strike effect for heavy attacks. Functions identica
 ---
 
 <a id="combat--damage-methods-createmetalparticles"></a>
-#### `public static void CreateMetalParticles(float x, float y, int count, float xOffsetRadius, float yOffsetRadius, float force, float xI, float yI, float angularVelocity)`
+#### `public static void CreateMetalParticles(float x, float y, int count, float offsetRadius, float force, float xI, float yI)`
 
 Creates metal debris particles without rotation. Combines dirt dots at 1.4x force
  for dust effects with small metal particles at normal force for metallic debris.
@@ -2016,7 +2016,7 @@ Creates metal debris particles without rotation. Combines dirt dots at 1.4x forc
 ---
 
 <a id="combat--damage-methods-createmetalparticles"></a>
-#### `public static void CreateMetalParticles(float x, float y, int count, float xOffsetRadius, float yOffsetRadius, float force, float xI, float yI, float angularVelocity)`
+#### `public static void CreateMetalParticles(float x, float y, int count, float offsetRadius, float force, float xI, float yI, float angularVelocity)`
 
 Creates rotating metal particle effects with uniform spread. This convenience
  overload for the rotating version calls the full method with equal x and y offset
@@ -2217,7 +2217,7 @@ Creates oily flame particle effects with occasional fire sparks. Similar to stan
 ---
 
 <a id="combat--damage-methods-createoilyflameparticle"></a>
-#### `public static void CreateOilyFlameParticle(float x, float y, float z)`
+#### `public static void CreateOilyFlameParticle(float x, float y)`
 
 Creates oil-based flame particles at default background depth. These darker, smokier
  flames are used for burning oil effects. Calls the z-parameter overload with z =
@@ -2281,7 +2281,7 @@ Creates extremely dark black smoke plume particles. Uses a pitch black variant w
 ---
 
 <a id="combat--damage-methods-createplumeparticle"></a>
-#### `public static void CreatePlumeParticle(float x, float y, float z, float force, float xI, float yI, float lifeM, float sizeM)`
+#### `public static void CreatePlumeParticle(float x, float y, float force, float xI, float yI, float lifeM, float sizeM)`
 
 Creates standard dark gray smoke plume particles at z-depth 0. This is a convenience
  overload that calls the full version with default z positioning for standard smoke
@@ -2528,7 +2528,7 @@ Creates only sand dot particles for simple sand puff effects. Uses 1.4x force
 ---
 
 <a id="combat--damage-methods-createsandparticles"></a>
-#### `public static void CreateSandParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI)`
+#### `public static void CreateSandParticles(float x, float y, int count, float offsetRadius, float force, float xI, float yI)`
 
 Creates sandy debris particles for desert or beach environments. Combines sand dots
  at 1.4x force (full count) with small sand particles at normal force (one-third
@@ -2609,7 +2609,7 @@ Creates semen particle effects using two particle sizes. Distributes particles
 ---
 
 <a id="combat--damage-methods-createsemenparticlesdots"></a>
-#### `public static void CreateSemenParticlesDots(BloodColor color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI, float scaleM)`
+#### `public static void CreateSemenParticlesDots(BloodColor color, float x, float y, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI, float scaleM)`
 
 Creates semen dot particle effects at the specified position with z-coordinate of 1.
  This method delegates to CreateBloodParticlesDots, effectively treating semen dots
@@ -2653,7 +2653,7 @@ Creates semen dot particle effects with clustered spawning and size scaling. Use
 ---
 
 <a id="combat--damage-methods-createsemenparticlessmall"></a>
-#### `public static void CreateSemenParticlesSmall(BloodColor color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
+#### `public static void CreateSemenParticlesSmall(BloodColor color, float x, float y, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
 
 Creates small semen particle effects at the specified position with z-coordinate of
  1. This method delegates to CreateBloodParticlesSmall, effectively treating semen as
@@ -2703,9 +2703,9 @@ Creates shader-based particle explosions of specified size. Supports various
  effects.
 
 **Parameters:**
-- **ExplosionSize size**: The explosion size enum (Tiny, Small, Medium, Large, Massive, LargeNoWhite)
+- **EffectsController.ExplosionSize size**: The explosion size enum (Tiny, Small, Medium, Large, Massive, LargeNoWhite)
 - **Vector3 position**: The world position for the explosion center
-- **float delay**: The delay in seconds before particles start emitting
+- **float delay = 0f**: The delay in seconds before particles start emitting
 
 ---
 
@@ -2765,7 +2765,7 @@ Creates a standard shockwave effect with visual distortion. Returns the wave
 ---
 
 <a id="combat--damage-methods-createshrapnel"></a>
-#### `public static void CreateShrapnel(Shrapnel shrapnelPrefab, Material sharedMaterial, float x, float y, float radius, float force, float count, float xI, float yI)`
+#### `public static void CreateShrapnel(Shrapnel shrapnelPrefab, float x, float y, float radius, float force, float count, float xI, float yI)`
 
 Creates shrapnel debris with initial velocity inheritance. This basic overload
  creates white-colored shrapnel pieces that spread randomly within the radius and
@@ -2784,7 +2784,7 @@ Creates shrapnel debris with initial velocity inheritance. This basic overload
 ---
 
 <a id="combat--damage-methods-createshrapnel"></a>
-#### `public static void CreateShrapnel(Shrapnel shrapnelPrefab, Material sharedMaterial, float x, float y, float radius, float force, float count, float xI, float yI)`
+#### `public static void CreateShrapnel(Shrapnel shrapnelPrefab, float x, float y, float radius, float force, float count, float xI, float yI, Color shrapnelColor)`
 
 Creates colored shrapnel debris with initial velocity inheritance. Spreads pieces
  randomly within the radius, applies the specified color tint (if not white), and
@@ -2886,7 +2886,7 @@ Creates a full-scale slime or blood explosion based on color. Includes main
 - **float shrapnelForce**: The velocity force for particles
 - **float flashEffectM**: The screen flash effect intensity
 - **Vector3 normal**: The surface normal direction (unused)
-- **BloodColor bloodColor**: The blood color type (Green or Red supported)
+- **BloodColor bloodColor = BloodColor.Green**: The blood color type (Green or Red supported)
 
 ---
 
@@ -2915,7 +2915,7 @@ Creates a small slime/organic explosion effect. Spawns green slime particles,
 ---
 
 <a id="combat--damage-methods-createslimeparticles"></a>
-#### `public static void CreateSlimeParticles(Color color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
+#### `public static void CreateSlimeParticles(BloodColor color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
 
 Creates slime particle effects with the specified color and parameters. Delegates to
  the color-based overload after converting the BloodColor enum to its corresponding
@@ -3011,7 +3011,7 @@ Creates small white particles with two color variations. Combines smaller white
 ---
 
 <a id="combat--damage-methods-createsparkparticle"></a>
-#### `public static void CreateSparkParticle(float x, float y, float z, float offsetRadius, float force, float xI, float yI, Color color, float lifeM)`
+#### `public static void CreateSparkParticle(float x, float y, float z, float offsetRadius, float force, float xI, float yI, float redM)`
 
 Creates a single spark particle with default lifetime. Color interpolates from
  yellow (1,1,0.3) to red (1,0,0) based on the redM parameter for temperature-based
@@ -3030,7 +3030,7 @@ Creates a single spark particle with default lifetime. Color interpolates from
 ---
 
 <a id="combat--damage-methods-createsparkparticle"></a>
-#### `public static void CreateSparkParticle(float x, float y, float z, float offsetRadius, float force, float xI, float yI, Color color, float lifeM)`
+#### `public static void CreateSparkParticle(float x, float y, float z, float offsetRadius, float force, float xI, float yI, float redM, float lifeM)`
 
 Creates a single spark particle with custom lifetime multiplier. Allows control over
  how long the spark remains visible while maintaining temperature-based color
@@ -3070,7 +3070,7 @@ Creates a single spark particle with explicit color and lifetime control. Bypass
 ---
 
 <a id="combat--damage-methods-createsparkparticles"></a>
-#### `public static void CreateSparkParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI, float redM, float lifeM)`
+#### `public static void CreateSparkParticles(float x, float y, float z, int count, float offsetRadius, float force, float xI, float yI, float redM, float lifeM)`
 
 Creates multiple spark particles with 3D positioning and lifetime control. Each
  spark gets temperature-based coloring and the specified lifetime multiplier.
@@ -3090,7 +3090,7 @@ Creates multiple spark particles with 3D positioning and lifetime control. Each
 ---
 
 <a id="combat--damage-methods-createsparkparticles"></a>
-#### `public static void CreateSparkParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI, float redM, float lifeM)`
+#### `public static void CreateSparkParticles(float x, float y, int count, float offsetRadius, float force, float xI, float yI, float redM, float lifeM)`
 
 Creates multiple spark particles at z=0 with lifetime control. This 2D convenience
  method forwards to the 3D version for standard spark effects on the main gameplay
@@ -3110,7 +3110,7 @@ Creates multiple spark particles at z=0 with lifetime control. This 2D convenien
 ---
 
 <a id="combat--damage-methods-createsparkparticles"></a>
-#### `public static void CreateSparkParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI, float redM, float lifeM)`
+#### `public static void CreateSparkParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI, float redM)`
 
 Creates spark particles using a specific emitter with default lifetime. Allows
  customization of the spark type while maintaining standard spark behavior and
@@ -3252,7 +3252,7 @@ Placeholder for creating moving explosion effects. Currently not implemented and
 ---
 
 <a id="combat--damage-methods-createwaterdrip"></a>
-#### `public static void CreateWaterDrip(float x, float y, float offsetXRadius, float offsetYRadius, float xI, float yI, float scaleM, BloodColor color)`
+#### `void CreateWaterDrip(float x, float y, float offsetXRadius, float offsetYRadius, float scaleM, BloodColor color)`
 
 Creates a water drip particle effect at the specified position. The particle emits
  with zero velocity and randomized size/lifetime. Note: All offset and color
@@ -3269,7 +3269,7 @@ Creates a water drip particle effect at the specified position. The particle emi
 ---
 
 <a id="combat--damage-methods-createwaterdrip"></a>
-#### `public static void CreateWaterDrip(float x, float y, float offsetXRadius, float offsetYRadius, float xI, float yI, float scaleM, BloodColor color)`
+#### `void CreateWaterDrip(float x, float y, float offsetXRadius, float offsetYRadius, float xI, float yI, float scaleM, BloodColor color)`
 
 Creates a water drip particle effect with position offset and initial velocity.
  Spawns particle at a random position within the offset radius with specified
@@ -3313,7 +3313,7 @@ Creates a smaller version of the white flash explosion effect. Used for minor en
 ---
 
 <a id="combat--damage-methods-createwooddarkparticles"></a>
-#### `public static void CreateWoodDarkParticles(float x, float y, int count, float xOffsetRadius, float yOffsetRadius, float force, float xI, float yI, float angularVelocity)`
+#### `public static void CreateWoodDarkParticles(float x, float y, int count, float offsetRadius, float force, float xI, float yI, float angularVelocity)`
 
 Creates dark wood particle effects with uniform spread radius. This convenience
  overload calls the full version with equal x and y offset radii for circular spread
@@ -3352,7 +3352,7 @@ Creates dark wood particle effects with elliptical spread. Uses four dark wood
 ---
 
 <a id="combat--damage-methods-createwoodparticles"></a>
-#### `public static void CreateWoodParticles(float x, float y, int count, float xOffsetRadius, float yOffsetRadius, float force, float xI, float yI, float angularVelocity)`
+#### `public static void CreateWoodParticles(float x, float y, int count, float offsetRadius, float force, float xI, float yI, float angularVelocity)`
 
 Creates rotating wood particle effects with uniform spread radius. This convenience
  overload calls the full version with equal x and y offset radii for circular spread
@@ -3392,7 +3392,7 @@ Creates rotating wood particle effects with elliptical spread. Uses three wood
 ---
 
 <a id="combat--damage-methods-spawnexplosion"></a>
-#### `public static void SpawnExplosion(Vector3 position, float size, bool spawnExtras, out Vector3[] positions, out float[] sizes)`
+#### `public static void SpawnExplosion(Vector2 position, float size, bool spawnExtras)`
 
 Spawns an explosion effect at the specified 2D position using the ExplosionSpawner
  system.
@@ -3405,7 +3405,7 @@ Spawns an explosion effect at the specified 2D position using the ExplosionSpawn
 ---
 
 <a id="combat--damage-methods-spawnexplosion"></a>
-#### `public static void SpawnExplosion(Vector3 position, float size, bool spawnExtras, out Vector3[] positions, out float[] sizes)`
+#### `public static void SpawnExplosion(Vector3 position, float size, bool spawnExtras)`
 
 Spawns an explosion effect at the specified 3D position using the ExplosionSpawner
  system.
@@ -3418,7 +3418,7 @@ Spawns an explosion effect at the specified 3D position using the ExplosionSpawn
 ---
 
 <a id="combat--damage-methods-spawnexplosion"></a>
-#### `public static void SpawnExplosion(Vector3 position, float size, bool spawnExtras, out Vector3[] positions, out float[] sizes)`
+#### `public static void SpawnExplosion(Vector2 position, float size, bool spawnExtras, out Vector3[] positions, out float[] sizes)`
 
 Spawns an explosion effect at the specified 2D position and returns information
  about the explosion components created.
@@ -3433,13 +3433,13 @@ Spawns an explosion effect at the specified 2D position and returns information
 ---
 
 <a id="combat--damage-methods-spawnexplosion"></a>
-#### `public static void SpawnExplosion(Vector3 position, float size, bool spawnExtras, out Vector3[] positions, out float[] sizes)`
+#### `public static void SpawnExplosion(Vector2 position, float size, bool spawnExtras, out Vector3[] positions, out float[] sizes)`
 
 Spawns an explosion effect at the specified 3D position and returns information
  about the explosion components created.
 
 **Parameters:**
-- **Vector3 position**: The 3D position where the explosion should occur.
+- **Vector2 position**: The 3D position where the explosion should occur.
 - **float size**: The size or intensity of the explosion effect.
 - **bool spawnExtras**: Whether to spawn additional explosion effects like debris or secondary explosions.
 - **out Vector3[] positions**: Output array containing the positions of all explosion components created.
@@ -4523,7 +4523,7 @@ Creates a dust trail effect when a character is falling or wall-sliding. Randoml
 - **float x**: The x-coordinate of the effect
 - **float y**: The y-coordinate of the effect
 - **int direction**: The facing direction (-1 for left, 1 for right)
-- **BloodColor color**: The effect color type (default is None for regular dust)
+- **BloodColor color = BloodColor.None**: The effect color type (default is None for regular dust)
 
 ---
 
@@ -4539,12 +4539,12 @@ Creates dust or blood effects from footsteps during movement. Randomly selects f
 - **float y**: The y-coordinate of the footstep
 - **float delay**: The delay before the effect appears
 - **Vector3 velocity**: The movement velocity (currently unused but part of signature)
-- **BloodColor bloodColor**: The color type for bloody footprints (default is None for dust)
+- **BloodColor bloodColor = BloodColor.None**: The color type for bloody footprints (default is None for dust)
 
 ---
 
 <a id="position--physics-methods-creategroundexplodepoofeffect"></a>
-#### `public static Puff CreateGroundExplodePoofEffect(Puff poofPrefab, float x, float y, int direction)`
+#### `public static void CreateGroundExplodePoofEffect(float x, float y, int direction)`
 
 Creates a ground explosion poof effect using the default ground explode prefab. This
  is a convenience overload that calls the prefab-specific version with the standard
@@ -4601,7 +4601,7 @@ Creates a dust cloud impact effect when a character lands on solid ground. Rando
 - **float x**: The x-coordinate of the landing point
 - **float y**: The y-coordinate of the landing point
 - **int direction**: The facing direction (-1 for left, 1 for right)
-- **BloodColor color**: The effect color type (default is None for regular dust)
+- **BloodColor color = BloodColor.None**: The effect color type (default is None for regular dust)
 
 ---
 
@@ -4616,7 +4616,7 @@ Creates a liquid splash effect when a character lands in water or other liquids.
 - **float x**: The x-coordinate of the splash point
 - **float y**: The y-coordinate of the splash point
 - **int direction**: The facing direction (-1 for left, 1 for right)
-- **BloodColor color**: The liquid type color (None for water, or specific blood colors)
+- **BloodColor color = BloodColor.None**: The liquid type color (None for water, or specific blood colors)
 
 ---
 
@@ -4730,7 +4730,7 @@ White punch pop effect prefab for powerful punch impacts, creates bright flash o
 ### Methods
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static void CreateEffect(FlickerFader flickerFaderPrefab, float x, float y)`
 
 Creates a basic FlickerFader effect at the specified 2D position. This is the
  simplest effect creation method for FlickerFader-based visual effects with default
@@ -4744,7 +4744,7 @@ Creates a basic FlickerFader effect at the specified 2D position. This is the
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static Puff CreateEffect(Puff puffPrefab, float x, float y, float z, int xScale, int yScale, BloodColor bloodColor = BloodColor.None)`
 
 Creates a scaled Puff effect with optional blood coloring. Supports different blood
  types (red, green, oil, frozen, quicksand) and allows independent x/y scaling for
@@ -4757,15 +4757,15 @@ Creates a scaled Puff effect with optional blood coloring. Supports different bl
 - **float z**: The z-coordinate in world space
 - **int xScale**: The horizontal scale factor (1 for normal, -1 for flipped)
 - **int yScale**: The vertical scale factor
-- **BloodColor bloodColor**: The blood color type to apply (None for no coloring)
+- **BloodColor bloodColor = BloodColor.None**: The blood color type to apply (None for no coloring)
 
 **Returns:**
-- `PuffLaserBurn`: The created Puff instance for further configuration
+- `Puff`: The created Puff instance for further configuration
 
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static void CreateEffect(Puff puffPrefab, float x, float y, float z, float delay, int xScale, int yScale, Vector3 velocity)`
 
 Creates a delayed Puff effect with initial velocity and scaling. The effect appears
  after the specified delay and moves according to the velocity vector. Useful for
@@ -4784,7 +4784,7 @@ Creates a delayed Puff effect with initial velocity and scaling. The effect appe
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static void CreateEffect(FlickerFader flickerFaderPrefab, float x, float y, float z, float delay, int xScale, int yScale, Vector3 velocity)`
 
 Creates a delayed FlickerFader effect with initial velocity and scaling. Similar to
  the Puff version but for FlickerFader-type effects. The effect appears after the
@@ -4803,7 +4803,7 @@ Creates a delayed FlickerFader effect with initial velocity and scaling. Similar
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static FlickerFader CreateEffect(FlickerFader flickerFaderPrefab, float x, float y, float z)`
 
 Creates a FlickerFader effect at a specific 3D position. Provides full control over
  the z-depth for layering effects in the scene. Returns the created instance for
@@ -4816,12 +4816,12 @@ Creates a FlickerFader effect at a specific 3D position. Provides full control o
 - **float z**: The z-coordinate in world space
 
 **Returns:**
-- `PuffLaserBurn`: The created FlickerFader instance for further customization
+- `FlickerFader`: The created FlickerFader instance for further customization
 
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static FlickerFader CreateEffect(FlickerFader flickerFaderPrefab, float x, float y, float delay, Vector3 velocity)`
 
 Creates a FlickerFader effect at the specified position. This is a convenience
  overload that delegates to the full version with z-coordinate of 0 for standard 2D
@@ -4835,12 +4835,12 @@ Creates a FlickerFader effect at the specified position. This is a convenience
 - **Vector3 velocity**: The initial velocity vector for the effect
 
 **Returns:**
-- `PuffLaserBurn`: The created FlickerFader component
+- `FlickerFader`: The created FlickerFader component
 
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static FlickerFader CreateEffect(FlickerFader flickerFaderPrefab, float x, float y, float z, float delay, Vector3 velocity)`
 
 Creates a FlickerFader effect with full 3D positioning. Instantiates the prefab and
  configures its delay and velocity settings. FlickerFader effects are used for
@@ -4855,12 +4855,12 @@ Creates a FlickerFader effect with full 3D positioning. Instantiates the prefab 
 - **Vector3 velocity**: The initial velocity vector for the effect
 
 **Returns:**
-- `PuffLaserBurn`: The created FlickerFader component
+- `FlickerFader`: The created FlickerFader component
 
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static DistortionGrow CreateEffect(DistortionGrow distortionPrefab, float x, float y, float delay, float z = 0f)`
 
 Creates a DistortionGrow effect for visual distortion animations. Instantiates the
  distortion prefab and sets its delay. Used for heat haze, explosion distortions, and
@@ -4871,15 +4871,15 @@ Creates a DistortionGrow effect for visual distortion animations. Instantiates t
 - **float x**: The x-coordinate in world space
 - **float y**: The y-coordinate in world space
 - **float delay**: The delay before the distortion starts
-- **float z**: The z-coordinate in world space (default 0)
+- **float z = 0f**: The z-coordinate in world space (default 0)
 
 **Returns:**
-- `PuffLaserBurn`: The created DistortionGrow component
+- `DistortionGrow`: The created DistortionGrow component
 
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static Puff CreateEffect(Puff puffPrefab, float x, float y, float z, float delay, Vector3 velocity, BloodColor bloodColor)`
 
 Creates a Puff effect with blood color tinting and scale variations. Supports
  horizontal flipping for xScale parameter values and applies blood coloring.
@@ -4895,12 +4895,12 @@ Creates a Puff effect with blood color tinting and scale variations. Supports
 - **BloodColor bloodColor**: The blood color for tinting the effect
 
 **Returns:**
-- `PuffLaserBurn`: The created Puff component
+- `Puff`: The created Puff component
 
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static PuffTwoLayer CreateEffect(PuffTwoLayer puffPrefab, float x, float y, float delay, Vector3 velocity, BloodColor bloodColor = BloodColor.None)`
 
 Creates a two-layer Puff effect with blood color support. Instantiates the prefab
  and applies blood coloring to both layers. Used for more complex puff animations
@@ -4912,15 +4912,15 @@ Creates a two-layer Puff effect with blood color support. Instantiates the prefa
 - **float y**: The y-coordinate in world space
 - **float delay**: The delay before the effect starts (interpreted as xScale)
 - **Vector3 velocity**: The initial velocity (y component used as yScale)
-- **BloodColor bloodColor**: The blood color for tinting both layers
+- **BloodColor bloodColor = BloodColor.None**: The blood color for tinting both layers
 
 **Returns:**
-- `PuffLaserBurn`: The created PuffTwoLayer component
+- `PuffTwoLayer`: The created PuffTwoLayer component
 
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static FaderSprite CreateEffect(FaderSprite prefab, float x, float y, float z)`
 
 Creates a FaderSprite effect at the specified position. Simple instantiation method
  for fading sprite effects without additional configuration. Used for basic fade-out
@@ -4933,12 +4933,12 @@ Creates a FaderSprite effect at the specified position. Simple instantiation met
 - **float z**: The z-coordinate in world space
 
 **Returns:**
-- `PuffLaserBurn`: The created FaderSprite component
+- `FaderSprite`: The created FaderSprite component
 
 ---
 
 <a id="animation--sprite-systems-methods-createeffect"></a>
-#### `public static PuffLaserBurn CreateEffect(PuffLaserBurn puffPrefab, float x, float y, float z, float delay, Vector3 velocity)`
+#### `public static Puff CreateEffect(Puff puffPrefab, float x, float y, float z, float delay, Vector3 velocity, Transform parentTransform = null)`
 
 Creates a Puff effect with optional parent transform attachment. Configures scale
  based on delay parameter and can parent the effect to a moving object. Used for
@@ -4951,10 +4951,10 @@ Creates a Puff effect with optional parent transform attachment. Configures scal
 - **float z**: The z-coordinate in world space
 - **float delay**: The delay (used as xScale when not 0)
 - **Vector3 velocity**: The velocity (y component used as yScale when delay is not 0)
-- **Transform parentTransform**: Optional transform to parent the effect to
+- **Transform parentTransform = null**: Optional transform to parent the effect to
 
 **Returns:**
-- `PuffLaserBurn`: The created Puff component
+- `Puff`: The created Puff component
 
 ---
 
@@ -5251,7 +5251,7 @@ Displays an ammunition indicator bubble at the specified position. Reuses the
 ---
 
 <a id="character-state--effects-methods-createbloodtrailparticle"></a>
-#### `public static void CreateBloodTrailParticle(float x, float y, float z, float force, float xI, float yI, float lifeM, float sizeM)`
+#### `public static void CreateBloodTrailParticle(float x, float y, float force, float xI, float yI, float lifeM, float sizeM)`
 
 Creates blood trail particle effects at z-depth 0. This convenience overload calls
  the full 3D version with default z positioning for standard blood trail effects.
@@ -5388,7 +5388,7 @@ Creates a slime drip particle spawner effect. Instantiates a new spawner from th
 ---
 
 <a id="character-state--effects-methods-createslimeparticles"></a>
-#### `public static void CreateSlimeParticles(Color color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
+#### `public static void CreateSlimeParticles(BloodColor color, float x, float y, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI)`
 
 Creates clustered slime particles with drift behavior. Complex positioning algorithm
  with 60% chance to create new cluster and 40% to continue from previous position.
@@ -5409,7 +5409,7 @@ Creates clustered slime particles with drift behavior. Complex positioning algor
 ---
 
 <a id="character-state--effects-methods-createslimeparticlesspray"></a>
-#### `public static void CreateSlimeParticlesSpray(Color color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI, float forceVariance)`
+#### `public static void CreateSlimeParticlesSpray(BloodColor color, float x, float y, float z, int count, float offsetXRadius, float offsetYRadius, float force, float xI, float yI, float forceVariance)`
 
 Creates a directional spray of slime particles based on blood color type. Particles
  emit in a circular pattern with force variance controlling the spread angle.
@@ -5453,7 +5453,7 @@ Creates a directional spray of slime particles with explicit color. Emits partic
 ---
 
 <a id="character-state--effects-methods-createslimetrailparticle"></a>
-#### `public static void CreateSlimeTrailParticle(float x, float y, float z, float force, float xI, float yI, float lifeM, float sizeM)`
+#### `public static void CreateSlimeTrailParticle(float x, float y, float force, float xI, float yI, float lifeM, float sizeM)`
 
 Creates slime trail particle effects at z-depth 0. This convenience overload calls
  the full 3D version with default z positioning for standard slime trail effects.
@@ -5490,14 +5490,14 @@ Creates slime trail particle effects with full control. Automatically selects
 ---
 
 <a id="character-state--effects-methods-createwaterdrip"></a>
-#### `public static void CreateWaterDrip(float x, float y, float offsetXRadius, float offsetYRadius, float xI, float yI, float scaleM, BloodColor color)`
+#### `public static ParticleSpawner CreateWaterDrip()`
 
 Creates a water drip particle spawner effect. Instantiates a new spawner from the
  prefab that can be configured to emit water droplet particles. Returns null if the
  effects controller instance is not available.
 
 **Returns:**
-- `void`: A ParticleSpawner configured for water drips, or null if creation fails
+- `ParticleSpawner`: A ParticleSpawner configured for water drips, or null if creation fails
 
 ---
 
@@ -5853,7 +5853,7 @@ Creates a slime cover on nearby terrain surfaces within a specified radius. Cast
 - **float x**: The X coordinate of the center position for slime coverage.
 - **float y**: The Y coordinate of the center position for slime coverage.
 - **float radius**: The radius from the center point to check for surfaces to cover with slime.
-- **bool onlyDownward**: If true, only applies slime to surfaces below the center Y position. Default is false.
+- **bool onlyDownward = false**: If true, only applies slime to surfaces below the center Y position. Default is false.
 
 ---
 
@@ -6989,7 +6989,7 @@ Creates bone-colored particles using a specified emitter. Randomly selects bone
 ---
 
 <a id="helper--utility-methods-createdustparticles"></a>
-#### `public static void CreateDustParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI, Color color)`
+#### `public static void CreateDustParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI)`
 
 Creates dirt-colored dust particles using a specified emitter. Randomly selects dirt
  colors from the theme for each particle. Uses the same distribution pattern as flesh
@@ -7070,7 +7070,7 @@ Creates flesh-colored dust particles using a specified emitter. Randomly selects
 ---
 
 <a id="helper--utility-methods-createparticle"></a>
-#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, float force, float xI, float yI, float zI, float lifeM, float sizeM)`
+#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z)`
 
 Creates a single particle at the specified 3D position. The most basic particle
  creation method that simply emits one particle at the exact coordinates provided.
@@ -7084,7 +7084,7 @@ Creates a single particle at the specified 3D position. The most basic particle
 ---
 
 <a id="helper--utility-methods-createparticle"></a>
-#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, float force, float xI, float yI, float zI, float lifeM, float sizeM)`
+#### `public static void CreateParticle(ParticleSystem emitter, float x, float y, float z)`
 
 Creates a single particle using the modern ParticleSystem. This wrapper converts
  coordinates to a Vector3 and calls the vector-based overload for ParticleSystem
@@ -7099,7 +7099,7 @@ Creates a single particle using the modern ParticleSystem. This wrapper converts
 ---
 
 <a id="helper--utility-methods-createparticle"></a>
-#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, float force, float xI, float yI, float zI, float lifeM, float sizeM)`
+#### `public static void CreateParticle(ParticleSystem emitter, Vector3 position)`
 
 Creates a single particle using ParticleSystem at a vector position. Uses EmitParams
  for modern particle system control with default parameters.
@@ -7111,7 +7111,7 @@ Creates a single particle using ParticleSystem at a vector position. Uses EmitPa
 ---
 
 <a id="helper--utility-methods-createparticle"></a>
-#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, float force, float xI, float yI, float zI, float lifeM, float sizeM)`
+#### `public static void CreateParticle(ParticleSystem emitter, Vector3 position, float radius, Vector3 velocity)`
 
 Creates a single particle with position randomization and initial velocity. The
  particle appears randomly within the specified radius of the position and launches
@@ -7126,7 +7126,7 @@ Creates a single particle with position randomization and initial velocity. The
 ---
 
 <a id="helper--utility-methods-createparticle"></a>
-#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, float force, float xI, float yI, float zI, float lifeM, float sizeM)`
+#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, Color color)`
 
 Creates a single colored particle at the specified position. Temporarily overrides
  the emitter's renderer color to apply the specified color to the emitted particle.
@@ -7141,7 +7141,7 @@ Creates a single colored particle at the specified position. Temporarily overrid
 ---
 
 <a id="helper--utility-methods-createparticle"></a>
-#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, float force, float xI, float yI, float zI, float lifeM, float sizeM)`
+#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float force, float xI, float yI)`
 
 Creates a single particle with force-based random velocity. The particle's initial
  velocity is randomized within a unit circle and scaled by the force parameter, then
@@ -7158,7 +7158,7 @@ Creates a single particle with force-based random velocity. The particle's initi
 ---
 
 <a id="helper--utility-methods-createparticle"></a>
-#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, float force, float xI, float yI, float zI, float lifeM, float sizeM)`
+#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float force, float xI, float yI, Color color)`
 
 Creates a single colored particle with force-based velocity. Combines color override
  with velocity randomization for colored particles with dynamic movement.
@@ -7175,7 +7175,7 @@ Creates a single colored particle with force-based velocity. Combines color over
 ---
 
 <a id="helper--utility-methods-createparticle"></a>
-#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, float force, float xI, float yI, float zI, float lifeM, float sizeM)`
+#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float force, float xI, float yI, float lifeM, float sizeM)`
 
 Creates a particle with life and size multipliers at z=1. This wrapper adds default
  z-position and zero z-velocity, calling the full 3D version for particles with
@@ -7194,7 +7194,7 @@ Creates a particle with life and size multipliers at z=1. This wrapper adds defa
 ---
 
 <a id="helper--utility-methods-createparticle"></a>
-#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, float force, float xI, float yI, float zI, float lifeM, float sizeM)`
+#### `public static void CreateParticle(ParticleEmitter emitter, float x, float y, float z, float force, float xI, float yI, float lifeM, float sizeM)`
 
 Creates a particle with custom z-position, life, and size multipliers. Adds zero
  z-velocity as a default, forwarding to the full implementation with complete 3D
@@ -7235,7 +7235,7 @@ Creates a fully customized particle with 3D position and velocity. The most
 ---
 
 <a id="helper--utility-methods-createparticles"></a>
-#### `public static void CreateParticles(ParticleEmitter emitter, float x, float y, float z, int count, float xOffsetRadius, float yOffsetRadius, float force, float xI, float yI, Color color1, Color color2, float angularVelocityMin, float angularVelocityMax)`
+#### `public static void CreateParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI)`
 
 Creates white particles using a specified emitter. The generic particle creation
  method that uses white color for all particles. Provides the base implementation for
@@ -7254,7 +7254,7 @@ Creates white particles using a specified emitter. The generic particle creation
 ---
 
 <a id="helper--utility-methods-createparticles"></a>
-#### `public static void CreateParticles(ParticleEmitter emitter, float x, float y, float z, int count, float xOffsetRadius, float yOffsetRadius, float force, float xI, float yI, Color color1, Color color2, float angularVelocityMin, float angularVelocityMax)`
+#### `public static void CreateParticles(ParticleEmitter emitter, float x, float y, int count, float offsetRadius, float force, float xI, float yI, Color color, float angularVelocityMin, float angularVelocityMax)`
 
 Creates multiple rotating particles with uniform spread. This wrapper uses equal x
  and y offset radii for circular distribution patterns when creating spinning
@@ -7276,7 +7276,7 @@ Creates multiple rotating particles with uniform spread. This wrapper uses equal
 ---
 
 <a id="helper--utility-methods-createparticles"></a>
-#### `public static void CreateParticles(ParticleEmitter emitter, float x, float y, float z, int count, float xOffsetRadius, float yOffsetRadius, float force, float xI, float yI, Color color1, Color color2, float angularVelocityMin, float angularVelocityMax)`
+#### `public static void CreateParticles(ParticleEmitter emitter, float x, float y, int count, float xOffsetRadius, float yOffsetRadius, float force, float xI, float yI, Color color, float angularVelocityMin, float angularVelocityMax)`
 
 Creates multiple rotating particles at z=0 with elliptical spread. This wrapper adds
  default z-position for 2D particle effects with rotation and custom distribution
@@ -7299,7 +7299,7 @@ Creates multiple rotating particles at z=0 with elliptical spread. This wrapper 
 ---
 
 <a id="helper--utility-methods-createparticles"></a>
-#### `public static void CreateParticles(ParticleEmitter emitter, float x, float y, float z, int count, float xOffsetRadius, float yOffsetRadius, float force, float xI, float yI, Color color1, Color color2, float angularVelocityMin, float angularVelocityMax)`
+#### `public static void CreateParticles(ParticleEmitter emitter, float x, float y, float z, int count, float xOffsetRadius, float yOffsetRadius, float force, float xI, float yI, Color color, float angularVelocityMin, float angularVelocityMax)`
 
 Creates multiple rotating particles with full 3D control. The comprehensive particle
  creation method supporting elliptical distribution, custom colors, and randomized
@@ -7381,13 +7381,13 @@ Returns a random blood overlay sprite for terrain decoration. Selects randomly f
 ---
 
 <a id="helper--utility-methods-instantiateeffect"></a>
-#### `public static UnityEngine.Object InstantiateEffect(UnityEngine.Object prefab, Vector3 pos, Quaternion rot)`
+#### `public static UnityEngine.Object InstantiateEffect(UnityEngine.Object prefab)`
 
 Instantiates an effect object at the origin with default rotation. Supports object
  pooling for IPoolableEffect types.
 
 **Parameters:**
-- **object prefab**: The effect prefab to instantiate. Can be any Unity Object type.
+- **UnityEngine.Object prefab**: The effect prefab to instantiate. Can be any Unity Object type.
 
 **Returns:**
 - `object`: The instantiated effect object, either from the pool or newly created.
@@ -7401,7 +7401,7 @@ Instantiates an effect object at the specified position and rotation. Supports
  object pooling for IPoolableEffect types to improve performance.
 
 **Parameters:**
-- **object prefab**: The effect prefab to instantiate. Can be any Unity Object type.
+- **UnityEngine.Object prefab**: The effect prefab to instantiate. Can be any Unity Object type.
 - **Vector3 pos**: The position where the effect should be instantiated.
 - **Quaternion rot**: The rotation of the instantiated effect.
 

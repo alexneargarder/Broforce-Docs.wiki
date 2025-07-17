@@ -778,14 +778,14 @@ Determines if a player is currently leading the match in round wins.
 ---
 
 <a id="player-score-management-methods-resetplayerroundwins"></a>
-#### `public static void ResetPlayerRoundWins(int playerNum)`
+#### `public static void ResetPlayerRoundWins()`
 
 Resets all players' round win counts to zero.
 
 ---
 
 <a id="player-score-management-methods-resetplayerroundwins"></a>
-#### `public static void ResetPlayerRoundWins(int playerNum)`
+#### `void ResetPlayerRoundWins(int playerNum)`
 
 Resets a specific player's round win count to zero.
 

@@ -203,7 +203,7 @@ Calculates the UV coordinates for the sprite based on pixel coordinates. Convert
 ---
 
 <a id="uv-coordinate-system-methods-setlowerleftpixel"></a>
-#### `public void SetLowerLeftPixel(float x, float y)`
+#### `public void SetLowerLeftPixel(Vector2 lowerLeft)`
 
 Sets the lower left pixel coordinate of the sprite on the texture and recalculates
  all UV mappings. Updates the UV rect position and size based on the new pixel
@@ -216,7 +216,7 @@ Sets the lower left pixel coordinate of the sprite on the texture and recalculat
 ---
 
 <a id="uv-coordinate-system-methods-setlowerleftpixel"></a>
-#### `public void SetLowerLeftPixel(float x, float y)`
+#### `public void SetLowerLeftPixel(Vector2 lowerLeft)`
 
 Sets the lower-left corner position of the sprite within the texture in pixel
  coordinates. Recalculates UV coordinates, applies bleed compensation, and optionally
@@ -254,7 +254,7 @@ Sets the lower-left corner position of the sprite within the texture using
 ---
 
 <a id="uv-coordinate-system-methods-setpixeldimensions"></a>
-#### `public void SetPixelDimensions(int x, int y)`
+#### `public void SetPixelDimensions(Vector2 size)`
 
 Sets the pixel dimensions of the sprite on the texture and updates UV coordinates
  accordingly. Converts pixel space to UV space, updates the UV rect size, applies
@@ -268,7 +268,7 @@ Sets the pixel dimensions of the sprite on the texture and updates UV coordinate
 ---
 
 <a id="uv-coordinate-system-methods-setpixeldimensions"></a>
-#### `public void SetPixelDimensions(int x, int y)`
+#### `public void SetPixelDimensions(Vector2 size)`
 
 Sets the pixel dimensions of the sprite region within the texture. Updates UV
  coordinates to match the new dimensions, applies bleed compensation, and optionally
@@ -490,7 +490,7 @@ Returns the currently playing animation. Used to check animation state or access
 ---
 
 <a id="animation--sprite-systems-methods-playanim"></a>
-#### `public void PlayAnim(string name)`
+#### `public void PlayAnim(UVAnimation_Multi anim)`
 
 Starts playing the specified UV animation from the beginning. Resets the animation,
  calculates frame timing based on the animation's framerate, and begins stepping
@@ -504,7 +504,7 @@ Starts playing the specified UV animation from the beginning. Resets the animati
 ---
 
 <a id="animation--sprite-systems-methods-playanim"></a>
-#### `public void PlayAnim(string name)`
+#### `public void PlayAnim(int index)`
 
 Plays an animation by its index in the animations array. Validates the index is
  within bounds before playing the animation at that position.
@@ -527,7 +527,7 @@ Plays an animation by its name. Searches through all animations to find one with
 ---
 
 <a id="animation--sprite-systems-methods-playaniminreverse"></a>
-#### `public void PlayAnimInReverse(string name)`
+#### `public void PlayAnimInReverse(UVAnimation_Multi anim)`
 
 Starts playing the specified UV animation in reverse from the end. Resets the
  animation, sets it to play in reverse mode, calculates frame timing, and begins
@@ -540,7 +540,7 @@ Starts playing the specified UV animation in reverse from the end. Resets the
 ---
 
 <a id="animation--sprite-systems-methods-playaniminreverse"></a>
-#### `public void PlayAnimInReverse(string name)`
+#### `public void PlayAnimInReverse(int index)`
 
 Plays an animation in reverse by its index in the animations array. Validates the
  index is within bounds before playing the animation at that position in reverse.

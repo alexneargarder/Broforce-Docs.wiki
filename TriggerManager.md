@@ -200,7 +200,7 @@ Loads and initializes all triggers for the current level from trigger info data.
  PauseCameraMovements flag.
 
 **Parameters:**
-- **System.Collections.Generic.List{TriggerInfo} triggerInfos**: List of trigger information objects defining the triggers to create for the level
+- **List<TriggerInfo> triggerInfos**: List of trigger information objects defining the triggers to create for the level
 
 ---
 

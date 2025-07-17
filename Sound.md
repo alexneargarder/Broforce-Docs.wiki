@@ -326,7 +326,7 @@ Pauses all audio playback by deactivating the Sound instance GameObject. This st
 ---
 
 <a id="audio-system-management-methods-playannouncer"></a>
-#### `public AudioSource PlayAnnouncer(AudioClip clip, float v, float pitch, float delay = 0f)`
+#### `public AudioSource PlayAnnouncer(AudioClip[] clips, float v, float pitch, float delay = 0f)`
 
 Plays a random announcer sound from an array. Returns null if clips array is null or
  empty. Otherwise selects a random clip from the array and calls the single-clip
@@ -336,7 +336,7 @@ Plays a random announcer sound from an array. Returns null if clips array is nul
 - **AudioClip[] clips**: Array of AudioClips to randomly select from
 - **float v**: Volume level for playback
 - **float pitch**: Pitch multiplier for playback
-- **float delay**: Delay in seconds before playing (default 0)
+- **float delay = 0f**: Delay in seconds before playing (default 0)
 
 **Returns:**
 - `AudioSource`: The AudioSource playing the announcer sound, or null if clips array was invalid
@@ -356,7 +356,7 @@ Plays an announcer sound with special audio settings. Positions the sound at the
 - **AudioClip clip**: The AudioClip to play
 - **float v**: Volume level for playback
 - **float pitch**: Pitch multiplier for playback
-- **float delay**: Delay in seconds before playing (default 0)
+- **float delay = 0f**: Delay in seconds before playing (default 0)
 
 **Returns:**
 - `AudioSource`: The AudioSource playing the announcer sound, or null if unable to create
@@ -1257,7 +1257,7 @@ Plays boss fight music based on the specified type or map theme. Sets
  tracks.
 
 **Parameters:**
-- **BossMusicType bossMusicType**: The type of boss music to play, or Default to auto-select based on map
+- **BossMusicType bossMusicType = BossMusicType.Default**: The type of boss music to play, or Default to auto-select based on map
 
 ---
 
@@ -1274,7 +1274,7 @@ Plays specific boss pulse music based on the BossPulseType. Only plays if music
 
 **Parameters:**
 - **BossPulseType type**: The type of boss pulse music to play, determining which AudioClip to use
-- **bool fadeIn**: Whether to fade in the music from silence (default false)
+- **bool fadeIn = false**: Whether to fade in the music from silence (default false)
 
 ---
 
@@ -1559,7 +1559,7 @@ Indicates whether music should be played at increased volume. When true, music
 ### Methods
 
 <a id="sound-effects-playback-methods-playsoundeffect"></a>
-#### `public void PlaySoundEffect(AudioClip clip, float v, float p)`
+#### `public void PlaySoundEffect(AudioClip[] clips, float v)`
 
 Plays a random sound effect from an array at the Sound instance's position. Returns
  immediately if array is empty. Otherwise selects a random clip and calls the
@@ -1572,7 +1572,7 @@ Plays a random sound effect from an array at the Sound instance's position. Retu
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffect"></a>
-#### `public void PlaySoundEffect(AudioClip clip, float v, float p)`
+#### `public void PlaySoundEffect(AudioClip[] clips, float v, float p)`
 
 Plays a random sound effect from an array at the Sound instance's position with
  specified pitch. Returns immediately if array is empty. Otherwise selects a random
@@ -1586,7 +1586,7 @@ Plays a random sound effect from an array at the Sound instance's position with
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffect"></a>
-#### `public void PlaySoundEffect(AudioClip clip, float v, float p)`
+#### `public void PlaySoundEffect(AudioClip clip, float v)`
 
 Plays a sound effect at the Sound instance's position with default pitch. Simply
  calls the pitch-enabled overload with a pitch value of 1.0.
@@ -1614,7 +1614,7 @@ Plays a sound effect at the Sound instance's position. Returns if clip is null o
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffectat"></a>
-#### `public AudioSource PlaySoundEffectAt(AudioClip clip, float v, Vector3 pos, float pitch = 1f, bool bypassReverb = true, bool bypassEffects = false, bool neverPool = false, float delay = 0f)`
+#### `public AudioSource PlaySoundEffectAt(AudioClip[] clips, float v, Vector3 pos, float pitch = 1f, bool bypassReverb = true, bool bypassEffects = false, bool neverPool = false, float delay = 0f)`
 
 Plays a random sound effect from an array of clips at a specific 3D position.
  Returns null if clips array is null or empty. Otherwise selects a random clip from
@@ -1624,11 +1624,11 @@ Plays a random sound effect from an array of clips at a specific 3D position.
 - **AudioClip[] clips**: Array of AudioClips to randomly select from
 - **float v**: Volume level for playback
 - **Vector3 pos**: 3D position where the sound should originate
-- **float pitch**: Pitch multiplier (default 1.0)
-- **bool bypassReverb**: Whether to bypass reverb zones (default true)
-- **bool bypassEffects**: Whether to bypass audio effects (default false)
-- **bool neverPool**: Whether to prevent pooling this sound (default false)
-- **float delay**: Delay in seconds before playing (default 0)
+- **float pitch = 1f**: Pitch multiplier (default 1.0)
+- **bool bypassReverb = true**: Whether to bypass reverb zones (default true)
+- **bool bypassEffects = false**: Whether to bypass audio effects (default false)
+- **bool neverPool = false**: Whether to prevent pooling this sound (default false)
+- **float delay = 0f**: Delay in seconds before playing (default 0)
 
 **Returns:**
 - `AudioSource`: The AudioSource playing the sound, or null if clips array was invalid
@@ -1647,11 +1647,11 @@ Plays a sound effect at a specific 3D position. Returns null if clip is null or
 - **AudioClip clip**: The AudioClip to play
 - **float v**: Volume level for playback
 - **Vector3 pos**: 3D position where the sound should originate
-- **float pitch**: Pitch multiplier (default 1.0)
-- **bool bypassReverb**: Whether to bypass reverb zones (default true)
-- **bool bypassEffects**: Whether to bypass audio effects (default false)
-- **bool neverPool**: Whether to prevent pooling this sound (default false)
-- **float delay**: Delay in seconds before playing (default 0)
+- **float pitch = 1f**: Pitch multiplier (default 1.0)
+- **bool bypassReverb = true**: Whether to bypass reverb zones (default true)
+- **bool bypassEffects = false**: Whether to bypass audio effects (default false)
+- **bool neverPool = false**: Whether to prevent pooling this sound (default false)
+- **float delay = 0f**: Delay in seconds before playing (default 0)
 
 **Returns:**
 - `AudioSource`: The AudioSource playing the sound, or null if unable to play
@@ -1659,7 +1659,7 @@ Plays a sound effect at a specific 3D position. Returns null if clip is null or
 ---
 
 <a id="sound-effects-playback-methods-playsoundeffectspecial"></a>
-#### `public void PlaySoundEffectSpecial(AudioClip clip, float v)`
+#### `public void PlaySoundEffectSpecial(AudioClip[] clips, float v)`
 
 Plays a special sound effect from an array, selecting randomly. Returns immediately
  if array is empty. This method appears to bypass the hasPlayedEffectSound check by
@@ -1847,12 +1847,12 @@ Core method for playing audio clips with full control over positioning and effec
 - **AudioClip clip**: The AudioClip to play
 - **Vector3 position**: 3D position for the sound
 - **float volume**: Base volume level
-- **float pitch**: Pitch multiplier (adjusted by currentPitch)
-- **bool bypassReverb**: Whether to bypass reverb zones
-- **bool bypassEffects**: Whether to bypass audio effects
-- **float delay**: Delay before playing in seconds
-- **bool announcerSound**: Whether this is an announcer sound with special settings
-- **bool neverPool**: Whether to prevent pooling this AudioSource
+- **float pitch = 1f**: Pitch multiplier (adjusted by currentPitch)
+- **bool bypassReverb = true**: Whether to bypass reverb zones
+- **bool bypassEffects = false**: Whether to bypass audio effects
+- **float delay = 0f**: Delay before playing in seconds
+- **bool announcerSound = false**: Whether this is an announcer sound with special settings
+- **bool neverPool = false**: Whether to prevent pooling this AudioSource
 
 **Returns:**
 - `AudioSource`: The configured AudioSource, or null if unable to create
@@ -2017,7 +2017,7 @@ Stops the music volume dipping effect by resetting the dippingMusicVolumeM
 ---
 
 <a id="volume--settings-control-methods-suddenlowpass"></a>
-#### `public static void SuddenLowPass(float m, Vector3 pos)`
+#### `public static void SuddenLowPass(float m)`
 
 Applies an immediate low-pass filter effect at the Sound instance's position. This
  is a convenience overload that calls the position-based version using the Sound

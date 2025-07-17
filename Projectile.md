@@ -559,7 +559,7 @@ Plays the projectile's death sound effect if a sound holder is configured. Uses 
 ---
 
 <a id="position--physics-methods-runlife"></a>
-#### `protected virtual void RunLife()`
+#### `void RunLife(float t)`
 
 Manages projectile lifetime countdown and destruction. Decrements life by delta time
  each frame, applying damage fade if enabled. When life reaches zero or damage fades

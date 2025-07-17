@@ -236,8 +236,8 @@ Cleans up the BroBase instance by removing it from the static bros list before
 <a id="unity-lifecycle--setup-methods-start"></a>
 #### `protected override void Start()`
 
-Completes BroBase initialization after all objects are created. Sets up network
- syncing and jetpack state.
+Completes BroBase initialization. First calls the base Start() method, then sets up
+ network syncing, hides jetpack sprite, and initializes flex air jumps.
 
 ---
 
@@ -500,8 +500,8 @@ Attempts to damage terrain or destructible objects with melee attacks. Performs
  hit effects. Special handling for cage objects using full health as damage.
 
 **Parameters:**
-- **int offset**: Horizontal offset for the terrain check.
-- **int meleeDamage**: Amount of damage to deal to terrain (default 2).
+- **int offset = 0**: Horizontal offset for the terrain check.
+- **int meleeDamage = 2**: Amount of damage to deal to terrain (default 2).
 
 **Returns:**
 - `bool`: True if terrain was hit and damaged; otherwise, false.
@@ -1209,7 +1209,7 @@ Complex gesture handler managing elbow slam, air flex, teleport flex, and visual
  initiation with time gates.
 
 **Parameters:**
-- **Gestures gesture**: The gesture type to animate.
+- **GestureElement.Gestures gesture**: The gesture type to animate.
 
 ---
 
@@ -1768,13 +1768,13 @@ Stores reference to the voice sound collection component containing
 ### Methods
 
 <a id="environmental-interaction-methods-isoverladder"></a>
-#### `protected override bool IsOverLadder(float xOffset, ref float ladderXPos)`
+#### `protected override bool IsOverLadder(ref float ladderXPos)`
 
 Checks if the bro is positioned over a ladder for climbing. Prevents ladder
  interaction during elbow slam state to maintain downward attack momentum.
 
 **Parameters:**
-- **out float ladderXPos**: Output parameter for the ladder's X position if found.
+- **ref float ladderXPos**: Output parameter for the ladder's X position if found.
 
 **Returns:**
 - `bool`: True if over a ladder and not elbow slamming; otherwise, false.
@@ -1789,7 +1789,7 @@ Checks if the bro is over a ladder with horizontal offset consideration. Prevent
 
 **Parameters:**
 - **float xOffset**: Horizontal offset from bro position to check.
-- **out float ladderXPos**: Output parameter for the ladder's X position if found.
+- **ref float ladderXPos**: Output parameter for the ladder's X position if found.
 
 **Returns:**
 - `bool`: True if over a ladder at offset and not elbow slamming; otherwise, false.
@@ -1883,7 +1883,7 @@ Creates continuous flame trail during jetpack dash movements. Calculates path
  Updates reference position for smooth trail continuity across frames.
 
 **Parameters:**
-- **out Vector3 lastFlamePos**: Reference to last flame position for trail calculation.
+- **ref Vector3 lastFlamePos**: Reference to last flame position for trail calculation.
 
 ---
 
@@ -1937,8 +1937,8 @@ Configures the throwing velocity for captured mooks. Uses stronger throw velocit
 #### `private void StartElbowSlam()`
 
 Initiates elbow slam attack sequence with physics modifications. Disables wall
- climbing, sets animation timing (0.066f), adjusts downward velocity (minimum 210),
- and plays flex sound. Prepares for ground pound attack.
+ climbing, sets animation timing (0.066f), adjusts downward velocity (halves if below
+ -50, then adds 75% of (210 - yI) if below 210), and plays flex sound.
 
 ---
 

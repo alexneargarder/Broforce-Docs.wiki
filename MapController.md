@@ -145,7 +145,7 @@ Damages a specific block with network synchronization. This is a convenience met
 ---
 
 <a id="combat--damage-methods-damageground"></a>
-#### `public static bool DamageGround(MonoBehaviour damageSender, int damage, DamageType damageType, float width, float height, float x, float y, bool debugDraw, Collider[] ignoreTheseColliders = null)`
+#### `public static bool DamageGround(MonoBehaviour damageSender, int damage, DamageType damageType, float range, float x, float y, Collider[] ignoreTheseColliders = null, bool groundLayerStrict = false)`
 
 Damages ground and damageable objects within a spherical area with network
  synchronization. This is the standard method for dealing environmental damage that
@@ -158,8 +158,8 @@ Damages ground and damageable objects within a spherical area with network
 - **float range**: The diameter of the damage area (internally halved for radius calculation).
 - **float x**: The X coordinate of the damage center.
 - **float y**: The Y coordinate of the damage center.
-- **Collider[] ignoreTheseColliders**: Optional array of colliders to exclude from damage.
-- **bool groundLayerStrict**: If true, only damages ground layer objects; if false, damages both ground and damageable objects.
+- **Collider[] ignoreTheseColliders = null**: Optional array of colliders to exclude from damage.
+- **bool groundLayerStrict = false**: If true, only damages ground layer objects; if false, damages both ground and damageable objects.
 
 **Returns:**
 - `bool`: True if any objects were damaged, false otherwise.
@@ -182,7 +182,7 @@ Damages ground and damageable objects within a rectangular area with network
 - **float x**: The X coordinate of the damage center.
 - **float y**: The Y coordinate of the damage center.
 - **bool debugDraw**: If true, enables debug drawing (currently no implementation).
-- **Collider[] ignoreTheseColliders**: Optional array of colliders to exclude from damage.
+- **Collider[] ignoreTheseColliders = null**: Optional array of colliders to exclude from damage.
 
 **Returns:**
 - `bool`: True if any objects were damaged, false otherwise.
@@ -203,8 +203,8 @@ Damages ground and damageable objects within a spherical area locally without
 - **float range**: The diameter of the damage area (internally halved for radius calculation).
 - **float x**: The X coordinate of the damage center.
 - **float y**: The Y coordinate of the damage center.
-- **Collider[] ignoreTheseColliders**: Optional array of colliders to exclude from damage.
-- **bool strictlyGround**: If true, only damages ground layer objects; if false, damages both ground and damageable objects.
+- **Collider[] ignoreTheseColliders = null**: Optional array of colliders to exclude from damage.
+- **bool strictlyGround = false**: If true, only damages ground layer objects; if false, damages both ground and damageable objects.
 
 **Returns:**
 - `bool`: True if any objects were damaged, false otherwise.
@@ -222,8 +222,8 @@ Checks if there is any indestructible ground (blocks with health greater than 20
 - **float range**: The diameter of the check area (internally halved for radius calculation).
 - **float x**: The X coordinate of the check center.
 - **float y**: The Y coordinate of the check center.
-- **Collider[] ignoreTheseColliders**: Optional array of colliders to exclude from the check.
-- **bool groundLayerStrict**: If true, only checks ground layer objects; if false, checks both ground and damageable objects.
+- **Collider[] ignoreTheseColliders = null**: Optional array of colliders to exclude from the check.
+- **bool groundLayerStrict = false**: If true, only checks ground layer objects; if false, checks both ground and damageable objects.
 
 **Returns:**
 - `bool`: True if any indestructible ground is found, false otherwise.
@@ -383,7 +383,7 @@ Spawns a resource by name with network synchronization. Uses the
 - **string resourceName**: The legacy resource name to spawn.
 - **float x**: The X coordinate to spawn at.
 - **float y**: The Y coordinate to spawn at.
-- **string tag**: Optional tag to assign to the spawned object for later reference (converted to uppercase).
+- **string tag = null**: Optional tag to assign to the spawned object for later reference (converted to uppercase).
 
 ---
 
@@ -398,7 +398,7 @@ Spawns a block-based resource with network synchronization. Handles block
 - **GameObject prefab**: The block prefab to instantiate.
 - **float x**: The X coordinate to spawn at.
 - **float y**: The Y coordinate to spawn at.
-- **string tag**: Optional tag to assign to the spawned object for later reference (converted to uppercase).
+- **string tag = null**: Optional tag to assign to the spawned object for later reference (converted to uppercase).
 
 ---
 

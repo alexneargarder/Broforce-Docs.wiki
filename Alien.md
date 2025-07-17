@@ -193,7 +193,7 @@ Determines that aliens never interact with ladders when checking overhead positi
 
 **Parameters:**
 - **float xOffset**: Horizontal offset for ladder detection (unused)
-- **out float ladderXPos**: Output parameter for ladder X position (not set)
+- **ref float ladderXPos**: Output parameter for ladder X position (not set)
 
 **Returns:**
 - `bool`: Always returns false, preventing overhead ladder detection

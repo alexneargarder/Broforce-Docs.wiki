@@ -300,7 +300,7 @@ Gets the elapsed time from the last completed level's statistics.
 ---
 
 <a id="statistics-tracking-system-methods-gettimestring"></a>
-#### `public static string GetTimeString(float time)`
+#### `public static string GetTimeString()`
 
 Converts the current level's elapsed time into a formatted time string in MM:SS.T
  format (where T is tenths of seconds).
@@ -311,7 +311,7 @@ Converts the current level's elapsed time into a formatted time string in MM:SS.
 ---
 
 <a id="statistics-tracking-system-methods-gettimestring"></a>
-#### `public static string GetTimeString(float time)`
+#### `string GetTimeString(float time)`
 
 Converts a time value in seconds to a formatted string in MM:SS.T format (where T is
  tenths of seconds).
@@ -320,7 +320,7 @@ Converts a time value in seconds to a formatted string in MM:SS.T format (where 
 - **float time**: Time in seconds to format
 
 **Returns:**
-- `string`: Formatted time string showing minutes, seconds, and tenths
+- Formatted time string showing minutes, seconds, and tenths
 
 ---
 
@@ -797,7 +797,7 @@ Adds a death object to the current level's death list if it doesn't already exis
 ---
 
 <a id="death-recording-system-methods-addtodeathlistrpc"></a>
-#### `public static void AddToDeathListRPC(NID nid, DeathType deathType, HeroType mookType, float xI, float yI)`
+#### `public static void AddToDeathListRPC(NID nid, DeathType deathType, MookType mookType, float xI, float yI)`
 
 RPC method that creates and adds a mook death object to the current level's death
  list. Called on all clients to synchronize death tracking.
@@ -857,7 +857,7 @@ Records and broadcasts a death event to all players via RPC. Only processes non-
 ---
 
 <a id="death-recording-system-methods-notifymookdeathtype"></a>
-#### `public static void NotifyMookDeathType(TestVanDammeAnim vanDamme, DeathType deathType)`
+#### `public static void NotifyMookDeathType(Mook mook, DeathType deathType)`
 
 Records and broadcasts a mook death with specific death type to all players via RPC.
  Extracts mook properties (ID, type, position) and sends death notification if death

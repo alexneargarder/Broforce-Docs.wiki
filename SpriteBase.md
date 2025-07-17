@@ -244,7 +244,7 @@ Sets a delegate to be called when the current animation completes. Used for
  finishes.
 
 **Parameters:**
-- **AnimCompleteDelegate del**: Delegate to invoke when animation completes, or null to clear
+- **SpriteBase.AnimCompleteDelegate del**: Delegate to invoke when animation completes, or null to clear
 
 ---
 
@@ -267,7 +267,7 @@ Sets a delegate to be called whenever the sprite is resized. Useful for updating
  resizing.
 
 **Parameters:**
-- **SpriteResizedDelegate del**: Delegate to invoke when sprite is resized, receives new width, height, and sprite reference
+- **SpriteBase.SpriteResizedDelegate del**: Delegate to invoke when sprite is resized, receives new width, height, and sprite reference
 
 ---
 
@@ -588,7 +588,7 @@ Virtual method for calculating UV coordinates. Base implementation is empty. Der
 ---
 
 <a id="uv-coordinate-system-methods-pixelcoordtouvcoord"></a>
-#### `public Vector2 PixelCoordToUVCoord(int x, int y)`
+#### `public Vector2 PixelCoordToUVCoord(Vector2 xy)`
 
 Converts pixel coordinates to UV coordinates with Y-axis flipping for Unity's UV
  system. Unity UVs have origin at bottom-left while textures have origin at top-left.
@@ -617,7 +617,7 @@ Converts integer pixel coordinates to UV coordinates with Y-axis flipping for
 ---
 
 <a id="uv-coordinate-system-methods-pixelspacetouvspace"></a>
-#### `public Vector2 PixelSpaceToUVSpace(int x, int y)`
+#### `public Vector2 PixelSpaceToUVSpace(Vector2 xy)`
 
 Converts pixel coordinates to UV space (0-1 range) based on texture dimensions.
 
@@ -645,7 +645,7 @@ Converts integer pixel coordinates to UV space (0-1 range) based on texture
 ---
 
 <a id="uv-coordinate-system-methods-setbleedcompensation"></a>
-#### `public void SetBleedCompensation(Vector2 xy)`
+#### `public void SetBleedCompensation()`
 
 Applies the current bleed compensation values to adjust UV coordinates. Bleed
  compensation prevents texture bleeding by inset the UV rectangle.
@@ -653,7 +653,7 @@ Applies the current bleed compensation values to adjust UV coordinates. Bleed
 ---
 
 <a id="uv-coordinate-system-methods-setbleedcompensation"></a>
-#### `public void SetBleedCompensation(Vector2 xy)`
+#### `void SetBleedCompensation(float x, float y)`
 
 Sets and applies bleed compensation with specified pixel values. Bleed compensation
  prevents texture bleeding at sprite edges.
@@ -665,7 +665,7 @@ Sets and applies bleed compensation with specified pixel values. Bleed compensat
 ---
 
 <a id="uv-coordinate-system-methods-setbleedcompensation"></a>
-#### `public void SetBleedCompensation(Vector2 xy)`
+#### `void SetBleedCompensation(Vector2 xy)`
 
 Sets and applies bleed compensation from a Vector2. Converts pixel values to UV
  space and insets the UV rectangle to prevent texture bleeding.
@@ -786,7 +786,7 @@ Sets the anchor point for sprite positioning. Determines which part of the sprit
  aligns with its transform position.
 
 **Parameters:**
-- **ANCHOR_METHOD a**: The anchor method defining the alignment point.
+- **SpriteBase.ANCHOR_METHOD a**: The anchor method defining the alignment point.
 
 ---
 
@@ -820,7 +820,7 @@ Sets the orientation plane for the sprite mesh (XY, XZ, or YZ). Rebuilds the mes
  vertices for the new plane orientation.
 
 **Parameters:**
-- **SPRITE_PLANE p**: The sprite plane orientation to use.
+- **SpriteBase.SPRITE_PLANE p**: The sprite plane orientation to use.
 
 ---
 
@@ -831,7 +831,7 @@ Sets the triangle winding order for the mesh faces. Clockwise (CW) renders the f
  face, counter-clockwise (CCW) renders the back face.
 
 **Parameters:**
-- **WINDING_ORDER order**: The winding order to apply (CW or CCW).
+- **SpriteBase.WINDING_ORDER order**: The winding order to apply (CW or CCW).
 
 ---
 

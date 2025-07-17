@@ -383,7 +383,7 @@ Optional damage entry point that always shows bullet hit effects. Clears the
 
 **Parameters:**
 - **DamageObject damageObject**: The damage information including amount, type, and force direction
-- **out bool showBulletHit**: Always set to true to display bullet impact effects
+- **ref bool showBulletHit**: Always set to true to display bullet impact effects
 
 **Returns:**
 - `bool`: True if the damage was processed, false otherwise

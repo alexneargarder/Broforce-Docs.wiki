@@ -273,7 +273,7 @@ Serializes the checkpoint's activation state for network synchronization. Only t
 
 Deserializes checkpoint state from network data, restoring activation status and
  triggering visual updates. For activated final checkpoints, also restores the
- helicopter/portal state.
+ helicopter state.
 
 **Parameters:**
 - **UnityStream stream**: Stream containing the serialized state data

@@ -314,8 +314,8 @@ Constrains both horizontal and vertical movement to keep the block within valid
  movement deltas to prevent clipping through obstacles on any side.
 
 **Parameters:**
-- **out float offSetX**: Reference to the horizontal offset, modified if bounds are hit
-- **out float offsetY**: Reference to the vertical offset, modified if bounds are hit
+- **ref float offSetX**: Reference to the horizontal offset, modified if bounds are hit
+- **ref float offsetY**: Reference to the vertical offset, modified if bounds are hit
 
 ---
 
@@ -328,7 +328,7 @@ Constrains upward movement to prevent the falling block from passing through
  half-height.
 
 **Parameters:**
-- **out float yIT**: Reference to the vertical movement delta in pixels, modified if a ceiling is hit
+- **ref float yIT**: Reference to the vertical movement delta in pixels, modified if a ceiling is hit
 
 **Returns:**
 - `bool`: True if movement was clamped due to ceiling collision, false if no collision occurred
@@ -345,7 +345,7 @@ Constrains downward movement to prevent the falling block from passing through
  relationships for moving platforms.
 
 **Parameters:**
-- **out float yIT**: Reference to the vertical movement delta in pixels, modified if ground is hit
+- **ref float yIT**: Reference to the vertical movement delta in pixels, modified if ground is hit
 
 **Returns:**
 - `bool`: True if movement was clamped due to ground collision, false if no collision occurred
@@ -361,7 +361,7 @@ Constrains horizontal movement to prevent the falling block from passing through
  half-width on each side.
 
 **Parameters:**
-- **out float xIT**: Reference to the horizontal movement delta in pixels, modified if a wall is hit
+- **ref float xIT**: Reference to the horizontal movement delta in pixels, modified if a wall is hit
 
 **Returns:**
 - `bool`: True if movement was clamped due to wall collision, false if no collision occurred
@@ -437,7 +437,7 @@ Updates the block's visual position with an optional horizontal offset for shake
 ---
 
 <a id="position--physics-methods-setrotation"></a>
-#### `public virtual void SetRotation(float newAngle)`
+#### `protected void SetRotation()`
 
 Applies the current rotation angle to the block's transform. Updates the Euler
  angles to match the internal zAngle value, used during rolling and spinning
@@ -446,7 +446,7 @@ Applies the current rotation angle to the block's transform. Updates the Euler
 ---
 
 <a id="position--physics-methods-setrotation"></a>
-#### `public virtual void SetRotation(float newAngle)`
+#### `void SetRotation(float newAngle)`
 
 Sets a new rotation angle for the block and immediately applies it to the transform.
  Used for instant rotation changes without animation.
@@ -776,7 +776,7 @@ Checks for and damages units in the path of a rolling block. Called during the
 ---
 
 <a id="environmental-interaction-methods-stepon"></a>
-#### `public override void StepOn(Grenade grenade)`
+#### `public override void StepOn(TestVanDammeAnim unit)`
 
 Handles when a unit steps on this block. Stores reference to the stepping unit and
  triggers the step-on behavior if the unit belongs to the player or is an enemy, and

@@ -243,15 +243,15 @@ Checks for collisions with terrain blocks and handles bouncing or constraint log
  Updates bounce flags and adjusts position/velocity based on collision results.
 
 **Parameters:**
-- **out bool bounceY**: Output flag indicating vertical bounce occurred
-- **out bool bounceX**: Output flag indicating horizontal bounce occurred
-- **out float yIT**: Reference to vertical movement delta, modified if constrained
-- **out float xIT**: Reference to horizontal movement delta, modified if constrained
+- **ref bool bounceY**: Output flag indicating vertical bounce occurred
+- **ref bool bounceX**: Output flag indicating horizontal bounce occurred
+- **ref float yIT**: Reference to vertical movement delta, modified if constrained
+- **ref float xIT**: Reference to horizontal movement delta, modified if constrained
 
 ---
 
 <a id="position--physics-methods-launch"></a>
-#### `public virtual void Launch(float x, float y, float xI, float yI, float _rI)`
+#### `public virtual void Launch(float x, float y, float xI, float yI)`
 
 Launches the shrapnel from a specific position with initial velocity. Sets position,
  applies velocity with random variations, calculates lifetime with randomization,
