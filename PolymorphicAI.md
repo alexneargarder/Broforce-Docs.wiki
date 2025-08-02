@@ -661,7 +661,7 @@ Blinds the AI for a random duration between 1-1.85 seconds. Clears the action qu
 ---
 
 <a id="ai-awareness-methods-blind"></a>
-#### `void Blind(float time)`
+#### `public virtual void Blind(float time)`
 
 Blinds the AI for a specific duration. Clears the action queue, forgets any seen
  enemy, adds a wait action for the specified time, and sets mental state to Alerted.

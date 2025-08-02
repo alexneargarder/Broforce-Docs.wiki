@@ -311,7 +311,7 @@ Converts the current level's elapsed time into a formatted time string in MM:SS.
 ---
 
 <a id="statistics-tracking-system-methods-gettimestring"></a>
-#### `string GetTimeString(float time)`
+#### `public static string GetTimeString(float time)`
 
 Converts a time value in seconds to a formatted string in MM:SS.T format (where T is
  tenths of seconds).
@@ -320,7 +320,7 @@ Converts a time value in seconds to a formatted string in MM:SS.T format (where 
 - **float time**: Time in seconds to format
 
 **Returns:**
-- Formatted time string showing minutes, seconds, and tenths
+- `string`: Formatted time string showing minutes, seconds, and tenths
 
 ---
 

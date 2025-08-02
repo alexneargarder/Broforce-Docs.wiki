@@ -785,7 +785,7 @@ Resets all players' round win counts to zero.
 ---
 
 <a id="player-score-management-methods-resetplayerroundwins"></a>
-#### `void ResetPlayerRoundWins(int playerNum)`
+#### `public static void ResetPlayerRoundWins(int playerNum)`
 
 Resets a specific player's round win count to zero.
 

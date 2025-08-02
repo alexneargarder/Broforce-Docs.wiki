@@ -17,8 +17,6 @@
     - [CrushUnitsAgainstWallsHorizontal](#combat--damage-methods-crushunitsagainstwallshorizontal)
     - [CrushUnitsAgainstWallsVertical](#combat--damage-methods-crushunitsagainstwallsvertical)
     - [DamageBackground](#combat--damage-methods-damagebackground)
-    - [DamageBackground](#combat--damage-methods-damagebackground)
-    - [DamageBackground](#combat--damage-methods-damagebackground)
     - [DecapitateUnits](#combat--damage-methods-decapitateunits)
     - [DoLevelEndExplosions](#combat--damage-methods-dolevelendexplosions)
     - [ExplodeUnits](#combat--damage-methods-explodeunits)
@@ -78,35 +76,19 @@
     - [AddSlime](#position--physics-methods-addslime)
     - [AddTaggedObject](#position--physics-methods-addtaggedobject)
     - [CallFakeHelicopter](#position--physics-methods-callfakehelicopter)
-    - [CallFakeHelicopter](#position--physics-methods-callfakehelicopter)
-    - [CallFakeHelicopter](#position--physics-methods-callfakehelicopter)
     - [CheckCheckPoint](#position--physics-methods-checkcheckpoint)
     - [CheckPersistBlocksPastLevelLoad](#position--physics-methods-checkpersistblockspastlevelload)
-    - [CheckPersistBlocksPastLevelLoad](#position--physics-methods-checkpersistblockspastlevelload)
-    - [CheckPersistBlocksPastLevelLoad](#position--physics-methods-checkpersistblockspastlevelload)
-    - [ClearPersistenBlocksInstant](#position--physics-methods-clearpersistenblocksinstant)
-    - [ClearPersistenBlocksInstant](#position--physics-methods-clearpersistenblocksinstant)
     - [ClearPersistenBlocksInstant](#position--physics-methods-clearpersistenblocksinstant)
     - [ConstrainToBlocks](#position--physics-methods-constraintoblocks)
     - [Create4AmmoAndRevives](#position--physics-methods-create4ammoandrevives)
-    - [Create4AmmoAndRevives](#position--physics-methods-create4ammoandrevives)
-    - [Create4AmmoAndRevives](#position--physics-methods-create4ammoandrevives)
-    - [CreateExitPortal](#position--physics-methods-createexitportal)
-    - [CreateExitPortal](#position--physics-methods-createexitportal)
     - [CreateExitPortal](#position--physics-methods-createexitportal)
     - [CreateRemoteControlCar](#position--physics-methods-createremotecontrolcar)
     - [CrossProduct](#position--physics-methods-crossproduct)
     - [DamageDoodadByTag](#position--physics-methods-damagedoodadbytag)
     - [DestroyPersistantBlocks](#position--physics-methods-destroypersistantblocks)
-    - [DestroyPersistantBlocks](#position--physics-methods-destroypersistantblocks)
-    - [DestroyPersistantBlocks](#position--physics-methods-destroypersistantblocks)
-    - [Distance](#position--physics-methods-distance)
-    - [Distance](#position--physics-methods-distance)
     - [Distance](#position--physics-methods-distance)
     - [DoesForegroundBlockHaveBackground](#position--physics-methods-doesforegroundblockhavebackground)
     - [DoesForegroundBlockHaveBackground](#position--physics-methods-doesforegroundblockhavebackground)
-    - [DontPersistBlocks](#position--physics-methods-dontpersistblocks)
-    - [DontPersistBlocks](#position--physics-methods-dontpersistblocks)
     - [DontPersistBlocks](#position--physics-methods-dontpersistblocks)
     - [DotProduct](#position--physics-methods-dotproduct)
     - [FindHoleToJumpThroughAndAppear](#position--physics-methods-findholetojumpthroughandappear)
@@ -137,10 +119,6 @@
     - [GetSpawnPointPosition](#position--physics-methods-getspawnpointposition)
     - [GetUnitXOffset](#position--physics-methods-getunitxoffset)
     - [HasSandStormTrigger](#position--physics-methods-hassandstormtrigger)
-    - [HasSandStormTrigger](#position--physics-methods-hassandstormtrigger)
-    - [HasSandStormTrigger](#position--physics-methods-hassandstormtrigger)
-    - [HasThisMapGotAliens](#position--physics-methods-hasthismapgotaliens)
-    - [HasThisMapGotAliens](#position--physics-methods-hasthismapgotaliens)
     - [HasThisMapGotAliens](#position--physics-methods-hasthismapgotaliens)
     - [InsideWall](#position--physics-methods-insidewall)
     - [IsBackgroundBlock](#position--physics-methods-isbackgroundblock)
@@ -161,15 +139,11 @@
     - [IsBlockSolidToWater](#position--physics-methods-isblocksolidtowater)
     - [IsCheckPointAnAirdrop](#position--physics-methods-ischeckpointanairdrop)
     - [IsCitizenNearby](#position--physics-methods-iscitizennearby)
-    - [IsCitizenNearby](#position--physics-methods-iscitizennearby)
-    - [IsCitizenNearby](#position--physics-methods-iscitizennearby)
     - [IsCollumnEmpty](#position--physics-methods-iscollumnempty)
     - [IsForegroundBlock](#position--physics-methods-isforegroundblock)
     - [IsGround](#position--physics-methods-isground)
     - [IsGroundEmpty](#position--physics-methods-isgroundempty)
     - [IsGroundTypeSolid](#position--physics-methods-isgroundtypesolid)
-    - [IsMapOpenAboveCrate](#position--physics-methods-ismapopenabovecrate)
-    - [IsMapOpenAboveCrate](#position--physics-methods-ismapopenabovecrate)
     - [IsMapOpenAboveCrate](#position--physics-methods-ismapopenabovecrate)
     - [IsNearActivatedCheckPoint](#position--physics-methods-isnearactivatedcheckpoint)
     - [IsNearActivatedCheckPoint](#position--physics-methods-isnearactivatedcheckpoint)
@@ -179,17 +153,9 @@
     - [IsTerrainCompatible](#position--physics-methods-isterraincompatible)
     - [IsTerrainTheSame](#position--physics-methods-isterrainthesame)
     - [LineToPointDistance2D](#position--physics-methods-linetopointdistance2d)
-    - [LineToPointDistance2D](#position--physics-methods-linetopointdistance2d)
-    - [LineToPointDistance2D](#position--physics-methods-linetopointdistance2d)
     - [LoadArea](#position--physics-methods-loadarea)
     - [MakeBlockPersist](#position--physics-methods-makeblockpersist)
-    - [MakeBlockPersist](#position--physics-methods-makeblockpersist)
-    - [MakeBlockPersist](#position--physics-methods-makeblockpersist)
     - [Persist](#position--physics-methods-persist)
-    - [Persist](#position--physics-methods-persist)
-    - [Persist](#position--physics-methods-persist)
-    - [PersistBlocks](#position--physics-methods-persistblocks)
-    - [PersistBlocks](#position--physics-methods-persistblocks)
     - [PersistBlocks](#position--physics-methods-persistblocks)
     - [PlaceGround](#position--physics-methods-placeground)
     - [PushBlock](#position--physics-methods-pushblock)
@@ -198,25 +164,11 @@
     - [RegisterSpawnPoint](#position--physics-methods-registerspawnpoint)
     - [RemoveCheckPoint](#position--physics-methods-removecheckpoint)
     - [ReplaceCagesWithAmmoAndRevives](#position--physics-methods-replacecageswithammoandrevives)
-    - [ReplaceCagesWithAmmoAndRevives](#position--physics-methods-replacecageswithammoandrevives)
-    - [ReplaceCagesWithAmmoAndRevives](#position--physics-methods-replacecageswithammoandrevives)
-    - [ReplaceCageWithAmmoAndRevives](#position--physics-methods-replacecagewithammoandrevives)
-    - [ReplaceCageWithAmmoAndRevives](#position--physics-methods-replacecagewithammoandrevives)
     - [ReplaceCageWithAmmoAndRevives](#position--physics-methods-replacecagewithammoandrevives)
     - [SetStartFromHorizontalSuperCheckPoint](#position--physics-methods-setstartfromhorizontalsupercheckpoint)
-    - [SetStartFromHorizontalSuperCheckPoint](#position--physics-methods-setstartfromhorizontalsupercheckpoint)
-    - [SetStartFromHorizontalSuperCheckPoint](#position--physics-methods-setstartfromhorizontalsupercheckpoint)
-    - [SetStartFromSuperCheckPoint](#position--physics-methods-setstartfromsupercheckpoint)
-    - [SetStartFromSuperCheckPoint](#position--physics-methods-setstartfromsupercheckpoint)
     - [SetStartFromSuperCheckPoint](#position--physics-methods-setstartfromsupercheckpoint)
     - [SetStartFromVerticalSuperCheckPoint](#position--physics-methods-setstartfromverticalsupercheckpoint)
-    - [SetStartFromVerticalSuperCheckPoint](#position--physics-methods-setstartfromverticalsupercheckpoint)
-    - [SetStartFromVerticalSuperCheckPoint](#position--physics-methods-setstartfromverticalsupercheckpoint)
     - [SetTryReduceLoadingTimes](#position--physics-methods-settryreduceloadingtimes)
-    - [SetTryReduceLoadingTimes](#position--physics-methods-settryreduceloadingtimes)
-    - [SetTryReduceLoadingTimes](#position--physics-methods-settryreduceloadingtimes)
-    - [TryingToReduceLoadingTimes](#position--physics-methods-tryingtoreduceloadingtimes)
-    - [TryingToReduceLoadingTimes](#position--physics-methods-tryingtoreduceloadingtimes)
     - [TryingToReduceLoadingTimes](#position--physics-methods-tryingtoreduceloadingtimes)
     - [WasBlockEarth](#position--physics-methods-wasblockearth)
     - [WasBlockOriginallyAir](#position--physics-methods-wasblockoriginallyair)
@@ -252,8 +204,6 @@
     - [startFromSuperCheckPoint](#position--physics-fields-startfromsupercheckpoint)
     - [superCheckpointStartPos](#position--physics-fields-supercheckpointstartpos)
     - [switchesLayer](#position--physics-fields-switcheslayer)
-    - [TileSize](#position--physics-fields-tilesize)
-    - [TileSize](#position--physics-fields-tilesize)
     - [TileSize](#position--physics-fields-tilesize)
     - [unitLayer](#position--physics-fields-unitlayer)
     - [unitOffsetCount](#position--physics-fields-unitoffsetcount)
@@ -803,38 +753,6 @@ Applies damage to both foreground and background blocks within a circular radius
 - **float radius**: The radius of the damage area in world units.
 - **float x**: The X coordinate of the damage center.
 - **float y**: The Y coordinate of the damage center.
-
----
-
-<a id="combat--damage-methods-damagebackground"></a>
-#### `public static void DamageBackground(MonoBehaviour damageSender, int damage, float radius, float x, float y)`
-
-Damages background and foreground blocks within a circular radius. This method is
- used for explosive damage that affects the destructible terrain behind the main play
- area.
-
-**Parameters:**
-- **MonoBehaviour damageSender**: The MonoBehaviour that is causing the damage (used for damage attribution)
-- **int damage**: The amount of damage to apply to blocks
-- **float radius**: The radius of the damage effect in world units
-- **float x**: The X coordinate of the damage center
-- **float y**: The Y coordinate of the damage center
-
----
-
-<a id="combat--damage-methods-damagebackground"></a>
-#### `public static void DamageBackground(MonoBehaviour damageSender, int damage, float radius, float x, float y)`
-
-Damages background and foreground blocks within a circular radius. This method is
- used for explosive damage that affects the destructible terrain behind the main play
- area.
-
-**Parameters:**
-- **MonoBehaviour damageSender**: The MonoBehaviour that is causing the damage (used for damage attribution)
-- **int damage**: The amount of damage to apply to blocks
-- **float radius**: The radius of the damage effect in world units
-- **float x**: The X coordinate of the damage center
-- **float y**: The Y coordinate of the damage center
 
 ---
 
@@ -2010,31 +1928,6 @@ Summons a fake helicopter to the specified position after a delay. The fake
 
 ---
 
-<a id="position--physics-methods-callfakehelicopter"></a>
-#### `public static void CallFakeHelicopter(Vector2 position, float delay)`
-
-Summons a fake helicopter to the specified position after a delay. The fake
- helicopter is a visual-only helicopter used for cinematic sequences that doesn't
- interact with gameplay.
-
-**Parameters:**
-- **Vector2 position**: The target position for the helicopter
-- **float delay**: The delay in seconds before the helicopter appears
-
----
-
-<a id="position--physics-methods-callfakehelicopter"></a>
-#### `public static void CallFakeHelicopter(Vector2 position, float delay)`
-
-Summons a fake helicopter to enter the scene at the specified position after a
- delay.
-
-**Parameters:**
-- **Vector2 position**: The target position where the helicopter should appear.
-- **float delay**: The delay in seconds before the helicopter enters.
-
----
-
 <a id="position--physics-methods-checkcheckpoint"></a>
 #### `public static bool CheckCheckPoint(float xI, float x, float y, TestVanDammeAnim activatingCharacter)`
 
@@ -2061,42 +1954,11 @@ Checks whether blocks should be persisted after a level load and either maintain
 
 ---
 
-<a id="position--physics-methods-checkpersistblockspastlevelload"></a>
-#### `public static void CheckPersistBlocksPastLevelLoad()`
-
-Checks whether blocks should be persisted after a level load and either maintains or
- destroys them accordingly. This method is called after level transitions to handle
- the persistence state.
-
----
-
-<a id="position--physics-methods-checkpersistblockspastlevelload"></a>
-#### `public static void CheckPersistBlocksPastLevelLoad()`
-
-Checks and applies block persistence settings after a level load.
-
----
-
 <a id="position--physics-methods-clearpersistenblocksinstant"></a>
 #### `public static void ClearPersistenBlocksInstant()`
 
 Immediately clears all persisted blocks without waiting for a level transition. This
  provides a way to force-clear persistence state during gameplay.
-
----
-
-<a id="position--physics-methods-clearpersistenblocksinstant"></a>
-#### `public static void ClearPersistenBlocksInstant()`
-
-Immediately clears all persisted blocks without waiting for a level transition. This
- provides a way to force-clear persistence state during gameplay.
-
----
-
-<a id="position--physics-methods-clearpersistenblocksinstant"></a>
-#### `public static void ClearPersistenBlocksInstant()`
-
-Immediately clears all persistent blocks without waiting for level transition.
 
 ---
 
@@ -2138,34 +2000,6 @@ Creates a 2x2 arrangement of ammunition and revival crates at the specified
 
 ---
 
-<a id="position--physics-methods-create4ammoandrevives"></a>
-#### `private void Create4AmmoAndRevives(Vector3 pos, int collumn, int row, bool setupBlocks)`
-
-Creates a 2x2 arrangement of ammunition and revival crates at the specified
- position. The arrangement includes two ammo crates (top), one revive crate
- (bottom-left), and one damage crate (bottom-right).
-
-**Parameters:**
-- **Vector3 pos**: The position for the top-left crate
-- **int collumn**: The column index for block array placement
-- **int row**: The row index for block array placement
-- **bool setupBlocks**: Whether to run block setup logic (connections to adjacent blocks)
-
----
-
-<a id="position--physics-methods-create4ammoandrevives"></a>
-#### `private void Create4AmmoAndRevives(Vector3 pos, int collumn, int row, bool setupBlocks)`
-
-Creates a 2x2 arrangement of power-up crates at the specified position.
-
-**Parameters:**
-- **Vector3 pos**: The base position for the crate arrangement.
-- **int collumn**: The column coordinate for block registration.
-- **int row**: The row coordinate for block registration.
-- **bool setupBlocks**: Whether to perform block setup and initialization.
-
----
-
 <a id="position--physics-methods-createexitportal"></a>
 #### `public static void CreateExitPortal(Vector2 position)`
 
@@ -2174,30 +2008,6 @@ Creates a hero level exit portal at the specified position, typically used for l
 
 **Parameters:**
 - **Vector2 position**: The base position where the portal should be created.
-
----
-
-<a id="position--physics-methods-createexitportal"></a>
-#### `public static void CreateExitPortal(Vector2 position)`
-
-Creates a hero level exit portal at the specified position. The portal is positioned
- with a vertical offset of 112 units and a horizontal offset of 16 units from the
- provided coordinates.
-
-**Parameters:**
-- **Vector2 position**: The base position where the portal should be created
-
----
-
-<a id="position--physics-methods-createexitportal"></a>
-#### `public static void CreateExitPortal(Vector2 position)`
-
-Creates a hero level exit portal at the specified position. The portal is positioned
- with a vertical offset of 112 units and a horizontal offset of 16 units from the
- provided coordinates.
-
-**Parameters:**
-- **Vector2 position**: The base position where the portal should be created
 
 ---
 
@@ -2253,52 +2063,6 @@ Destroys all persisted blocks and clears the persistence system. This removes bo
 
 ---
 
-<a id="position--physics-methods-destroypersistantblocks"></a>
-#### `public static void DestroyPersistantBlocks()`
-
-Destroys all persisted blocks and clears the persistence system. This removes both
- foreground and background persistent blocks and their container GameObject.
-
----
-
-<a id="position--physics-methods-destroypersistantblocks"></a>
-#### `public static void DestroyPersistantBlocks()`
-
-Destroys all persistent blocks and cleans up persistence-related data structures.
-
----
-
-<a id="position--physics-methods-distance"></a>
-#### `private static float Distance(Vector2 pointA, Vector2 pointB)`
-
-Calculates the Euclidean distance between two 2D points using manual calculation.
- This method provides a basic distance calculation used internally for geometric
- operations.
-
-**Parameters:**
-- **Vector2 pointA**: The first point in 2D space
-- **Vector2 pointB**: The second point in 2D space
-
-**Returns:**
-- `float`: The Euclidean distance between the two points
-
----
-
-<a id="position--physics-methods-distance"></a>
-#### `private static float Distance(Vector2 pointA, Vector2 pointB)`
-
-Calculates the Euclidean distance between two 2D points using the standard distance
- formula.
-
-**Parameters:**
-- **Vector2 pointA**: The first point in 2D space.
-- **Vector2 pointB**: The second point in 2D space.
-
-**Returns:**
-- `float`: The distance between the two points as a float value.
-
----
-
 <a id="position--physics-methods-distance"></a>
 #### `private static float Distance(Vector2 pointA, Vector2 pointB)`
 
@@ -2349,21 +2113,6 @@ Determines if a foreground terrain type should have a background layer rendered
 
 Disables block persistence for the next level load. This prevents blocks from being
  maintained between level transitions, ensuring a fresh map state.
-
----
-
-<a id="position--physics-methods-dontpersistblocks"></a>
-#### `public static void DontPersistBlocks()`
-
-Disables block persistence for the next level load. This prevents blocks from being
- maintained between level transitions, ensuring a fresh map state.
-
----
-
-<a id="position--physics-methods-dontpersistblocks"></a>
-#### `public static void DontPersistBlocks()`
-
-Disables block persistence for the current level transition.
 
 ---
 
@@ -2595,8 +2344,9 @@ Retrieves all GameObjects with the specified tag, including both persistent dood
 #### `public static float GetGroundHeight(float x, float y)`
 
 Finds the height of the ground directly below the specified position using
- raycasting. Performs multiple raycasts to ensure accurate ground detection even near
- edges.
+ raycasting. WARNING: This method has a bug where the layer mask is incorrectly used
+ as the max distance parameter, causing the raycast to use the wrong layers and
+ distance.
 
 **Parameters:**
 - **float x**: The X coordinate from which to cast rays downward.
@@ -2781,28 +2531,6 @@ Checks whether the current map contains any sandstorm or sandworm trigger action
 
 ---
 
-<a id="position--physics-methods-hassandstormtrigger"></a>
-#### `public static bool HasSandStormTrigger()`
-
-Checks whether the current map contains any sandstorm or sandworm trigger actions.
- This is used to determine if desert-specific environmental effects should be
- prepared.
-
-**Returns:**
-- `bool`: True if the map contains sandstorm or sandworm triggers, false otherwise
-
----
-
-<a id="position--physics-methods-hassandstormtrigger"></a>
-#### `public static bool HasSandStormTrigger()`
-
-Checks if the current map contains any sandstorm or sandworm trigger actions.
-
-**Returns:**
-- `bool`: True if sandstorm or sandworm triggers exist; false otherwise.
-
----
-
 <a id="position--physics-methods-hasthismapgotaliens"></a>
 #### `public static bool HasThisMapGotAliens()`
 
@@ -2811,27 +2539,6 @@ Checks whether the current map contains alien enemies. This is used to determine
 
 **Returns:**
 - `bool`: True if the map contains aliens, false otherwise
-
----
-
-<a id="position--physics-methods-hasthismapgotaliens"></a>
-#### `public static bool HasThisMapGotAliens()`
-
-Checks whether the current map contains alien enemies. This is used to determine if
- alien-specific gameplay mechanics should be enabled.
-
-**Returns:**
-- `bool`: True if the map contains aliens, false otherwise
-
----
-
-<a id="position--physics-methods-hasthismapgotaliens"></a>
-#### `public static bool HasThisMapGotAliens()`
-
-Checks if the current map contains alien enemies.
-
-**Returns:**
-- `bool`: True if aliens are present in the map; false otherwise.
 
 ---
 
@@ -3129,40 +2836,6 @@ Checks if any citizen (civilian NPC) is within a rectangular range of the specif
 
 ---
 
-<a id="position--physics-methods-iscitizennearby"></a>
-#### `public static bool IsCitizenNearby(float x, float y, int xRange, int yRange)`
-
-Checks if any citizen (civilian NPC) is within a rectangular range of the specified
- position. Used for AI decisions and player actions that need to consider nearby
- civilians.
-
-**Parameters:**
-- **float x**: The X coordinate to check from
-- **float y**: The Y coordinate to check from
-- **int xRange**: The horizontal search range in world units
-- **int yRange**: The vertical search range in world units
-
-**Returns:**
-- `bool`: True if at least one citizen is within the specified range, false otherwise
-
----
-
-<a id="position--physics-methods-iscitizennearby"></a>
-#### `public static bool IsCitizenNearby(float x, float y, int xRange, int yRange)`
-
-Checks if any citizen (civilian NPC) is within the specified rectangular range.
-
-**Parameters:**
-- **float x**: The X coordinate of the search center.
-- **float y**: The Y coordinate of the search center.
-- **int xRange**: The horizontal search range in world units.
-- **int yRange**: The vertical search range in world units.
-
-**Returns:**
-- `bool`: True if at least one citizen is found within range; false otherwise.
-
----
-
 <a id="position--physics-methods-iscollumnempty"></a>
 #### `protected static bool IsCollumnEmpty(int c, int r, int rowSpan)`
 
@@ -3253,38 +2926,6 @@ Checks if the map area above a crate position is sufficiently open for gameplay
 
 **Returns:**
 - `bool`: True if the area above is open enough; false if too many solid blocks are present.
-
----
-
-<a id="position--physics-methods-ismapopenabovecrate"></a>
-#### `public static bool IsMapOpenAboveCrate(int collumn, int row)`
-
-Determines if the map area above a crate position is sufficiently open for spawn
- mechanics. Checks if there are fewer than 5 solid blocks in the upper portion of the
- map above the specified position.
-
-**Parameters:**
-- **int collumn**: The column index of the crate position
-- **int row**: The row index of the crate position
-
-**Returns:**
-- `bool`: True if the area above is considered open (less than 5 solid blocks), false if it's too enclosed
-
----
-
-<a id="position--physics-methods-ismapopenabovecrate"></a>
-#### `public static bool IsMapOpenAboveCrate(int collumn, int row)`
-
-Determines if the map area above a crate position is sufficiently open for spawn
- mechanics. Checks if there are fewer than 5 solid blocks in the upper portion of the
- map above the specified position.
-
-**Parameters:**
-- **int collumn**: The column index of the crate position
-- **int row**: The row index of the crate position
-
-**Returns:**
-- `bool`: True if the area above is considered open (less than 5 solid blocks), false if it's too enclosed
 
 ---
 
@@ -3416,39 +3057,6 @@ Calculates the minimum distance from a point to a line or line segment in 2D spa
 
 ---
 
-<a id="position--physics-methods-linetopointdistance2d"></a>
-#### `private static float LineToPointDistance2D(Vector2 pointA, Vector2 pointB, Vector2 pointC, bool isSegment)`
-
-Calculates the shortest distance from a point to a line or line segment in 2D space.
-
-**Parameters:**
-- **Vector2 pointA**: The starting point of the line or line segment.
-- **Vector2 pointB**: The ending point of the line or line segment.
-- **Vector2 pointC**: The point to calculate the distance from.
-- **bool isSegment**: If true, treats the line as a finite segment; if false, treats it as an infinite line.
-
-**Returns:**
-- `float`: The shortest distance from pointC to the line or line segment.
-
----
-
-<a id="position--physics-methods-linetopointdistance2d"></a>
-#### `private static float LineToPointDistance2D(Vector2 pointA, Vector2 pointB, Vector2 pointC, bool isSegment)`
-
-Calculates the minimum distance from a point to a line or line segment in 2D space.
- This method supports both infinite lines and finite line segments.
-
-**Parameters:**
-- **Vector2 pointA**: The first point defining the line
-- **Vector2 pointB**: The second point defining the line
-- **Vector2 pointC**: The point to measure distance from
-- **bool isSegment**: If true, treats the line as a finite segment; if false, treats it as an infinite line
-
-**Returns:**
-- `float`: The minimum distance from pointC to the line/segment defined by pointA and pointB
-
----
-
 <a id="position--physics-methods-loadarea"></a>
 #### `protected void LoadArea()`
 
@@ -3469,28 +3077,6 @@ Marks a specific block for persistence by transferring it to the persistent bloc
 
 ---
 
-<a id="position--physics-methods-makeblockpersist"></a>
-#### `private static void MakeBlockPersist(Block block)`
-
-Marks a specific block for persistence by transferring it to the persistent blocks
- container. This is a helper method used by PersistBlocks to process individual
- blocks.
-
-**Parameters:**
-- **Block block**: The block to make persistent
-
----
-
-<a id="position--physics-methods-makeblockpersist"></a>
-#### `private static void MakeBlockPersist(Block block)`
-
-Marks a single block to persist across level transitions.
-
-**Parameters:**
-- **Block block**: The block to make persistent.
-
----
-
 <a id="position--physics-methods-persist"></a>
 #### `private static void Persist(GameObject go)`
 
@@ -3502,49 +3088,12 @@ Transfers a GameObject to the persistent blocks container by changing its parent
 
 ---
 
-<a id="position--physics-methods-persist"></a>
-#### `private static void Persist(GameObject go)`
-
-Transfers a GameObject to the persistent blocks container by changing its parent.
- This ensures the object survives scene transitions when persistence is enabled.
-
-**Parameters:**
-- **GameObject go**: The GameObject to make persistent
-
----
-
-<a id="position--physics-methods-persist"></a>
-#### `private static void Persist(GameObject go)`
-
-Moves a game object to the persistent blocks container to survive level transitions.
-
-**Parameters:**
-- **GameObject go**: The game object to make persistent.
-
----
-
 <a id="position--physics-methods-persistblocks"></a>
 #### `public static void PersistBlocks()`
 
 Enables block persistence and transfers all current foreground and background blocks
  to the persistent storage system. This allows blocks to survive level transitions
  when loading time optimizations are active.
-
----
-
-<a id="position--physics-methods-persistblocks"></a>
-#### `public static void PersistBlocks()`
-
-Enables block persistence and transfers all current foreground and background blocks
- to the persistent storage system. This allows blocks to survive level transitions
- when loading time optimizations are active.
-
----
-
-<a id="position--physics-methods-persistblocks"></a>
-#### `public static void PersistBlocks()`
-
-Enables block persistence and prepares blocks to survive the next level transition.
 
 ---
 
@@ -3645,22 +3194,6 @@ Replaces all cages in the current map with ammunition and revival crates. This i
 
 ---
 
-<a id="position--physics-methods-replacecageswithammoandrevives"></a>
-#### `public void ReplaceCagesWithAmmoAndRevives()`
-
-Replaces all cages in the current map with ammunition and revival crates. This is
- typically used in specific game modes or when transitioning to different gameplay
- scenarios.
-
----
-
-<a id="position--physics-methods-replacecageswithammoandrevives"></a>
-#### `public void ReplaceCagesWithAmmoAndRevives()`
-
-Replaces all existing cages in the level with ammunition and revival crates.
-
----
-
 <a id="position--physics-methods-replacecagewithammoandrevives"></a>
 #### `private void ReplaceCageWithAmmoAndRevives(Cage cage)`
 
@@ -3669,27 +3202,6 @@ Replaces a single cage with ammunition and revival crates at the same position. 
 
 **Parameters:**
 - **Cage cage**: The cage to replace with crates
-
----
-
-<a id="position--physics-methods-replacecagewithammoandrevives"></a>
-#### `private void ReplaceCageWithAmmoAndRevives(Cage cage)`
-
-Replaces a single cage with ammunition and revival crates at the same position. This
- helper method handles the transformation of individual cages.
-
-**Parameters:**
-- **Cage cage**: The cage to replace with crates
-
----
-
-<a id="position--physics-methods-replacecagewithammoandrevives"></a>
-#### `private void ReplaceCageWithAmmoAndRevives(Cage cage)`
-
-Replaces a single cage with a 2x2 arrangement of ammunition and revival crates.
-
-**Parameters:**
-- **Cage cage**: The cage to replace with power-up crates.
 
 ---
 
@@ -3704,50 +3216,10 @@ Configures the map to start from a horizontal super checkpoint with a specific
 
 ---
 
-<a id="position--physics-methods-setstartfromhorizontalsupercheckpoint"></a>
-#### `public static void SetStartFromHorizontalSuperCheckPoint(int xLoadOffset)`
-
-Sets up a horizontal super checkpoint with a specific X-axis load offset. This is
- used for horizontal level transitions where the map needs to load at a specific
- horizontal position.
-
-**Parameters:**
-- **int xLoadOffset**: The horizontal offset for loading the level, clamped to non-negative values
-
----
-
-<a id="position--physics-methods-setstartfromhorizontalsupercheckpoint"></a>
-#### `public static void SetStartFromHorizontalSuperCheckPoint(int xLoadOffset)`
-
-Sets up a horizontal super checkpoint with a specific X-axis load offset. This is
- used for horizontal level transitions where the map needs to load at a specific
- horizontal position.
-
-**Parameters:**
-- **int xLoadOffset**: The horizontal offset for loading the level, clamped to non-negative values
-
----
-
 <a id="position--physics-methods-setstartfromsupercheckpoint"></a>
 #### `public static void SetStartFromSuperCheckPoint()`
 
 Configures the map to start from a super checkpoint on the next level load.
-
----
-
-<a id="position--physics-methods-setstartfromsupercheckpoint"></a>
-#### `public static void SetStartFromSuperCheckPoint()`
-
-Marks that the next level load should start from a super checkpoint. This affects
- spawn positioning and level initialization.
-
----
-
-<a id="position--physics-methods-setstartfromsupercheckpoint"></a>
-#### `public static void SetStartFromSuperCheckPoint()`
-
-Marks that the next level load should start from a super checkpoint. This affects
- spawn positioning and level initialization.
 
 ---
 
@@ -3762,30 +3234,6 @@ Configures the map to start from a vertical super checkpoint with a specific Y-a
 
 ---
 
-<a id="position--physics-methods-setstartfromverticalsupercheckpoint"></a>
-#### `public static void SetStartFromVerticalSuperCheckPoint(int yLoadOffset)`
-
-Sets up a vertical super checkpoint with a specific Y-axis load offset. This is used
- for vertical level transitions where the map needs to load at a specific vertical
- position.
-
-**Parameters:**
-- **int yLoadOffset**: The vertical offset for loading the level, clamped to non-negative values
-
----
-
-<a id="position--physics-methods-setstartfromverticalsupercheckpoint"></a>
-#### `public static void SetStartFromVerticalSuperCheckPoint(int yLoadOffset)`
-
-Sets up a vertical super checkpoint with a specific Y-axis load offset. This is used
- for vertical level transitions where the map needs to load at a specific vertical
- position.
-
-**Parameters:**
-- **int yLoadOffset**: The vertical offset for loading the level, clamped to non-negative values
-
----
-
 <a id="position--physics-methods-settryreduceloadingtimes"></a>
 #### `public static void SetTryReduceLoadingTimes(bool actuallyTry)`
 
@@ -3794,27 +3242,6 @@ Enables or disables the loading time optimization system. When enabled, the map 
 
 **Parameters:**
 - **bool actuallyTry**: True to enable loading time optimizations, false to disable them
-
----
-
-<a id="position--physics-methods-settryreduceloadingtimes"></a>
-#### `public static void SetTryReduceLoadingTimes(bool actuallyTry)`
-
-Enables or disables the loading time optimization system. When enabled, the map will
- attempt to persist certain blocks between level loads to reduce loading times.
-
-**Parameters:**
-- **bool actuallyTry**: True to enable loading time optimizations, false to disable them
-
----
-
-<a id="position--physics-methods-settryreduceloadingtimes"></a>
-#### `public static void SetTryReduceLoadingTimes(bool actuallyTry)`
-
-Enables or disables the loading time reduction optimization system.
-
-**Parameters:**
-- **bool actuallyTry**: True to enable optimization; false to disable.
 
 ---
 
@@ -3827,28 +3254,6 @@ Checks whether the loading time optimization system is currently active. Returns
 
 **Returns:**
 - `bool`: True if loading time optimizations are active and available, false otherwise
-
----
-
-<a id="position--physics-methods-tryingtoreduceloadingtimes"></a>
-#### `public static bool TryingToReduceLoadingTimes()`
-
-Checks whether the loading time optimization system is currently active. Returns
- true only if optimizations are enabled, the level editor is not active, and the
- asset pool is not disabled.
-
-**Returns:**
-- `bool`: True if loading time optimizations are active and available, false otherwise
-
----
-
-<a id="position--physics-methods-tryingtoreduceloadingtimes"></a>
-#### `public static bool TryingToReduceLoadingTimes()`
-
-Checks if the loading time reduction optimization is currently active.
-
-**Returns:**
-- `bool`: True if optimization is enabled and conditions are met; false otherwise.
 
 ---
 
@@ -3924,8 +3329,8 @@ List of objects that block or influence camera movement. Camera blockers are
 #### `public static List<CheckPoint> checkPoints`
 
 Static list tracking all checkpoint objects in the current map. Checkpoints are
- added via RegisterCheckPoint() and removed via DeregisterCheckPoint(). Used for
- respawn mechanics and progress tracking.
+ added via RegisterCheckPoint() and removed via RemoveCheckPoint(). Used for respawn
+ mechanics and progress tracking.
 
 ---
 
@@ -4175,22 +3580,6 @@ The grid position where players spawn when starting from a super checkpoint. Use
 
 LayerMask for the Switches layer. Used to detect interactive switch objects that can
  trigger events, open doors, or activate mechanisms when interacted with by units.
-
----
-
-<a id="position--physics-fields-tilesize"></a>
-#### `public const int TileSize = 16`
-
-The size of a single tile in the map grid system, measured in world units. This
- constant defines the fundamental unit of measurement for the Map's grid-based
- coordinate system.
-
----
-
-<a id="position--physics-fields-tilesize"></a>
-#### `public const int TileSize = 16`
-
-The standard tile size in pixels used throughout the map grid system.
 
 ---
 
@@ -6445,8 +5834,8 @@ Finds the nearest active satchel pack within range using Manhattan distance. Use
 <a id="projectile--explosive-management-methods-getprojectilesinrange"></a>
 #### `public static List<Projectile> GetProjectilesInRange(int playerNum, float range, float x, float y)`
 
-Gets all projectiles within Manhattan distance that can damage the specified player.
- Respects game mode damage rules for team damage and friendly fire.
+Gets all projectiles in range that the specified player can damage. Respects game
+ mode damage rules for team damage and friendly fire.
 
 **Parameters:**
 - **int playerNum**: The player number to check damage rules against
@@ -6455,7 +5844,7 @@ Gets all projectiles within Manhattan distance that can damage the specified pla
 - **float y**: The Y coordinate to search from
 
 **Returns:**
-- `List<Projectile>`: List of projectiles within range that can damage the player
+- `List<Projectile>`: List of projectiles within range that the player can damage
 
 ---
 
@@ -7000,9 +6389,7 @@ Retrieves the foreground block at the specified grid coordinates.
 <a id="map-data--state-methods-getblock"></a>
 #### `public static Block GetBlock(Vector2 worldXY)`
 
-Retrieves the foreground block at the specified world coordinates. Note: This method
- incorrectly uses the y component of the Vector2 for row calculation instead of
- column.
+Retrieves the foreground block at the specified world coordinates.
 
 **Parameters:**
 - **Vector2 worldXY**: The world coordinates to check
@@ -7059,8 +6446,7 @@ Gets the world y coordinate of the center of a block at the specified row. Each 
 #### `public static Block GetBlockExcludingDestroyed(Vector2 worldXY)`
 
 Retrieves the foreground block at the specified world coordinates, excluding blocks
- that are marked as destroyed. Note: This method incorrectly uses the y component of
- the Vector2 for row calculation instead of column.
+ that are marked as destroyed.
 
 **Parameters:**
 - **Vector2 worldXY**: The world coordinates to check

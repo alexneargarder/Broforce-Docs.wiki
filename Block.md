@@ -115,7 +115,6 @@
     - [SetBelowBlockCollapsedVisuals](#block-state--query-methods-setbelowblockcollapsedvisuals)
     - [SetCollapsedAboveVisuals](#block-state--query-methods-setcollapsedabovevisuals)
     - [SetCollapsedVisuals](#block-state--query-methods-setcollapsedvisuals)
-    - [SetCollapsedVisuals](#block-state--query-methods-setcollapsedvisuals)
     - [SetParachuteActive](#block-state--query-methods-setparachuteactive)
     - [UnstickOilParticles](#block-state--query-methods-unstickoilparticles)
 - [Attachment & Support](#attachment--support)
@@ -281,8 +280,6 @@
 - [Networking & RPC](#networking--rpc)
   - [Methods](#networking--rpc-methods)
     - [Disturb](#networking--rpc-methods-disturb)
-    - [Disturb](#networking--rpc-methods-disturb)
-    - [DisturbNetworked](#networking--rpc-methods-disturbnetworked)
     - [DisturbNetworked](#networking--rpc-methods-disturbnetworked)
     - [PackState](#networking--rpc-methods-packstate)
     - [RegisterBlockOnNetwork](#networking--rpc-methods-registerblockonnetwork)
@@ -1200,7 +1197,7 @@ Forces the block to collapse with default parameters. Convenience method that ca
 ---
 
 <a id="block-state--query-methods-collapseforced"></a>
-#### `void CollapseForced(float xI, float yI, float chance)`
+#### `public virtual void CollapseForced(float xI, float yI, float chance)`
 
 Forces the block to collapse with specified parameters. Simply delegates to the
  standard Collapse method, used when collapse must happen regardless of normal
@@ -1367,15 +1364,6 @@ Sets the visual state of the block after it has collapsed. Disables the main
  renderer, hides all edge pieces and center, shows broken background visuals, hides
  side broken edges, and deactivates all added block pieces to show the block as
  destroyed.
-
----
-
-<a id="block-state--query-methods-setcollapsedvisuals"></a>
-#### `protected virtual void SetCollapsedVisuals()`
-
-Hides all visual components of the block when it has collapsed. Disables the
- renderer, hides all edge pieces, shows the broken background mesh, and deactivates
- any added objects like decorations.
 
 ---
 
@@ -2983,28 +2971,11 @@ Handles disturbance of the block when called via RPC. Simply calls the base clas
 
 ---
 
-<a id="networking--rpc-methods-disturb"></a>
-#### `public override void Disturb()`
-
-Handles the disturbance of this block, typically from explosions or other
- environmental effects. Marked with [AllowedRPC] attribute for network
- synchronization. Calls the base class Disturb implementation.
-
----
-
 <a id="networking--rpc-methods-disturbnetworked"></a>
 #### `public void DisturbNetworked()`
 
 Sends an RPC call to all players to disturb this block. Calls the Disturb method on
  all connected clients for synchronized physics reactions.
-
----
-
-<a id="networking--rpc-methods-disturbnetworked"></a>
-#### `public void DisturbNetworked()`
-
-Sends a network RPC call to disturb this block on all connected clients. Uses
- Networking.RPC to call the Disturb method across the network with PID.TargetAll.
 
 ---
 

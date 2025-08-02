@@ -21,10 +21,6 @@
     - [CalcUVs](#uv-coordinate-system-methods-calcuvs)
     - [SetLowerLeftPixel](#uv-coordinate-system-methods-setlowerleftpixel)
     - [SetLowerLeftPixel](#uv-coordinate-system-methods-setlowerleftpixel)
-    - [SetLowerLeftPixel](#uv-coordinate-system-methods-setlowerleftpixel)
-    - [SetLowerLeftPixel](#uv-coordinate-system-methods-setlowerleftpixel)
-    - [SetPixelDimensions](#uv-coordinate-system-methods-setpixeldimensions)
-    - [SetPixelDimensions](#uv-coordinate-system-methods-setpixeldimensions)
     - [SetPixelDimensions](#uv-coordinate-system-methods-setpixeldimensions)
     - [SetPixelDimensions](#uv-coordinate-system-methods-setpixeldimensions)
   - [Fields](#uv-coordinate-system-fields)
@@ -216,18 +212,6 @@ Sets the lower left pixel coordinate of the sprite on the texture and recalculat
 ---
 
 <a id="uv-coordinate-system-methods-setlowerleftpixel"></a>
-#### `public void SetLowerLeftPixel(Vector2 lowerLeft)`
-
-Sets the lower-left corner position of the sprite within the texture in pixel
- coordinates. Recalculates UV coordinates, applies bleed compensation, and optionally
- resizes the sprite based on autoResize or pixelPerfect settings.
-
-**Parameters:**
-- **Vector2 lowerLeft**: The pixel coordinates of the lower-left corner in texture space.
-
----
-
-<a id="uv-coordinate-system-methods-setlowerleftpixel"></a>
 #### `public void SetLowerLeftPixel(float x, float y)`
 
 Sets the lower left pixel coordinate of the sprite on the texture using individual X
@@ -237,19 +221,6 @@ Sets the lower left pixel coordinate of the sprite on the texture using individu
 **Parameters:**
 - **float x**: The X pixel coordinate on the texture.
 - **float y**: The Y pixel coordinate on the texture.
-
----
-
-<a id="uv-coordinate-system-methods-setlowerleftpixel"></a>
-#### `public void SetLowerLeftPixel(float x, float y)`
-
-Sets the lower-left corner position of the sprite within the texture using
- individual x and y pixel coordinates. Wrapper method that creates a Vector2 and
- calls the main SetLowerLeftPixel method.
-
-**Parameters:**
-- **float x**: The x pixel coordinate of the lower-left corner.
-- **float y**: The y pixel coordinate of the lower-left corner.
 
 ---
 
@@ -268,19 +239,6 @@ Sets the pixel dimensions of the sprite on the texture and updates UV coordinate
 ---
 
 <a id="uv-coordinate-system-methods-setpixeldimensions"></a>
-#### `public void SetPixelDimensions(Vector2 size)`
-
-Sets the pixel dimensions of the sprite region within the texture. Updates UV
- coordinates to match the new dimensions, applies bleed compensation, and optionally
- updates the sprite's world size based on lockWidthAndHeight, autoResize, or
- pixelPerfect settings.
-
-**Parameters:**
-- **Vector2 size**: The width and height in pixels of the sprite region.
-
----
-
-<a id="uv-coordinate-system-methods-setpixeldimensions"></a>
 #### `public void SetPixelDimensions(int x, int y)`
 
 Sets the pixel dimensions of the sprite on the texture using individual width and
@@ -290,19 +248,6 @@ Sets the pixel dimensions of the sprite on the texture using individual width an
 **Parameters:**
 - **int x**: The width in pixels on the texture.
 - **int y**: The height in pixels on the texture.
-
----
-
-<a id="uv-coordinate-system-methods-setpixeldimensions"></a>
-#### `public void SetPixelDimensions(int x, int y)`
-
-Sets the pixel dimensions of the sprite region within the texture using integer
- width and height values. Wrapper method that creates a Vector2 and calls the main
- SetPixelDimensions method.
-
-**Parameters:**
-- **int x**: The width in pixels of the sprite region.
-- **int y**: The height in pixels of the sprite region.
 
 ---
 

@@ -653,7 +653,7 @@ Applies the current bleed compensation values to adjust UV coordinates. Bleed
 ---
 
 <a id="uv-coordinate-system-methods-setbleedcompensation"></a>
-#### `void SetBleedCompensation(float x, float y)`
+#### `public void SetBleedCompensation(float x, float y)`
 
 Sets and applies bleed compensation with specified pixel values. Bleed compensation
  prevents texture bleeding at sprite edges.
@@ -665,7 +665,7 @@ Sets and applies bleed compensation with specified pixel values. Bleed compensat
 ---
 
 <a id="uv-coordinate-system-methods-setbleedcompensation"></a>
-#### `void SetBleedCompensation(Vector2 xy)`
+#### `public void SetBleedCompensation(Vector2 xy)`
 
 Sets and applies bleed compensation from a Vector2. Converts pixel values to UV
  space and insets the UV rectangle to prevent texture bleeding.

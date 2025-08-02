@@ -468,7 +468,6 @@
     - [UnFreeze](#character-state--effects-methods-unfreeze)
     - [Unimpale](#character-state--effects-methods-unimpale)
     - [Unrevive](#character-state--effects-methods-unrevive)
-    - [Unrevive](#character-state--effects-methods-unrevive)
     - [WhereDidIDie](#character-state--effects-methods-wheredididie)
     - [YouKilledMe](#character-state--effects-methods-youkilledme)
   - [Properties](#character-state--effects-properties)
@@ -614,6 +613,7 @@
 - [Environmental Interaction](#environmental-interaction)
   - [Methods](#environmental-interaction-methods)
     - [AssignPushingTime](#environmental-interaction-methods-assignpushingtime)
+    - [CanBeImpaledByGroundSpikes](#environmental-interaction-methods-canbeimpaledbygroundspikes)
     - [CanCheckClimbAlongCeiling](#environmental-interaction-methods-cancheckclimbalongceiling)
     - [CanDoRollOnLand](#environmental-interaction-methods-candorollonland)
     - [CanTouchCeiling](#environmental-interaction-methods-cantouchceiling)
@@ -1822,8 +1822,8 @@ Reference to a projectile currently under remote control by this character. When
 <a id="combat--damage-fields-skinnedmookonmyback"></a>
 #### `public SkinnedMook skinnedMookOnMyBack`
 
-Tracks whether character has a skinned mook attached. When true, reduces horizontal
- movement speed by 5% (multiplies by 0.95).
+Reference to a skinned mook attached to the character's back. When set (not null),
+ reduces horizontal movement speed by 5% (multiplies by 0.95).
 
 ---
 
@@ -2650,7 +2650,7 @@ Simple ground detection with fixed 5-unit range using two raycasts from left and
 ---
 
 <a id="position--physics-methods-isgroundbelow"></a>
-#### `void IsGroundBelow(float maxDistance)`
+#### `protected bool IsGroundBelow(float maxDistance)`
 
 Parameterized ground detection with variable range using two raycasts from foot
  positions.
@@ -2659,7 +2659,7 @@ Parameterized ground detection with variable range using two raycasts from foot
 - **float maxDistance**: Maximum distance to check for ground below the character.
 
 **Returns:**
-- True if either foot detects ground within the specified distance.
+- `bool`: True if either foot detects ground within the specified distance.
 
 ---
 
@@ -2913,12 +2913,12 @@ Sets the character's action state to idle. Simple state transition method that c
 <a id="position--physics-methods-setactionstatetojumping"></a>
 #### `protected virtual void SetActionStateToJumping(bool forced = false)`
 
-Changes the character's action state to jumping with health validation. Normal mode
- requires positive health and not already jumping. Updates animation frame unless
- using special ability.
+Changes the character's action state to jumping. Requires health > 0 and not
+ already jumping, OR forced parameter is true. Updates animation frame unless using
+ special ability.
 
 **Parameters:**
-- **bool forced = false**: If true, bypasses the check for already being in jump state (but still requires health > 0).
+- **bool forced = false**: If true, bypasses the check for already being in jump state.
 
 ---
 
@@ -3482,9 +3482,9 @@ Multi-purpose timer for jump-related mechanics. Set to 0.13 seconds at the start
 <a id="position--physics-fields-lastcollumn"></a>
 #### `private int lastCollumn`
 
-Previous grid column position. Field exists but usage not found in current
- implementation. Note: Field name contains spelling error ("Collumn" instead of
- "Column").
+Previous grid column position. Updated when grid position changes and compared with
+ current collumn to detect movement between grid cells. Note: Field name contains
+ spelling error ("Collumn" instead of "Column").
 
 ---
 
@@ -4322,9 +4322,8 @@ Animation timer for gun sprite updates. Increments by delta time and triggers fr
 <a id="animation--sprite-systems-fields-gunframe"></a>
 #### `protected int gunFrame`
 
-Tracks the current animation frame for weapon-related animations. Acts as a cooldown
- timer that prevents certain actions when greater than 0. Decremented during gun
- animation updates and initialized to 3 at start.
+Tracks the current animation frame for weapon-related animations. Decremented during
+ gun animation updates. Set to 3 when firing weapon.
 
 ---
 
@@ -4640,7 +4639,7 @@ Sets the visual appearance when the character is frozen. Deactivates the gun spr
 ---
 
 <a id="character-state--effects-methods-blind"></a>
-#### `void Blind(float time)`
+#### `public override void Blind(float time)`
 
 Stuns the character for a specified duration, applying a blindness effect that
  prevents all actions. In DeathMatch mode, heroes receive a 70% reduction in stun
@@ -4997,7 +4996,7 @@ Restarts the player protection bubble display with default settings. Uses player
 ---
 
 <a id="character-state--effects-methods-restartbubble"></a>
-#### `void RestartBubble(float time)`
+#### `protected virtual void RestartBubble(float time)`
 
 Restarts the player protection bubble with a specified duration timer. Only
  functions in campaign mode and checks HUD visibility and chat state before
@@ -5205,7 +5204,7 @@ Applies a stun effect with default duration of 0.33 seconds. Calls the overloade
 ---
 
 <a id="character-state--effects-methods-stun"></a>
-#### `void Stun(float time)`
+#### `public override void Stun(float time)`
 
 Applies a stun effect for the specified duration. Stops character movement, sets
  stun timer, resets blind counter if negative, and calculates vocal delay for stun
@@ -5269,14 +5268,6 @@ Removes the character from an impaled state, applying damage and velocity while
 - **float xI**: The horizontal velocity to apply after unimpaling.
 - **float yI**: The vertical velocity to apply after unimpaling.
 - **MonoBehaviour firedBy**: The source that caused the unimpaling.
-
----
-
-<a id="character-state--effects-methods-unrevive"></a>
-#### `protected virtual void Unrevive()`
-
-Forces the character to die after being revived. Deals crush damage equal to
- health+1 with knockback based on facing direction.
 
 ---
 
@@ -6280,8 +6271,10 @@ Timer for forcing rightward input. Field exists but no active usage found in cur
 <a id="input--control-fields-holdstilltime"></a>
 #### `protected float holdStillTime`
 
-Timer that prevents or limits movement when active. Checked in multiple movement
- conditions and prevents certain actions. Decrements each frame when greater than 0.
+Timer that prevents acceleration and facing direction changes when active. Checked
+ in AddSpeedLeft(), AddSpeedRight(), and CheckFacingDirection(). Does not stop
+ existing movement, only prevents adding new speed. Decrements each frame when
+ greater than 0.
 
 ---
 
@@ -6375,9 +6368,8 @@ Previous frame's gesture button state. Used for edge detection to determine when
 <a id="input--control-fields-wasbuttonhighfive"></a>
 #### `public bool wasButtonHighFive`
 
-Previous frame's high-five button state. Enables edge detection for high-five
- activation, ensuring actions trigger on button press rather than hold. Prevents
- continuous high-five attempts.
+Field that is only set to false in ClearAllInput(). Never read or used elsewhere in
+ the codebase and has no functional purpose.
 
 ---
 
@@ -6508,6 +6500,17 @@ Sets a brief timer when pushing blocks and cancels any rolling animation. Called
 
 ---
 
+<a id="environmental-interaction-methods-canbeimpaledbygroundspikes"></a>
+#### `protected virtual bool CanBeImpaledByGroundSpikes()`
+
+Determines whether the character can be impaled by ground spike traps. Characters
+ cannot be impaled while invulnerable or while wall-dragging.
+
+**Returns:**
+- `bool`: True if the character can be impaled by ground spikes, false if protected by invulnerability or wall-dragging state
+
+---
+
 <a id="environmental-interaction-methods-cancheckclimbalongceiling"></a>
 #### `protected virtual bool CanCheckClimbAlongCeiling()`
 
@@ -6570,8 +6573,8 @@ Manages quicksand detection and transition effects. Tracks quicksand state chang
 #### `protected virtual void CheckForQuicksandDeath()`
 
 Monitors for lethal quicksand submersion and applies crush damage after 2-second
- delay. Checks if character is deep in quicksand (16 units below surface) and deals
- fatal damage if choke counter exceeds threshold.
+ delay. Checks if character is in quicksand at 16 units above their Y position and
+ deals fatal damage if choke counter exceeds 2 seconds threshold.
 
 ---
 
@@ -7267,7 +7270,7 @@ Plays primary attack sound effect with default volume (0.3).
 ---
 
 <a id="audio-system-methods-playattacksound"></a>
-#### `void PlayAttackSound(float v)`
+#### `protected virtual void PlayAttackSound(float v)`
 
 Plays primary attack sound effect with specified volume.
 
@@ -7426,7 +7429,7 @@ Plays a fall damage impact sound effect. Convenience method that calls the
 ---
 
 <a id="audio-system-methods-playfalldamagesound"></a>
-#### `void PlayFallDamageSound(float v)`
+#### `protected virtual void PlayFallDamageSound(float v)`
 
 Plays a fall damage impact sound effect with specified volume. Used when the
  character takes damage from falling.
@@ -7474,7 +7477,7 @@ Virtual method for playing flex sound. Empty implementation that can be overridd
 ---
 
 <a id="audio-system-methods-playfootstepsound"></a>
-#### `void PlayFootStepSound(AudioClip[] clips, float v, float p)`
+#### `protected virtual void PlayFootStepSound(AudioClip[] clips, float v, float p)`
 
 Core footstep sound playing method with player versus NPC audio optimization.
  Players hear full volume while NPCs play at 50% volume and only when visible on
@@ -7633,8 +7636,8 @@ Plays resurrection sound effect with 2-second cooldown when character is revived
 <a id="audio-system-methods-playrolllandsound"></a>
 #### `protected virtual void PlayRollLandSound()`
 
-Plays the appropriate landing sound effect when completing a roll, with volume based
- on impact velocity.
+Virtual method for playing roll landing sound. Empty implementation that can be
+ overridden by derived classes.
 
 ---
 
@@ -7715,7 +7718,7 @@ Plays special ability sound effect with default volume (0.8) and pitch (1.0).
 ---
 
 <a id="audio-system-methods-playspecialsound"></a>
-#### `void PlaySpecialSound(float volume)`
+#### `public virtual void PlaySpecialSound(float volume)`
 
 Plays special ability sound effect with specified volume and default pitch.
 
@@ -7725,7 +7728,7 @@ Plays special ability sound effect with specified volume and default pitch.
 ---
 
 <a id="audio-system-methods-playspecialsound"></a>
-#### `void PlaySpecialSound(float volume, float pitch, bool bypassReverb)`
+#### `public virtual void PlaySpecialSound(float volume, float pitch, bool bypassReverb)`
 
 Plays special ability sound effect with full control over volume, pitch, and reverb
  settings.
@@ -7738,7 +7741,7 @@ Plays special ability sound effect with full control over volume, pitch, and rev
 ---
 
 <a id="audio-system-methods-playspecialsound"></a>
-#### `void PlaySpecialSound(float volume, float pitch)`
+#### `public virtual void PlaySpecialSound(float volume, float pitch)`
 
 Plays special ability sound effect with specified volume and pitch.
 
@@ -8910,7 +8913,7 @@ Plays surface-appropriate footstep sounds with default volume and pitch settings
 ---
 
 <a id="acid-coverage-system-methods-playfootstepsound"></a>
-#### `void PlayFootStepSound(float v, float p)`
+#### `protected virtual void PlayFootStepSound(float v, float p)`
 
 Plays surface-specific footstep sounds based on current environment and character
  state. Automatically selects appropriate sound arrays for quicksand, ladder
@@ -9140,8 +9143,8 @@ Duration of high-five boost prevention in seconds. Typically set to 0.2 seconds
 #### `protected bool holdingHighFive`
 
 Indicates that the character is currently initiating a high-five gesture. Set to
- true when starting a high-five and prevents air dashing while active. Automatically
- cleared after frame 2 of the high-five animation.
+ true when starting a high-five. Cleared when the high-five is released through
+ ReleaseHighFive() either manually or when connecting with another player.
 
 ---
 

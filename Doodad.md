@@ -851,7 +851,7 @@ Applies blood effects to the doodad if it's configured to show blood and hasn't
 ---
 
 <a id="status-effects-methods-bloody"></a>
-#### `void Bloody(DecalInfo decal)`
+#### `public virtual void Bloody(DecalInfo decal)`
 
 Applies blood effects based on ground decal information. Only processes blood if
  onlyBloodyFromGround is true and the decal position falls within the doodad's

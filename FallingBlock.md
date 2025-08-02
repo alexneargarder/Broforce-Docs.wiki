@@ -446,7 +446,7 @@ Applies the current rotation angle to the block's transform. Updates the Euler
 ---
 
 <a id="position--physics-methods-setrotation"></a>
-#### `void SetRotation(float newAngle)`
+#### `public virtual void SetRotation(float newAngle)`
 
 Sets a new rotation angle for the block and immediately applies it to the transform.
  Used for instant rotation changes without animation.

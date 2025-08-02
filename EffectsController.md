@@ -3252,7 +3252,7 @@ Placeholder for creating moving explosion effects. Currently not implemented and
 ---
 
 <a id="combat--damage-methods-createwaterdrip"></a>
-#### `void CreateWaterDrip(float x, float y, float offsetXRadius, float offsetYRadius, float scaleM, BloodColor color)`
+#### `public static void CreateWaterDrip(float x, float y, float offsetXRadius, float offsetYRadius, float scaleM, BloodColor color)`
 
 Creates a water drip particle effect at the specified position. The particle emits
  with zero velocity and randomized size/lifetime. Note: All offset and color
@@ -3269,7 +3269,7 @@ Creates a water drip particle effect at the specified position. The particle emi
 ---
 
 <a id="combat--damage-methods-createwaterdrip"></a>
-#### `void CreateWaterDrip(float x, float y, float offsetXRadius, float offsetYRadius, float xI, float yI, float scaleM, BloodColor color)`
+#### `public static void CreateWaterDrip(float x, float y, float offsetXRadius, float offsetYRadius, float xI, float yI, float scaleM, BloodColor color)`
 
 Creates a water drip particle effect with position offset and initial velocity.
  Spawns particle at a random position within the offset radius with specified
@@ -7381,32 +7381,32 @@ Returns a random blood overlay sprite for terrain decoration. Selects randomly f
 ---
 
 <a id="helper--utility-methods-instantiateeffect"></a>
-#### `public static UnityEngine.Object InstantiateEffect(UnityEngine.Object prefab)`
+#### `void InstantiateEffect(object prefab)`
 
 Instantiates an effect object at the origin with default rotation. Supports object
  pooling for IPoolableEffect types.
 
 **Parameters:**
-- **UnityEngine.Object prefab**: The effect prefab to instantiate. Can be any Unity Object type.
+- **object prefab**: The effect prefab to instantiate. Can be any Unity Object type.
 
 **Returns:**
-- `object`: The instantiated effect object, either from the pool or newly created.
+- The instantiated effect object, either from the pool or newly created.
 
 ---
 
 <a id="helper--utility-methods-instantiateeffect"></a>
-#### `public static UnityEngine.Object InstantiateEffect(UnityEngine.Object prefab, Vector3 pos, Quaternion rot)`
+#### `void InstantiateEffect(object prefab, Vector3 pos, Quaternion rot)`
 
 Instantiates an effect object at the specified position and rotation. Supports
  object pooling for IPoolableEffect types to improve performance.
 
 **Parameters:**
-- **UnityEngine.Object prefab**: The effect prefab to instantiate. Can be any Unity Object type.
+- **object prefab**: The effect prefab to instantiate. Can be any Unity Object type.
 - **Vector3 pos**: The position where the effect should be instantiated.
 - **Quaternion rot**: The rotation of the instantiated effect.
 
 **Returns:**
-- `object`: The instantiated effect object, either from the pool or newly created.
+- The instantiated effect object, either from the pool or newly created.
 
 ---
 

@@ -1268,7 +1268,7 @@ The Z-axis offset applied when the unit is submerged in a blood pool. Defaults t
 ### Methods
 
 <a id="status-effects-methods-blind"></a>
-#### `void Blind(float time)`
+#### `public virtual void Blind(float time)`
 
 Applies a blind status effect to the unit for the specified duration. Base
  implementation is empty. Override in derived classes to implement vision impairment
@@ -1393,7 +1393,7 @@ Allows the unit to recover from alien insemination status. Base implementation i
 ---
 
 <a id="status-effects-methods-stun"></a>
-#### `void Stun(float time)`
+#### `public virtual void Stun(float time)`
 
 Applies a stun status effect to the unit for the specified duration, preventing
  actions. Base implementation is empty. Override in derived classes to implement stun
@@ -1678,7 +1678,7 @@ Enables the unit's ability to use a parachute. Calls SetCanParachute(true)
 ---
 
 <a id="unit-management-methods-setcanparachute"></a>
-#### `void SetCanParachute(bool canParachute)`
+#### `public virtual void SetCanParachute(bool canParachute)`
 
 Sets whether the unit can use a parachute. Base implementation is empty. Override in
  derived classes to implement parachute capability toggling.

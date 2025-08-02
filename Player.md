@@ -1178,7 +1178,7 @@ Gets the player's currently active flex power type. Retrieves the flex power fro
 ---
 
 <a id="character--hero-control-methods-hasflexpower"></a>
-#### `void HasFlexPower(PickupType flexType)`
+#### `public bool HasFlexPower(PickupType flexType)`
 
 Checks if the player currently has a specific type of flex power. Compares the
  player's current flex power in PlayerInventory against the specified type.
@@ -1187,7 +1187,7 @@ Checks if the player currently has a specific type of flex power. Compares the
 - **PickupType flexType**: The flex power type to check for.
 
 **Returns:**
-- True if the player has the specified flex power type, false otherwise.
+- `bool`: True if the player has the specified flex power type, false otherwise.
 
 ---
 

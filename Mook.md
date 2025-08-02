@@ -379,7 +379,7 @@ Triggers immediate death with randomized minimal knockback and default damage. P
 ---
 
 <a id="combat--damage-methods-death"></a>
-#### `void Death(float xI, float yI, DamageObject damage)`
+#### `public override void Death(float xI, float yI, DamageObject damage)`
 
 Processes mook death with knockback and damage information. Handles door
  unregistration, statistics notification, enemy death events, dead mook counter
@@ -447,7 +447,7 @@ Fires the mook's weapon projectile with muzzle flash effect. Sets gun animation
 ---
 
 <a id="combat--damage-methods-gib"></a>
-#### `void Gib(DamageType damageType, float xI, float yI)`
+#### `protected override void Gib(DamageType damageType, float xI, float yI)`
 
 Destroys the mook with gibbing effects and handles death notifications. Manages kill
  attribution, statistics, and door cleanup on gibbing. Ensures proper credit for
@@ -1026,7 +1026,7 @@ Executes physics-based movement with high-velocity wall impact detection. If mov
 ---
 
 <a id="position--physics-methods-setposition"></a>
-#### `void SetPosition(Vector3 pos)`
+#### `public override void SetPosition(Vector3 pos)`
 
 Sets the mook's position with special handling for door-exiting state. Door-exiting
  mooks use rounded coordinates and fixed Z position of 14, while normal mooks use
@@ -1662,7 +1662,7 @@ The type classification of this mook, used to identify different enemy variants 
 ### Methods
 
 <a id="status-effects-methods-blind"></a>
-#### `void Blind(float time)`
+#### `public override void Blind(float time)`
 
 Blinds the mook for specified duration, disorienting movement and combat. Updates
  blind timer to maximum of current and new duration, triggers AI blindness, sets

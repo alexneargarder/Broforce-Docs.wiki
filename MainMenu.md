@@ -46,7 +46,6 @@
     - [CustomCampaign](#campaign--level-management-methods-customcampaign)
     - [FilmMode](#campaign--level-management-methods-filmmode)
     - [GoToCampaignMenu](#campaign--level-management-methods-gotocampaignmenu)
-    - [GoToCampaignMenu](#campaign--level-management-methods-gotocampaignmenu)
     - [LevelEditor](#campaign--level-management-methods-leveleditor)
     - [LoadProcGen](#campaign--level-management-methods-loadprocgen)
     - [StartArcade](#campaign--level-management-methods-startarcade)
@@ -453,14 +452,6 @@ Opens film mode for creating cinematics by activating the level editor in film m
 Transitions to the campaign selection menu (world map or arcade). In exhibition
  build mode, directly starts arcade mode instead. Otherwise deactivates main menu and
  activates the world map/arcade selection menu.
-
----
-
-<a id="campaign--level-management-methods-gotocampaignmenu"></a>
-#### `public void GoToCampaignMenu()`
-
-Navigates to the campaign selection menu. For exhibition builds, directly starts
- arcade mode. For regular builds, transitions to the world map or arcade menu.
 
 ---
 

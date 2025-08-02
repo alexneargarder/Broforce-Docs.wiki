@@ -348,10 +348,8 @@
 <a id="unity-lifecycle--setup-methods-awake"></a>
 #### `private void Awake()`
 
-Unity Awake method that initializes the HeroController singleton. Sets up the
- instance reference, registers network event handlers for player drops and
- disconnections, and initializes hero tracking collections. Also sets the initial
- spawn point if one exists in the scene.
+Unity Awake method that registers network event handlers for player drops and
+ disconnections, and initializes hero tracking collections.
 
 ---
 
@@ -424,9 +422,9 @@ Private static instance reference for the singleton pattern. Stores the single
 <a id="unity-lifecycle--setup-fields-playerprefabreference"></a>
 #### `public GameObjectReference playerPrefabReference`
 
-Reference to the Player prefab GameObject used for instantiating new players.
- Contains the template for creating networked player instances when players join the
- game session.
+Reference to the Player prefab GameObjectReference used for instantiating new
+ players. Contains the template for creating networked player instances when players
+ join the game session.
 
 ---
 
@@ -449,8 +447,8 @@ Static array holding all four possible Player instances. Central storage for pla
 #### `public static void AllBrosUseSteroids()`
 
 Activates steroid power-up for all living players simultaneously. Applies different
- time boost behavior based on game mode (competitive vs cooperative). Includes global
- time slow and color shift effects for dramatic impact.
+ time boost behavior based on game mode (deathmatch/BroDown vs other modes). Includes
+ global time slow and color shift effects.
 
 ---
 
@@ -894,8 +892,8 @@ Gets the color associated with a specific player number. Returns predefined colo
 #### `public static string GetHeroColorName(int playerNum)`
 
 Gets the localized color name for a specific player number. Returns translated
- strings for "Blue", "Red", "Orange", and "Purple" based on player index. Falls back
- to "WHITE" for invalid player numbers.
+ strings for 'Blue', 'Red', 'Orange', and 'Purple' based on player index. Falls back
+ to 'WHITE' for invalid player numbers.
 
 **Parameters:**
 - **int playerNum**: The player number to get color name for.
@@ -1082,16 +1080,17 @@ Finds the Player instance that is using a specific controller ID. Only returns l
 <a id="player-management-methods-getspecialammo"></a>
 #### `public static int GetSpecialAmmo(int playerNum, int currentSpecialAmmo)`
 
-Gets the appropriate special ammunition count for a player, choosing between the
- current count and the last recorded count based on which is higher. Used to maintain
- ammo across respawns.
+Gets the appropriate special ammunition count for a player in DeathMatch mode.
+ Returns the preserved ammo count from the previous round if available (stored in
+ lastAmmoCounts), otherwise returns the currentSpecialAmmo parameter. Used to carry
+ over collected ammo between DeathMatch rounds.
 
 **Parameters:**
 - **int playerNum**: The player number to get ammo for.
-- **int currentSpecialAmmo**: The current special ammo count.
+- **int currentSpecialAmmo**: The default ammo count to use if no preserved count exists.
 
 **Returns:**
-- `int`: The maximum of current and last recorded ammo counts.
+- `int`: The preserved ammo count from lastAmmoCounts if >= 0, otherwise currentSpecialAmmo.
 
 ---
 
@@ -1377,11 +1376,10 @@ Updates a player's playing status. Synchronizes with the platform controller,
 #### `public static void SetLives(int playerNum, int livesCount)`
 
 Sets the number of lives for one or all players. Can target a specific player or set
- lives for all players when playerNum is -1. Updates both the lives count and any
- powerups that track lives.
+ lives for all players when playerNum is 5.
 
 **Parameters:**
-- **int playerNum**: The player to set lives for, or -1 for all players.
+- **int playerNum**: The player to set lives for, or 5 for all players.
 - **int livesCount**: The number of lives to set.
 
 ---
@@ -1491,7 +1489,7 @@ Updates a player's controller and name information and broadcasts the change to
 ### Fields
 
 <a id="player-management-fields-ammocounts"></a>
-#### `public static int[] ammoCounts = new int[]`
+#### `int ammoCounts`
 
 Tracks current special ammunition counts for each player. Initialized to -1 to
  indicate no ammo data. Used for maintaining ammo state across respawns and for HUD
@@ -1500,7 +1498,7 @@ Tracks current special ammunition counts for each player. Initialized to -1 to
 ---
 
 <a id="player-management-fields-botbrainleader"></a>
-#### `public static int[] BotBrainLeader = new int[]`
+#### `object BotBrainLeader`
 
 Specifies which player number the bot brain should follow. When using AI control,
  bots will follow and assist the specified player. Initialized to -1 (no leader) for
@@ -1527,7 +1525,7 @@ Network Player IDs for each player slot. Maps local player indices to network
 ---
 
 <a id="player-management-fields-playercontrollerids"></a>
-#### `public static int[] playerControllerIDs = new int[]`
+#### `object playerControllerIDs`
 
 Maps player slots to physical controller IDs. Tracks which gamepad or input device
  controls each player. Initialized to -1 (no controller) and updated when players
@@ -1582,9 +1580,8 @@ Checks if all player heroes are currently dead. Used to determine game over
 <a id="player-status-methods-areallotherherosdead"></a>
 #### `public static bool AreAllOtherHerosDead(int playerNum)`
 
-Checks if all heroes except the specified player are dead. Note: Current
- implementation has a bug and always returns false due to misplaced return statement.
- Intended to check if only one player remains alive.
+Checks if all heroes except the specified player are dead. Always returns false in
+ the current implementation.
 
 **Parameters:**
 - **int playerNum**: The player number to exclude from the death check.
@@ -1736,7 +1733,7 @@ Checks if all players have completed spawning and are no longer in first deploym
 
 Checks if all players who are supposed to be playing have joined the game. Considers
  different game modes (BroDown, SuicideHorde) to determine expected player count.
- Sets AllPlayersHaveJoined field when all expected players join.
+ Always sets AllPlayersHaveJoined to true when called.
 
 **Returns:**
 - `bool`: True if all expected players have joined; otherwise, false.
@@ -1850,7 +1847,8 @@ Public entry point for handling player death. Manages the complete death process
 
 RPC method that notifies all clients when a player dies. Updates death tracking,
  manages lives, handles game over conditions, and coordinates the death state across
- the network. Only processes on non-host clients.
+ the network. The host additionally broadcasts the updated death order to other
+ clients.
 
 **Parameters:**
 - **int playerNum**: The player number who died.
@@ -2053,8 +2051,7 @@ Finds the truly nearest player using combined X and Y distance. More accurate th
 #### `public static int GetNearestPlayer(float x, float y, float xRange, float yRange)`
 
 Finds the nearest player within a specified rectangular range. Returns the player
- index of the closest player within the range or -1 if no players are found. Uses
- Manhattan distance for range checking.
+ index of the closest player within the range or -1 if no players are found.
 
 **Parameters:**
 - **float x**: X coordinate to search from.
@@ -2187,7 +2184,7 @@ Gets the player number of a random living player. Useful for AI that needs to ta
 ---
 
 <a id="player-detection-methods-getrandomplayerpos"></a>
-#### `void GetRandomPlayerPos(ref float xPos, ref float yPos, ref int playerNum)`
+#### `public static bool GetRandomPlayerPos(ref float xPos, ref float yPos, ref int playerNum)`
 
 Gets the position of a random living player through reference parameters. Randomly
  selects from all alive players and returns their position and player number. Returns
@@ -2199,19 +2196,18 @@ Gets the position of a random living player through reference parameters. Random
 - **ref int playerNum**: Output parameter for the selected player's number.
 
 **Returns:**
-- True if a living player was found; otherwise, false.
+- `bool`: True if a living player was found; otherwise, false.
 
 ---
 
 <a id="player-detection-methods-getrandomplayerpos"></a>
 #### `public static Vector3 GetRandomPlayerPos()`
 
-Gets the position of a random living player as a Vector3. Returns a far-away
- position (1000, 1000, 0) if no players are alive. Used for AI targeting when any
- player target is acceptable.
+Gets the position of a random living player as a Vector3. Returns Vector3.zero if no
+ players are alive. Used for AI targeting when any player target is acceptable.
 
 **Returns:**
-- `Vector3`: Vector3 position of a random living player or (1000, 1000, 0) if none.
+- `Vector3`: Vector3 position of a random living player or Vector3.zero if none.
 
 ---
 
@@ -2946,7 +2942,7 @@ Default delay duration applied to players for various events. Set to 0.5 seconds
 ---
 
 <a id="game-state-management-fields-suicidebrospawndelay"></a>
-#### `private float[] suicideBroSpawnDelay = new float[]`
+#### `float suicideBroSpawnDelay`
 
 Array of spawn delays for each player in Suicide Horde mode. Negative values create
  staggered spawn times: -2, -2.25, -2.5, -2.75 seconds. Prevents all players spawning
@@ -3020,9 +3016,8 @@ Checks if a player is eligible to spawn or respawn. Returns true only if the pla
 <a id="game-flow-control-methods-gobacktomainmenu"></a>
 #### `public static void GoBackToMainMenu()`
 
-Returns the game to the main menu. Performs cleanup operations including stopping
- Steam integration, clearing cutscene state, resetting time scale, and loading the
- MainMenu scene.
+Returns the game to the main menu by setting the scene to load and calling
+ GameModeController.LoadNextScene.
 
 ---
 
@@ -3058,8 +3053,8 @@ Checks if any player is near an activated checkpoint and returns the checkpoint
 #### `private void OnDisconnect()`
 
 Handles network disconnection events. Drops out all local players, displays a
- disconnection error notification to the user for 5 seconds, and prepares the game
- state for returning to the menu or reconnecting.
+ disconnection error notification to the user, and prepares the game state for
+ returning to the menu or reconnecting.
 
 ---
 
@@ -3166,8 +3161,9 @@ Network timestamp for synchronized round start. Stores the exact time when all
 <a id="game-flow-control-fields-brorespawndelay"></a>
 #### `protected float broRespawnDelay = 0.4f`
 
-Minimum delay between automatic respawn attempts. Set to 0.4 seconds to prevent
- respawn spam and ensure death animations complete before new spawn attempts begin.
+Delay between automatic respawn attempts. Dynamically managed based on game state -
+ typically 1.8 seconds when heroes are alive, counting down when heroes are dead.
+ Prevents respawn spam and ensures death animations complete.
 
 ---
 
@@ -3802,15 +3798,17 @@ Avatar material for the hero in the HeroDefinition. Used for HUD display to show
 #### `object characterReference`
 
 Reference to the hero character prefab in the HeroDefinition. Points to the
- TestVanDammeAnim asset that will be instantiated when this hero type is spawned.
+ TestVanDammeAnimReference asset that will be instantiated when this hero type is
+ spawned.
 
 ---
 
 <a id="inner-class-herodefinition-fields-name"></a>
 #### `string name`
 
-Display name of the hero in the HeroDefinition data structure. Used for UI display,
- announcements, and hero selection screens. Part of the hero configuration system.
+Display name of the hero in the HeroDefinition data structure. This field is stored
+ but not actually used in the game - hero names are retrieved via the GetHeroName
+ method which uses a hardcoded switch statement instead.
 
 ---
 

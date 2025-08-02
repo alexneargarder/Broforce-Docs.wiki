@@ -257,7 +257,7 @@ Attempts to stick the satchel pack to any living unit at its current position. O
 ---
 
 <a id="special-abilities-methods-trysticktounit"></a>
-#### `void TryStickToUnit(Unit unit, bool _stickToDeadUnit)`
+#### `public virtual void TryStickToUnit(Unit unit, bool _stickToDeadUnit = false)`
 
 Attempts to stick the satchel pack to a specific unit with optional dead unit
  sticking. If successful, plays the stuck sound effect, calculates the local
@@ -265,7 +265,7 @@ Attempts to stick the satchel pack to a specific unit with optional dead unit
 
 **Parameters:**
 - **Unit unit**: The unit to attempt sticking to
-- **bool _stickToDeadUnit**: Whether the satchel should remain stuck to units after they die
+- **bool _stickToDeadUnit = false**: Whether the satchel should remain stuck to units after they die
 
 ---
 

@@ -807,7 +807,7 @@ Plays the grenade explosion sound effect at the default volume of 0.7.
 ---
 
 <a id="audio-system-methods-playdeathsound"></a>
-#### `void PlayDeathSound(float v)`
+#### `protected virtual void PlayDeathSound(float v)`
 
 Plays the grenade explosion sound effect at the specified volume level.
 
